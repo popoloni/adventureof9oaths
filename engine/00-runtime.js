@@ -42,7 +42,7 @@ function save(){
   var raw='';
   try{
     if(U.mode!=='title'){
-      S.talk=U.talk;S.light=U.light;
+      S.talk=U.talk;S.light=U.light;S.stage=U.stage||0;
       var r={scene:S.id,selected:U.selected||'',distance:U.distance},w=U.walk,a=U.reach,c=U.choices;
       if(c&&c.source)r.choice={source:c.source,title:c.title,options:c.options,anchor:c.anchor};
       else if(w)r.walk={x:w.x,y:w.y,id:w.obj?w.obj.id:'',item:w.item};
@@ -61,7 +61,7 @@ function resumeSpot(id){
   return null;
 }
 function restoreSession(){
-  U.talk=S.talk||null;U.light=S.light||0;
+  U.talk=S.talk||null;U.light=S.light||0;U.stage=Number.isFinite(S.stage)?S.stage:0;
   var r=S.resume;
   if(!r||r.scene!==S.id||S.won||U.talk)return;
   U.selected=has(r.selected)?r.selected:'';
@@ -141,7 +141,7 @@ function enter(id){
   if(id==='fin'){S.won=true;U.mode='end';U.entered=T;save();return;}
   var p=scenes[id];if(!p)throw Error('Scena mancante '+id);
   var prev=page().ch;
-  S.id=id;S.started=true;S.room=p.room;S.x=p.x;S.y=Math.max(809,floorY(0)+25);S.facing=p.x>790?-1:1;
+  U.stage=0;U.perform=0;S.id=id;S.started=true;S.room=p.room;S.x=p.x;S.y=Math.max(809,floorY(0)+25);S.facing=p.x>790?-1:1;
   U.walk=U.reach=U.choices=U.talk=null;U.reveal=U.until=0;U.entered=T;U.selected='';U.shot='';U.light=0;
   if(p.gear){S.bag=p.gear.slice();S.newItems=[];}
   S.seen[id]=true;
@@ -159,7 +159,7 @@ function rewind(ch){
 }
 function task(){var a=page().tasks;for(var i=0;i<a.length;i++)if(!f(a[i][0]))return a[i];return a[a.length-1];}
 function hint(){return task()[2];}
-function places(){building=[];page().setup();return building;}
+function places(){building=[];page().setup();building.forEach(function(q){if(q.actor)blockActor(q);});return building;}
 function h(id,title,x,y,w,d,action,need){
   var side=x>760?-1:1;
   building.push({id:id,title:title,mx:x,my:y,x:x-w/2,y:y-d/2,w:w,h:d,px:x+side*123,py:floorY()+51,action:typeof action==='string'?answer(action):action,need:need});
@@ -211,6 +211,7 @@ function tick(t){
   if(U.reach&&(U.panel||U.previous<0))U.reach.at+=T-old;
   var dt=U.previous<0?0:Math.min(90,T-U.previous);U.previous=T;
   recognize();
+  stageTime(dt);
   if(U.panel||U.mode!=='play')return;
   if(U.walk){
     var w=U.walk,dx=w.x-S.x,dy=w.y-S.y,r=Math.hypot(dx,dy),delta=dt*(S.fast?1.10:0.54);

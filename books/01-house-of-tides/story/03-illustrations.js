@@ -39,11 +39,10 @@ function hero(){
  draw('img',id==='einar'?'einar':'cammino',-p[0],-p[1],512,512,(f%3)*512,Math.floor(f/3)*512,512,512);
  draw('restore');
 }
-function npc(q){
- var a=cast[sprite(q.actor)],ht=q.ht+Math.sin(q.mx+T*.0026)*1.23,w=a[3]*ht/a[4],x=q.mx,y=q.foot;
- oval(x,y-2,w*.51,14,'#030d17a6');draw('save');draw('move',x,y);if(x<705)draw('scale',-1,1);
- draw('img',a[0],-w/2,-ht,w,ht,a[1],a[2],a[3],a[4]);draw('restore');
+function facesRight(id){
+ return {sigurd:-1,astrid:-1,aila:-1,fionn:-1,runa:-1,yrsa:-1,halli:-1,leif:-1,haldor:-1,svan:-1,otryg:-1,lifolf:-1,torsten:-1}[id]||-1;
 }
+function npc(q){performNPC(q);}
 function inscription(){
  var all=f('latino')||S.id==='nome';
  for(var j=0;j<3;j++){
