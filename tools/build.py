@@ -35,11 +35,20 @@ def build(volume,originals=None):
             raise ValueError(f"{code}: incomplete translation catalogue")
     payload={"book":meta,"translations":translations,"titles":data(src/"titoli.json"),
              "cast":data(src/"cast.json"),"props":data(src/"props.json")}
+    if meta.get('series'):
+        from episode import compile_story
+        translations["en"].update(data(engine/'episodes/en.json'))
+        payload.update(compile_story(src,meta,payload['props'],data(src/'characters.json'),translations["en"]))
+    for code,values in translations.items():
+        missing=set(translations["en"])-set(values)
+        if missing:raise ValueError(f"{code}: incomplete dialogue catalogue")
+    if meta.get('series'):
+        sources=sorted(engine.glob("*.js"))+sorted((engine/"episodes").glob("*.js"))
+    else:
+        story=src/"story"
+        sources=[story/"00-characters.js", *sorted(engine.glob("*.js"))]
+        sources.extend(p for p in sorted(story.glob("*.js")) if p.name!="00-characters.js")
     game="".join("var "+k+"="+json.dumps(v,ensure_ascii=False)+";\n" for k,v in payload.items())
-    # Load book data first so the runtime can index actors and objects.
-    story=src/"story"
-    sources=[story/"00-characters.js", *sorted(engine.glob("*.js"))]
-    sources.extend(p for p in sorted(story.glob("*.js")) if p.name!="00-characters.js")
     for p in sources:
         game+="\n// "+str(p.relative_to(ROOT))+"\n"+read(p)+"\n"
     if not all(re.fullmatch(r"[a-zA-Z0-9_-]+",meta[k]) for k in ("package","html")):
@@ -58,12 +67,18 @@ def build(volume,originals=None):
     shutil.copyfile(src/"book.json",res/"book.json")
     assets=src/"assets"
     images=sorted(assets.glob("*.webp"))
+    if meta.get('series'):
+        pool={p.stem:p for p in (ROOT/'art').glob('*/*.webp')}
+        pool.update({p.stem:p for p in (ROOT/'books/01-house-of-tides/assets').glob('*.webp')})
+        images.extend(pool[key] for key in meta['assets'])
     if not images:
         raise ValueError("Supply the illustrated scenes as WebP files")
     for p in images:
-        original=originals/(p.stem+".png") if originals else p
+        original=originals/(p.stem+".png") if originals and (originals/(p.stem+".png")).exists() else p
         shutil.copyfile(original,res/original.name)
     audio=assets/(meta["music"]+".mp3")
+    if meta.get("series"):
+        audio=ROOT/"books/01-house-of-tides/assets"/(meta["music"]+".mp3")
     if audio.exists():
         shutil.copyfile(audio,res/audio.name)
     runtime=read(web/"browser.js").replace('/*STORAGE*/""',json.dumps(meta["storage"]),1)
@@ -81,4 +96,8 @@ if __name__=="__main__":
     cli.add_argument("volume",nargs="?",default="01-house-of-tides")
     cli.add_argument("--originals",type=Path,help="Use matching master PNGs in the iPad package only")
     opt=cli.parse_args()
-    build(opt.volume,opt.originals)
+    if opt.volume=="all":
+        for path in sorted((ROOT/"books").glob("*/book.json")):
+            build(path.parent.name,opt.originals)
+    else:
+        build(opt.volume,opt.originals)

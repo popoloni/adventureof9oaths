@@ -86,7 +86,7 @@ function restoreChoice(c){
   var story=S,ui=U,choice=null;
   try{
     restoringChoice=true;
-    S=JSON.parse(JSON.stringify(story));U=session();U.mode='play';U.light=ui.light;
+    S=JSON.parse(JSON.stringify(story));U=session();U.mode='play';U.light=ui.light;U.stage=ui.stage;
     U.anchor=c.anchor.slice();U.selected=ui.selected;
     if(src.kind==='objects'){
       inspect(c.anchor[0],c.anchor[1]);
