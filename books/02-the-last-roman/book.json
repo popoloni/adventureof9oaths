@@ -1,0 +1,48 @@
+{
+  "id": "02-the-last-roman",
+  "volume": 2,
+  "name": "L’ultimo romano",
+  "edition": "The Last Roman",
+  "package": "UltimoRomano",
+  "html": "02_UltimoRomano",
+  "storage": "nine-oaths.02-the-last-roman.v1",
+  "opening": "c00",
+  "sheets": [
+    "adulti",
+    "age2",
+    "giovani",
+    "oggetti",
+    "roles0",
+    "tools"
+  ],
+  "music": "maree",
+  "closeups": [],
+  "bottomDialogue": [],
+  "assets": [
+    "adulti",
+    "age2",
+    "archivio",
+    "cortile",
+    "giovani",
+    "nave",
+    "oggetti",
+    "ovest",
+    "porto",
+    "roles0",
+    "stalle",
+    "stanza",
+    "titolo2",
+    "tools",
+    "world0",
+    "world4"
+  ],
+  "series": true,
+  "cover": [
+    "L’ULTIMO",
+    "ROMANO"
+  ],
+  "englishCover": [
+    "THE LAST",
+    "ROMAN"
+  ]
+}

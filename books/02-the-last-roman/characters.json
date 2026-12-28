@@ -1,0 +1,227 @@
+{
+  "names": {
+    "aila": "Aila",
+    "aldred": "Aldred",
+    "anna": "Anna",
+    "decimus": "Decimus",
+    "einar": "Einar",
+    "fionn": "Fionn",
+    "ketil": "Ketil",
+    "linwei": "Lin Wei",
+    "lucio": "Lucius",
+    "lucius": "Lucius",
+    "mara": "Mara",
+    "messo": "Messaggero",
+    "n": "Cronaca",
+    "runa": "Runa",
+    "sigurd": "Sigurd",
+    "svan": "Svan",
+    "yrsa": "Yrsa",
+    "yue": "Lin Yue",
+    "yuebambina": "Lin Yue"
+  },
+  "faces": {
+    "aila": [
+      221,
+      531,
+      111
+    ],
+    "aldred": [
+      1210,
+      512,
+      118
+    ],
+    "anna": [
+      198,
+      0,
+      145
+    ],
+    "decimus": [
+      702,
+      2,
+      118
+    ],
+    "einar": [
+      237,
+      21,
+      110
+    ],
+    "fionn": [
+      717,
+      527,
+      113
+    ],
+    "ketil": [
+      1203,
+      2,
+      118
+    ],
+    "lucio": [
+      196,
+      3,
+      117
+    ],
+    "lucius": [
+      1222,
+      523,
+      114
+    ],
+    "mara": [
+      205,
+      514,
+      118
+    ],
+    "runa": [
+      1179,
+      512,
+      138
+    ],
+    "sigurd": [
+      727,
+      21,
+      110
+    ],
+    "svan": [
+      1165,
+      0,
+      155
+    ],
+    "yrsa": [
+      1199,
+      26,
+      109
+    ]
+  },
+  "facing": {
+    "aila": 1,
+    "aldred": 1,
+    "anna": -1,
+    "decimus": 1,
+    "einar": 1,
+    "fionn": 1,
+    "ketil": 1,
+    "lucio": 1,
+    "lucius": 1,
+    "mara": 1,
+    "runa": -1,
+    "sigurd": 1,
+    "svan": -1,
+    "yrsa": 1
+  },
+  "bio": [
+    [
+      "einar",
+      "15 anni. Il costo di un Eco ricade su chi lo ascolta."
+    ],
+    [
+      "sigurd",
+      "16 anni. Figlio di Haldor, nipote di Leif."
+    ],
+    [
+      "aila",
+      "Viene dal Caithness. Prima di fidarsi di una frase vuole sapere chi rischia di pagarla."
+    ],
+    [
+      "yrsa",
+      "Figlia di Ketil. Sa che un verso può cambiare ciò che le isole ricordano."
+    ],
+    [
+      "fionn",
+      "Figlio di Niall. Sa come una voce percorre il mare d’Irlanda."
+    ],
+    [
+      "runa",
+      "Tiene insieme le persone della Casa e conosce il prezzo di ogni scorta."
+    ],
+    [
+      "svan",
+      "Un marinaio che conosce uomini e venti. Non si fida di nessuno dei due."
+    ],
+    [
+      "lucius",
+      "Il custode del Vallo. Lucius è più di un nome."
+    ]
+  ],
+  "english": {
+    "Cronaca": "Chronicle",
+    "Messaggero": "Messenger",
+    "Prologo": "Prologue",
+    "Il Vallo, 410": "The Wall, 410",
+    "Capitolo 1": "Chapter 1",
+    "Due anni più grandi": "Two Years Older",
+    "Capitolo 2": "Chapter 2",
+    "Il messaggero morto": "The Dead Messenger",
+    "Capitolo 3": "Chapter 3",
+    "Haldor dice di no": "Haldor Says No",
+    "Capitolo 4": "Chapter 4",
+    "Il prezzo dell’amicizia": "The Price of Friendship",
+    "Capitolo 5": "Chapter 5",
+    "Il mare di Svan": "Svan’s Sea",
+    "Capitolo 6": "Chapter 6",
+    "Caithness": "Caithness",
+    "Capitolo 7": "Chapter 7",
+    "La strada verso sud": "The Road South",
+    "Capitolo 8": "Chapter 8",
+    "L’imboscata": "The Ambush",
+    "Capitolo 9": "Chapter 9",
+    "Il forte dei morti": "The Fort of the Dead",
+    "Capitolo 10": "Chapter 10",
+    "Il diciassettesimo uomo": "The Seventeenth Man",
+    "Capitolo 11": "Chapter 11",
+    "Un nome tramandato": "A Name Handed Down",
+    "Capitolo 12": "Chapter 12",
+    "Astrid l’apprendista": "Astrid the Apprentice",
+    "Capitolo 13": "Chapter 13",
+    "L’ordine di Haldor": "Haldor’s Order",
+    "Capitolo 14": "Chapter 14",
+    "La lettera con cui Fionn non voleva uccidere nessuno": "The Letter With Which Fionn Did Not Want to Kill Anyone",
+    "Capitolo 15": "Chapter 15",
+    "La prova dell’Eco": "The Echo Test",
+    "Capitolo 16": "Chapter 16",
+    "L’offerta": "The Offer",
+    "Capitolo 17": "Chapter 17",
+    "Una donna vista a York": "A Woman Seen in York",
+    "Capitolo 18": "Chapter 18",
+    "L’Ultimo Romano": "The Last Roman",
+    "Epilogo": "Epilogue",
+    "Oriente": "East",
+    "15 anni. Il costo di un Eco ricade su chi lo ascolta.": "15 years old. An Echo exacts a price from its listener.",
+    "16 anni. Figlio di Haldor, nipote di Leif.": "16 years old. Haldor’s son and Leif’s nephew.",
+    "Viene dal Caithness. Prima di fidarsi di una frase vuole sapere chi rischia di pagarla.": "From Caithness. Before trusting a sentence she asks who might pay for it.",
+    "Figlia di Ketil. Sa che un verso può cambiare ciò che le isole ricordano.": "Ketil’s daughter. One verse can change what the islands remember.",
+    "Figlio di Niall. Sa come una voce percorre il mare d’Irlanda.": "Niall’s son. He knows how rumours cross the Irish Sea.",
+    "Tiene insieme le persone della Casa e conosce il prezzo di ogni scorta.": "She holds the House together and knows the cost of its stores.",
+    "Un marinaio che conosce uomini e venti. Non si fida di nessuno dei due.": "A sailor who knows men and winds. He trusts neither.",
+    "Il custode del Vallo. Lucius è più di un nome.": "Keeper of the Wall. Lucius is more than a name."
+  },
+  "rooms": {
+    "bosco": [
+      "world4",
+      4,
+      4,
+      760,
+      504
+    ],
+    "rovine": [
+      "world0",
+      772,
+      516,
+      760,
+      504
+    ],
+    "strada": [
+      "world0",
+      772,
+      4,
+      760,
+      504
+    ],
+    "vallo": [
+      "world0",
+      4,
+      4,
+      760,
+      504
+    ]
+  }
+}
