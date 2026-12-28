@@ -1,0 +1,227 @@
+{
+  "names": {
+    "aila": "Aila",
+    "anna": "Anna",
+    "arnald": "Arnald",
+    "arni": "Arni",
+    "einar": "Einar",
+    "fionn": "Fionn",
+    "harek": "Harek",
+    "leif": "Leif",
+    "lifolf": "Lifolf",
+    "linwei": "Lin Wei",
+    "lucio": "Lucius",
+    "messo": "Messaggero",
+    "n": "Cronaca",
+    "runa": "Runa",
+    "sigurd": "Sigurd",
+    "svan": "Svan",
+    "yrsa": "Yrsa",
+    "yue": "Lin Yue",
+    "yuebambina": "Lin Yue"
+  },
+  "faces": {
+    "aila": [
+      215,
+      523,
+      114
+    ],
+    "arnald": [
+      216,
+      0,
+      118
+    ],
+    "arni": [
+      1206,
+      1,
+      118
+    ],
+    "einar": [
+      219,
+      14,
+      113
+    ],
+    "fionn": [
+      707,
+      522,
+      114
+    ],
+    "harek": [
+      702,
+      3,
+      117
+    ],
+    "leif": [
+      1228,
+      519,
+      115
+    ],
+    "lifolf": [
+      1216,
+      513,
+      118
+    ],
+    "runa": [
+      719,
+      6,
+      117
+    ],
+    "sigurd": [
+      719,
+      9,
+      114
+    ],
+    "svan": [
+      1209,
+      1,
+      118
+    ],
+    "yrsa": [
+      1189,
+      15,
+      113
+    ]
+  },
+  "facing": {
+    "aila": 1,
+    "arnald": 1,
+    "arni": 1,
+    "einar": 1,
+    "fionn": 1,
+    "harek": 1,
+    "leif": 1,
+    "lifolf": 1,
+    "runa": 1,
+    "sigurd": 1,
+    "svan": 1,
+    "yrsa": 1
+  },
+  "bio": [
+    [
+      "einar",
+      "28–30 anni. Il costo di un Eco ricade su chi lo ascolta."
+    ],
+    [
+      "sigurd",
+      "29–31 anni. Figlio di Haldor, nipote di Leif."
+    ],
+    [
+      "aila",
+      "Viene dal Caithness. Prima di fidarsi di una frase vuole sapere chi rischia di pagarla."
+    ],
+    [
+      "yrsa",
+      "Figlia di Ketil. Sa che un verso può cambiare ciò che le isole ricordano."
+    ],
+    [
+      "fionn",
+      "Figlio di Niall. Sa come una voce percorre il mare d’Irlanda."
+    ],
+    [
+      "leif",
+      "Fratello di Haldor. A chi chiede un eroe risponde da uomo."
+    ],
+    [
+      "runa",
+      "Tiene insieme le persone della Casa e conosce il prezzo di ogni scorta."
+    ],
+    [
+      "svan",
+      "Un marinaio che conosce uomini e venti. Non si fida di nessuno dei due."
+    ],
+    [
+      "arnald",
+      "Canonico. Ordina le testimonianze e sa quanto conta la prima."
+    ]
+  ],
+  "english": {
+    "Cronaca": "Chronicle",
+    "Messaggero": "Messenger",
+    "Prologo": "Prologue",
+    "L’accordo": "The Agreement",
+    "Capitolo 1": "Chapter 1",
+    "Egilsay": "Egilsay",
+    "Capitolo 2": "Chapter 2",
+    "La richiesta": "The Request",
+    "Capitolo 3": "Chapter 3",
+    "Nessuna via d’uscita": "No Way Out",
+    "Capitolo 4": "Chapter 4",
+    "Il prigioniero che tutti amano": "The Prisoner Everyone Loves",
+    "Capitolo 5": "Chapter 5",
+    "La scelta che Sigurd non fa": "The Choice Sigurd Does Not Make",
+    "Capitolo 6": "Chapter 6",
+    "Il carnefice": "The Executioner",
+    "Capitolo 7": "Chapter 7",
+    "Il silenzio dopo": "The Silence After",
+    "Capitolo 8": "Chapter 8",
+    "Cosa è successo davvero": "What Really Happened",
+    "Capitolo 9": "Chapter 9",
+    "Yrsa canta": "Yrsa Sings",
+    "Capitolo 10": "Chapter 10",
+    "Il primo miracolo": "The First Miracle",
+    "Capitolo 11": "Chapter 11",
+    "Il santo creato dallo jarl": "The Saint the Jarl Created",
+    "Capitolo 12": "Chapter 12",
+    "La colpa di Runa": "Runa’s Guilt",
+    "Capitolo 13": "Chapter 13",
+    "Aila sceglie di restare": "Aila Chooses to Stay",
+    "Capitolo 14": "Chapter 14",
+    "L’ambasceria impossibile di Fionn": "Fionn’s Impossible Embassy",
+    "Capitolo 15": "Chapter 15",
+    "L’esercito del morto": "The Dead Man’s Army",
+    "Capitolo 16": "Chapter 16",
+    "Einar e Sigurd": "Einar and Sigurd",
+    "Capitolo 17": "Chapter 17",
+    "La cattedrale": "The Cathedral",
+    "Capitolo 18": "Chapter 18",
+    "Più potente da morto": "More Powerful in Death",
+    "Epilogo": "Epilogue",
+    "La storia lascia le isole": "The Story Leaves the Islands",
+    "28–30 anni. Il costo di un Eco ricade su chi lo ascolta.": "28–30 years old. An Echo exacts a price from its listener.",
+    "29–31 anni. Figlio di Haldor, nipote di Leif.": "29–31 years old. Haldor’s son and Leif’s nephew.",
+    "Viene dal Caithness. Prima di fidarsi di una frase vuole sapere chi rischia di pagarla.": "From Caithness. Before trusting a sentence she asks who might pay for it.",
+    "Figlia di Ketil. Sa che un verso può cambiare ciò che le isole ricordano.": "Ketil’s daughter. One verse can change what the islands remember.",
+    "Figlio di Niall. Sa come una voce percorre il mare d’Irlanda.": "Niall’s son. He knows how rumours cross the Irish Sea.",
+    "Fratello di Haldor. A chi chiede un eroe risponde da uomo.": "Haldor’s brother. When asked for a hero, he answers as a man.",
+    "Tiene insieme le persone della Casa e conosce il prezzo di ogni scorta.": "She holds the House together and knows the cost of its stores.",
+    "Un marinaio che conosce uomini e venti. Non si fida di nessuno dei due.": "A sailor who knows men and winds. He trusts neither.",
+    "Canonico. Ordina le testimonianze e sa quanto conta la prima.": "A canon. He orders testimony and knows how much the first account matters."
+  },
+  "rooms": {
+    "bottega": [
+      "world1",
+      772,
+      516,
+      760,
+      504
+    ],
+    "cattedrale": [
+      "world3",
+      4,
+      4,
+      760,
+      504
+    ],
+    "chiesa": [
+      "world0",
+      4,
+      516,
+      760,
+      504
+    ],
+    "consiglio": [
+      "world3",
+      772,
+      4,
+      760,
+      504
+    ],
+    "riva": [
+      "world2",
+      4,
+      516,
+      760,
+      504
+    ]
+  }
+}

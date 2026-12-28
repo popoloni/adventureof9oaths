@@ -1,0 +1,49 @@
+{
+  "id": "06-the-martyr-of-the-islands",
+  "volume": 6,
+  "name": "Il martire delle isole",
+  "edition": "The Martyr of the Islands",
+  "package": "MartireDelleIsole",
+  "html": "06_MartireDelleIsole",
+  "storage": "nine-oaths.06-the-martyr-of-the-islands.v1",
+  "opening": "c00",
+  "sheets": [
+    "age6",
+    "oggetti",
+    "roles2",
+    "roles3",
+    "tools"
+  ],
+  "music": "maree",
+  "closeups": [],
+  "bottomDialogue": [],
+  "assets": [
+    "age6",
+    "archivio",
+    "focolare",
+    "marea",
+    "nave",
+    "oggetti",
+    "porto",
+    "roles2",
+    "roles3",
+    "sala",
+    "stanza",
+    "titolo6",
+    "tools",
+    "vecchia",
+    "world0",
+    "world1",
+    "world2",
+    "world3"
+  ],
+  "series": true,
+  "cover": [
+    "IL MARTIRE",
+    "DELLE ISOLE"
+  ],
+  "englishCover": [
+    "THE MARTYR",
+    "OF THE ISLANDS"
+  ]
+}
