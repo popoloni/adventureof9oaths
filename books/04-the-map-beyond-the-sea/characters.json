@@ -1,0 +1,210 @@
+{
+  "names": {
+    "aila": "Aila",
+    "anna": "Anna",
+    "einar": "Einar",
+    "fionn": "Fionn",
+    "leif": "Leif",
+    "linwei": "Lin Wei",
+    "lucio": "Lucius",
+    "messo": "Messaggero",
+    "n": "Cronaca",
+    "shen": "Shen",
+    "sigurd": "Sigurd",
+    "svan": "Svan",
+    "yrsa": "Yrsa",
+    "yue": "Lin Yue",
+    "yuebambina": "Lin Yue"
+  },
+  "faces": {
+    "aila": [
+      229,
+      543,
+      106
+    ],
+    "einar": [
+      238,
+      49,
+      104
+    ],
+    "fionn": [
+      716,
+      537,
+      107
+    ],
+    "leif": [
+      211,
+      0,
+      158
+    ],
+    "messo": [
+      1205,
+      506,
+      120
+    ],
+    "shen": [
+      716,
+      2,
+      118
+    ],
+    "sigurd": [
+      725,
+      47,
+      104
+    ],
+    "svan": [
+      1165,
+      0,
+      155
+    ],
+    "yrsa": [
+      1215,
+      61,
+      101
+    ],
+    "yue": [
+      1211,
+      546,
+      105
+    ],
+    "yuebambina": [
+      193,
+      8,
+      117
+    ]
+  },
+  "facing": {
+    "aila": 1,
+    "einar": 1,
+    "fionn": 1,
+    "leif": -1,
+    "messo": 1,
+    "shen": 1,
+    "sigurd": 1,
+    "svan": -1,
+    "yrsa": 1,
+    "yue": 1,
+    "yuebambina": 1
+  },
+  "bio": [
+    [
+      "einar",
+      "19–21 anni. Il costo di un Eco ricade su chi lo ascolta."
+    ],
+    [
+      "sigurd",
+      "20–22 anni. Figlio di Haldor, nipote di Leif."
+    ],
+    [
+      "aila",
+      "Viene dal Caithness. Prima di fidarsi di una frase vuole sapere chi rischia di pagarla."
+    ],
+    [
+      "yrsa",
+      "Figlia di Ketil. Sa che un verso può cambiare ciò che le isole ricordano."
+    ],
+    [
+      "fionn",
+      "Figlio di Niall. Sa come una voce percorre il mare d’Irlanda."
+    ],
+    [
+      "yue",
+      "Cartografa della Cina dei Song. Traccia anche i vuoti."
+    ],
+    [
+      "leif",
+      "Fratello di Haldor. A chi chiede un eroe risponde da uomo."
+    ],
+    [
+      "svan",
+      "Un marinaio che conosce uomini e venti. Non si fida di nessuno dei due."
+    ],
+    [
+      "shen",
+      "Un tempo amministratore. Fa economia di passi e di parole."
+    ]
+  ],
+  "english": {
+    "Cronaca": "Chronicle",
+    "Messaggero": "Messenger",
+    "Prologo": "Prologue",
+    "Una mappa bruciata in Cina": "A Map Burned in China",
+    "Capitolo 1": "Chapter 1",
+    "Verso Oriente": "Eastward",
+    "Capitolo 2": "Chapter 2",
+    "Città di cui non conoscono il nome": "Cities Whose Names They Do Not Know",
+    "Capitolo 3": "Chapter 3",
+    "Costantinopoli": "Constantinople",
+    "Capitolo 4": "Chapter 4",
+    "La ragazza che stava ascoltando": "The Girl Who Was Listening",
+    "Capitolo 5": "Chapter 5",
+    "Shen": "Shen",
+    "Capitolo 6": "Chapter 6",
+    "Il simbolo venuto da Oriente": "The Sign from the East",
+    "Capitolo 7": "Chapter 7",
+    "Astrid nella città": "Astrid in the City",
+    "Capitolo 8": "Chapter 8",
+    "La figlia del cartografo": "The Cartographer’s Daughter",
+    "Capitolo 9": "Chapter 9",
+    "L’Eco sbagliato": "The Wrong Echo",
+    "Capitolo 10": "Chapter 10",
+    "Il richiamo di casa": "The Call of Home",
+    "Capitolo 11": "Chapter 11",
+    "Due strade": "Two Roads",
+    "Capitolo 12": "Chapter 12",
+    "I documenti di Fulin": "The Fulin Papers",
+    "Capitolo 13": "Chapter 13",
+    "La mappa dell’assassino": "The Murderer’s Map",
+    "Capitolo 14": "Chapter 14",
+    "Il segreto di Lin Wei": "Lin Wei’s Secret",
+    "Capitolo 15": "Chapter 15",
+    "La prima strada": "The First Road",
+    "Capitolo 16": "Chapter 16",
+    "Notizie dal Nord": "News from the North",
+    "Capitolo 17": "Chapter 17",
+    "L’ombra di Astrid": "Astrid’s Shadow",
+    "Capitolo 18": "Chapter 18",
+    "Casa è una direzione": "Home Is a Direction",
+    "Epilogo": "Epilogue",
+    "Il nuovo jarl": "The New Jarl",
+    "19–21 anni. Il costo di un Eco ricade su chi lo ascolta.": "19–21 years old. An Echo exacts a price from its listener.",
+    "20–22 anni. Figlio di Haldor, nipote di Leif.": "20–22 years old. Haldor’s son and Leif’s nephew.",
+    "Viene dal Caithness. Prima di fidarsi di una frase vuole sapere chi rischia di pagarla.": "From Caithness. Before trusting a sentence she asks who might pay for it.",
+    "Figlia di Ketil. Sa che un verso può cambiare ciò che le isole ricordano.": "Ketil’s daughter. One verse can change what the islands remember.",
+    "Figlio di Niall. Sa come una voce percorre il mare d’Irlanda.": "Niall’s son. He knows how rumours cross the Irish Sea.",
+    "Cartografa della Cina dei Song. Traccia anche i vuoti.": "A cartographer from Song China. She maps the gaps as well.",
+    "Fratello di Haldor. A chi chiede un eroe risponde da uomo.": "Haldor’s brother. When asked for a hero, he answers as a man.",
+    "Un marinaio che conosce uomini e venti. Non si fida di nessuno dei due.": "A sailor who knows men and winds. He trusts neither.",
+    "Un tempo amministratore. Fa economia di passi e di parole.": "A former administrator. He wastes neither steps nor words."
+  },
+  "rooms": {
+    "cina": [
+      "world1",
+      772,
+      4,
+      760,
+      504
+    ],
+    "consiglio": [
+      "world3",
+      772,
+      4,
+      760,
+      504
+    ],
+    "costantinopoli": [
+      "world1",
+      4,
+      4,
+      760,
+      504
+    ],
+    "mercato": [
+      "world1",
+      4,
+      516,
+      760,
+      504
+    ]
+  }
+}

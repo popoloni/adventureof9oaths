@@ -1,0 +1,49 @@
+{
+  "id": "04-the-map-beyond-the-sea",
+  "volume": 4,
+  "name": "La mappa oltre il mare",
+  "edition": "The Map Beyond the Sea",
+  "package": "MappaOltreIlMare",
+  "html": "04_MappaOltreIlMare",
+  "storage": "nine-oaths.04-the-map-beyond-the-sea.v1",
+  "opening": "c00",
+  "sheets": [
+    "adulti",
+    "age4",
+    "oggetti",
+    "roles1",
+    "roles2",
+    "roles4",
+    "tools"
+  ],
+  "music": "maree",
+  "closeups": [],
+  "bottomDialogue": [],
+  "assets": [
+    "adulti",
+    "age4",
+    "archivio",
+    "camera",
+    "cortile",
+    "nave",
+    "oggetti",
+    "porto",
+    "roles1",
+    "roles2",
+    "roles4",
+    "stanza",
+    "titolo4",
+    "tools",
+    "world1",
+    "world3"
+  ],
+  "series": true,
+  "cover": [
+    "LA MAPPA",
+    "OLTRE IL MARE"
+  ],
+  "englishCover": [
+    "THE MAP",
+    "BEYOND THE SEA"
+  ]
+}
