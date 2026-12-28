@@ -67,18 +67,20 @@ def build(volume,originals=None):
     shutil.copyfile(src/"book.json",res/"book.json")
     assets=src/"assets"
     images=sorted(assets.glob("*.webp"))
-    if meta.get('series'):
+    if meta.get('assets'):
         pool={p.stem:p for p in (ROOT/'art').glob('*/*.webp')}
-        pool.update({p.stem:p for p in (ROOT/'books/01-house-of-tides/assets').glob('*.webp')})
         images.extend(pool[key] for key in meta['assets'])
+        images.sort()
+    if len({p.stem for p in images}) != len(images):
+        raise ValueError(f"{volume}: duplicate image names")
     if not images:
         raise ValueError("Supply the illustrated scenes as WebP files")
     for p in images:
         original=originals/(p.stem+".png") if originals and (originals/(p.stem+".png")).exists() else p
         shutil.copyfile(original,res/original.name)
     audio=assets/(meta["music"]+".mp3")
-    if meta.get("series"):
-        audio=ROOT/"books/01-house-of-tides/assets"/(meta["music"]+".mp3")
+    if not audio.exists():
+        audio=ROOT/"art/shared"/(meta["music"]+".mp3")
     if audio.exists():
         shutil.copyfile(audio,res/audio.name)
     runtime=read(web/"browser.js").replace('/*STORAGE*/""',json.dumps(meta["storage"]),1)

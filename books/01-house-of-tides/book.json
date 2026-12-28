@@ -22,5 +22,26 @@
   "bottomDialogue": [
     "eco"
   ],
-  "volume": 1
+  "volume": 1,
+  "assets": [
+    "adulti",
+    "archivio",
+    "camera",
+    "cortile",
+    "focolare",
+    "giovani",
+    "marea",
+    "muro",
+    "nave",
+    "oggetti",
+    "ospiti",
+    "ovest",
+    "passerella",
+    "pietre",
+    "porto",
+    "sala",
+    "stalle",
+    "stanza",
+    "vecchia"
+  ]
 }
