@@ -1,0 +1,95 @@
+function portraitSheet(id){return id==='einar'?'einar':cast[id][0];}
+function icon(k,x,y,w){
+ var aliases={fardello:'lana',esca:'lana',pezza:'lana',pietra:'sasso',calco:'cera',misura:'corda',straccio:'lana',schizzo:'cera',foglio:'lettera'};
+ var q=props[aliases[k]||k],p=w/Math.max(q[3],q[4]);
+ draw('img',q[0],x-q[3]*p/2,y-q[4]*p/2,q[3]*p,q[4]*p,q[1],q[2],q[3],q[4]);
+ if(k==='fardello'||k==='esca')icon(k==='esca'?'sasso':'disco',x+w*.15,y+w*.13,w*.53);
+ if(k==='schizzo'||k==='calco')icon('disco',x,y,w*.55);
+ if(k==='misura')line([x-w*.25,y-w*.28,x-w*.06,y+w*.32],red,6);
+}
+var faces={cicatrice:[112,10,218],halli:[665,44,194],sigurdfermo:[98,755,208],pane:[620,740,200],einar:[201,0,151],astrid:[198,0,145],sigurd:[682,0,141],yrsa:[1178,0,160],aila:[194,512,142],fionn:[678,512,142],runa:[1179,512,138],leif:[211,0,158],haldor:[685,0,159],svan:[1165,0,155],lifolf:[216,512,153],otryg:[677,519,152],torsten:[1171,512,153]};
+function sprite(id){
+ if(id==='sigurd'&&(S.id==='lutto'||S.id==='pace'||(S.id==='tempesta'&&f('i_lancio'))))return 'sigurdfermo';
+ if(id==='lifolf'&&S.id==='pace')return 'pane';
+
+ return id;
+}
+function cover(){
+ scenePic('titolo');rain(45,.44);
+ for(var i=0;i<16;i++)box(0,0,333+i*33,1000,0,'#02122509');
+ var x=326;
+ txt('I   N O V E   G I U R A M E N T I',x,116,24,gold,'book','center',496);
+ line([112,168,250,168],'#dab572',2);line([402,168,540,168],'#dab572',2);sigil(x,168,42);
+ var title=['LA CASA','DELLE MAREE'];
+ title.forEach(function(a,j){var size=j?82:104,yy=269+97*j;txt(a,x+3,yy+4,size,'#0a1c30','book','center',565);txt(a,x,yy,size,j?gold:cream,'book','center',565);});
+ txt('Enrico Papalini',x,464,38,cream,'italic');
+ ribbon('play',S.won?tr('Rivedi il finale'):S.started?tr('Continua'):tr('Inizia'),x,616,402,90,true);
+ if(S.started){ribbon('chapters',tr('Capitoli'),x,723,397,76);ribbon('help',tr('Comandi'),x-103,825,195,72);ribbon('reset',tr('Ricomincia'),x+103,825,195,72);}
+ else ribbon('help',tr('Comandi'),x,730,331,76);
+ if(!S.started)guideSwitch(326,842);
+ ribbon('saves','Salvataggi',1276,799,337,78);
+ languages(1326,922);
+}
+function hero(){
+ var id=heroId(),f=U.reach?5:U.walk?1+(Math.floor(U.distance/54)%4):0;
+ var p=id==='einar'?[[276,479],[257,475],[239,476],[271,490],[240,490],[242,493]][f]:[[275,491],[256,487],[239,489],[265,491],[240,493],[241,496]][f];
+ var k=.632+(S.y-735)*.00105,bob=f===0?Math.sin(T*.0031)*.003:0;
+ oval(S.x,S.y-3,124*k,22*k,'#03111fb3');
+ draw('save');draw('move',S.x,S.y);draw('scale',S.facing*k,k+bob);
+ draw('img',id==='einar'?'einar':'cammino',-p[0],-p[1],512,512,(f%3)*512,Math.floor(f/3)*512,512,512);
+ draw('restore');
+}
+function npc(q){
+ var a=cast[sprite(q.actor)],ht=q.ht+Math.sin(q.mx+T*.0026)*1.23,w=a[3]*ht/a[4],x=q.mx,y=q.foot;
+ oval(x,y-2,w*.51,14,'#030d17a6');draw('save');draw('move',x,y);if(x<705)draw('scale',-1,1);
+ draw('img',a[0],-w/2,-ht,w,ht,a[1],a[2],a[3],a[4]);draw('restore');
+}
+function inscription(){
+ var all=f('latino')||S.id==='nome';
+ for(var j=0;j<3;j++){
+   var lit=all||((U.light>>j)&1);
+   draw('save');draw('clip',369+j*291,210,292,358,0);
+   draw('alpha',lit?1:.095);
+   ['ROMA NON REDIBIT.','NOS MANEBIMUS.'].forEach(function(phrase,i){
+    var y=301+95*i;txt(phrase,809,y+3,73,'#ffd598c5','book','center',819);
+    txt(phrase,808,y,73,'#281908','book','center',819);
+   });
+   for(var k=0;k<9;k++){var x=550+65*k,y=497+k%3*3;
+    line([x+3,y,x-5,y+47],'#d2af79',6);line([x,y,x-8,y+46],'#211514',6-k%3);if(k%2===0)line([x-9,y+8,x+4,y+19],'#442612',4);}
+   draw('restore');
+ }
+ if(hand&&U.selected==='lume'&&!U.panel&&!all)oval(hand.x,hand.y,111,127,'#ffc07533');
+}
+function scenery(){
+ scenePic(S.room);
+ if(S.room==='camera')inscription();
+ if(S.id==='prova'&&f('p6varo')){
+   for(var k=0;k<11;k++)oval(755+Math.sin(k*57+T*.0004)*426,174+23*k,966,128,'#d3e2e920');
+ }
+ if(S.id==='riparazione'&&f('p8asse'))line([1157,555,1160,533,1170,524,1187,519],'#d2af77',4);
+ if(S.id==='domani')oval(545,711,89,20,'#53432c6c','#e5b36988',2);
+ if(S.id==='domanda'){
+   icon('fibbia',652,429,86);oval(763,432,26,17,'#c39652','#392819',3);oval(765,432,5,4,'#42311f');
+   poly([826,449,848,404,911,426,875,464],'#e8c994','#967254',3);}
+ if(S.id==='assenza')box(0,0,1500,1000,0,'#0e273960');
+ if(S.id==='patto'){
+   box(644,480,24,24,4,cream,ink,2);oval(655,492,4,4,ink);icon('fibbia',711,489,48);
+   line([758,490,791,499],'#14171f',11);oval(855,496,21,10,'#c6c1a7','#695235',2);}
+ if(S.room==='eco'){draw('save');draw('alpha',.1+.055*Math.sin(T*.004));box(0,0,1500,1000,0,'#9b2518');draw('restore');return;}
+ if(S.room==='giuramento')return;
+ if(U.walk){var a=U.walk;oval(a.x,a.y,22,10,null,'#ffecbbb3',3);oval(a.x,a.y,4,3,gold);}
+ var list=places().filter(function(q){return q.actor;});list.push({foot:S.y});
+ list.sort(function(a,b){return a.foot-b.foot;}).forEach(function(q){if(q.actor)npc(q);else hero();});
+ if(S.room==='tempesta'||S.room==='pietre')rain(S.room==='tempesta'?117:65,S.room==='tempesta'?1.26:.78);
+ var lightPos={focolare:[842,584],sala:[808,562],muro:[1102,440],stalle:[994,494],sotto:[537,557],archivio:[1305,359],stanza:[1133,456],vecchia:[679,518]}[S.room];
+ if(lightPos){var x=lightPos[0],y=lightPos[1],r=99+7*Math.sin(T*.005);oval(x,y,r,r,'#ffd27c0b');oval(x,y,r*.54,r*.52,'#ffb2350a');}
+ if(U.talk&&U.talk.lines[U.talk.index][0]==='eco')box(0,0,1500,1000,0,'#62232755');
+}
+function finale(){
+ scenePic('ovest');box(0,0,1500,1000,0,'#06162b66');
+ box(198,575,1104,371,15,shade,gold,2);
+ txt(tr('Fine del primo volume'),750,653,59,gold,'book');
+ txt(tr('Una cosa vera non diventa innocua perché è vera.'),750,745,37,cream,'italic','center',1021);
+ ribbon('chapters',tr('Capitoli'),518,857,382,84);ribbon('home',tr('Titolo'),971,857,382,84,true);
+}
+

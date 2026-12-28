@@ -1,0 +1,25 @@
+{
+  "id": "01-house-of-tides",
+  "name": "La Casa delle Maree",
+  "edition": "The House of Tides",
+  "package": "Maree",
+  "html": "La_Casa_delle_Maree",
+  "storage": "maree.casa.partita.v1",
+  "opening": "sveglia",
+  "sheets": [
+    "adulti",
+    "cammino",
+    "einar",
+    "giovani",
+    "oggetti",
+    "ospiti"
+  ],
+  "music": "maree",
+  "closeups": [
+    "giuramento",
+    "eco"
+  ],
+  "bottomDialogue": [
+    "eco"
+  ]
+}
