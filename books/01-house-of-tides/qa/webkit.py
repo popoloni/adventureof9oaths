@@ -249,6 +249,10 @@ def test(browser, html, screenshots):
         btn("back")
         text("Examine the sail")
         log("Prologo, errore recuperabile, combinazione, uso a due tocchi e trascinamento su Sigurd OK")
+        # Stop the actors before the lifecycle checkpoint so the snapshots
+        # describe exactly the same instant, including the saved stage clock.
+        btn("menu")
+        page.evaluate("window.adventure.checkpoint()")
         before=snapshot()["story"]
         log(page.evaluate("qaTaps"),"tocchi nativi dopo la prima ricarica")
         page.reload(timeout=90000)
