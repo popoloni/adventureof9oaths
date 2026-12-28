@@ -1,0 +1,49 @@
+{
+  "id": "05-crowns-of-the-cold-sea",
+  "volume": 5,
+  "name": "Corone del mare freddo",
+  "edition": "Crowns of the Cold Sea",
+  "package": "CoroneDelMareFreddo",
+  "html": "05_CoroneDelMareFreddo",
+  "storage": "nine-oaths.05-crowns-of-the-cold-sea.v1",
+  "opening": "c00",
+  "sheets": [
+    "age5",
+    "age6",
+    "oggetti",
+    "roles2",
+    "roles3",
+    "tools"
+  ],
+  "music": "maree",
+  "closeups": [],
+  "bottomDialogue": [],
+  "assets": [
+    "age5",
+    "age6",
+    "archivio",
+    "cortile",
+    "nave",
+    "oggetti",
+    "pietre",
+    "porto",
+    "roles2",
+    "roles3",
+    "sala",
+    "stanza",
+    "titolo5",
+    "tools",
+    "world0",
+    "world1",
+    "world3"
+  ],
+  "series": true,
+  "cover": [
+    "CORONE DEL",
+    "MARE FREDDO"
+  ],
+  "englishCover": [
+    "CROWNS OF",
+    "THE COLD SEA"
+  ]
+}
