@@ -73,10 +73,12 @@ function ribbon(id,label,x,y,w,h,active){
  txt(label,x,y+1,Math.min(39,h*.445),active?'#102134':cream,'book','center',w-51);
  zone(id,x-a,y-b,w,h);
 }
-function sigil(x,y,w){
- for(var i=0;i<3;i++){var a=[];for(var j=0;j<=32;j++)a.push(x+w*(j/16-1),y+(i-1)*w*.36+Math.sin(j*.32)*w*.14);
- line(a,gold,Math.max(1.7,w*.082));}
+// This tile is the volume's own medallion extracted from its KDP jacket.
+function emblem(x,y,d){
+ draw('save');draw('clip',x-d/2,y-d/2,d,d,d/2);
+ draw('img','emblema',x-d/2,y-d/2,d,d);draw('restore');
 }
+function sigil(x,y,w){emblem(x,y,w*2.35);}
 function rain(n,velocity){
  for(var j=0;j<n;j++){
   var x=(j*387.25+3350-(T*velocity*(.29+(j%3)*.06))%1660)%1660;

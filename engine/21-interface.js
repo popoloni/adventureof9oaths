@@ -77,7 +77,7 @@ function bag(){
 }
 function bookCount(){return 1+Math.ceil(bio.length/5)+Math.max(1,Math.ceil(S.notes.length/5));}
 function journal(){
- paper();var last=bookCount(),i;
+ paper();emblem(197,156,87);var last=bookCount(),i;
  if(!U.page){
    txt(titles[page().ch][1],750,173,51,ink,'book','center',1006);
    var a=page().tasks,idx=a.indexOf(task());
@@ -119,7 +119,7 @@ function menu(){
  if(page().ch===0){languages(542,875);guideSwitch(902,875);}else languages(750,875);
 }
 function chapters(){
- paper();txt(tr('Capitoli'),750,172,54,ink,'book');
+ paper();emblem(197,156,87);txt(tr('Capitoli'),750,172,54,ink,'book');
  titles.slice(U.page*5,U.page*5+5).forEach(function(row,i){
   var j=U.page*5+i,y=282+i*102,ok=S.memory[j];
   line([211,y-51,1284,y-51],'#85583e6f',2);

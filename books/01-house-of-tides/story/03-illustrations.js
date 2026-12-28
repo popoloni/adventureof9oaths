@@ -19,7 +19,7 @@ function cover(){
  for(var i=0;i<16;i++)box(0,0,333+i*33,1000,0,'#02122509');
  var x=326;
  txt('I   N O V E   G I U R A M E N T I',x,116,24,gold,'book','center',496);
- line([112,168,250,168],'#dab572',2);line([402,168,540,168],'#dab572',2);sigil(x,168,42);
+ line([112,168,250,168],'#dab572',2);line([402,168,540,168],'#dab572',2);emblem(x,168,80);
  var title=['LA CASA','DELLE MAREE'];
  title.forEach(function(a,j){var size=j?82:104,yy=269+97*j;txt(a,x+3,yy+4,size,'#0a1c30','book','center',565);txt(a,x,yy,size,j?gold:cream,'book','center',565);});
  txt('Enrico Papalini',x,464,38,cream,'italic');
