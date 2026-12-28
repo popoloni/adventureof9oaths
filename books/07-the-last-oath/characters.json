@@ -1,0 +1,283 @@
+{
+  "names": {
+    "aila": "Aila",
+    "anna": "Anna",
+    "arnald": "Arnald",
+    "astrid": "Astrid",
+    "edric": "Edric",
+    "einar": "Einar",
+    "fionn": "Fionn",
+    "lifolf": "Lifolf",
+    "linwei": "Lin Wei",
+    "lucio": "Lucius",
+    "lucius": "Lucius",
+    "messo": "Messaggero",
+    "n": "Cronaca",
+    "ragazzo": "Ragazzo",
+    "runa": "Runa",
+    "shen": "Shen",
+    "sigurd": "Sigurd",
+    "svan": "Svan",
+    "yrsa": "Yrsa",
+    "yue": "Lin Yue",
+    "yuebambina": "Lin Yue"
+  },
+  "faces": {
+    "aila": [
+      224,
+      529,
+      112
+    ],
+    "arnald": [
+      198,
+      512,
+      119
+    ],
+    "astrid": [
+      214,
+      5,
+      117
+    ],
+    "edric": [
+      203,
+      510,
+      119
+    ],
+    "einar": [
+      226,
+      23,
+      111
+    ],
+    "fionn": [
+      699,
+      525,
+      113
+    ],
+    "lifolf": [
+      1216,
+      513,
+      118
+    ],
+    "lucius": [
+      708,
+      513,
+      118
+    ],
+    "ragazzo": [
+      711,
+      521,
+      116
+    ],
+    "runa": [
+      719,
+      518,
+      117
+    ],
+    "shen": [
+      218,
+      512,
+      119
+    ],
+    "sigurd": [
+      725,
+      20,
+      112
+    ],
+    "svan": [
+      225,
+      520,
+      117
+    ],
+    "yrsa": [
+      1216,
+      30,
+      109
+    ],
+    "yue": [
+      1211,
+      532,
+      112
+    ]
+  },
+  "facing": {
+    "aila": 1,
+    "arnald": 1,
+    "astrid": 1,
+    "edric": 1,
+    "einar": 1,
+    "fionn": 1,
+    "lifolf": 1,
+    "lucius": 1,
+    "ragazzo": 1,
+    "runa": 1,
+    "shen": 1,
+    "sigurd": 1,
+    "svan": 1,
+    "yrsa": 1,
+    "yue": 1
+  },
+  "bio": [
+    [
+      "einar",
+      "35–38 anni. Il costo di un Eco ricade su chi lo ascolta."
+    ],
+    [
+      "sigurd",
+      "36–39 anni. Figlio di Haldor, nipote di Leif."
+    ],
+    [
+      "aila",
+      "Viene dal Caithness. Prima di fidarsi di una frase vuole sapere chi rischia di pagarla."
+    ],
+    [
+      "yrsa",
+      "Figlia di Ketil. Sa che un verso può cambiare ciò che le isole ricordano."
+    ],
+    [
+      "fionn",
+      "Figlio di Niall. Sa come una voce percorre il mare d’Irlanda."
+    ],
+    [
+      "yue",
+      "Cartografa della Cina dei Song. Traccia anche i vuoti."
+    ],
+    [
+      "runa",
+      "Tiene insieme le persone della Casa e conosce il prezzo di ogni scorta."
+    ],
+    [
+      "svan",
+      "Un marinaio che conosce uomini e venti. Non si fida di nessuno dei due."
+    ],
+    [
+      "lucius",
+      "Il custode del Vallo. Lucius è più di un nome."
+    ],
+    [
+      "shen",
+      "Un tempo amministratore. Fa economia di passi e di parole."
+    ],
+    [
+      "astrid",
+      "Madre di Einar. Gli ha insegnato a distinguere una percezione da una prova."
+    ],
+    [
+      "arnald",
+      "Canonico. Ordina le testimonianze e sa quanto conta la prima."
+    ]
+  ],
+  "english": {
+    "Cronaca": "Chronicle",
+    "Messaggero": "Messenger",
+    "Prologo": "Prologue",
+    "La prima menzogna": "The First Lie",
+    "Capitolo 1": "Chapter 1",
+    "Le isole dopo il santo": "The Islands After the Saint",
+    "Capitolo 2": "Chapter 2",
+    "Il ritorno di Yue": "Yue Returns",
+    "Capitolo 3": "Chapter 3",
+    "L’ordine prima di Roma": "The Order Before Rome",
+    "Capitolo 4": "Chapter 4",
+    "L’ultimo Lucius": "The Last Lucius",
+    "Capitolo 5": "Chapter 5",
+    "La vecchia ferita": "The Old Wound",
+    "Capitolo 6": "Chapter 6",
+    "La versione finale di Astrid": "Astrid’s Final Version",
+    "Capitolo 7": "Chapter 7",
+    "Il documento che può spezzare una corona": "The Document That Can Break a Crown",
+    "Capitolo 8": "Chapter 8",
+    "Ognuno dà una risposta": "Everyone Gives an Answer",
+    "Capitolo 9": "Chapter 9",
+    "La ribellione della verità": "The Rebellion of Truth",
+    "Capitolo 10": "Chapter 10",
+    "Chi ha fatto trapelare il documento": "Who Leaked the Document",
+    "Capitolo 11": "Chapter 11",
+    "Guerra civile": "Civil War",
+    "Capitolo 12": "Chapter 12",
+    "L’ultima promessa di Svan": "Svan’s Last Promise",
+    "Capitolo 13": "Chapter 13",
+    "La caduta di Lucius": "The Fall of Lucius",
+    "Capitolo 14": "Chapter 14",
+    "Nessun diciottesimo Lucius": "No Eighteenth Lucius",
+    "Capitolo 15": "Chapter 15",
+    "Einar e Sigurd sulla riva": "Einar and Sigurd on the Shore",
+    "Capitolo 16": "Chapter 16",
+    "La corona deposta": "The Crown Laid Down",
+    "Capitolo 17": "Chapter 17",
+    "La verità consegnata agli altri": "The Truth Given to Others",
+    "Capitolo 18": "Chapter 18",
+    "Ciò che è accaduto e ciò che rimane": "What Happened and What Remains",
+    "Epilogo": "Epilogue",
+    "«No, non è così che la raccontano»": "“No, That Is Not How They Tell It”",
+    "35–38 anni. Il costo di un Eco ricade su chi lo ascolta.": "35–38 years old. An Echo exacts a price from its listener.",
+    "36–39 anni. Figlio di Haldor, nipote di Leif.": "36–39 years old. Haldor’s son and Leif’s nephew.",
+    "Viene dal Caithness. Prima di fidarsi di una frase vuole sapere chi rischia di pagarla.": "From Caithness. Before trusting a sentence she asks who might pay for it.",
+    "Figlia di Ketil. Sa che un verso può cambiare ciò che le isole ricordano.": "Ketil’s daughter. One verse can change what the islands remember.",
+    "Figlio di Niall. Sa come una voce percorre il mare d’Irlanda.": "Niall’s son. He knows how rumours cross the Irish Sea.",
+    "Cartografa della Cina dei Song. Traccia anche i vuoti.": "A cartographer from Song China. She maps the gaps as well.",
+    "Tiene insieme le persone della Casa e conosce il prezzo di ogni scorta.": "She holds the House together and knows the cost of its stores.",
+    "Un marinaio che conosce uomini e venti. Non si fida di nessuno dei due.": "A sailor who knows men and winds. He trusts neither.",
+    "Il custode del Vallo. Lucius è più di un nome.": "Keeper of the Wall. Lucius is more than a name.",
+    "Un tempo amministratore. Fa economia di passi e di parole.": "A former administrator. He wastes neither steps nor words.",
+    "Madre di Einar. Gli ha insegnato a distinguere una percezione da una prova.": "Einar’s mother. She taught him to distinguish a perception from proof.",
+    "Canonico. Ordina le testimonianze e sa quanto conta la prima.": "A canon. He orders testimony and knows how much the first account matters."
+  },
+  "rooms": {
+    "assedio": [
+      "world2",
+      772,
+      4,
+      760,
+      504
+    ],
+    "bottega": [
+      "world1",
+      772,
+      516,
+      760,
+      504
+    ],
+    "campo": [
+      "world2",
+      4,
+      4,
+      760,
+      504
+    ],
+    "cattedrale": [
+      "world3",
+      4,
+      4,
+      760,
+      504
+    ],
+    "consiglio": [
+      "world3",
+      772,
+      4,
+      760,
+      504
+    ],
+    "mercato": [
+      "world1",
+      4,
+      516,
+      760,
+      504
+    ],
+    "riva": [
+      "world2",
+      4,
+      516,
+      760,
+      504
+    ],
+    "strada": [
+      "world0",
+      772,
+      4,
+      760,
+      504
+    ]
+  }
+}

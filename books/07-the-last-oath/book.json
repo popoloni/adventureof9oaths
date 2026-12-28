@@ -1,0 +1,51 @@
+{
+  "id": "07-the-last-oath",
+  "volume": 7,
+  "name": "L’ultimo giuramento",
+  "edition": "The Last Oath",
+  "package": "UltimoGiuramento",
+  "html": "07_UltimoGiuramento",
+  "storage": "nine-oaths.07-the-last-oath.v1",
+  "opening": "c00",
+  "sheets": [
+    "age7",
+    "oggetti",
+    "roles1",
+    "roles2",
+    "roles3",
+    "roles4",
+    "tools"
+  ],
+  "music": "maree",
+  "closeups": [],
+  "bottomDialogue": [],
+  "assets": [
+    "age7",
+    "archivio",
+    "muro",
+    "oggetti",
+    "passerella",
+    "porto",
+    "roles1",
+    "roles2",
+    "roles3",
+    "roles4",
+    "sala",
+    "stanza",
+    "titolo7",
+    "tools",
+    "world0",
+    "world1",
+    "world2",
+    "world3"
+  ],
+  "series": true,
+  "cover": [
+    "L’ULTIMO",
+    "GIURAMENTO"
+  ],
+  "englishCover": [
+    "THE LAST",
+    "OATH"
+  ]
+}
