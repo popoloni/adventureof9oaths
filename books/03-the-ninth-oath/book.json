@@ -1,0 +1,55 @@
+{
+  "id": "03-the-ninth-oath",
+  "volume": 3,
+  "name": "Il nono giuramento",
+  "edition": "The Ninth Oath",
+  "package": "NonoGiuramento",
+  "html": "03_NonoGiuramento",
+  "storage": "nine-oaths.03-the-ninth-oath.v1",
+  "opening": "c00",
+  "sheets": [
+    "adulti",
+    "age3",
+    "giovani",
+    "oggetti",
+    "ospiti",
+    "roles0",
+    "roles1",
+    "roles4",
+    "tools"
+  ],
+  "music": "maree",
+  "closeups": [],
+  "bottomDialogue": [],
+  "assets": [
+    "adulti",
+    "age3",
+    "archivio",
+    "camera",
+    "cortile",
+    "giovani",
+    "muro",
+    "nave",
+    "oggetti",
+    "ospiti",
+    "roles0",
+    "roles1",
+    "roles4",
+    "sala",
+    "stanza",
+    "titolo3",
+    "tools",
+    "world1",
+    "world2",
+    "world3"
+  ],
+  "series": true,
+  "cover": [
+    "IL NONO",
+    "GIURAMENTO"
+  ],
+  "englishCover": [
+    "THE NINTH",
+    "OATH"
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "names": {
+    "aila": "Aila",
+    "anna": "Anna",
+    "edwin": "Edwin",
+    "einar": "Einar",
+    "fionn": "Fionn",
+    "haldor": "Haldor",
+    "halli": "Halli",
+    "linwei": "Lin Wei",
+    "lucio": "Lucius",
+    "lucius": "Lucius",
+    "mara": "Mara",
+    "messo": "Messaggero",
+    "n": "Cronaca",
+    "niall": "Niall",
+    "otryg": "Otryg",
+    "runa": "Runa",
+    "sigurd": "Sigurd",
+    "svan": "Svan",
+    "torlak": "Torlak",
+    "yrsa": "Yrsa",
+    "yue": "Lin Yue",
+    "yuebambina": "Lin Yue"
+  },
+  "faces": {
+    "aila": [
+      212,
+      542,
+      109
+    ],
+    "edwin": [
+      1212,
+      3,
+      118
+    ],
+    "einar": [
+      231,
+      30,
+      109
+    ],
+    "fionn": [
+      714,
+      534,
+      111
+    ],
+    "haldor": [
+      685,
+      0,
+      159
+    ],
+    "halli": [
+      665,
+      44,
+      194
+    ],
+    "lucius": [
+      1199,
+      511,
+      119
+    ],
+    "mara": [
+      205,
+      514,
+      118
+    ],
+    "niall": [
+      1228,
+      531,
+      111
+    ],
+    "otryg": [
+      677,
+      519,
+      152
+    ],
+    "runa": [
+      1179,
+      512,
+      138
+    ],
+    "sigurd": [
+      723,
+      29,
+      109
+    ],
+    "svan": [
+      1165,
+      0,
+      155
+    ],
+    "torlak": [
+      691,
+      1,
+      119
+    ],
+    "yrsa": [
+      1206,
+      35,
+      108
+    ]
+  },
+  "facing": {
+    "aila": 1,
+    "edwin": 1,
+    "einar": 1,
+    "fionn": 1,
+    "haldor": -1,
+    "halli": -1,
+    "lucius": 1,
+    "mara": 1,
+    "niall": 1,
+    "otryg": -1,
+    "runa": -1,
+    "sigurd": 1,
+    "svan": -1,
+    "torlak": 1,
+    "yrsa": 1
+  },
+  "bio": [
+    [
+      "einar",
+      "17–18 anni. Il costo di un Eco ricade su chi lo ascolta."
+    ],
+    [
+      "sigurd",
+      "18–19 anni. Figlio di Haldor, nipote di Leif."
+    ],
+    [
+      "aila",
+      "Viene dal Caithness. Prima di fidarsi di una frase vuole sapere chi rischia di pagarla."
+    ],
+    [
+      "yrsa",
+      "Figlia di Ketil. Sa che un verso può cambiare ciò che le isole ricordano."
+    ],
+    [
+      "fionn",
+      "Figlio di Niall. Sa come una voce percorre il mare d’Irlanda."
+    ],
+    [
+      "runa",
+      "Tiene insieme le persone della Casa e conosce il prezzo di ogni scorta."
+    ],
+    [
+      "svan",
+      "Un marinaio che conosce uomini e venti. Non si fida di nessuno dei due."
+    ],
+    [
+      "lucius",
+      "Il custode del Vallo. Lucius è più di un nome."
+    ]
+  ],
+  "english": {
+    "Cronaca": "Chronicle",
+    "Messaggero": "Messenger",
+    "Prologo": "Prologue",
+    "Il Giuramento che mancava": "The Missing Oath",
+    "Capitolo 1": "Chapter 1",
+    "Non più bambini": "No Longer Children",
+    "Capitolo 2": "Chapter 2",
+    "Il Nono Marchio": "The Ninth Mark",
+    "Capitolo 3": "Chapter 3",
+    "L’assenza dello jarl": "The Jarl’s Absence",
+    "Capitolo 4": "Chapter 4",
+    "Una menzogna pacifica": "A Peaceful Lie",
+    "Capitolo 5": "Chapter 5",
+    "Il padre di Fionn": "Fionn’s Father",
+    "Capitolo 6": "Chapter 6",
+    "Il messaggio": "The Message",
+    "Capitolo 7": "Chapter 7",
+    "L’amico che faceva la spia": "The Friend Who Spied",
+    "Capitolo 8": "Chapter 8",
+    "Il tipo sbagliato di giustizia": "The Wrong Kind of Justice",
+    "Capitolo 9": "Chapter 9",
+    "Il cifrario di Astrid": "Astrid’s Cipher",
+    "Capitolo 10": "Chapter 10",
+    "La Camera dei Nove": "The Chamber of the Nine",
+    "Capitolo 11": "Chapter 11",
+    "Il Giuramento del silenzio": "The Oath of Silence",
+    "Capitolo 12": "Chapter 12",
+    "La confessione di Haldor": "Haldor’s Confession",
+    "Capitolo 13": "Chapter 13",
+    "Il ritorno di Fionn": "The Return of Fionn",
+    "Capitolo 14": "Chapter 14",
+    "L’assedio della Casa": "The Siege of the House",
+    "Capitolo 15": "Chapter 15",
+    "Il costo del comando": "The Cost of Command",
+    "Capitolo 16": "Chapter 16",
+    "Il giuramento che diventò antico": "The Oath That Grew Ancient",
+    "Capitolo 17": "Chapter 17",
+    "Che cosa raccontiamo alle isole": "What We Tell the Islands",
+    "Capitolo 18": "Chapter 18",
+    "La fine della Casa": "The End of the House",
+    "Epilogo": "Epilogue",
+    "La mappa": "The Map",
+    "17–18 anni. Il costo di un Eco ricade su chi lo ascolta.": "17–18 years old. An Echo exacts a price from its listener.",
+    "18–19 anni. Figlio di Haldor, nipote di Leif.": "18–19 years old. Haldor’s son and Leif’s nephew.",
+    "Viene dal Caithness. Prima di fidarsi di una frase vuole sapere chi rischia di pagarla.": "From Caithness. Before trusting a sentence she asks who might pay for it.",
+    "Figlia di Ketil. Sa che un verso può cambiare ciò che le isole ricordano.": "Ketil’s daughter. One verse can change what the islands remember.",
+    "Figlio di Niall. Sa come una voce percorre il mare d’Irlanda.": "Niall’s son. He knows how rumours cross the Irish Sea.",
+    "Tiene insieme le persone della Casa e conosce il prezzo di ogni scorta.": "She holds the House together and knows the cost of its stores.",
+    "Un marinaio che conosce uomini e venti. Non si fida di nessuno dei due.": "A sailor who knows men and winds. He trusts neither.",
+    "Il custode del Vallo. Lucius è più di un nome.": "Keeper of the Wall. Lucius is more than a name."
+  },
+  "rooms": {
+    "assedio": [
+      "world2",
+      772,
+      4,
+      760,
+      504
+    ],
+    "consiglio": [
+      "world3",
+      772,
+      4,
+      760,
+      504
+    ],
+    "mercato": [
+      "world1",
+      4,
+      516,
+      760,
+      504
+    ]
+  }
+}
