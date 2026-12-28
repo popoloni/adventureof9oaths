@@ -6,6 +6,7 @@
 +corda Filo da misura~Measuring thread|lucius:Vediamo quanto spazio lasciano le altre fra l’ottava e la nona.~Let’s see how much space the others leave between eight and nine.
 !corda Copie successive~Later copies|In una, lettere più strette, inchiostro bruno, mano diversa. Nell’ultima nove clausole a intervalli uguali.~In one, narrower letters, brown ink, a different hand. In the last, nine evenly spaced clauses.
 =mara|Rimettiamo la nona nella copia vecchia?~Put the ninth back in the old copy?|Conserviamo la differenza.~Keep the difference.|Sì, come nella più recente.~Yes, as in the latest one.|mara:E la formula di chiusura dopo l’ottava?~What about the closing formula after the eighth?|lucius:Aggiunta probabile. Data, autorità e motivo ignoti. Astrid chiedeva proprio perché.~Probably an addition. Date, authority and reason unknown. Why was precisely what Astrid asked.
+*Secchio di Edwin~Edwin’s bucket|lucius:Perché trascini un secchio alle quattro del mattino?~Why are you dragging a bucket about at four in the morning?^edwin:Non so che ore sono.~I don’t know what time it is.^lucius:Questo non risponde alla domanda.~That doesn’t answer the question.
 
 @01 nave einar halli sigurd
 >Orcadi, due anni dopo il viaggio al Vallo. Halli ha undici anni. È piegato oltre la falchetta e mi odia.~Orkney, two years after our journey to the Wall. Halli is eleven. He’s hanging over the gunwale and hates me.
@@ -14,6 +15,7 @@
 :halli|einar:Stai imparando?~Learning?^halli:Che ti odio.~That I hate you.^einar:Quello viene naturale.~That comes naturally.^Il giorno dopo Halli mi imita. Due dita rigide e il mento alto, per sembrare infastidito dal mare.~Next day Halli imitates me. Two stiff fingers and chin up, as if annoyed with the sea.
 :sigurd|sigurd:Aspetta.~Wait.^La barca gira. Halli sente la resistenza e cambia presa da solo.~The boat turns. Halli feels the pull and changes grip himself.
 =halli|E adesso?~Now what?|Mostragli come flettere le dita.~Show him how to bend his fingers.|Prendi tu il timone.~Take the helm yourself.|sigurd:Ha già corretto la rotta. Lascialo provare.~He’s corrected course already. Let him try.|Riprova. Non mi era mai venuto in mente che un giorno qualcuno avrebbe imparato anche i miei errori.~He tries again. It never occurred to me somebody might learn my mistakes too.
+*Finestra dell’ala occidentale~West wing window|einar:Quella finestra lassù. Runa la fa riparare ogni primavera. Ogni inverno ricomincia a fischiare.~That window up there. Runa has it mended every spring. Every winter it starts whistling again.^einar:A tredici anni credevo che a diciassette si fosse adulti. Invece si è solo più alti.~At thirteen I thought seventeen meant grown up. Turns out it just means taller.
 
 @02 archivio einar aila otryg
 >aila:Questo è sbagliato.~This is wrong.^Lascio la ciotola a metà. Sui panni ci sono osso, pietra, metallo, pergamena e un disegno.~I leave my bowl half full. Bone, stone, metal, parchment and a drawing lie on separate cloths.
@@ -23,6 +25,7 @@
 +acqua Acqua per i solchi~Water for the grooves|einar:Otryg, serve un riscontro fuori dall’Eco.~Otryg, we need evidence outside the Echo.
 !acqua @otryg|otryg:Guarda come scurisce. Un taglio ha preso più acqua. Puoi anche ripassare un segno vecchio.~See how it darkens. One cut’s seen more water. You can recut an old sign too.
 =aila|Che cosa lascio scritto?~What do I put down?|Possibili fasi di lavoro diverse.~Possibly different stages of work.|L’Eco data il Nono Marchio.~The Echo dates the Ninth Mark.|aila:Quanto è durata la pausa? Un respiro o anni?~How long was the pause? One breath or years?|aila:E l’ora in cui ci siamo fermati. Soprattutto adesso.~And the time we stopped. Especially now.^In corridoio due servi trasportano Haldor su una coperta.~In the corridor two servants carry Haldor on a blanket.
+*Frammento metallico~Metal fragment|Viene dall’isola dove Sigurd ha ucciso un uomo. Sono passati quattro anni. Lo teniamo su un panno tutto suo.~It comes from the island where Sigurd killed a man. Four years ago. We keep it on a cloth of its own.
 
 @03 consiglio sigurd runa einar
 >Mio padre ha la febbre. Runa ci mette davanti tre tavolette.~Father’s running a fever. Runa puts three tablets before us.
@@ -31,6 +34,7 @@
 :einar|einar:Sono asciutti.~They’re dry.^sigurd:La nave è sua, il grano no. Chi ha pagato la riparazione della vela strappata?~He owns the ship, not the grain. Who paid to mend the torn sail?
 .Tela della vela~Sailcloth|Il capitano ammette di aver usato due sacchi senza permesso. Rischiava di perdere nave ed equipaggio.~The captain admits using two sacks without leave. Ship and crew were at risk.
 =@Conto d’emergenza~Emergency account|Come verifichi il costo senza autorizzare il prossimo furto?~How do you check the cost without licensing the next theft?|Esigi il nome del venditore di tela.~Demand the cloth seller’s name.|Accetta la parola del capitano.~Take the captain’s word.|einar:Quella sui sacchi bagnati?~His word about the wet sacks?|sigurd:Ne restituisce uno. L’altro come spesa d’emergenza, se dimostrata. Se il venditore non esiste paga doppio.~He returns one. The other’s an emergency cost if proven. If there’s no seller he pays double.^Protestano entrambi.~Both sides protest.
+*Bracciolo consumato~Worn armrest|sigurd:Quando una discussione andava per le lunghe mio padre metteva sempre la mano qui.~When an argument dragged on Father always rested his hand here.^Scelgo la panca.~I take the bench.
 
 @04 sala einar aila sigurd
 >Una macchia di birra nel registro delle compensazioni. Un cerchio quasi perfetto. Sotto la piega, una testimonianza.~An ale stain in the compensation register. An almost perfect ring. In the fold, a deposition.
@@ -40,6 +44,7 @@
 +sigillo Sigillo per Runa~Seal for Runa|einar:E se al dodicesimo giorno trovassimo un altro buon motivo per aspettare?~And if on day twelve we find another good reason to wait?
 !sigillo Copia con la scadenza~Dated copy|einar:La data del ritrovamento e il limite restano scritti.~The date of discovery and the limit stay on record.
 .Apri davanti ai testimoni~Open before witnesses|Al dodicesimo giorno vola uno sgabello. Nessun coltello. Gli accordi sui pascoli reggono. La disputa continua.~On day twelve a stool goes flying. No knives. Grazing agreements stand. The dispute goes on.^sigurd:Ha funzionato.~It worked.^einar:È proprio questo che mi fa paura.~That’s exactly what scares me.
+*Arpa vicina al focolare~Harp by the hearth|Yrsa cambia l’ordine delle strofe. Quella sui nonni litigiosi dovrà aspettare.~Yrsa changes the order of the verses. The one about feuding grandparents will have to wait.^einar:Ma era vera.~But it was true.^yrsa:Abbastanza. Cerco di farli arrivare tutti vivi alla seconda portata.~True enough. I’m trying to keep them all alive until the second course.
 
 @05 stanza fionn niall runa
 >Mio padre Niall porta due casse di vino. Ricorda a chi fa male un ginocchio. È gentile sul serio. È il suo vantaggio.~Father brings two chests of wine. Niall remembers whose knee hurts. His kindness is real. It gives him an edge.
@@ -58,6 +63,7 @@
 .Pianta dell’ala occidentale~West wing plan|Mancano gli accessi inferiori. Dopo la malattia dello jarl il prezzo dei turni è raddoppiato. Sigurd cambia i posti di notte.~Lower entrances missing. Since the jarl fell ill the price of watch lists has doubled. Sigurd changes the night posts.
 :yrsa|fionn:Mandavo rapporti a Niall. Ho bruciato la richiesta della rotta senza rispondere. Credevo bastasse.~I sent reports to Niall. I burnt the request for the route without replying. I thought that was enough.^yrsa:E io cosa dovrei farne?~And what am I meant to do with that?
 :aila|fionn:Al Vallo ho capito cosa poteva essere successo a Ketil. L’ho detto ad Aila.~At the Wall I understood what might have happened to Ketil. I told Aila.^aila:È vero.~It’s true.^A cena Yrsa sceglie un’altra panca.~At supper Yrsa chooses a different bench.
+?einar|Einar ha un coltello sottile per aprire le lettere. Mi vengono in mente sei battute.~Einar has a thin knife for opening letters. Six jokes come to mind.^Per una volta le tengo tutte e sei per me.~For once I keep all six to myself.
 
 @07 sala fionn yrsa einar aila
 >yrsa:Quante?~How many?^fionn:Undici rapporti completi. Forse dodici. Più i messaggi piccoli.~Eleven full reports. Maybe twelve. Plus the little messages.
@@ -76,6 +82,7 @@
 +cera Tavoletta della pena~Sentence tablet|sigurd:Niente Casa o archivio. Lettere personali intatte. Può parlare con suo padre.~No House or archive access. Personal letters untouched. He may speak to his father.
 !cera @runa|runa:Mancano due giorni alla fine. Qualcuno ti dice che sarebbe più sicuro farli diventare venti. Che fai?~Imagine two days left. Someone tells you it’d be safer to make that twenty. What do you do?
 =runa|Cosa metti per iscritto?~What do you put in writing?|Riesame alla scadenza. Ogni proroga davanti a testimoni.~Review at expiry. Any extension before witnesses.|Resta fuori finché lo giudico necessario.~He stays away as long as I see fit.|runa:Allora non hai scritto quaranta giorni. Hai scritto il tuo nome.~Then you haven’t written forty days. You’ve written your name.|sigurd:Quaranta.~Forty.^Anche una promessa a chi comanderà tra quaranta giorni. A me.~A promise to whoever’s in command in forty days too. Me.
+*Due clausole sulla custodia~Two clauses on fostering|runa:Il pupillo deve fedeltà alla Casa che lo ospita. Qui sotto, leggi.~A ward owes loyalty to the House that takes him in. Read the next line.^sigurd:La Casa non può punirlo per un atto del padre che non sia provato contro di lui.~The House can’t punish him for his father’s deed without proof against the boy himself.
 
 @09 archivio einar aila sigurd
 >Aila e io ricominciamo a parlarci perché mia madre scriveva malissimo quando aveva fretta.~Aila and I start talking again because Mother’s handwriting was terrible when she hurried.
@@ -85,6 +92,7 @@
 !lettera Tabella delle direzioni~Direction table|Il numero dà una lettera diversa secondo la rotta. Al tramonto appare il messaggio.~The number gives a different letter with each heading. By sunset the message emerges.^«Nona formula di altra mano. Camera sotto il tumulo dove tre strade morte si incontrano. Acqua che non arriva al mare».~“Ninth formula not in the first hand. Chamber under the mound where three dead roads meet. Water that never reaches the sea.”^aila:Due incroci di sentieri antichi. Un ruscello sfocia nella baia. L’altro sparisce nel calcare.~Two ancient crossings. One brook flows into the bay. The other disappears in limestone.
 =@Mappa delle Orcadi~Orkney map|Quale tumulo segni?~Which mound do you mark?|Quello sul calcare.~The one on limestone.|Quello alla foce.~The one at the mouth.|aila:Lì l’acqua arriva al mare.~The water gets to the sea there.|einar:Sotto c’è un’altra riga. «Non chiedere soltanto quando. Chiedere perché fu necessario».~There’s another line. “Don’t just ask when. Ask why it was necessary.”
 :sigurd|sigurd:Io devo restare qui.~I have to stay here.^Per la prima volta non verrà a fare una cosa stupida con me. Partiamo io, Aila e Yrsa. Svan ci porta per mare.~For once he won’t come do something stupid with me. Aila, Yrsa and I set out. Svan takes us by sea.
+?aila|aila:Non ti chiedo di considerare giusto quello che ho fatto con Fionn.~I’m not asking you to think I was right about Fionn.^einar:Bene.~Good.^Restiamo al tavolo. Una parola di latino ci ha sempre dato almeno mezz’ora per evitare una conversazione.~We stay at the table. One Latin word has always bought us half an hour to avoid a conversation.
 
 @10 camera einar aila yrsa
 >Una pietra spaccata, una pozza, una vena chiara nella roccia. Astrid era qui. La lastra cede alle leve.~A split stone, a pool, a pale vein in the rock. Astrid was here. The slab yields to our levers.
@@ -94,6 +102,7 @@
 .Linea di cenere sul pavimento~Ash line on the floor|Mi appoggio. Luce rossa. Qualcosa nella nicchia. Un’altra lingua. Forse «novem». O forse cercavo già nove.~I brace my hand. Red light. Something in the niche. Another language. Maybe “novem”. Maybe I was looking for nine already.^yrsa:Quarantacinque respiri.~Forty-five breaths.
 +panno Panno asciutto~Dry cloth|aila:Nella nicchia c’è pergamena fra due tavolette. La piega potrebbe spezzarsi.~There’s parchment between two boards in the niche. The fold could break.
 !panno Proteggi il fascicolo~Protect the bundle|Passi. Spegniamo la lampada.~Footsteps. We put out the lamp.^sigurd:Se mi uccidete dopo mezza isola a cavallo, mi offendo.~If you kill me after I rode halfway across the island, I’ll take offence.^yrsa:Avevi un governo.~You had a government.^sigurd:L’ho messo in pausa. Chi altro sa che siamo qui?~I put it on hold. Who else knows we’re here?
+?aila|aila:Quei fori sulla parete sud. Alcuni precedono la malta. Altri no.~Those holes in the south wall. Some predate the mortar. Others don’t.^Yrsa ne sonda uno con una piuma. Trova un pezzetto di legno tagliato.~Yrsa probes one with a feather. She finds a tiny piece of cut wood.^yrsa:Supporti?~Brackets?^aila:Forse per tavolette.~Perhaps for tablets.
 
 @11 archivio aila einar sigurd runa
 >Un giorno per aprire il fascicolo. Un successo. Einar lo considera un affronto personale.~A day to open the bundle. A success. Einar takes it as a personal insult.
@@ -102,6 +111,7 @@
 !carta Versione della Casa~House version|einar:Qui il limite sparisce. «Finché il Custode giudichi…»~The limit’s gone here. “Until the Custodian sees fit…”^aila:Chi decide quando è finito il pericolo?~Who decides when the danger’s over?
 :runa|runa:Pascoli. Custodia di due ragazzi del Caithness. Compensazioni. Approdi. Il Giuramento tocca tutti questi patti.~Grazing. Two boys from Caithness placed in care. Compensation. Landings. The Oath’s authority touches all those agreements.
 =sigurd|E domani quali patti reggono?~Which agreements stand tomorrow?|Verifichiamoli uno per uno.~Check them one by one.|Cancelliamoli tutti.~Strike them all out.|runa:Anche il pascolo pattuito a parte? Leggi i sigilli.~Even separately agreed grazing? Read the seals.|Sigurd porta il Nono Giuramento al padre. Haldor lo guarda.~Sigurd takes the Ninth Oath to his father. Haldor looks at him.^haldor:Chiudi la porta.~Shut the door.
+?einar|aila:Qui si legge «ordinato». Aspetta. Manca l’inizio. Potrebbe essere «affidato».~This reads “ordered”. Wait. The start’s worn off. It might be “entrusted”.^einar:Quanto cambia?~How much difference does it make?^aila:Potrebbe esserci stato un accordo fra le parti. O qualcuno ha dato un ordine.~The parties might have agreed to it. Or someone gave an order.
 
 @12 stanza einar haldor
 >La febbre è passata. Haldor chiede di parlarmi da solo. Sigurd controlla la porta due volte.~The fever’s gone. Haldor asks to speak to me alone. Sigurd checks the door twice.
@@ -111,6 +121,7 @@
 :haldor|einar:Le fece male?~Did he hurt her?^haldor:Mi disse di no. Allora gli credetti. Ora non so.~He said no. I believed him then. Now I don’t know.
 .Ricostruisci la fuga~Reconstruct the escape|Finestra, coperta tagliata, una guardia al porto. Un cavallo fuori posto, un messaggio in ritardo, un ordine mai dato.~Window, cut blanket, a guard sent to the harbour. A horse out of place, a late message, an order never given.
 =haldor|Vuoi sapere se fu Runa ad aiutarla?~You want to know if Runa helped her?|Che cosa fece prima della fuga?~What did she do before the escape?|Tre anomalie. Fu lei.~Three anomalies. It was her.|haldor:Sai separare ciò che fece prima da ciò che fece dopo?~Can you tell what she did before from what she did after?|haldor:Non so separare prima e dopo. Alla fuga provai sollievo. Non dovevo più decidere quanto trattenerla.~I can’t separate before from after. I felt relief at her escape. I no longer had to decide how long to hold her.^einar:Perché non è tornata?~Why didn’t she come back?^haldor:Potrebbe aver scelto di continuare.~She may have chosen to go on.
+*Sedia di fronte allo jarl~Chair facing the jarl|haldor:Siediti.~Sit down.^einar:Sto bene.~I’m fine.^haldor:Io no. Mi irrita guardarti dal basso.~I’m not. It annoys me having to look up at you.
 
 @13 mercato fionn torlak
 >Dublino. Per trentasette giorni sono il figlio di Niall che tutti si aspettano. Spio la sua rete nei suoi stivali.~Dublin. For thirty-seven days I’m the son of Niall everyone expects. I spy on his network in his boots.
@@ -119,6 +130,7 @@
 =torlak|Dimmi cosa sai.~Tell me what you know.|Inventa uno spostamento delle copie a Birsay.~Invent a move of the copies to Birsay.|Rivela le abitudini di Svan.~Reveal Svan’s habits.|fionn:Ho già venduto una volta le abitudini di un capitano.~I’ve sold a captain’s habits once already.|Il pollice si ferma. Quattro giorni dopo uno sconosciuto mi rivende Birsay.~The thumb stops. Four days later a stranger sells Birsay back to me.
 +lettera Lista degli acquirenti~Buyers’ list|Uso il nome di mio padre senza permesso. Porto via la lista e un taglio sul braccio. Vedo il segno di Cormac, non lui.~I use Father’s name without leave. I get away with the list and a cut on my arm. I see Cormac’s sign, not the man.
 !lettera Ritorno alle Orcadi~Return to Orkney|fionn:Sigurd, tre navi. Forse quattro. Da cinquanta a settanta uomini. Vogliono le carte contro Haldor.~Sigurd, three ships. Maybe four. Fifty to seventy men. They want the papers they can use against Haldor.^yrsa:Hai fatto bene a tornare.~You were right to come back.^Non è un perdono. È la cosa più vicina alla speranza che abbia avuto in quaranta giorni.~It isn’t forgiveness. It’s the closest to hope I’ve had in forty days.
+*Camicia di casa~Shirt from home|Mia madre mi ha mandato una camicia, pane e tre righe senza una sola domanda politica. Ripenso al suo consiglio.~Mother sent me a shirt, bread and three lines without a single political question. I remember her advice.^«Non smettere di essere bravo. Impara a decidere per chi lo sei».~“Don’t stop being good at it. Learn to choose who you do it for.”
 
 @14 assedio einar sigurd yrsa halli
 >L’assedio comincia con una mucca al galoppo. A est brucia una tettoia. Runa ci ferma. Il fuoco è un diversivo.~The siege begins with a galloping cow. A shed burns to the east. Runa stops us. The fire’s a diversion.
@@ -128,6 +140,7 @@
 +bastone Leva~Pry bar|einar:Tre minuti adesso o trenta persone intrappolate dopo.~Three minutes now or thirty people trapped later.
 !bastone Porta bassa~Low door|La porta cede. Fionn attira gli uomini a nord con due lanterne e casse vuote.~The door gives. Fionn lures men north with two lanterns and empty chests.^Spegne la lanterna bassa prima che girino verso i piccoli.~He puts the lower light out before they turn towards the children.^yrsa:Mio padre aveva paura nel bosco. Gli tremavano le mani. Rimase perché noi dovevamo passare. Ora alzatevi.~My father was scared in the woods. His hands shook. He stayed because we had to get through. Now get up.
 =halli|Halli è dietro una botte. Trema. Una crepa arriva fino alla porta.~Halli’s behind a barrel. Shaking. A crack runs all the way to the door.|Segui la crepa, Halli. Fino in fondo.~Follow the crack, Halli. All the way.|Corri nel fumo, segui la mia voce.~Run into the smoke, follow my voice.|halli:Non ti sento con tutto questo rumore!~I can’t hear you over the noise!|Un passo. Un altro. Aila lo prende dall’altra parte. Al porto Svan accende la terza lanterna. Servono uomini subito.~One step. Another. Aila takes him on the far side. In the harbour Svan lights the third lantern. He needs men now.
+?yrsa|Un bambino conta fino a nove. Yrsa lo lascia ricominciare. Così respira più piano.~A boy counts to nine. Yrsa lets him start over. It slows his breathing.^yrsa:Ognuno prende una cosa. Una coperta, acqua o la mano di qualcuno più piccolo. Non tutte e tre.~One thing each. A blanket, water or a smaller child’s hand. Not all three.
 
 @15 assedio sigurd einar aila
 >Il dormitorio brucia. Dalla dispensa continuano a uscire bambini. Al porto, due luci alte e una bassa. Danni.~The dormitory burns. Children are still coming out of the pantry. In the harbour, two high lights and one low. Damage.
@@ -137,6 +150,7 @@
 =einar|Dove mando le due guardie?~Where do I send the two guards?|Con te alla scala. Se cede il tetto, torna.~With you to the stair. If the roof goes, come back.|Dal passaggio basso.~Through the low passage.|einar:È pieno di fumo. I piccoli non passano più.~It’s full of smoke. The little ones can’t get through now.|I bambini escono. All’alba Svan mi dà tre nomi. Aslak. Brand. Tovi.~The children get out. At dawn Svan gives me three names. Aslak. Brand. Tovi.
 .Raggiungi la madre di Tovi~Go to Tovi’s mother|«Se ne mandavi altri?»~“If you’d sent more?”^sigurd:Forse sarebbe vivo.~He might be alive.^«Forse moriva qualcun altro lassù».~“Maybe someone else would have died up there.”
 .Tavoletta di Einar~Einar’s tablet|einar:Ho disegnato l’alternativa. Dodici al porto. Il portone ha tenuto sette minuti.~I drew the alternative. Twelve to the harbour. The gate held seven minutes.^sigurd:Lo sappiamo adesso.~We know that now.^Einar tiene la tavoletta fra gli altri resoconti. Per ricordare quanto è facile dopo.~Einar keeps the tablet among the other accounts. To remember how easy it is afterwards.
+*Lanterne del porto~Harbour lanterns|sigurd:Inventammo quei segnali per le tempeste. Il fumo li nasconde fra i tetti.~We made up those signals for storms. Smoke hides them between the roofs.^sigurd:Alcune delle mie notizie hanno un minuto. Altre dieci. Vorrei sapere quali.~Some of my reports are a minute old. Others ten. I wish I knew which.
 
 @16 archivio aila lucius fionn yrsa
 >Dopo dieci giorni arriva Lucius. Sul tavolo annerito, il Vallo a sinistra, la Camera al centro, la Casa a destra.~After ten days Lucius arrives. On the scorched table I place the Wall left, the Chamber centre, the House right.
@@ -146,6 +160,7 @@
 .Tre versioni del silenzio~Three versions of silence|aila:Prima si tace finché dura quella crisi. Poi finché il sapere può nuocere. Infine decide il Custode.~First, keep silent while that crisis lasts. Then while knowledge could harm. Finally the Custodian decides.
 :lucius|lucius:È la ricostruzione più probabile. Anche noi Custodi abbiamo lasciato diventare antica una misura d’emergenza.~The most likely reconstruction. We Custodians too let an emergency measure become ancient.
 =yrsa|Come impediamo che si perda di nuovo una modifica?~How do we keep the next change from being lost?|Data, motivo, testimoni e testo precedente.~Date, reason, witnesses and previous wording.|Conserviamo il testo più leggibile.~Keep the clearest text.|yrsa:La copia più bella faceva sembrare le nove clausole tutte uguali.~The finest copy made all nine clauses look alike.|lucius:Questa è migliore.~That’s better.^Yrsa fa una faccia disgustata. Una procedura impossibile da cantare.~Yrsa looks disgusted. A procedure impossible to sing.
+?fionn|Fionn si tocca la tasca dove per mesi ha portato la pedina d’osso. Einar lo vede. Non dice nulla.~Fionn touches the pocket where he carried the bone gaming piece for months. Einar sees him. He says nothing.
 
 @17 consiglio aila einar lucius sigurd
 >Al Thing i vestiti odorano di fumo. Prima del Giuramento si parla di barche bruciate, grano e famiglie da mantenere.~At the Thing our clothes still smell of smoke. Before the Oath come burnt boats, grain and families to feed.
@@ -155,6 +170,7 @@
 !lettera @lucius|aila:Tu e una donna della Casa che non ha partecipato alla discussione.~You and a woman of the House who took no part in the debate.^lucius:Non dovreste fidarvi di me quando c’è un modo migliore.~You shouldn’t trust me when there’s a better way.
 .Ferma il foglio con una pietra~Weigh the sheet down with a stone|Il foglio ora sta fermo. Leggo per prima. Provenienze, lacune, parole leggibili. Einar legge il limite dell’emergenza.~The wind leaves the sheet alone. I read first. Origins, gaps, legible words. Einar reads the emergency limit.
 :sigurd|sigurd:Nessun patto annullato per una voce. E nessuno potrà più far valere il Nono solo perché lo dice romano.~No pact annulled on a rumour. And no one can enforce the Ninth just by calling it Roman.^Le copie restano in più mani, anche fuori dai Custodi. La correzione non dipende più solo da noi.~Copies remain in several hands, some outside the Custodians. The correction no longer depends on us alone.
+*Panca storta~Crooked bench|Un’estremità affonda nel terreno bagnato. La raddrizzano con pietre.~One end sinks into the wet ground. They prop it up with stones.^Dal recinto una pecora bela proprio nel mezzo di una frase preparata con troppa cura.~A sheep bleats from the pen just halfway through a sentence someone took great pains to prepare.
 
 @18 cortile einar sigurd halli otryg
 >Sotto una trave annerita troviamo la cassa di Fionn. Il dado è intatto. Il nastro rosso di Yrsa è quasi bianco.~Under a charred beam we find Fionn’s chest. The die’s intact. Yrsa’s red ribbon is almost white.
@@ -164,6 +180,7 @@
 .Tavoletta del primo Protocollo~First protocol tablet|Aila me la consegna prima di partire per il Caithness. Studierà come si concede o si nega aiuto. Vuole intervenire prima.~Aila gives it to me before leaving for Caithness. She’ll study how aid is granted or denied. She wants to act sooner.
 .Nave irlandese~Irish ship|Niall parte. Fionn resta. Yrsa sceglie la strada della skald. Mette del pane davanti a Fionn.~Niall sails. Fionn stays. Yrsa chooses the skald’s path. She sets bread before Fionn.^yrsa:Non ti perdono. Ma puoi mangiare.~I don’t forgive you. But you can eat.
 :sigurd|sigurd:Quando sarà il momento mi presenterò alle famiglie. Decideranno se sono adatto a diventare jarl.~When the time comes I’ll stand before the families. They’ll decide if I’m fit to be jarl.^einar:La promessa vale ancora. Anche se non ascolti.~Our promise stands. Even if you won’t listen.^sigurd:Fratello?~Brother?^einar:Idiota.~Idiot.
+?otryg|einar:Il mio letto sarebbe qui.~My bed would go here.^otryg:No.~No.^einar:Era qui.~It was here.^otryg:Era. Vedi la riga di gesso? Adesso qui c’è un muro.~Was. See that chalk line? There’s a wall here now.
 
 @19 muro einar svan fionn
 >Sei settimane dopo il Thing. Una nave con sale, pelli e vetro rotto porta un pacco cucito con filo rosso scolorito.~Six weeks after the Thing. A ship carrying salt, hides and broken glass brings a parcel sewn with faded red thread.
@@ -173,3 +190,4 @@
 !mappa Traccia la rotta verso est~Trace the route east|Orcadi, Mare del Nord, porti inglesi, fiumi. Miklagarðr. Costantinopoli. Le linee proseguono.~Orkney, North Sea, English ports, rivers. Miklagarðr. Constantinople. The lines go on.
 .Margine orientale~Eastern margin|I Nove Marchi. Più a est un segno affine. «Somiglianza non è origine».~The Nine Marks. Further east a related sign. “Resemblance is not origin.”^astrid:Che cosa viaggiava insieme ai segni?~What travelled with the signs?
 :svan|einar:Era viva allora. Adesso non lo so. Andrò a vedere quanto è grande la domanda.~She was alive then. Now I don’t know. I’ll go and see how big the question is.^svan:Il vento cambia domani.~The wind changes tomorrow.^einar:Partiamo?~Shall we go?^svan:Non domani. Volevo vedere la tua faccia.~Not tomorrow. I wanted to see your face.^einar:Ti odio.~I hate you.^svan:Passerà.~It’ll pass.^Nessuno mi manda via. Per la prima volta scelgo io di partire.~No one’s sending me away. For the first time I choose to leave.
+*Filo rosso scolorito~Faded red thread|einar:Due cambi di nave. Per una notte la cassa è rimasta da un socio del mercante. Prima di York non so nulla.~Two changes of ship. The chest spent one night with the merchant’s associate. Before York I know nothing.^fionn:Alla settima domanda il corriere ha chiesto almeno di potersi sedere.~By the seventh question the courier was asking if he could at least sit down.

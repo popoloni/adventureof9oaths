@@ -6,6 +6,7 @@
 =decimus|Perché portarla all’asciutto?~Why take it somewhere dry?|Perché non sappiamo cos’è.~Because we don’t know what it is.|È il sigillo di un imperatore.~It’s an emperor’s seal.|decimus:Quale? E di quando?~Which one? And when from?|lucio:Facciamo una copia su cera. Poi distribuiamo i compiti. Pozzi, grano, confini.~We’ll copy it in wax. Then share out the work. Wells, grain, boundaries.
 +corda Corda di misura~Measuring line|decimus:Tengo io l’altro capo.~I’ll hold the other end.
 !corda Trave del tetto~Roof beam|lucio:Due dita più corta.~Two fingers shorter.^decimus:Roma crolla e noi misuriamo due dita.~Rome crumbles and we’re measuring two fingers.
+*Moneta consunta~Worn coin|lucio:Non vale più niente. Ho quasi cancellato la faccia dell’imperatore col pollice.~It’s worth nothing now. I’ve nearly rubbed the emperor’s face off with my thumb.^lucio:Me la diede mio padre il giorno che partii.~Father gave it to me the day I left.
 
 @01 nave einar sigurd yrsa fionn
 >einar:Ho quindici anni. So vomitare senza perdere il ritmo dei remi. Oggi voglio vincere la regata.~I’m fifteen. I can throw up without missing a stroke. Today I want to win the race.
@@ -24,6 +25,7 @@
 !ago Fodera del mantello~Cloak lining|Una striscia di pergamena larga un dito. Tre righe, due mani.~A finger-wide strip of parchment. Three lines, two hands.
 :aila|aila:Stationem ultimam… murus… custos. Ultima stazione, muro, custode.~Stationem ultimam… murus… custos. Last station, wall, custodian.^aila:Poi in norreno, «La donna non è tornata al nord».~Then Norse, “The woman did not return north.”^einar:Astrid!~Astrid!^aila:Apri le dita. Se la rompi sapremo ancora meno.~Open your fingers. If you tear it we’ll know even less.
 -uscita Porta una copia a Haldor~Take a copy to Haldor|haldor:È venuto per impedirti di seguire questa pista.~He came to stop you following this trail.^einar:Non l’ha detto. Come lo sai?~He never said that. How do you know?
+*Redine spezzata~Broken rein|einar:Il cavallo del morto mordeva chiunque si avvicinasse da destra.~The dead man’s horse snapped at anyone coming up on its right.^einar:Sigurd gli ha fatto annusare il guanto. Poi ha aspettato. Con me non ha mai tanta pazienza.~Sigurd let it smell his glove. Then he waited. He’s never that patient with me.
 
 @03 porto einar sigurd svan
 >einar:Dodici testimoni. Un no di Haldor. E adesso un tavolo nella rimessa per arrivare al Vallo.~Twelve witnesses. One no from Haldor. And now a table in the boatshed to get us to the Wall.
@@ -32,6 +34,7 @@
 .Sistema il Vallo per terra~Set the Wall on the floor|sigurd:Funziona.~It works.^einar:Anche cadere dal tetto funziona per arrivare a terra.~So does falling off the roof if you want to get down.
 :svan|svan:Il porto è mezzo palmo troppo in fuori. Il mare entra nelle baie. Col tempo giusto vi conviene la nave.~That harbour’s half a palm too far out. The sea runs into bays. In fair weather take a ship.
 :sigurd|svan:Prima voglio sapere da che parte sta il figlio dello jarl. Mi tocca battermi con gli uomini con cui bevo?~First I want to know where the jarl’s son stands. Do I have to fight my drinking friends?^sigurd:È mio padre, Einar.~He’s my father, Einar.
+*Barca di Leif~Leif’s boat|sigurd:Due anni fa era più vicina all’Islanda.~Two years ago it was closer to Iceland.^einar:È ancora nella rimessa.~It’s still in the shed.^sigurd:Appunto. Ogni volta che un pezzo funziona, mio zio lo smonta.~Exactly. Every time a part works, my uncle takes it off.
 
 @04 stanza sigurd runa
 >sigurd:Ho sorpreso Einar a rubare una corda col marchio della Casa. Ora sono qui a preparare la mia sacca.~I caught Einar stealing rope marked with the House seal. Now I’m here packing my own bag.
@@ -39,6 +42,7 @@
 :runa|runa:Quattro.~Four.^sigurd:Cosa?~What?^runa:Tuniche. Ne hai messe quattro.~Tunics. You’ve packed four.
 .Riponi due tuniche~Put back two tunics|sigurd:Voglio che mio padre mi dica cosa teme. Un divieto non basta.~I want Father to tell me what he’s afraid of. A ban won’t do.
 -uscita Raggiungi tuo padre~Go to your father|sigurd:Parto con Einar. Mi hai cresciuto perché sapessi decidere.~I’m going with Einar. You raised me to make my own decisions.^haldor:Allora torna abbastanza vivo da discuterne con me.~Then come back alive enough to argue about it with me.^All’alba siamo in cinque a partire con Svan. Mio padre non è sul molo.~At dawn five of us sail with Svan. Father isn’t on the pier.
+*Spada contro il muro~Sword against the wall|Il fodero è nuovo. Torsten ha rifatto il filo. È ancora la spada con cui ho ucciso un uomo sulla spiaggia.~A new sheath. Torsten put a fresh edge on it. It’s still the sword I killed a man with on the beach.^runa:Portala. Se disobbedisci, vorrei che tornassi a subirne le conseguenze.~Take it. If you disobey, I’d like you back to face the consequences.
 
 @05 nave einar svan sigurd
 >Il Pentland Firth è corto solo sulle mappe. Ho vomitato una volta. Una buona giornata.~The Pentland Firth is only short on maps. I’ve thrown up once. A good day.
@@ -47,6 +51,7 @@
 =@Timone~Helm|Una cresta di lato. Quanto correggi?~A crest catches us sideways. How far do you turn?|Mezzo palmo.~Half a palm.|A fondo.~Hard over.|svan:Meno. A farla girare così sei tu.~Less. That’s you turning her now.|Lo scafo segue il mare. Svan toglie la mano dal mio polso.~The hull follows the sea. Svan takes his hand off my wrist.
 .Nave da sud~Ship from the south|Sopra l’acqua arrivano notizie di pedaggi, di ponti crollati e di cupole di metallo al sole.~News carries over the water. Tolls, fallen bridges and domes like metal in the sun.
 :sigurd|sigurd:Miklagarðr. Ci andrò.~Miklagarðr. I’ll go there.^svan:Allora impara quante volte devi cambiare nave per arrivarci.~Then learn how many times you have to change ships to get there.
+*Seta nella cassa~Silk in the chest|svan:Comprata da uno che l’ha comprata da un altro in Frisia. Diceva che veniva da Costantinopoli.~Bought it from a man who bought it from another in Frisia. Said it came from Constantinople.^yrsa:Com’è Costantinopoli?~What’s Constantinople like?^svan:Cara.~Expensive.
 
 @06 strada aila sigurd einar
 >Caithness. Il bambino aspetta un carro da due giorni. Il braccio è gonfio fino al gomito.~Caithness. The boy has waited two days for a cart. His arm is swollen to the elbow.
@@ -56,6 +61,7 @@
 .Tieni ferma la stecca~Steady the splint|Muirenn cura il bambino prima di riceverci. Poi mi consegna una lettera di Astrid.~Muirenn treats the boy before seeing us. Then she hands me a letter from Astrid.
 .Lettera di Astrid~Astrid’s letter|Ricordo il foglio. L’ho già visto una volta. Rileggo ad alta voce.~I remember this sheet. I’ve seen it once before. I read it aloud again.^aila:«L. non è un morto. O non soltanto un morto». Chiedeva di dire che andava a ovest. Andava a sud, verso il Vallo.~“L. is not a dead man. Or not only a dead man.” She asked us to say west. She went south, towards the Wall.
 =einar|L’avevi già vista?~Had you seen it before?|Digli della volta che l’hai letta.~Tell him about reading it once.|Ripeti solo dove andava Astrid.~Just repeat where Astrid was going.|einar:Non ti ho chiesto dove. Ti ho chiesto se lo sapevi.~I didn’t ask where. I asked if you knew.|aila:Una volta. Ho deciso per te. E tu saresti partito a tredici anni.~Once. I decided for you. And you’d have left at thirteen.^einar:Lo so.~I know.^Non ci perdoniamo. Riprendiamo la strada insieme.~We don’t forgive each other. We go on together.
+*Muretto crollato~Fallen field wall|aila:Tre donne, due bambini e un vecchio. Mancano uomini in quella fattoria.~Three women, two children and an old man. That farm’s short of men.^einar:Magari sono fuori.~They might be away.^aila:Può darsi. Il campo è coltivato. Per il muro non sono rimaste braccia.~They might. The field’s been tended. No hands left for the wall.
 
 @07 stalle fionn
 >Ketil ci ha raggiunti. Aila mi ha chiesto se ho spedito qualcosa dalla partenza. Ho detto no. Era vero.~Ketil’s caught up with us. Aila asked if I’d sent anything since we left. I said no. It was true.
@@ -72,6 +78,7 @@
 .Ricostruisci la curva~Trace the bend|einar:Avevamo l’acqua a sinistra. Il sentiero deve girare, o lui veniva dall’altra parte. Una radice, trenta passi a monte!~Water was on our left. The path must turn, or he came the other way. A root, thirty paces upstream!
 .Varco sotto la radice~Gap under the root|Passa una persona alla volta. Ketil trattiene gli uomini.~One at a time. Ketil holds the men back.^yrsa:Papà, prima tu!~Father, you first!^ketil:Passa. Poi racconta quanto sei stata coraggiosa.~Across. Then tell them how brave you were.
 =sigurd|Posso tornare per Ketil!~I can go back for Ketil!|Bloccheresti il ferito. Tieni libero il passaggio.~You’d trap the wounded man. Keep the path clear.|Di’ ad Aila di spostarsi di lato.~Tell Aila to step aside.|einar:C’è il vuoto di lato.~There’s a drop to the side.|ketil:Ascoltalo!~Listen to him!^Una lama lo raggiunge. Ketil alza la mano. Un ordine. Andate.~A blade catches him. Ketil raises a hand. An order. Go.^sigurd:Muovetevi.~Move.^Yrsa non vedrà più suo padre vivo.~Yrsa will never see her father alive again.
+?yrsa|Stamattina suo padre le ha detto che portando il coltello a destra si sarebbe lamentata tutto il giorno.~This morning her father said she’d complain all day if she wore her knife on the right.^yrsa:Non mi lamento.~I don’t complain.^einar:Non coinvolgermi.~Leave me out of it.
 
 @09 rovine einar aila sigurd yrsa
 >Il giorno dopo il funerale di Ketil vediamo il Vallo. Yrsa porta il suo coltello. Non ha voluto canti sulla tomba.~The day after Ketil’s funeral we see the Wall. Yrsa wears his knife. She wanted no songs at his grave.
@@ -81,6 +88,7 @@
 !cera Traccia i rivoli~Trace the streams|sigurd:Stai disegnando la pioggia?~Mapping the rain?^einar:I muri. Qui l’acqua è costretta a girare.~Walls. The water has to turn here.
 +lama Coltello da scavo~Digging knife|aila:Prova nell’angolo del muro che non c’è.~Try the corner of the wall that isn’t there.
 !lama Angolo sepolto~Buried corner|Pietra a due dita di profondità. Cenere fresca. Uno stoppino bruciato.~Stone two fingers down. Fresh ash. A burnt wick.^sigurd:Questa non è romana.~That’s not Roman.^Dopo mezzanotte, passi. Anche Sigurd li sente. Poi ci circondano.~After midnight, footsteps. Sigurd hears them too. Then they surround us.
+?yrsa|Yrsa passa il pollice sul manico del coltello di Ketil. Fionn si è seduto a due passi da lei.~Yrsa runs her thumb over the handle of Ketil’s knife. Fionn has sat down two paces away.^fionn:Troppo peso sul manico. Tuo padre aveva un gusto orribile.~Too much weight in the handle. Your father had terrible taste.^yrsa:Lo so.~I know.
 
 @10 stanza einar lucius mara aila
 >Ci legano male apposta. Entra un uomo con una gamba malandata, una chiave e un pezzo di pane.~They tie us badly on purpose. In comes a man with a bad leg, a key and some bread.
@@ -90,6 +98,7 @@
 !carta @lucius|einar:E questa era cucita nel mantello.~And this was sewn into his cloak.^lucius:Conoscevo Astrid.~I knew Astrid.
 .Sposta il secchio sotto la perdita~Move the bucket under the leak|lucius:Faceva così anche lei. Correggeva cose che nessuno le aveva chiesto di correggere.~She did that too. Fixed things nobody asked her to fix.
 :lucius|einar:Perché l’hai inseguita?~Why did you pursue her?^lucius:Domani. Preferisco che tu abbia più prove quando mi giudichi.~Tomorrow. I’d rather you had more evidence when you judge me.^Era un argomento mio. Insopportabile.~That was my own argument. Unbearable.
+?mara|La balestra di Mara è ancora a portata di mano.~Mara’s crossbow is still within reach.^einar:Ci hanno bendati. Scommetto che credono che non sappia dove siamo.~They blindfolded us. I bet they think I don’t know where we are.^einar:Seicento passi a sudovest del forte, più o meno. Acqua a est.~Six hundred paces southwest of the fort, give or take. Water to the east.
 
 @11 archivio einar lucius aila mara
 >Due scaffali di corde e candele nascondono l’archivio. Sulla prima coperta il cuoio è nuovo. Le pagine no.~Two shelves of rope and candles hide the archive. The first binding is new leather. The pages aren’t.
@@ -99,6 +108,7 @@
 +carta Pergamene raschiate~Scraped parchments|einar:Quelle che muoiono prima.~The ones that die first.
 !carta @aila|Il gorgoglio dietro la scala cresce a ogni scroscio. Ricordo la pendenza. Il canale passa più in alto.~The gurgling behind the steps swells with each downpour. I remember the slope. The drain runs higher up.
 =mara|Dove mandiamo Edwin con la leva?~Where do we send Edwin with the lever?|Fuori, alla grata nord.~Outside to the north grate.|Sul tetto, alle tegole.~Up to the roof tiles.|mara:Dal tetto cadrebbe. Guarda come sale.~It’d drip from the roof. Look how it rises.|La leva solleva la grata. Scaviamo nel fango finché foglie e rami cedono. L’acqua corre nel fossato romano.~The lever lifts the grate. We dig in the mud until leaves and branches give way. Water runs into the Roman ditch.
+*Armadio basso~Low cupboard|einar:Quattro scaffali, nove casse, tre tavoli e un armadio. Me lo immaginavo più grande.~Four shelves, nine chests, three tables and a cupboard. I pictured something bigger.^Aila resta senza fiato. A lei bastano.~Aila catches her breath. It’s enough for her.
 
 @12 archivio einar lucius aila
 >Una cassa senza nome. Dentro, la scrittura di mia madre. Avevo sette anni quando lavorava qui.~A nameless chest. Inside, my mother’s hand. I was seven when she worked here.
@@ -107,6 +117,7 @@
 :aila|aila:Ho rifatto il conto. Sbagliava.~I did the sums again. She was wrong.^einar:Mia madre. Che scrive male il latino. Due volte.~My mother. Spelling a Latin word wrong. Twice.
 +cera Tavoletta cifrata~Coded tablet|aila:Questa lettera si chiude come la scrive Runa. Ti avvertiva che Einar aveva trovato il deposito.~Runa closes that letter this way. She was warning you Einar had found the cache.
 !cera @lucius|lucius:Il corriere portava la risposta. Oswin. Aveva una figlia e un fratello che fa pessime selle.~The courier carried the answer. Oswin. He had a daughter and a brother who makes terrible saddles.^einar:Che risposta?~What answer?^lucius:Quando perdemmo Astrid a sud di qui era viva. Dopo la sua scomparsa. Non so chi abbia ferito Oswin.~When we lost Astrid south of here she was alive. After her disappearance. I don’t know who wounded Oswin.
+*Due note a margine~Two marginal notes|Astrid ha confuso la settima copia con la quinta. Appunto. Controllare prima di accusare Lucius di averla nascosta.~Astrid mixed up the seventh copy with the fifth. A reminder to check before accusing Lucius of hiding it.^Sotto, un’altra mano. «Apprezzo il raro intervallo fra sospetto e accusa».~Below, another hand. “I appreciate the rare pause between suspicion and accusation.”
 
 @13 archivio sigurd einar aila
 >Riconosco il sigillo di mio padre. Non dal disegno. Dalla crepa.~I know my father’s seal. Not by the design. By the crack.
@@ -116,6 +127,7 @@
 +panno Panno di Mara~Mara’s cloth|sigurd:Non siamo bambini.~We’re not children.^mara:Allora saprete condividere.~Then you’ll know how to share.
 !panno @einar|Il labbro brucia. Ora tocca a Einar.~My lip stings. Now it’s Einar’s turn.^einar:La cicatrice. Colpa tua.~The scar. Your fault.^sigurd:Quella vecchia sì. Questa no.~The old one, yes. Not this.
 :aila|aila:L’ordine precede di sei giorni la fuga secondo Runa. Non sappiamo quando fu ricevuto. Né da chi.~The order predates Runa’s date for the escape by six days. We don’t know when it was received. Or by whom.^sigurd:Padre, ho visto il tuo ordine…~Father, I’ve seen your order…
+*Linea obliqua nella cera~Slanting line in the wax|sigurd:È sottile come un capello. Il piccolo sigillo di bronzo prese un colpo anni fa.~Fine as a hair. That little bronze seal took a knock years ago.^sigurd:Da bambino ci giocavo. Vorrei non ricordarlo così bene.~I played with it as a child. I wish I didn’t remember it so well.
 
 @14 cortile fionn aila
 >Aila non mi chiede niente. Un interrogatorio sarebbe più semplice.~Aila asks me nothing. An interrogation would be easier.
@@ -125,6 +137,7 @@
 +legno Pedina di fidchell~Fidchell piece|fionn:Tre linee incrociate. Anche sulla guaina di un aggressore. Cormac usa questo segno.~Three crossed lines. Also on an attacker’s sheath. Cormac uses that sign.
 !legno @aila|fionn:Lavora per mio padre. A volte vende notizie per conto suo. Chi altri ha comprato le mie?~He works for Father. Sometimes he sells news on his own. Who else bought mine?^Rimetto la pedina in tasca. Yrsa è nel cortile. Faccio tre passi. Mi fermo.~I pocket the piece. Yrsa’s in the yard. I take three steps. Stop.
 :aila|fionn:Non ce l’ho fatta. Non dirmi che va bene.~I couldn’t do it. Don’t say it’s all right.^aila:Non lo è.~It isn’t.
+*Muretto dietro casa~Low wall behind the house|Aila copia il sigillo di Haldor. Il vento mi passa attraverso la tunica.~Aila’s copying Haldor’s seal. The wind cuts through my tunic.^fionn:Potremmo stare dentro.~We could be indoors.^aila:Sì.~Yes.^Continua a copiare.~She goes on copying.
 
 @15 archivio einar lucius aila sigurd
 >lucius:Questo coltello appartenne a Decimus.~This knife belonged to Decimus.^aila:Prima di toccarlo scriviamo quello che ci aspettiamo.~Before you touch it let’s write what we expect.
@@ -134,6 +147,7 @@
 +libro Inventario~Inventory|aila:Casa di Edric. Secoli dopo il primo Lucius.~Edric’s house. Centuries after the first Lucius.
 !libro Nota di commemorazione~Commemoration record|aila:«Scelto per rappresentare il coltello di Decimus, essendo perduto l’originale».~“Chosen to represent Decimus’s knife, the original being lost.”
 =lucius|Allora cos’hai percepito?~So what did you sense?|Una storia in cui era suo.~A story in which it was his.|La prova che era suo.~Proof it belonged to him.|lucius:Che cosa sollevava il vecchio davanti al fuoco?~What did the old man hold up by the fire?|aila:Attese, percezione, interpretazione, riscontri. E ciò che resta irrisolto.~Expectations, perception, interpretation, outside evidence. And what remains unresolved.^Il mattino dopo Lucius propone una fibbia. Sento ancora male dietro l’occhio.~Next morning Lucius offers a buckle. My eye still aches.^einar:Oggi no.~Not today.
+?aila|aila:Secondo la tradizione Decimus tagliò una corda per liberare un bambino rimasto dietro una porta.~Tradition says Decimus cut a rope to free a child trapped behind a gate.^einar:Hai sottolineato «secondo la tradizione».~You’ve underlined “tradition”.^aila:Sì.~Yes.
 
 @16 vallo sigurd lucius
 >Sul Vallo, al tramonto. Lucius si ferma a sistemare con due mani la gamba sinistra.~Sunset on the Wall. Lucius stops to shift his left leg with both hands.
@@ -142,6 +156,7 @@
 .Chiave sul palmo~Key on his palm|lucius:Quando verrà il momento vorrei che considerassi di portare il mio nome.~When the time comes I’d like you to consider bearing my name.^sigurd:Io? Non Einar?~Me? Not Einar?^lucius:Ho detto te. Non contro Einar.~I said you. Not against Einar.
 .Fai due passi indietro~Take two steps back|Per un istante lo desidero. Una via d’uscita, lontano dal seggio di mio padre.~For a moment I want it. A way out, far from my father’s seat.^sigurd:No. Non voglio un altro dovere costruito per me prima di chiedermi se lo desidero.~No. I don’t want another duty built for me before anyone asks if I want it.
 -uscita Torna al pozzo~Return to the well|Non lo dico a Einar. Accetta di non sapere. Per stasera.~I don’t tell Einar. He accepts not knowing. For tonight.^Ho rifiutato il mantello. E subito dopo ho custodito un segreto.~I turned down the mantle. Then I kept a secret.
+*Pietra sporgente~Jutting stone|Lucius si siede. Fingo di guardare la brughiera.~Lucius sits down. I pretend to be looking at the moor.^lucius:Puoi chiedere.~You can ask.^sigurd:Quanto fa male?~How badly does it hurt?^lucius:Abbastanza da cambiare strada. Non abbastanza da fermarmi.~Enough to change my route. Not enough to stop me.
 
 @17 cortile fionn aldred svan aila
 >Cercavo formaggio. Ho trovato un mercante con due muli e una storia su York.~I was looking for cheese. I found a merchant with two mules and a story about York.
@@ -151,6 +166,7 @@
 :svan|svan:Astrid provò a pagarmi con una spilla crepata. Parlò di Costantinopoli.~Astrid tried paying me with a cracked brooch. She spoke of Constantinople.
 .Corda di Aila~Aila’s cord|Un nodo per anno. Un pezzetto di legno per ogni data. Fuga, ultima notizia di Oswin. Molto dopo, York.~One knot per year. A wood chip for each date. Escape, Oswin’s last evidence. Much later, York.
 =aila|Dove mettiamo «La donna era Astrid»?~Where do we put “The woman was Astrid”?|Fra le cose probabili.~Under probable.|Fra le conferme.~Under confirmed.|aila:Abbiamo un solo testimone. I dettagli combaciano, manca il nome.~We have one witness. The details match, but no name.|einar:Se era viva, perché non è tornata?~If she was alive, why didn’t she come back?^Nessuno risponde.~Nobody answers.
+*Formaggio del mercante~Merchant’s cheese|fionn:Quello è formaggio?~Is that cheese?^aldred:È merce.~It’s merchandise.^fionn:Il formaggio è merce.~Cheese is merchandise.^aldred:Non per te.~Not for you.
 
 @18 archivio einar aila lucius
 >L’ultimo giorno l’archivio sembra più piccolo. Una copia ad Aila, una a Svan. Ne resta una.~On the last day the archive looks smaller. A copy for Aila, one for Svan. One left.
@@ -160,6 +176,7 @@
 !corda Materiali ordinari~Ordinary supplies|einar:Giusto.~Right.^aila:Comincio a preoccuparmi. Hai accettato una risposta.~I’m getting worried. You accepted an answer.
 :lucius|lucius:Che qualcuno sia rimasto quando Roma se ne andò è plausibile. Le belle frasi del primo Lucius arrivano secoli dopo.~It’s plausible someone stayed when Rome left. The first Lucius’s fine words come centuries later.^einar:Astrid pensava che i Marchi fossero più antichi di lui.~Astrid thought the Marks were older than he was.^lucius:Strade, porti, guadi. Una copia forse passò da Costantinopoli. Questo non dice dove nacque.~Roads, ports, fords. One copy may have passed through Constantinople. That doesn’t tell us where it began.
 -uscita Riparti con Svan~Ride out with Svan|sigurd:A mio padre mostreremo l’ordine. Poi lo ascolteremo.~We’ll show Father the order. Then hear him out.^Al fuoco Yrsa canta una strofa sul Vallo. Al posto di «confine» sceglie «cicatrice».~At the fire Yrsa sings a verse about the Wall. In place of “border” she chooses “scar”.^yrsa:Due cose unite male.~Two things joined badly.
+?aila|aila:Yrsa ha copiato tre pagine. Il primo Lucius, la morte di un Custode e il coltello di Decimus.~Yrsa copied three pages. The first Lucius, a Custodian’s death and Decimus’s knife.^einar:Tre modi di raccontare male una storia.~Three ways of getting a story wrong.
 
 @19 ovest anna
 >Il capitano rifiuta la spilla. Il bronzo ha una crepa sul bordo.~The captain refuses the brooch. A crack runs along its bronze rim.
@@ -168,3 +185,4 @@
 +ago Ago al secondo porto~Needle at the second port|Un bambino vuole sapere perché ricuce delle cose così noiose. «Si perdono come le altre».~A child wants to know why she sews up such dull things. “They get lost just like the rest.”
 !ago Cucitura interna della sacca~Inner seam of the bag|La cicatrice tira, dal pollice sinistro al polso. Lei aspetta. Finisce il punto.~The scar pulls from left thumb to wrist. She waits. Finishes the stitch.
 .Mappa di carte cucite~Map of stitched charts|Scrive «Somiglianza non è origine». Poi «Chiedere chi ha copiato chi è forse già la domanda sbagliata».~She writes “Resemblance is not origin.” Then “Perhaps asking who copied whom is already the wrong question.”^Per un istante guarda a nord. Poi si volta a est.~For a moment she looks north. Then she turns east.
+*Campana oltre i tetti~Bell beyond the rooftops|Il porto ha tre nomi. Uno per i marinai del nord, uno per i mercanti del sud e uno che si sente quasi solo a messa.~The harbour has three names. One for northern sailors, one for southern traders and one heard almost only at Mass.^Alla donna interessa un’altra cosa. Quale nave parte per prima verso sudest?~The woman wants to know something else. Which ship sails southeast first?
