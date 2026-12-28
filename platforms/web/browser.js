@@ -1,0 +1,309 @@
+// Questo adattatore usa le stesse coordinate logiche e la stessa sceneggiatura
+// del disegnatore iPadOS. Lo script del gioco rimane in un ambito privato.
+(() => {
+  // La chiave automatica rimane compatibile con le partite già avviate.
+  // Ogni libro riceve la propria chiave quando viene creato l'HTML.
+  const chiave = /*STORAGE*/"";
+  function chiaveSlot(indice) {
+    return Number.isInteger(indice) && indice >= 1 && indice <= 3
+      ? chiave + '.slot.' + indice : '';
+  }
+  function leggi(nome) {
+    if (!nome) return '';
+    try { return localStorage.getItem(nome) || ''; }
+    catch (_) { return ''; }
+  }
+  function scrivi(nome, testo) {
+    if (!nome || typeof testo !== 'string') return false;
+    try {
+      const dati = JSON.parse(testo);
+      if (!dati || typeof dati !== 'object' || Array.isArray(dati)) return false;
+      // Un solo setItem, senza cancellare la copia precedente in caso di quota esaurita.
+      localStorage.setItem(nome, testo);
+      return localStorage.getItem(nome) === testo;
+    } catch (_) {
+      // La pagina può essere aperta anche senza permesso di scrittura.
+      return false;
+    }
+  }
+  window.readSlot = indice => leggi(chiaveSlot(indice));
+  window.writeSlot = (indice, testo) => scrivi(chiaveSlot(indice), testo);
+  const traccia = /*AUDIO*/"";
+  const iniziale = leggi(chiave);
+  let ultimoSalvataggio = iniziale;
+  function desideraMusica(testo) {
+    try {
+      const dati = JSON.parse(testo);
+      return (dati?.S ?? dati)?.music !== false;
+    } catch (_) { return true; }
+  }
+  let audio = null, primoTocco = false, inPrimoPiano = !document.hidden;
+  let abilitata = desideraMusica(iniziale);
+  function aggiornaMusica() {
+    if (!traccia || !primoTocco || !inPrimoPiano || document.hidden || !abilitata) {
+      if (audio) audio.pause();
+      return;
+    }
+    if (!audio) {
+      audio = new Audio(traccia);
+      audio.loop = true;
+      audio.volume = 0.45;
+    }
+    // Safari può autorizzare l'audio solo alla fine del primo tocco.
+    // Se il sistema lo sospende, il prossimo gesto tenta la ripresa.
+    if (audio.paused) audio.play()?.catch(() => {});
+  }
+  window.persist = testo => {
+    const salvato = scrivi(chiave, testo);
+    if (salvato) ultimoSalvataggio = testo;
+    const nuova = desideraMusica(testo);
+    if (nuova !== abilitata) {
+      abilitata = nuova;
+      aggiornaMusica();
+    }
+    return salvato;
+  };
+  const gioco = (function (persist, writeSlot, readSlot) {
+/*GIOCO*/
+    return {
+      boot, event, frame,
+      checkpoint: () => typeof checkpoint === 'function' && checkpoint(),
+      snapshot: () => typeof debugState === 'function' ? debugState() : null
+    };
+  })(window.persist, window.writeSlot, window.readSlot);
+
+  const schermo = document.querySelector('main');
+  const tela = schermo.querySelector('canvas');
+  const ctx = tela.getContext('2d', {alpha: false});
+  const figure = Object.create(null);
+  const dita = new Map();
+  let ultimo = null, numero = 0, rapporto = 0, pronto = false;
+
+  function dimensiona() {
+    const spazio = schermo.getBoundingClientRect();
+    const k = Math.min(spazio.width / 1500, spazio.height / 1000);
+    if (!(k > 0)) return;
+    rapporto = window.devicePixelRatio || 1;
+    // Mantiene il rapporto 3:2 anche dopo l'arrotondamento ai pixel fisici.
+    const passo = Math.max(1, Math.min(1365, Math.round(500 * k * rapporto)));
+    if (tela.width !== 3 * passo || tela.height !== 2 * passo) {
+      interrompi();
+      tela.width = 3 * passo;
+      tela.height = 2 * passo;
+      ultimo = null;
+    }
+    tela.style.width = (1500 * k) + 'px';
+    tela.style.height = (1000 * k) + 'px';
+  }
+
+  function bordo(c) {
+    const [, x, y, w, h, radius] = c;
+    const r = Math.max(0, Math.min(radius || 0, w / 2, h / 2));
+    ctx.beginPath();
+    if (r === 0) { ctx.rect(x, y, w, h); return; }
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  function colora(c, i) {
+    if (c[i]) { ctx.fillStyle = c[i]; ctx.fill(); }
+    const spessore = c[i + 2] == null ? 1 : c[i + 2];
+    if (c[i + 1] && spessore > 0) {
+      ctx.strokeStyle = c[i + 1];
+      ctx.lineWidth = spessore;
+      ctx.stroke();
+    }
+  }
+
+  const tondo = 'ui-rounded, "SF Pro Rounded", "Avenir Next", "Trebuchet MS", system-ui, sans-serif';
+  const libro = 'Georgia, "Iowan Old Style", "Times New Roman", serif';
+  const misure = new Map();
+  function scritta(c) {
+    const [, testo, x, y, corpo, tinta, stile, allinea, limite] = c;
+    if (!testo || !tinta) return;
+    const font = (stile === 'italic' ? 'italic ' : '') +
+      (stile === 'normal' ? '500 ' : '700 ') + Math.max(1, corpo) + 'px ' +
+      (stile === 'book' || stile === 'italic' ? libro : tondo);
+    ctx.font = font;
+    ctx.fillStyle = tinta;
+    ctx.textAlign = allinea === 'left' || allinea === 'right' ? allinea : 'center';
+    ctx.textBaseline = 'middle';
+    let scala = 1;
+    if (limite > 0) {
+      const chiave = font + '|' + testo;
+      let w = misure.get(chiave);
+      if (w == null) {
+        w = ctx.measureText(testo).width;
+        if (misure.size >= 640) misure.clear();
+        misure.set(chiave, w);
+      }
+      if (w > limite) scala = limite / w;
+    }
+    if (scala === 1) ctx.fillText(testo, x, y);
+    else {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scala, scala);
+      ctx.fillText(testo, 0, 0);
+      ctx.restore();
+    }
+  }
+
+  function disegna(lista) {
+    let livelli = 0;
+    ctx.save();
+    ctx.setTransform(tela.width / 1500, 0, 0, tela.height / 1000, 0, 0);
+    ctx.fillStyle = '#0b101b';
+    ctx.fillRect(0, 0, 1500, 1000);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    for (const c of lista) {
+      switch (c[0]) {
+        case 'img': {
+          const img = figure[c[1]];
+          if (!img) throw new Error('Immagine mancante: ' + c[1] + '.png');
+          if (c.length >= 10 && c[8] > 0 && c[9] > 0) {
+            const x = Math.floor(c[6]), y = Math.floor(c[7]);
+            const w = Math.ceil(c[6] + c[8]) - x;
+            const h = Math.ceil(c[7] + c[9]) - y;
+            ctx.drawImage(img, x, y, w, h, c[2], c[3], c[4], c[5]);
+          } else {
+            ctx.drawImage(img, c[2], c[3], c[4], c[5]);
+          }
+          break;
+        }
+        case 'box': bordo(c); colora(c, 6); break;
+        case 'oval':
+          ctx.beginPath();
+          ctx.ellipse(c[1], c[2], Math.abs(c[3]), Math.abs(c[4]), 0, 0, Math.PI * 2);
+          colora(c, 5);
+          break;
+        case 'poly': {
+          const p = c[1];
+          if (p.length < 4) break;
+          ctx.beginPath();
+          ctx.moveTo(p[0], p[1]);
+          for (let i = 2; i + 1 < p.length; i += 2) ctx.lineTo(p[i], p[i + 1]);
+          if (c[5]) ctx.closePath();
+          colora(c, 2);
+          break;
+        }
+        case 'txt': scritta(c); break;
+        case 'save': ctx.save(); livelli++; break;
+        case 'restore': if (livelli > 0) { ctx.restore(); livelli--; } break;
+        case 'move': ctx.translate(c[1], c[2]); break;
+        case 'scale': ctx.scale(c[1], c[2] == null ? c[1] : c[2]); break;
+        case 'turn': ctx.rotate(c[1]); break;
+        case 'alpha': ctx.globalAlpha = Math.max(0, Math.min(1, c[1])); break;
+        case 'clip': bordo(c); ctx.clip(); break;
+      }
+    }
+    while (livelli-- > 0) ctx.restore();
+    ctx.restore();
+  }
+
+  function fotogramma() {
+    if (rapporto !== (window.devicePixelRatio || 1)) dimensiona();
+    const comandi = gioco.frame(performance.now());
+    if (comandi !== ultimo) {
+      disegna(JSON.parse(comandi));
+      ultimo = comandi;
+    }
+    requestAnimationFrame(fotogramma);
+  }
+
+  function interrompi() {
+    const ora = performance.now();
+    for (const dito of dita.values()) gioco.event('cancel', dito.id, dito.x, dito.y, ora);
+    dita.clear();
+  }
+
+  function inoltra(tipo, e) {
+    if (e.cancelable) e.preventDefault();
+    if (!pronto) return;
+    const puntatore = e.pointerId;
+    if (tipo === 'down') {
+      if (e.button !== 0 || dita.has(puntatore)) return;
+      primoTocco = true;
+      inPrimoPiano = !document.hidden;
+      aggiornaMusica();
+      dita.set(puntatore, { id: ++numero });
+      try { tela.setPointerCapture(puntatore); } catch (_) {}
+    }
+    const dito = dita.get(puntatore);
+    if (!dito) return;
+    if (tipo !== 'cancel') {
+      const r = tela.getBoundingClientRect();
+      dito.x = (e.clientX - r.left) * 1500 / r.width;
+      dito.y = (e.clientY - r.top) * 1000 / r.height;
+    }
+    if (tipo === 'up' || tipo === 'cancel') dita.delete(puntatore);
+    gioco.event(tipo, dito.id, dito.x, dito.y, performance.now());
+    if (tipo === 'up' && audio?.paused && abilitata) aggiornaMusica();
+  }
+
+  for (const tipo of ['down', 'move', 'up', 'cancel']) {
+    tela.addEventListener('pointer' + tipo, e => inoltra(tipo, e), {passive: false});
+  }
+  tela.addEventListener('lostpointercapture', e => inoltra('cancel', e));
+  for (const tipo of ['contextmenu','dragstart','selectstart','gesturestart','gesturechange','gestureend']) {
+    document.addEventListener(tipo, e => e.preventDefault(), {passive: false});
+  }
+  function attiva(stato) {
+    inPrimoPiano = stato;
+    if (!stato && pronto) {
+      interrompi();
+      // Una scheda in chiusura non deve sovrascrivere una partita più recente
+      // salvata in un'altra scheda dello stesso libro.
+      if (leggi(chiave) === ultimoSalvataggio) gioco.checkpoint();
+    }
+    aggiornaMusica();
+  }
+  addEventListener('blur', () => attiva(false));
+  addEventListener('pagehide', () => attiva(false));
+  addEventListener('focus', () => attiva(true));
+  addEventListener('pageshow', () => attiva(true));
+  document.addEventListener('visibilitychange', () => attiva(!document.hidden));
+  document.addEventListener('freeze', () => attiva(false));
+  addEventListener('resize', dimensiona);
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(dimensiona).observe(schermo);
+  tela.addEventListener('contextrestored', () => { ultimo = null; });
+  dimensiona();
+
+  const dati = /*IMMAGINI*/{};
+  const attesa = document.getElementById('attesa');
+  async function avvia() {
+    // Tre immagini per volta limitano il picco di memoria su iPad.
+    const coda = Object.keys(dati);
+    async function caricaImmagini() {
+      while (coda.length) {
+        const nome = coda.shift();
+        const img = new Image();
+        await new Promise((ok, errore) => {
+          img.onload = ok;
+          img.onerror = () => errore(new Error('File PNG illeggibile: ' + nome));
+          img.src = 'data:image/png;base64,' + dati[nome];
+          delete dati[nome];
+        });
+        if (img.decode) await img.decode();
+        figure[nome] = img;
+      }
+    }
+    await Promise.all([caricaImmagini(), caricaImmagini(), caricaImmagini()]);
+    gioco.boot(iniziale);
+    fotogramma();
+    window.adventure = gioco;
+    pronto = true;
+    attesa?.remove();
+  }
+  avvia().catch(errore => {
+    if (attesa) attesa.textContent = 'Riapri il file completo. / Please reopen the complete file.';
+    console.error(errore);
+  });
+})();

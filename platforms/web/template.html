@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b101b">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src data:; base-uri 'none'; form-action 'none'">
+<title>{title}</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#0b101b;color:#ffefcd}
+main{position:fixed;inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);display:grid;place-items:center;overflow:hidden}
+canvas{display:block;cursor:pointer;flex:none}
+#attesa{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;background:#0b101b;color:#dacba9;font:italic clamp(17px,2.4vw,27px) Georgia,serif;text-align:center;padding:2rem}
+</style>
+</head>
+<body>
+<main><canvas width="1500" height="1000" aria-label="{title} · {edition}"></canvas></main>
+<div id="attesa" role="status">{title} · Caricamento / Loading…</div>
+<script>
+{runtime}
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Build a self-contained iPad app project and HTML game from a book folder."""
+from pathlib import Path
+from base64 import b64encode
+from html import escape
+import argparse, json, shutil, subprocess, re
+ROOT=Path(__file__).resolve().parents[1]
+def read(p):
+    return p.read_text(encoding="utf-8")
+def data(p):
+    return json.loads(read(p))
+def encode(p):
+    return b64encode(p.read_bytes()).decode("ascii")
+def build(volume,originals=None):
+    if not re.fullmatch(r"[a-z0-9-]+",volume):
+        raise ValueError("Invalid book folder")
+    src=ROOT/"books"/volume
+    engine=ROOT/"engine"
+    web=ROOT/"platforms/web"
+    app=ROOT/"platforms/ipad"
+    meta=data(src/"book.json")
+    assert meta["id"]==volume and meta["storage"]
+    keys=[data(p)["storage"] for p in (ROOT/"books").glob("*/book.json")]
+    if len(set(keys))!=len(keys):
+        raise ValueError("Every volume needs a unique save namespace")
+    translations={}
+    for path in sorted((src/"locales").glob("*.json")):
+        code=path.stem
+        if not re.fullmatch("[a-z]{2}",code) or code=="it":
+            raise ValueError("Translation files use a two-letter code other than it")
+        translations[code]={**data(engine/"locales"/path.name),**data(path)}
+    for code,values in translations.items():
+        missing=set(translations["en"])-set(values)
+        if missing or not all(values.values()):
+            raise ValueError(f"{code}: incomplete translation catalogue")
+    payload={"book":meta,"translations":translations,"titles":data(src/"titoli.json"),
+             "cast":data(src/"cast.json"),"props":data(src/"props.json")}
+    game="".join("var "+k+"="+json.dumps(v,ensure_ascii=False)+";\n" for k,v in payload.items())
+    # Load book data first so the runtime can index actors and objects.
+    story=src/"story"
+    sources=[story/"00-characters.js", *sorted(engine.glob("*.js"))]
+    sources.extend(p for p in sorted(story.glob("*.js")) if p.name!="00-characters.js")
+    for p in sources:
+        game+="\n// "+str(p.relative_to(ROOT))+"\n"+read(p)+"\n"
+    if not all(re.fullmatch(r"[a-zA-Z0-9_-]+",meta[k]) for k in ("package","html")):
+        raise ValueError("Invalid output file name")
+    out=ROOT/"dist"
+    target=out/(meta["package"]+".swiftpm")
+    if target.exists():
+        shutil.rmtree(target)
+    res=target/"Resources"
+    res.mkdir(parents=True)
+    for p in app.glob("*.swift"):
+        text=read(p).replace("__PACKAGE__",meta["package"]).replace("__TITLE__",meta["name"].replace('"','\\"'))
+        (target/p.name).write_text(text,encoding="utf-8")
+    (res/"gioco.js").write_text(game,encoding="utf-8")
+    subprocess.run(["node","--check",res/"gioco.js"],check=True)
+    shutil.copyfile(src/"book.json",res/"book.json")
+    assets=src/"assets"
+    images=sorted(assets.glob("*.webp"))
+    if not images:
+        raise ValueError("Supply the illustrated scenes as WebP files")
+    for p in images:
+        original=originals/(p.stem+".png") if originals else p
+        shutil.copyfile(original,res/original.name)
+    audio=assets/(meta["music"]+".mp3")
+    if audio.exists():
+        shutil.copyfile(audio,res/audio.name)
+    runtime=read(web/"browser.js").replace('/*STORAGE*/""',json.dumps(meta["storage"]),1)
+    runtime=runtime.replace("data:image/png;base64,","data:image/webp;base64,")
+    runtime=runtime.replace('/*AUDIO*/""',json.dumps("data:audio/mpeg;base64,"+encode(audio) if audio.exists() else ""),1)
+    runtime=runtime.replace('/*IMMAGINI*/{}',json.dumps({p.stem:encode(p) for p in images},separators=(',',':')),1)
+    runtime=runtime.replace("/*GIOCO*/",game,1)
+    runtime=re.sub(r"</script",lambda match:"<\\/"+match[0][2:],runtime,flags=re.I)
+    html=read(web/"template.html").replace("{title}",escape(meta["name"])).replace("{edition}",escape(meta["edition"])).replace("{runtime}",runtime)
+    dest=out/(meta["html"]+".html")
+    dest.write_text(html,encoding="utf-8")
+    print(target.name,dest.name,len(images),"images",len(translations)+1,"languages")
+if __name__=="__main__":
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("volume",nargs="?",default="01-house-of-tides")
+    cli.add_argument("--originals",type=Path,help="Use matching master PNGs in the iPad package only")
+    opt=cli.parse_args()
+    build(opt.volume,opt.originals)
