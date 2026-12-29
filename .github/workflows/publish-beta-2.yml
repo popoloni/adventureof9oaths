@@ -1,60 +1,38 @@
-name: Publish Beta 2
+name: Record the Beta 2 iPad checks
 on:
   push:
     branches: [release/beta-2]
+    paths: ['.github/workflows/publish-beta-2.yml']
 permissions:
   contents: write
+  actions: read
 concurrency: adventureof9oaths-beta-2
 jobs:
-  publish:
+  notes:
     if: github.repository == 'popoloni/adventureof9oaths'
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 5
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          ref: f47f62c44176e81d2ad5afe10b422dab8317ba22
-          persist-credentials: false
-      - name: Rebuild and compare with the seven tested packages
-        run: |
-          test "$(git rev-parse HEAD)" = "f47f62c44176e81d2ad5afe10b422dab8317ba22"
-          python3 tools/build.py all
-          node tools/performance.js
-          node tools/weather.js
-          node tools/objects.js
-          python3 tools/package_beta2.py
-          cd dist/beta2
-          sha256sum --check <<'DIGESTS'
-          7f78382482c7165cce289206b2683391098fb1bb2a1e10a839c4ed5f4953634d  01_La_Casa_delle_Maree.zip
-          eacd8df1352eb1c75d6b8c9a9bc66ec0966c3ed9935530c8819dc64704f05742  02_L_Ultimo_Romano.zip
-          96e230274df52ab5ea15c2fdc3570e91ea6ba381fd9fa6696464fe7f6d7fa03c  03_Il_Nono_Giuramento.zip
-          86d2634768ee5c7e82bb609b659e9a252f0a04e947af51eb9c078415b5e607c1  04_La_Mappa_oltre_il_Mare.zip
-          fad627455871b076643a45ba965036cf2f9fc15dc66725466bfb77322d824870  05_Corone_del_Mare_Freddo.zip
-          bef35e4f6a9597709b667d8eff67788c68bc29b844bfbe01815c2d112d11d720  06_Il_Martire_delle_Isole.zip
-          a4f97c47848a1867d7f54bb807159963778e19f39f9b7df3170ccaee6769a198  07_L_Ultimo_Giuramento.zip
-          DIGESTS
-      - name: Release the seven verified ZIPs
+      - name: Confirm the tested release is unchanged and record results
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
-          ## I nove giuramenti · Beta 2
-
-          Scegli uno dei sette ZIP numerati. Ogni archivio contiene un’avventura completa in italiano e inglese, un progetto Swift Playground, il gioco HTML offline e le istruzioni.
-
-          - **iPad** · Estrai lo ZIP in File, apri il progetto `.swiftpm` in Swift Playground su iPadOS 17 o successivo e premi ▶. Usa l’iPad in orizzontale.
-          - **Mac e PC** · Apri il file `.html` estratto in un browser con JavaScript attivo.
-
-          **Da provare** · Lascia attivo il prologo guidato. Raccogli un oggetto e trascinalo dalla borsa sul terreno libero. Salva, rientra con Continua e toccalo per riprenderlo. Gli oggetti lasciati a terra rientrano nella borsa al cambio di scena prima dei cambi di equipaggiamento previsti dalla trama.
-
-          I personaggi cambiano espressione e posa, si voltano verso chi parla e cambiano dimensione fra primo piano e sfondo. Onde, vento, pioggia, luce e fumo seguono gli avvenimenti nelle 153 scene. I salvataggi rimangono separati per volume e piattaforma.
-
-          ## The Nine Oaths · Beta 2
-
-          Choose one of the seven numbered ZIPs. Each standalone game includes Italian and English, an optional guided prologue, autosave and three manual slots. On iPadOS 17 or later, extract and open the `.swiftpm` project in Swift Playground. On desktop open the extracted `.html` in your browser.
-
-          **Try this** · Pick up an item, drag it from the bag to open ground, save, resume and tap it to pick it up again. Loose gear travels with you when you leave a scene. Look for expressive character poses, perspective and weather changes as the story progresses.
-
-          **Verifiche / Tests** · 28 touch playthroughs, 14 JavaScriptCore runs, offline WebKit, save and restore, isolated builds, ZIP integrity and SHA-256. [Test results](https://github.com/popoloni/adventureof9oaths/actions/runs/52474183433). La verifica in Swift Playground su iPad fisico è ancora da eseguire. La sintassi Swift è verificata. Compilazione Apple e simulatore dipendono dalla disponibilità di un runner macOS. Swift syntax was checked. Apple SDK compilation, simulator checks and physical iPad testing remain unconfirmed.
-          NOTES
-          gh release create v1.0.0-beta.2 dist/beta2/*.zip --repo "$GITHUB_REPOSITORY" --target f47f62c44176e81d2ad5afe10b422dab8317ba22 --title "Beta 2" --prerelease --notes-file "$RUNNER_TEMP/notes.md"
+          set -euo pipefail
+          repo="$GITHUB_REPOSITORY"
+          tag=v1.0.0-beta.2
+          for run in 52494480968 52483713077 52486165614 52486165716; do
+            test "$(gh api "repos/$repo/actions/runs/$run" --jq .conclusion)" = success
+          done
+          test "$(gh api "repos/$repo/git/ref/tags/$tag" --jq .object.sha)" = "f47f62c44176e81d2ad5afe10b422dab8317ba22"
+          gh api "repos/$repo/releases/tags/$tag" > original.json
+          python3 - <<'PY'
+          import json, pathlib
+          original = json.loads(pathlib.Path("original.json").read_text())
+          assert original['id'] == 502029663 and original['prerelease'] and not original['draft']
+          assert {a['name']:a['digest'] for a in original['assets']} == {"01_La_Casa_delle_Maree.zip":"sha256:7f78382482c7165cce289206b2683391098fb1bb2a1e10a839c4ed5f4953634d","02_L_Ultimo_Romano.zip":"sha256:eacd8df1352eb1c75d6b8c9a9bc66ec0966c3ed9935530c8819dc64704f05742","03_Il_Nono_Giuramento.zip":"sha256:96e230274df52ab5ea15c2fdc3570e91ea6ba381fd9fa6696464fe7f6d7fa03c","04_La_Mappa_oltre_il_Mare.zip":"sha256:86d2634768ee5c7e82bb609b659e9a252f0a04e947af51eb9c078415b5e607c1","05_Corone_del_Mare_Freddo.zip":"sha256:fad627455871b076643a45ba965036cf2f9fc15dc66725466bfb77322d824870","06_Il_Martire_delle_Isole.zip":"sha256:bef35e4f6a9597709b667d8eff67788c68bc29b844bfbe01815c2d112d11d720","07_L_Ultimo_Giuramento.zip":"sha256:a4f97c47848a1867d7f54bb807159963778e19f39f9b7df3170ccaee6769a198"}
+          before = "## I nove giuramenti · Beta 2\n\nScegli uno dei sette ZIP numerati. Ogni archivio contiene un’avventura completa in italiano e inglese, un progetto Swift Playground, il gioco HTML offline e le istruzioni.\n\n- **iPad** · Estrai lo ZIP in File, apri il progetto `.swiftpm` in Swift Playground su iPadOS 17 o successivo e premi ▶. Usa l’iPad in orizzontale.\n- **Mac e PC** · Apri il file `.html` estratto in un browser con JavaScript attivo.\n\n**Da provare** · Lascia attivo il prologo guidato. Raccogli un oggetto e trascinalo dalla borsa sul terreno libero. Salva, rientra con Continua e toccalo per riprenderlo. Gli oggetti lasciati a terra rientrano nella borsa al cambio di scena prima dei cambi di equipaggiamento previsti dalla trama.\n\nI personaggi cambiano espressione e posa, si voltano verso chi parla e cambiano dimensione fra primo piano e sfondo. Onde, vento, pioggia, luce e fumo seguono gli avvenimenti nelle 153 scene. I salvataggi rimangono separati per volume e piattaforma.\n\n## The Nine Oaths · Beta 2\n\nChoose one of the seven numbered ZIPs. Each standalone game includes Italian and English, an optional guided prologue, autosave and three manual slots. On iPadOS 17 or later, extract and open the `.swiftpm` project in Swift Playground. On desktop open the extracted `.html` in your browser.\n\n**Try this** · Pick up an item, drag it from the bag to open ground, save, resume and tap it to pick it up again. Loose gear travels with you when you leave a scene. Look for expressive character poses, perspective and weather changes as the story progresses.\n\n**Verifiche / Tests** · 28 touch playthroughs, 14 JavaScriptCore runs, offline WebKit, save and restore, isolated builds, ZIP integrity and SHA-256. [Test results](https://github.com/popoloni/adventureof9oaths/actions/runs/52474183433). La verifica in Swift Playground su iPad fisico è ancora da eseguire. La sintassi Swift è verificata. Compilazione Apple e simulatore dipendono dalla disponibilità di un runner macOS. Swift syntax was checked. Apple SDK compilation, simulator checks and physical iPad testing remain unconfirmed.\n"
+          assert original["body"].strip() == before.strip()
+          updated = "## I nove giuramenti · Beta 2\n\nScegli uno dei sette ZIP numerati. Ogni archivio contiene un’avventura completa in italiano e inglese, un progetto Swift Playground, il gioco HTML offline e le istruzioni.\n\n- **iPad** · Estrai lo ZIP in File, apri il progetto `.swiftpm` in Swift Playground su iPadOS 17 o successivo e premi ▶. Usa l’iPad in orizzontale.\n- **Mac e PC** · Apri il file `.html` estratto in un browser con JavaScript attivo.\n\n**Da provare** · Lascia attivo il prologo guidato. Raccogli un oggetto e trascinalo dalla borsa sul terreno libero. Salva, rientra con Continua e toccalo per riprenderlo. Gli oggetti lasciati a terra rientrano nella borsa al cambio di scena prima dei cambi di equipaggiamento previsti dalla trama.\n\nI personaggi cambiano espressione e posa, si voltano verso chi parla e cambiano dimensione fra primo piano e sfondo. Onde, vento, pioggia, luce e fumo seguono gli avvenimenti nelle 153 scene. I salvataggi rimangono separati per volume e piattaforma.\n\n## The Nine Oaths · Beta 2\n\nChoose one of the seven numbered ZIPs. Each standalone game includes Italian and English, an optional guided prologue, autosave and three manual slots. On iPadOS 17 or later, extract and open the `.swiftpm` project in Swift Playground. On desktop open the extracted `.html` in your browser.\n\n**Try this** · Pick up an item, drag it from the bag to open ground, save, resume and tap it to pick it up again. Loose gear travels with you when you leave a scene. Look for expressive character poses, perspective and weather changes as the story progresses.\n\n## Verifiche iPad · iPad checks\n\n**Italiano**  \nI sette progetti pubblicati sono stati compilati per iPad ARM64 con Xcode 26.6. Sul simulatore iPad Pro da 11″ con iPadOS 26.5, le copie con codice di test hanno verificato l’avvio, il cambio lingua, il disegno di tutte le 153 scene, il salvataggio automatico, la ripresa e il salvataggio manuale. Le sette app originali sono state anche installate e avviate sul simulatore iPad A16 con iPadOS 26.5, con un controllo automatico della schermata iniziale. Resta da provare Swift Playground su iPad fisico. Gli ZIP sono invariati.\n\n**English**  \nAll seven released projects compiled for arm64 iPad hardware with Xcode 26.6. On the 11-inch iPad Pro simulator running iPadOS 26.5, instrumented builds verified startup, language switching, rendering of all 153 scenes, autosave, restore and manual saving. All seven unmodified apps were also installed and launched on the iPad A16 simulator running iPadOS 26.5, with an automated check of the opening screen. Testing in Swift Playground on a physical iPad remains pending. The ZIP files are unchanged.\n\n[153 scene e salvataggi · Scenes and saves](https://github.com/popoloni/adventureof9oaths/actions/runs/52483713077) · [Progetti originali · Original projects](https://github.com/popoloni/adventureof9oaths/actions/runs/52494480968) · [28 touch playthroughs, 14 JavaScriptCore runs, offline WebKit, isolation and ZIP integrity](https://github.com/popoloni/adventureof9oaths/actions/runs/52486165716)\n"
+          pathlib.Path("notes.md").write_text(updated)
+          PY
+          gh release edit "$tag" --repo "$repo" --notes-file notes.md
