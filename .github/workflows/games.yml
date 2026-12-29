@@ -1,0 +1,45 @@
+name: Test the seven games
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  games:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build and verify independent projects
+        run: |
+          python3 tools/build.py all
+          python3 tools/test_volumes.py
+          python3 tools/isolation.py
+      - name: Story routes, touch controls, inventory, weather and movement
+        run: |
+          node books/01-house-of-tides/qa/percorso.js
+          node books/01-house-of-tides/qa/scelta.js
+          node books/01-house-of-tides/qa/touch.js
+          node tools/motion.js
+          node tools/objects.js
+          node tools/weather.js
+          node tools/series.js
+          node tools/touch-series.js
+      - name: Install browser test dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/qa"
+          "$RUNNER_TEMP/qa/bin/pip" install playwright
+          "$RUNNER_TEMP/qa/bin/playwright" install --with-deps webkit
+          sudo apt-get install -y libjavascriptcoregtk-4.1-0
+          echo "$RUNNER_TEMP/qa/bin" >> "$GITHUB_PATH"
+      - name: JavaScriptCore and offline WebKit
+        run: |
+          python3 books/01-house-of-tides/qa/jscore.py
+          python3 tools/jsc_series.py
+          python3 books/01-house-of-tides/qa/webkit.py
+          python3 books/01-house-of-tides/qa/websave.py
+          python3 tools/web_series.py

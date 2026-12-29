@@ -25,9 +25,15 @@ def test(browser, html, screenshots):
     page.add_init_script("""(() => {
         const c = CanvasRenderingContext2D.prototype, fill = c.fillText;
         const calls = window.qaText = [];
+        // The game caches unchanged frames while the menu is open.
+        // Observe the last frame actually painted, including paused pages.
+        const begin = c.setTransform;
+        c.setTransform = function(...args) {
+          if(this.canvas.isConnected) calls.length = 0;
+          return begin.apply(this,args);
+        };
         c.fillText = function(s,...rest) {
-          calls.push(s);
-          if(calls.length>1000)calls.splice(0,500);
+          if(this.canvas.isConnected) calls.push(s);
           return fill.call(this,s,...rest);
         };
         window.qaTaps = 0;
@@ -57,7 +63,6 @@ def test(browser, html, screenshots):
             page.screenshot(path=str(QA / ("wk-" + name + ".png")))
 
     def text(*expected):
-        page.evaluate("qaText.length=0")
         settle()
         seen = page.evaluate("qaText.slice()")
         assert all(t in seen for t in expected), (expected, seen[:30])
