@@ -81,6 +81,7 @@ function journal(){
  if(!U.page){
    txt(titles[page().ch][1],750,173,51,ink,'book','center',1006);
    assistPage();
+   if(book.series)fieldButton6();
  }else if(U.page<=Math.ceil(bio.length/5)){
   txt(tr('I volti della Casa'),750,166,49,ink,'book');
   bio.slice(5*U.page-5,U.page*5).forEach(function(b,j){
@@ -132,15 +133,17 @@ function confirmation(){
 }
 function paint(){
  commands=[];targets=[];
+ if(book.series&&expansionDraw6())return;
  if(U.mode==='title')cover();
  else if(U.mode==='end')finale();
  else{
-  scenery();worldItems();
-  if(U.talk)speech();
+  var plate=book.series&&storyDraw6();
+  if(!plate){scenery();worldItems();}
+  if(U.talk){if(plate)storySpeech6();else speech();}
   else if(U.choices)options();
   else if(activeShot())shotControls();
   else{
-   hud();caseHUD();actionControl();
+   hud();caseHUD();actionControl();if(book.series)expansionHUD6();
    if(U.reveal>T||(hand&&hand.held&&!hand.multi))marks();
    if(T<U.until&&U.notice)badge(750,174,U.notice,1140);
   }

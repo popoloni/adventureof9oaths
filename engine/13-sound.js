@@ -12,7 +12,7 @@ function soundCue(name){
   if(level>0)emitSound(name,level*(name==='step'?.30:.8));
 }
 function syncSound(){
-  var mute=!!U.panel&&U.panel!=='puzzle'&&U.panel!=='inquiry';
+  var mute=!!U.panel&&U.panel!=='puzzle'&&U.panel!=='inquiry'&&U.panel!=='explore6'&&U.panel!=='trial6'&&U.panel!=='field6';
   var sea=['tempesta','nave','marea','riva','porto','scogli','isola','passerella','ovest'].includes(S.room);
   var storm=S.room==='tempesta',quiet=U.choices||activeShot()||U.talk;
   var duck=T<duckUntil?.16:1,play=U.mode==='play';

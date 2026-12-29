@@ -49,6 +49,7 @@ def build(volume,originals=None):
         if missing:raise ValueError(f"{code}: incomplete dialogue catalogue")
     if meta.get('series'):
         sources=sorted(engine.glob("*.js"))+sorted((engine/"episodes").glob("*.js"))
+        sources.extend(sorted(src.glob("*.js")))
     else:
         story=src/"story"
         sources=[story/"00-characters.js", *sorted(engine.glob("*.js"))]

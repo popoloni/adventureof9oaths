@@ -38,10 +38,11 @@ function decodeSave(raw){
 }
 function chapterCopy(){
   return JSON.stringify({id:S.id,flags:S.flags,notes:S.notes,bag:S.bag,
-    puzzles:S.puzzles,inquiry:S.inquiry,properties:S.properties,attempts:S.attempts});
+    puzzles:S.puzzles,inquiry:S.inquiry,properties:S.properties,attempts:S.attempts,
+    explore6:S.explore6,trials6:S.trials6,album6:S.album6});
 }
 function restoreChapterData(snap){
-  ['puzzles','inquiry','properties','attempts'].forEach(function(k){
+  ['puzzles','inquiry','properties','attempts','explore6','trials6','album6'].forEach(function(k){
     if(snap[k]===undefined)delete S[k];else S[k]=snap[k];
   });
 }

@@ -56,7 +56,8 @@ function combine(a,b){
  else say('Non stanno bene insieme.');
  save();
 }
-function performStep(step,item){
+function performStep(step,item,fromTrial){
+ if(!fromTrial&&(!step.need||item)&&typeof trialStart6==='function'&&trialStart6(step,item))return;
  if(step.kind==='?'||step.kind==='*'){var line=caseLine(step);mark(step.flag);say(line);return;}
  if(step.need&&!item){say('n>'+actionPrompt(step));return;}
  if(step.kind==='='){
