@@ -1,0 +1,21 @@
+name: La Casa delle Maree · Beta 6 · ARM64
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/volume-i-beta6]
+    paths:
+      - 'books/01-house-of-tides/qa/candidate.txt'
+      - '.github/workflows/maree-beta6-device.yml'
+permissions:
+  contents: read
+jobs:
+  device:
+    runs-on: macos-26-intel
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 tools/build.py 01-house-of-tides
+      - name: Compile the device build without signing
+        run: python3 books/01-house-of-tides/qa/apple6.py device

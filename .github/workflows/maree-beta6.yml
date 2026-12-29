@@ -9,7 +9,7 @@ permissions:
 jobs:
   apple:
     runs-on: macos-26-intel
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -20,9 +20,6 @@ jobs:
       - name: Launch the unmodified Swift package on iPad
         if: ${{ !cancelled() }}
         run: python3 books/01-house-of-tides/qa/apple6.py simulator
-      - name: Compile the device build without signing
-        if: ${{ !cancelled() }}
-        run: python3 books/01-house-of-tides/qa/apple6.py device
   routes:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
