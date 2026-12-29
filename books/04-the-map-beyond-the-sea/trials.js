@@ -65,4 +65,26 @@
     var r=caseEntry('c09s1');
     if(r)caseData().boards[r.key]={links:p.links.slice(),checked:true};
   }});
+ // Orm's account can be handed in before the buckle has been touched. In
+ // that order Yue hosts the same comparison once both accounts exist.
+ // Keep c09s2 as a valid save key, including for a board already in progress.
+ var compare=trialsByStep6.c09s2,begin=trialStart6;
+ trialDefine6('c09s3',compare);
+ trialStart6=function(step,item){
+   if(step.flag==='c09s2'&&!f('c09s0'))return false;
+   if(step.flag==='c09s3'&&!restoringChoice){
+     var boards=S.trials6,prior=boards&&boards.c09s2;
+     if(prior&&prior.done&&caseFiles.c09s1.board.solution.every(function(v,i){return prior.links[i]===v;})){
+       // Older saves could finish the board before its journal entry existed.
+       // Respect any changes the reader subsequently made in the journal.
+       if(!caseData().boards.c09s1)compare.finish(prior);
+       return false;
+     }
+     if(prior&&!prior.done&&!boards.c09s3){
+       boards.c09s3=prior;
+       delete boards.c09s2;
+     }
+   }
+   return begin(step,item);
+ };
 })();

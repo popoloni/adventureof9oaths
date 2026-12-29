@@ -104,7 +104,8 @@ for (const c of storyData) {
         speech();
     }
 }
-if (!S.won || used.size!==5 || !out.walk || out.trials.length!==Object.keys(trialsByStep6).length)
+// A single board can have mutually exclusive entry points (Yue, chapter 9).
+if (!S.won || used.size!==5 || !out.walk || out.trials.length!==new Set(Object.values(trialsByStep6)).size)
     throw Error('incomplete playthrough');
 return out;
 """

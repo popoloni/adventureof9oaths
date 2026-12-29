@@ -40,6 +40,8 @@ var trialRoutes6={
 function solveTrial6(g,button){
   if(g.U.panel!=='trial6')return;
   var key=g.book.volume+'/'+g.U.trial6;
+  // The same comparison is made with Yue when Orm's sheet came first.
+  if(key==='4/c09s3')key='4/c09s2';
   if(!trialRoutes6[key])throw Error('Missing trial route '+key);
   trialRoutes6[key].split(' ').forEach(function(id){button('t6:'+id);});
   if(g.U.panel==='trial6')throw Error('Unsolved trial '+key);

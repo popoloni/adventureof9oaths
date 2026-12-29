@@ -70,10 +70,19 @@ const run=(pkg)=>{
     assert.equal(g.task()[0],'c07s5');
     for(const early of [false,true]){
       start('c09',lang);if(early)act('c09s0');act('c09s1');act('c09s2','itemc09s1');
-      if(!early){assert.equal(g.task()[0],'c09s0');act('c09s0');}
+      if(!early){
+        assert(!g.S.trials6?.c09s2&&!g.caseEntry('c09s1'));
+        assert.equal(g.task()[0],'c09s0');act('c09s0');
+      }
       reload();
       assert(g.S.trials6.c09s0.done&&g.f('c09s0')&&g.f('c09s1')&&g.f('c09s2'));
       assert.equal(g.task()[0],'c09s3');
+      assert.equal(g.caseReview(g.caseEntry('c09s1')),early);
+      act('yue');reload();
+      assert(g.S.trials6[early?'c09s2':'c09s3'].done);
+      assert(!g.S.trials6[early?'c09s3':'c09s2']);
+      assert(g.caseReview(g.caseEntry('c09s1')));
+      assert.equal(g.task()[0],'c09s4');
     }
   }
  }
