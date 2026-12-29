@@ -127,7 +127,7 @@ var trialBench6=(function(){
     box(0,0,1500,1000,0,v.echo?'#10283ea6':'#081724bb');
     box(0,0,1500,150,0,'#061b27ec');
     emblem(85,77,90);
-    txt((v.echo?l('ECO','ECHO'):val(b.label)).toUpperCase()+'   /   '+String(p.index+1)+' · '+b.pages.length,
+    txt((v.echo?l('ECO','ECHO'):val(v.label||b.label||l('Indagine','Inquiry'))).toUpperCase()+'   /   '+String(p.index+1)+' · '+b.pages.length,
         166,42,24,gold,'bold','left',930);
     txt(val(v.title||b.title),166,99,48,cream,'book','left',1010);
     button('pause',l('Pausa','Pause'),1330,78,242,false);
@@ -219,7 +219,7 @@ var trialBench6=(function(){
   function complete(){
     var step=episode().steps.find(function(a){return a.flag===key;});
     if(!step||!available(step)||step.need&&!has(step.need)){close();save();return;}
-    p.done=true;close();
+    p.done=true;if(b.finish)b.finish(p);close();
     var source={kind:'action',id:step.id,item:step.need||'',before:{
       flags:JSON.parse(JSON.stringify(S.flags)),bag:S.bag.slice(),newItems:S.newItems.slice()
     }};
