@@ -11,6 +11,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 
 function play(source, files, volume, lang, guided) {
+  const trace=[];
   let auto = '', now = 0, events = 0, actions = 0, questions = 0, overlaps = 0, frames = 0;
   let stage = 'cover', restored = false, dragged = false, exercise = false;
   const slots = new Map();
@@ -24,6 +25,7 @@ function play(source, files, volume, lang, guided) {
   function frame(dt = 38) {
     now += dt;
     const raw = g.frame(now);
+    if(process.env.TRACES)trace.push([now,g.S.id,g.U.mode]);
     frames++;
     assert(raw && raw !== '[]', 'Empty frame');
     // Inspect the commands already emitted by the renderer instead of parsing
@@ -43,6 +45,7 @@ function play(source, files, volume, lang, guided) {
   function send(type, x, y, id = 1) {
     assert(x >= 0 && x <= 1500 && y >= 0 && y <= 1000, 'Out of bounds ' + [x, y]);
     g.event(type, id, x, y, now);
+    if(process.env.TRACES)trace.push([now,type,id,x,y]);
     events++;
   }
   function point(id) {
@@ -164,6 +167,7 @@ function play(source, files, volume, lang, guided) {
   function saveAndReload() {
     const before = JSON.parse(auto);
     const choice = g.U.choices?.title;
+    trace.push(null);
     assert(g.boot(auto), 'Autosave rejected');
     frame();
     button('play');
@@ -276,6 +280,7 @@ function play(source, files, volume, lang, guided) {
         actions++;
       }
     }
+    if(process.env.TRACES)fs.writeFileSync(path.join(process.env.TRACES,volume+lang+Number(guided)+'.json'),JSON.stringify(trace));
     stage = 'ending';
     assert(exercise && dragged && restored);
     assert.equal(Object.keys(g.S.seen).length, 20);
