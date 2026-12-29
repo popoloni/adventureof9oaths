@@ -298,7 +298,7 @@ scene('notte17',17,'ala',684,'sigurd>Einar. Svegliati.|n>Sul davanzale c’era u
   say((cassa?'È il tuo cofano, Sigurd.':'Chi ha trovato il frammento?')+'|sigurd>Runa l’ha trovato nel mio cofano e mi ha detto di restituirtelo.|aila>L’ho messo io. Avrebbero guardato prima nel tuo.|E tu il secondo.|sigurd>Grazie.|yrsa>Ho una coperta. Venite.');
  }
  n('sigurd',953,771,function(){ritrova(false);});
- n('fionn',444,753,'fionn>Ho il pane. Non chiedete.');
+ n('fionn',474,819,'fionn>Ho il pane. Non chiedete.');
  h('cofano','Cofano di Sigurd',1260,734,308,194,function(){ritrova(true);});
  h('porta','Muro sul mare',179,415,242,400,function(){
   if(!f('p17Resa'))return say('Prima voglio sapere chi l’ha trovato.');

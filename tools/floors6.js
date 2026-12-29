@@ -78,6 +78,11 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
    const sigurd=g.places().find(q=>q.actor==='sigurd');
    assert(sigurd&&sigurd.mx>875&&sigurd.mx<985&&sigurd.foot>=757);
    check();
+   for(const id of ['v10fuoco','notte17']){
+     start(id);
+     const fionn=g.places().find(q=>q.actor==='fionn');
+     assert(fionn&&g.S.room==='ala');check();
+   }
  }else for(const id of g.buildList){start(id);episodes++;check();}
 }
 assert.equal(books.size,7);assert.equal(episodes,120);assert.equal(rooms.size,30);

@@ -233,7 +233,7 @@ scene('v10dietro',10,'deposito',405,function(){
 
 scene('v10fuoco',10,'ala',421,'n>Qualche sera dopo. Sul baule, il sigillo di Niall e una bozza nel tratto nervoso di Fionn.|fionn>Passami il foglio che ho scritto io. Non quello di mio padre.',
  [['','Quale foglio può distruggere?','Tocca la bozza senza sigillo e segui la mano di Fionn.']],function(){
- n('fionn',828,743,function(){
+ n('fionn',927,780,function(){
   if(f('v10Burn'))return say('fionn>Guarda la fiamma. Così magari non guardi me.');
   say(f('v10Respect')?'fionn>Se vuoi sapere cosa gli scrivo, chiedimelo. Lo stesso vale per me, credo.':'fionn>Ho tenuto la lettera di Niall. Non ho ancora deciso se fidarmi di te.');
  });
