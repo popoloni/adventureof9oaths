@@ -4,6 +4,7 @@ import re, json
 
 def compile_story(src,meta,props,actors,english):
     episodes=[]
+    stable=set()
     labels,icons={},{}
     names=actors["names"].copy()
     english.update(actors["english"])
@@ -47,6 +48,13 @@ def compile_story(src,meta,props,actors,english):
             line=line.strip()
             if not line or line.startswith('#'):continue
             kind=line[0]
+            if kind not in '@>':
+                match=re.match(r"^.(?:\[([a-z][a-z0-9_-]+)\] )",line)
+                if not match: raise ValueError('Missing explicit action ID in brackets')
+                uid=match[1]
+                if uid in stable: raise ValueError('Duplicate ID '+uid)
+                stable.add(uid)
+                line=kind+line[match.end():]
             fields=[x.strip() for x in line[1:].split('|')]
             head=fields[0]
             if kind=='@':
@@ -67,7 +75,7 @@ def compile_story(src,meta,props,actors,english):
             optional=kind in '?*'
             branch=state['extras' if optional else 'steps']
             num=len(branch)
-            uid=state['id']+('x' if optional else 's')+str(num)
+            # Flags, conditions, recipes and item keys survive script reordering.
             choice=kind=='='
             length=6 if choice else 2
             assert len(fields) in [length,length+2],fields
@@ -100,7 +108,7 @@ def compile_story(src,meta,props,actors,english):
             step['label']=label
             if choice:
                 who,q=speaker(fields[1])
-                step.update(question=pair(q),speaker=who,options=[pair(a) for a in fields[2:4]],wrong=dialogue(fields[4]),right=(num+ch+meta['volume'])%2)
+                step.update(question=pair(q),speaker=who,options=[pair(a) for a in fields[2:4]],wrong=dialogue(fields[4]),right=((int(uid.split('s')[1])+ch if re.fullmatch('c[0-9]+s[0-9]+',uid) else sum(map(ord,uid)))+meta['volume'])%2)
                 if step['right']:step['options'].reverse()
             if optional:continue
             actions={'!':('Usa','Use'),'+':('Raccogli','Take'),':':('Parla con','Talk to'),'=':('Rispondi a','Answer'),'-':('Vai','Go'),'&':('Combina','Combine'),'.':('Esamina','Examine')}
