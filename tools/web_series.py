@@ -208,7 +208,14 @@ def test_book(page, url, data, earlier, errors):
     assert speech("en") == original and slots() == manual
     assert page.evaluate("webQA.errors") == []
     assert not errors, errors
+    # Una pagina attiva aggiorna il tempo della scena su pagehide. Ferma
+    # prima il gioco in pausa e confronta i byte esatti del salvataggio.
+    tap("menu")
+    paused = state()["ui"]
+    assert paused["panel"] == "menu"
     current = storage(page)
+    assert json.loads(current[key])["perform"] == paused["perform"]
+    assert json.loads(current[key])["stage"] == paused["stage"]
     assert set(current) == set(earlier) | {key, slot}, set(current)
     assert all(current[k] == v for k, v in earlier.items()), "modificati i dati di un altro volume"
     assert current[slot] == manual[0] and json.loads(current[key])["talk"] == original
