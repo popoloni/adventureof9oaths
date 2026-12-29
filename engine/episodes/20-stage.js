@@ -1,6 +1,10 @@
 // Coordinates use a 1500 by 1000 stage. Actor lanes leave space for the
 // player. The item bounds and artwork share coordinates at every scale.
 function castPoints(n){
+ if(S.room==='cattedrale'){
+   return n===3?[[293,912],[804,813],[1070,890]]:
+    n===2?[[362,906],[1015,871]]:[[943,876]];
+ }
  var depth={open:[704,783,846],crossing:[817,693,771],council:[772,713,815],
             near:[783,744,805],close:[803,763,816]}[direction().stage];
  return n===3?[[222,depth[0]],[903,depth[1]],[1249,depth[2]]]:
@@ -13,7 +17,8 @@ function objectPoint(a){
   [[713,623],[139,376],[1347,363],[688,876],[1123,883],[511,301],[956,317]];
  // Objects that can be picked up need a resting place on the ground.
  if(room==='focolare'&&a.take)return [1138,487];
- if(a.take)lineup=[[622,737],[1385,784],[96,751],[1081,882],[734,905],[417,766],[1245,744]];
+ if(room==='cattedrale'&&a.take)return [1280,920];
+ if(a.take)lineup=[[c.npc.length===2?496:c.npc.length===0?552:668,754],[1385,784],[96,751],[1081,882],[734,905],[417,766],[1245,744]];
  // Different corners come into play on revisiting the same setting.
  var shift=page().ch%3;
  return lineup[i<3?(shift+i)%3:i];

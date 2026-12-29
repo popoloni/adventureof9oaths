@@ -9,7 +9,10 @@ function actorHeight(id,y){
    ['einar','sigurd','fionn','yrsa','aila','yue'].includes(id)?[0,300,310,333,339,348,350,352][book.volume]:352;
  return inPerspective(size+(id==='sigurd'?16:0),y);
 }
-function floorY(){return 735;}
+function floorY(){
+ // The cathedral's stonework and cart occupy the upper part of its forecourt.
+ return S.room==='cattedrale'?835:735;
+}
 function sprite(id){return id;}
 function portraitSheet(id){return cast[id][0];}
 function facesRight(id){return orientation[id]||1;}

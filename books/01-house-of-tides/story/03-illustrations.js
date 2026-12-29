@@ -34,7 +34,7 @@ function cover(){
 function hero(points){
  var id=heroId(),f=U.reach?5:U.walk?1+(Math.floor(U.distance/54)%4):0;
  var height=actorHeight(id,S.y),dir=faceSpeaker(points);
- if(!f&&players[id]&&players[id].still&&poseFor(id,false,voice()===id,false)!=='relax'){
+ if(!f&&(U.talk||U.choices||emotion(id)==='dread'||emotion(id)==='grief')&&players[id]&&players[id].still&&poseFor(id,false,voice()===id,false)!=='relax'){
    actBody(id,S.x,S.y,height,dir,0,false,voice()===id,actorSeed(id),false);
    return;
  }

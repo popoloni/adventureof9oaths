@@ -41,6 +41,8 @@ function peopleSprite(region,x,y,ht,face,gait,moving,talking,seed,reach,pose){
   var lift=moving?Math.abs(swing)*ht*.013:0;
   var tilt={step:.028*wave,brace:.083,bow:.097,ponder:.044,listen:.024,
             speak:.018,insist:-.028,reach:.19,relax:-.018,stand:0}[pose]||0;
+  // The hand-extended lead already leans forward in the painted silhouette.
+  if(/^act[1-7]$/.test(region[0])&&region[1]<512&&region[2]<512)tilt-=.089;
   tilt+=beat*(pose==='bow'?.007:.019);
   if(pose==='brace')tilt+=.015*Math.sin(time*3.1+seed);
   if(pose==='reach')breath+=.08*ht;

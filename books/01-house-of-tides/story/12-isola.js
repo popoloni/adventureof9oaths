@@ -98,7 +98,7 @@ scene('isola',12,'isola',681,
   });
 
 // L’Eco dà un punto di vista. Gli indizi materiali si trovano con la lampada.
-scene('sotto',12,'sotto',705,
+scene('sotto',12,'sotto',620,
   'n>Appena oltre la soglia tacquero gli uccelli. Come entrare sott’acqua.|fionn>Se qualcuno propone di vivere qui, mi oppongo.|yrsa>Potresti diventare eremita.|fionn>Mi piace troppo parlare.|yrsa>Ce n’eravamo accorti.',
   [
     ['i_eco','Segui le incisioni','Guarda la grande croce tra i graffi, sulla parete a destra della nave.'],

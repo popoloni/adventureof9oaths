@@ -69,7 +69,7 @@ scene('chiave',3,'cortile',609,'n>A cena Einar aveva intravisto lo stesso profil
    drop(k);say('sigurd>Se dentro troviamo qualcosa, non lo tocchi subito. Stamattina sei diventato bianco come una vela.|Non so come funziona.|sigurd>Appunto.|n>Fionn infilò la chiave. La serratura scattò.','arco');},'chiave');
  h('sala','Sala grande',745,483,206,270,'Dopo cena, del focolare resta solo la brace.');
 });
-scene('arco',4,'stanza',461,'n>Nessun tesoro. Nessun cadavere. Nessun vecchio romano seduto ad aspettarli.|yrsa>È deludente.|fionn>Se vuoi posso inventarti un teschio.',[
+scene('arco',4,'stanza',539,'n>Nessun tesoro. Nessun cadavere. Nessun vecchio romano seduto ad aspettarli.|yrsa>È deludente.|fionn>Se vuoi posso inventarti un teschio.',[
  ['luce','Scherma la lampada','Tocca la lucerna sul tavolo a destra.'],
  ['paura','Esplora l’arco murato','Tocca le pietre dell’arco.'],
  ['cuoio','Cerca tracce di una chiusura','Cerca il chiodo scuro a destra dell’arco. Esamina anche le pietre vicine.'],

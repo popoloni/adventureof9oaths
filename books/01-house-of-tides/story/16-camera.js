@@ -1,4 +1,4 @@
-scene('fuori',18,'cortile',711,'n>Trovarono il secondo muro perché Einar smise di guardare i simboli.|n>Al terzo disegno della stanza nascosta notò che un lato era più corto degli altri.|Qui manca spazio.|fionn>Forse la Casa si restringe di notte.',[
+scene('fuori',18,'cortile',626,'n>Trovarono il secondo muro perché Einar smise di guardare i simboli.|n>Al terzo disegno della stanza nascosta notò che un lato era più corto degli altri.|Qui manca spazio.|fionn>Forse la Casa si restringe di notte.',[
  ['nodi','Chiedi consiglio a Otryg','Parla con il muratore, a sinistra.'],
  ['esterno','Misura il muro esterno','Usa la corda a nodi sul muro in cima alla scala.'],
  ['dentro','Controlla dall’interno','Entra dalla porta sotto le scale.']],function(){

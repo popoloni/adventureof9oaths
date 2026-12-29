@@ -1,5 +1,5 @@
 // La prova delle maree. I due riferimenti restano consultabili anche dopo il varo.
-scene('prova',6,'marea',624,'torsten>Ogni quarto d’ora, una tacca sul palo.|sigurd>Si alza. Lo vediamo. Perché dobbiamo segnarlo?|torsten>Rispondi, Einar.',[
+scene('prova',6,'marea',715,'torsten>Ogni quarto d’ora, una tacca sul palo.|sigurd>Si alza. Lo vediamo. Perché dobbiamo segnarlo?|torsten>Rispondi, Einar.',[
  ['p6palo','Leggi le tacche sul palo','Tocca il palo a sinistra. Fra due tacche passa sempre lo stesso tempo.'],
  ['p6peso','Procurati la zavorra','Fruga tra le alghe ai piedi del palo. Ti serve un sasso grande come un pugno.'],
  ['p6varo','Bilancia la barca','Seleziona il ciottolo nella borsa e tocca lo scafo a destra.'],
@@ -70,7 +70,7 @@ scene('riparazione',8,'porto',750,'leif>La prossima estate la porto in Islanda.|
  ['p8asse','Trova il legno marcio','Usa il ciottolo sulla prua nella rimessa. Il legno sano risponde con un colpo secco.'],
  ['p8segno','Esamina il segno sotto l’asse','Tocca di nuovo la prua. Quante volte compare la linea curva?'],
  ['','Ricorda le parole di Leif','Scegli il frammento avvolto e tocca Leif per ricordare il colloquio alla cappella.']],function(){
- n('leif',915,733,function(k){
+ n('leif',983,733,function(k){
   if(k&&f('p8segno')){
    mark('p8leif','Astrid chiese a Leif se avesse visto i Marchi in un monastero.');
    return say('n>Sotto la lana, il frammento gli premeva contro il petto. Ricordò la cappella, quella mattina. Aveva mostrato a Leif una copia dei Marchi.|Conosci questi segni?|leif>No.|Mia madre?|leif>Astrid mi mostrò una volta qualcosa di simile.|leif>Mi chiese se l’avevo visto in un monastero. Le dissi di no.|Poi?|leif>Si arrabbiò.|leif>Astrid aveva la curiosa abitudine di considerare personalmente offensiva l’ignoranza altrui.|Sembra proprio lei.|leif>Se cerchi qualcuno che possieda tutte le risposte, finirai per fidarti della persona sbagliata.|n>Era il primo adulto importante capace di dire «non lo so» senza diventare più piccolo.','carte');
@@ -78,7 +78,7 @@ scene('riparazione',8,'porto',750,'leif>La prossima estate la porto in Islanda.|
   if(f('p8segno'))return say('Stamattina, alla cappella, ho mostrato a Leif un disegno dei Marchi. Tengo ancora il frammento avvolto qui sul petto.');
   if(f('p8asse'))return say('leif>Non tutto ciò che non vedi è un segreto. A volte devi solo sapere dove battere.|Hai preparato questa frase?|leif>No.|Peccato. Era quasi buona.');
   say('leif>Batti sulle assi con qualcosa di duro. Il legno buono risponde secco. Quello marcio inghiotte il colpo.');},'fardello');
- n('sigurd',590,749,function(){
+ n('sigurd',511,749,function(){
   if(!f('p8pece'))return say('sigurd>C’è pece perfino sul cavicchio. Raschia prima che mi si incollino le mani.');
   if(f('p8perno'))return say('sigurd>Non spingere troppo. Se affonda qui, mio zio tenterà di portarla in Islanda a piedi.');
   mark('p8perno');say('Io la tengo. Ora!|sigurd>Fatto. E adesso quale asse buttiamo? A me sembrano sane tutte e due.|leif>Chiudete gli occhi e bussate.');});

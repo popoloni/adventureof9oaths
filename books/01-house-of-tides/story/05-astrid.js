@@ -51,7 +51,7 @@ scene('visione',0,'eco',315,'n>Una mano sporca di sangue. Luce rossa. Una parola
    ['Qualcuno ha cercato di salvarlo.',answer('astrid>Lo speri. È la stessa cosa che averlo visto?')] ]);
  });
 });
-scene('ritorno',0,'vecchia',983,'',[['avvolto','Avvolgi il frammento nella lana','Apri la borsa. Trascina la lana sul frammento oppure selezionali uno dopo l’altro.'],['via','Esci dal tumulo','Tocca l’apertura illuminata sulla sinistra.']],scenes.tumulo.setup);
+scene('ritorno',0,'vecchia',1090,'',[['avvolto','Avvolgi il frammento nella lana','Apri la borsa. Trascina la lana sul frammento oppure selezionali uno dopo l’altro.'],['via','Esci dal tumulo','Tocca l’apertura illuminata sulla sinistra.']],scenes.tumulo.setup);
 scene('domani',0,'focolare',603,'astrid>Nascondi il frammento.|Dove?|astrid>Scegli tu.|E se scegliessi male?|astrid>Allora imparerai.',[
  ['nascosto','Nascondi il frammento','Nella borsa scegli il frammento avvolto, poi tocca la pietra davanti al letto.'],
  ['lezione','Torna da tua madre','Parla con Astrid.'],['lettere','Leggi le lettere con Astrid','Tocca tua madre. Segui i tratti incisi nella tavoletta.']],function(){
