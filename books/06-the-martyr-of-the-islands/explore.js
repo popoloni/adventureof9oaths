@@ -1,4 +1,11 @@
 var expeditions6={
+  // Walkable floor interval, depth, then the feature to inspect.
+  views:{
+    luogo6a:[392,1230,839,277,637],
+    luogo6b:[345,1192,827,872,585],
+    luogo6c:[231,1259,808,625,354],
+    luogo6d:[301,1280,831,730,557]
+  },
   people:{
     leif:'Voglio finire la mia barca e non far morire altri per me.~I want to finish my boat and keep others from dying for me.',
     sigurd:'Voglio che mio zio parta vivo e le isole restino unite.~I want my uncle to leave alive and the islands to stay together.',
@@ -17,7 +24,7 @@ var expeditions6={
     edges:'01 03 12 13 14 25 34 36 45 47 67 78 58',
     sites:[
       ['Approdo~Landing','riva','corda','Una barca larga senza colori resta ormeggiata lontano dai vessilli.~A broad boat with no colours is moored away from the flags.'],
-      ['Fonte~Spring','marea','panno','La tela che copre il pane è pulita. Il cuoco tiene la cesta a portata di mano.~Clean cloth covers the bread. The cook keeps his basket close.'],
+      ['Fonte~Spring','luogo6a','panno','La tela che copre il pane è pulita. Il cuoco tiene la cesta a portata di mano.~Clean cloth covers the bread. The cook keeps his basket close.'],
       ['Siepe~Hedge','stalle','panno','Un panno legato alla siepe si muove verso la finestra.~Cloth tied to the hedge blows towards the window.',393,531],
       ['Piazzale~Square','cortile','sasso','Da questo muro la soglia è visibile. Della stanza non vedo niente.~This wall gives a view of the threshold, but not of the room.'],
       ['Sala lunga~Longhouse','sala','penna','I testimoni non stavano tutti nella stessa stanza. Un ordine può passare di bocca in bocca.~Witnesses stood in different rooms. An order can travel by word of mouth.'],
@@ -41,7 +48,7 @@ var expeditions6={
     },
     paint:function(i,c){
       if(c===5&&[0,1,2,3,8].includes(i))rain(72,.64);
-      if(i===1&&c<=3&&!f('c03s2'))icon('panno',329,685,86);
+      if(i===1&&c<=3&&!f('c03s2'))icon('panno',290,660,82);
       if(c===8)box(0,0,1500,1000,0,'#613c252f');
     },
     actions:['c02s0','c03s0','c03s1','c03s3','c03s4','c05s2','c05s3','c07s3','c08s0','c08s1','c08s4']
@@ -49,11 +56,11 @@ var expeditions6={
     id:'custodia',name:'Dentro la casa sorvegliata~Inside the guarded house',on:function(c){return c===4||c===6;},
     start:1,edges:'01 12 03 14 25 34 45',
     sites:[
-      ['Finestra~Window','focolare','panno','Un lembo di stoffa alla siepe. Una donna aspetta e prega.~A strip of cloth on the hedge. A woman waits and prays.',1159,376],
-      ['Stanza~Room','stanza','chiave','La guardia ha la chiave. Sento chi è fuori senza dover aprire.~The guard has the key. I can hear people without opening the door.'],
-      ['Soglia~Threshold','stanza','legno','Il legno vibra al peso di chi aspetta dall’altra parte.~The boards bend under those waiting outside.',246,550],
+      ['Finestra~Window','luogo6b','panno','Un lembo di stoffa alla siepe. Una donna aspetta e prega.~A strip of cloth on the hedge. A woman waits and prays.',631,341],
+      ['Stanza~Room','luogo6b','chiave','La guardia ha la chiave. Sento chi è fuori senza dover aprire.~The guard has the key. I can hear people without opening the door.',354,401],
+      ['Soglia~Threshold','luogo6b','legno','Il legno vibra al peso di chi aspetta dall’altra parte.~The boards bend under those waiting outside.',1180,491],
       ['Tavolo~Table','focolare','lama','La lama corta serve a lavorare il legno.~The short blade is meant for wood.',1158,549],
-      ['Sgabello~Stool','stanza','legno','Fra gamba e traversa entra la punta del dito.~My fingertip fits between leg and crossbar.',1152,618],
+      ['Sgabello~Stool','luogo6b','legno','Fra gamba e traversa entra la punta del dito.~My fingertip fits between leg and crossbar.'],
       ['Parete~Wall','stanza','sasso','Se alzo la voce, fuori possono sentirmi senza che nessuno entri.~If I raise my voice they can hear me without coming in.']
     ],
     proof:[2,5],here:1,quest:'Posso farmi sentire senza aprire la porta?~Can I be heard without opening the door?',
@@ -68,10 +75,10 @@ var expeditions6={
     on:function(c){return c>=9&&c<=11;},start:function(c){return c===10?4:1;},edges:'01 12 03 14 25 34 45',
     sites:[
       ['Recinto~Churchyard','cortile','panno','Un sentiero costeggia il muro e sbuca accanto alla finestra.~A path skirts the wall and emerges beside the window.'],
-      ['Navata~Nave','chiesa','legno','Due segni sulla tavola. Leif aveva ancora del lavoro da fare.~Two marks on the plank. Leif still had work to do.'],
-      ['Davanzale~Sill','chiesa','panno','Da qui si distingue il fiato della cantante anche senza vedere l’arpa.~From here I can hear the singer breathe without seeing her harp.',436,362],
+      ['Navata~Nave','luogo6c','legno','Due segni sulla tavola. Leif aveva ancora del lavoro da fare.~Two marks on the plank. Leif still had work to do.',903,588],
+      ['Davanzale~Sill','luogo6c','panno','Da qui si distingue il fiato della cantante anche senza vedere l’arpa.~From here I can hear the singer breathe without seeing her harp.'],
       ['Finestra~Window','stalle','panno','Dal lato esterno si sente prima la folla, poi una voce sola.~From outside, first comes the crowd and then a single voice.'],
-      ['Tomba~Grave','vecchia','sasso','La porta guarda a sud. Il mare è a ovest.~The door faces south. The sea lies west.'],
+      ['Tomba~Grave','luogo6d','sasso','La porta guarda a sud. Il mare è a ovest.~The door faces south. The sea lies west.'],
       ['Sentiero~Path','pietre','legno','Un modellino di barca si può appoggiare qui senza chiudere il passaggio.~A model boat could rest here without blocking the path.']
     ],
     lock:function(e,c,d){

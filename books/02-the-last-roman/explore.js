@@ -1,4 +1,11 @@
 var expeditions6={
+  // Walkable floor interval, depth, then the feature to inspect.
+  views:{
+    luogo6a:[372,1149,825,748,399],
+    luogo6b:[371,1051,839,1028,575],
+    luogo6c:[398,997,836,664,518],
+    luogo6d:[203,1300,825,1192,338]
+  },
   people:{
     einar:'Voglio ritrovare mia madre e tornare con tutti gli altri.~I want to find my mother and bring everyone home.',
     sigurd:'Voglio decidere io chi servire.~I want to decide whom I serve.',
@@ -56,8 +63,8 @@ var expeditions6={
       ['Bivio~Fork','strada','mappa','Da qui si vede l’acqua sulla sinistra. Il ponte è sotto tiro.~The water lies to the left. The bridge is exposed.'],
       ['Ponte alto~High bridge','passerella','corda','Da sotto si distinguono persino i nodi delle corde. È troppo scoperto.~Even the knots show from below. There is too little cover.'],
       ['Pietra incisa~Carved stone','bosco','croce','Dal sentiero laterale la croce sembra capovolta. E se arrivassi dalla parte opposta?~The cross looks upside down from the side path. What if I came from the other way?',397,553],
-      ['Ansa~Bend','bosco','acqua','Nel riflesso il bosco cambia sponda. La corrente continua a valle.~In the reflection the forest changes banks. The water still flows downstream.',1126,643],
-      ['Radice~Root','bosco','legno','Fra radice e roccia entra un uomo solo. Di fianco c’è il vuoto.~Only one person fits between root and rock. The ground falls away beside it.',552,601]
+      ['Ansa~Bend','luogo6b','acqua','Nel riflesso il bosco cambia sponda. La corrente continua a valle.~In the reflection the forest changes banks. The water still flows downstream.'],
+      ['Radice~Root','luogo6a','legno','Fra radice e roccia entra un uomo solo. Di fianco c’è il vuoto.~Only one person fits between root and rock. The ground falls away beside it.']
     ],
     proof:[1,3],here:4,quest:'Perché il torrente sembra cambiare lato?~Why does the stream appear to change sides?',
     ask:'Quale percorso provo?~Which way shall I try?',
@@ -80,10 +87,10 @@ var expeditions6={
       ['Canale~Channel','rovine','corda','Il canale scende verso nord. Se fosse ostruito, l’acqua risalirebbe sotto i pavimenti.~The channel falls northwards. A blockage would push water up through the floors.',1133,644],
       ['Focolare~Hearth','camera','fuoco','Qui il nero è lucido. In fondo invece la fuliggine si sfarina.~The black here gleams. Further back the soot turns to powder.'],
       ['Cortile~Yard','cortile','sasso','Ci hanno fatto girare più volte. La voce dell’acqua è rimasta a est.~They turned us around repeatedly. The sound of water stayed east.'],
-      ['Grata nord~North grate','caveau','chiave','La leva si muove dal lato asciutto. Non serve immergere le mani.~The lever moves from the dry side. No need to put your hands in the water.'],
+      ['Grata nord~North grate','luogo6c','chiave','La leva si muove dal lato asciutto. Non serve immergere le mani.~The lever moves from the dry side. No need to put your hands in the water.'],
       ['Pozzo~Well','stalle','acqua','Accanto al secchio ci sono due posti asciutti. Si può stare qui senza parlare.~There are two dry places by the bucket. A good spot to sit in silence.',413,612],
       ['Archivio~Archive','archivio','libro','Le pagine raschiate sono quasi trasparenti. Basta una goccia per rovinarle.~The scraped pages are almost transparent. One drop would ruin them.'],
-      ['Torre~Tower','vallo','chiave','Il gradino alto costringe Lucius a fermarsi. Da qui si vedono le partenze.~The high step forces Lucius to stop. From here one can see the departures.',897,399]
+      ['Torre~Tower','luogo6d','chiave','Il gradino alto costringe Lucius a fermarsi. Da qui si vedono le partenze.~The high step forces Lucius to stop. From here one can see the departures.']
     ],
     proof:[0,2],here:1,quest:'Posso seguire un muro anche dove manca?~Can I follow a wall where none remains?',
     ask:'Che cosa spiega le due svolte della pioggia?~Why does the rain turn twice?',

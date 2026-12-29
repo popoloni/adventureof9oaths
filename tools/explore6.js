@@ -8,6 +8,7 @@ const assert=require('node:assert/strict');
 const out=path.resolve(__dirname,'../dist');
 const routeChapters={2:[2,6,7,16],3:[2,10,13],4:[3,12,19],5:[2,4,18,19],6:[2,4,10,17],7:[9,11,13,14]};
 const counts={books:0,areas:0,sites:0,visits:0,taps:0,maps:0,restores:0,wrong:0,solved:0,follow:0,locks:0,shortcuts:0,feet:0};
+const newLocations=new Set();
 for(const pkg of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
   const res=path.join(out,pkg,'Resources');
   const book=JSON.parse(fs.readFileSync(path.join(res,'book.json'),'utf8'));
@@ -29,11 +30,16 @@ for(const pkg of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
       if(g.U.panel==='explore6'){
         const a=g.walkingAtlas6.area(),site=d(),i=site.at;
         const room=a.room?.(i,g.page().ch,site)||a.sites[i][1];
-        if(g.episodeFloors?.[room]){
+        if(g.episodeFloors?.[room]||g.expeditions6.views[room]){
           const shadow=g.commands.find(op=>op[0]==='oval'&&op[5]==='#030d17a6');
           assert(shadow,at+' no foot contact');
           const y=shadow[2]+2;
-          assert(g.episodeFloor(room).areas.some(r=>g.inside(r,shadow[1],y)),at+' '+room+' unsafe '+shadow[1]+','+y);
+          const lane=g.expeditions6.views[room];
+          if(lane){
+            assert(g.commands.some(op=>op[0]==='img'&&op[1]===room),at+' unpainted '+room);
+            assert(shadow[1]>=lane[0]&&shadow[1]<=lane[1]&&y===lane[2],at+' unsafe lane '+room);
+            newLocations.add(v+'/'+room);
+          }else assert(g.episodeFloor(room).areas.some(r=>g.inside(r,shadow[1],y)),at+' '+room+' unsafe '+shadow[1]+','+y);
           counts.feet++;
         }
       }
@@ -149,4 +155,5 @@ for(const pkg of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
   }
 }
 assert.equal(counts.books,6);assert(counts.follow>0);
+counts.newViews=newLocations.size;assert.equal(counts.newViews,24,[...newLocations].join(' '));
 console.log('PASS exploration IT + EN',counts);

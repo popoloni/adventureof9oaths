@@ -1,4 +1,11 @@
 var expeditions6={
+  // Walkable floor interval, depth, then the feature to inspect.
+  views:{
+    luogo6a:[204,1184,820,1035,579],
+    luogo6b:[224,1212,841,884,559],
+    luogo6c:[215,1091,823,996,537],
+    luogo6d:[195,1198,808,722,415]
+  },
   people:{
     einar:'Voglio che la verità arrivi prima dell’ordine successivo.~I want the truth to get there before the next order.',
     sigurd:'Voglio che le famiglie mi scelgano per ciò che faccio.~I want families to choose me for what I do.',
@@ -17,11 +24,11 @@ var expeditions6={
       ['Cortile~Yard','cortile','sasso','Una crepa parte dalla botte e arriva fino alla soglia.~A crack runs from the barrel all the way to the door.',504,676],
       ['Cancello nord~North gate','passerella','legno','Dietro il cancello una passerella permette di aggirare le mura.~There is a walkway around the wall behind the gate.'],
       ['Sala~Hall','sala','carta','Il passaggio per il consiglio è sotto lo scudo. A destra si arriva alla dispensa.~The council sits through the door under the shield. The pantry is to the right.'],
-      ['Dispensa~Pantry','stanza','panno','Un lembo di stoffa si tende anche con l’uscio chiuso. L’aria arriva dalle cucine.~A rag flutters even with the door closed. Air comes from the kitchens.',429,538],
+      ['Dispensa~Pantry','luogo6a','panno','Un lembo di stoffa si tende anche con l’uscio chiuso. L’aria arriva dalle cucine.~A rag flutters even with the door closed. Air comes from the kitchens.'],
       ['Cucine~Kitchens','focolare','legno','Dietro la parete echeggiano passi. Sembrano salire verso il cancello.~Footsteps echo behind the wall, climbing towards the gate.'],
       ['Archivio~Archive','archivio','libro','Il registro ha due mani. Le correzioni usano un inchiostro più chiaro.~Two hands wrote this ledger. Corrections use paler ink.'],
       ['Porta bassa~Low door','caveau','bastone','Il pavimento ha una scanalatura larga quanto una leva.~There is a groove in the floor the width of a lever.'],
-      ['Scala~Stairs','cortile','corda','Sul corrimano i segni delle dita sono tutti molto in basso.~The finger marks on the rail are low down.',1217,523]
+      ['Scala~Stairs','luogo6b','corda','Sul corrimano i segni delle dita sono tutti molto in basso.~The finger marks on the rail are low down.']
     ],
     lock:function(e,c,d){
       if(c===15&&['47','78','67'].includes(e))return 'Il fumo rasenta il pavimento. Devo salire.~Smoke hugs the floor. I need to climb.';
@@ -52,7 +59,7 @@ var expeditions6={
     sites:[
       ['Sbarco di Svan~Svan’s landing','riva','corda','Da qui partono due piste. Le separa il crinale.~Two tracks leave the shore. A ridge separates them.'],
       ['Crocevia~Crossroads','strada','sasso','Tre strade antiche, tutte interrotte. Quale acqua non raggiunge il mare?~Three old roads, all broken. Which stream never reaches the sea?'],
-      ['Foce~Estuary','scogliera','acqua','Un ventaglio di limo chiaro si apre nella baia.~Pale silt fans out into the bay.'],
+      ['Foce~Estuary','luogo6c','acqua','Un ventaglio di limo chiaro si apre nella baia.~Pale silt fans out into the bay.'],
       ['Crinale~Ridge','muro','mappa','Si può tornare allo sbarco senza rifare la discesa fangosa.~I can reach the shore without taking the muddy descent.'],
       ['Calcare~Limestone','pietre','sasso','La vena bianca è porosa. Il ruscello sparisce prima della spiaggia.~The white vein is porous. The stream disappears above the beach.'],
       ['Nicchia~Niche','camera','panno','Un lembo fragile fra due tavolette. Esaminarlo qui lo spezzerebbe.~A brittle edge between two boards. It would break if opened here.']
@@ -70,7 +77,7 @@ var expeditions6={
     sites:[
       ['Banchina~Quay','porto','sacca','I capitani si scambiano gli orari delle partenze. Una notizia qui vale una cena.~Captains exchange sailing times. A tip here buys supper.'],
       ['Mercato~Market','stalle','moneta','Il venditore non nomina la fonte. Ricorda benissimo il prezzo.~The dealer forgets his source but remembers the price.'],
-      ['Deposito vele~Sail loft','stanza','panno','Un cappuccio rosso. Il bordo si ferma sotto l’orecchio sinistro.~A red hood. Its edge stops below the left ear.'],
+      ['Deposito vele~Sail loft','luogo6d','panno','Un cappuccio rosso. Il bordo si ferma sotto l’orecchio sinistro.~A red hood. Its edge stops below the left ear.'],
       ['Magazzino~Storehouse','archivio','lettera','Il registro dei compratori è in ordine di pagamento.~The buyers are listed in order of payment.'],
       ['Retro~Back lane','cortile','moneta','Qualcuno paga per sapere quando parte Svan. L’uomo si sfrega le dita.~Someone is paying for Svan’s departure time. The man rubs his fingers.'],
       ['Banco dei cambi~Exchange','tenda','sigillo','Sulle ricevute vedo un segno, non la faccia di chi ha pagato.~The receipts bear a mark. I cannot see who paid.']

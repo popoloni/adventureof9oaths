@@ -1,4 +1,11 @@
 var expeditions6={
+  // Walkable floor interval, depth, then the feature to inspect.
+  views:{
+    luogo6a:[234,1262,833,676,495],
+    luogo6b:[222,1325,835,971,454],
+    luogo6c:[192,1294,825,720,479],
+    luogo6d:[197,1280,777,638,432]
+  },
   people:{
     sigurd:'Voglio che nessuno decida in mio nome.~I want no one else deciding in my name.',
     einar:'Voglio dire la verità e restare fratello di Sigurd.~I want to speak the truth and remain Sigurd’s brother.',
@@ -15,13 +22,13 @@ var expeditions6={
     start:function(c){return ({1:0,2:1,3:5,5:4,9:3,11:5,13:7,14:7,15:4,16:4})[c]||0;},
     sites:[
       ['Molo~Quay','porto','corda','Le notizie corrono fra le navi anche quando nessuno sbarca.~News travels between ships even when no one lands.'],
-      ['Magazzino~Store','stanza','legno','Le tacche contano i sacchi scaricati. Gli altri sono ancora in stiva.~The marks count only sacks already unloaded. The rest remain below deck.'],
+      ['Magazzino~Store','luogo6d','legno','Le tacche contano i sacchi scaricati. Gli altri sono ancora in stiva.~The marks count only sacks already unloaded. The rest remain below deck.'],
       ['Casa di Halla~Halla’s house','focolare','moneta','Il peso della farina è cambiato. Le monete sul tavolo sono sempre quelle.~The flour weighs less. The coins on the table have not changed.'],
-      ['Mercato~Market','stalle','sacca','Una persona attraversa il banco, compra e torna in coda con un’altra borsa.~One shopper crosses the stall, buys something and queues again with another bag.'],
+      ['Mercato~Market','luogo6a','sacca','Una persona attraversa il banco, compra e torna in coda con un’altra borsa.~One shopper crosses the stall, buys something and queues again with another bag.'],
       ['Cortile~Court','cortile','penna','Da qui si sente chi parla alla porta, ma il vento porta via intere parole.~I can hear the speaker at the door, but the wind takes whole words.'],
       ['Archivio~Archive','archivio','libro','Sul margine, due righe in più. Le riserve si perdono per prime quando si ha fretta.~Two extra lines in the margin. Qualifications go first in a hurry.'],
       ['Vicolo~Alley','passerella','panno','Un padre passa sul retro. Il suo bambino ha la febbre.~A father slips around the back. His child has a fever.'],
-      ['Casa di Leif~Leif’s house','sala','acqua','Una ciotola sulla soglia. Nessuno registra chi chiede aiuto.~A bowl at the door. Nobody lists those who come seeking help.'],
+      ['Casa di Leif~Leif’s house','luogo6b','acqua','Una ciotola sulla soglia. Nessuno registra chi chiede aiuto.~A bowl at the door. Nobody lists those who come seeking help.'],
       ['Cantiere~Shipyard','ovest','legno','Lo stesso mantello del vicolo. Il cantiere comunica con il retro della casa.~The same cloak as in the alley. The yard leads to the back of the house.']
     ],
     lock:function(e,c,d){
@@ -47,7 +54,7 @@ var expeditions6={
     start:1,edges:'01 12 03 14 25 34 45',
     sites:[
       ['Arni~Arni','pietre','sasso','Otto passi per Arni. La pietra è già stata spostata.~Arni counts eight paces. The stone has already been moved.',457,614],
-      ['Confine~Boundary','strada','sasso','Il terreno scuro conserva la forma di un blocco. Non so da quanto.~The dark soil keeps a block’s imprint. I cannot tell its age.'],
+      ['Confine~Boundary','luogo6c','sasso','Il terreno scuro conserva la forma di un blocco. Non so da quanto.~The dark soil keeps a block’s imprint. I cannot tell its age.'],
       ['Thorstein~Thorstein','pietre','corda','Thorstein conta dodici passi partendo dal muro.~Thorstein counts twelve paces from the wall.',1009,534],
       ['Canale~Channel','marea','acqua','Le impronte delle due mandrie si sovrappongono all’acqua.~At the water the hoofprints of both herds overlap.'],
       ['Sorgente~Spring','rovine','acqua','Due sentieri scendono alla stessa vena d’acqua dolce.~Two paths lead down to the same fresh spring.'],

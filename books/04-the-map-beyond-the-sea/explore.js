@@ -5,18 +5,25 @@ var expeditions6=(function(){
   var places=[
     ['Banchina~Quay','costantinopoli','corda','Ogni imbarco lascia due registri, uno a terra e uno sulla nave.~Each boarding leaves two records, one on land and one at sea.'],
     ['Magazzini~Warehouses','bottega','lettera','Due fratelli col nome Stephanos. Solo uno affittava camere.~Two brothers named Stephanos. Only one let rooms.'],
-    ['Arco~Arch','chiostro','sasso','La pietra incisa è girata. La malta copre metà del cerchio.~The carved stone is turned sideways. Mortar covers half the circle.'],
-    ['Mercato~Market','mercato','corda','Una corda tira la tela, l’altra è una cinghia. Hanno nodi diversi.~One rope holds the awning. The other is a strap. Their knots differ.',395,351],
+    ['Arco~Arch','luogo6d','sasso','La pietra incisa è girata. La malta copre metà del cerchio.~The carved stone is turned sideways. Mortar covers half the circle.'],
+    ['Mercato~Market','luogo6a','corda','Una corda tira la tela, l’altra è una cinghia. Hanno nodi diversi.~One rope holds the awning. The other is a strap. Their knots differ.'],
     ['Cortile~Court','costantinopoli','penna','Dal cortile si vede la scala del locatore e la finestra sul tetto basso.~The landlord’s steps and a window over a low roof face the court.',522,538],
     ['Archivio~Archive','archivio','mappa','Alla luce radente si distingue il tratto coperto dall’intonaco.~Grazing light shows the stroke covered by plaster.'],
     ['Vicolo~Alley','mercato','legno','Impronte di ruote. Un carro occuperebbe l’intera strada.~Wheel marks. A single cart could block this lane.',707,589],
-    ['Deposito~Store','stanza','bastone','Sul retro, il perno esce dal lato dei cardini.~At the back, the pin slides out on the hinge side.',241,585],
+    ['Deposito~Store','luogo6c','bastone','Sul retro, il perno esce dal lato dei cardini.~At the back, the pin slides out on the hinge side.'],
     ['Porta bassa~Low door','camera','chiave','Il pavimento si illumina sotto la porta chiusa.~Light reaches the floor under the closed door.',215,629]
   ];
   var attack=places.slice();
   attack[1]=['Prestatori~Lenders','bottega','moneta','Un foglio torna al proprietario fra due giorni. Il prestito limita il confronto.~One sheet goes home in two days. The loan limits our comparison.'];
   attack[4]=['Casa di Shen~Shen’s house','costantinopoli','sigillo','La casa compare sulle piante. I depositi spesso portano solo il nome del proprietario.~Houses appear on maps. Stores often bear only the owner’s name.'];
   return {
+    // Walkable floor interval, depth, then the feature to inspect.
+    views:{
+      luogo6a:[271,1304,822,646,375],
+      luogo6b:[390,1067,841,828,569],
+      luogo6c:[166,1241,829,1279,545],
+      luogo6d:[236,1282,837,363,497]
+    },
     people:{
       yuebambina:'Voglio salvare almeno una strada di mio padre.~I want to save at least one of Father’s paths.',
       yue:'Voglio decidere io cosa affidare agli altri.~I want to choose what I entrust to others.',
@@ -39,6 +46,7 @@ var expeditions6=(function(){
     },{
       id:'retro',name:'Dopo la partenza~After the departure',on:function(c){return c>=12&&c<=18;},
       edges:streets,sites:attack,unmapped:7,start:function(c){return c===13?3:c===18?0:4;},
+      room:function(j,c){if(j===6&&c===13)return 'luogo6b';},
       lock:function(e,c,d){
         if(c===13&&e==='47')return 'Il cortile è presidiato. Meglio percorrere il vicolo.~The court is guarded. Try the alley.';
         if(c===13&&e==='67')return 'Un carro senza ruota chiude la via. Posso aggirarlo dal retro.~A cart with a broken wheel blocks the way. Try going round the back.';
@@ -52,12 +60,6 @@ var expeditions6=(function(){
       retry:'Un carro occupa tutta la strada. Dietro la porta c’è già luce.~A cart fills this street. There is light behind the door.',
       paint:function(i,c){
         if(i===8)line([96,681,319,651],'#ffeec393',9);
-        if(c===13&&i===6){
-          for(var j=0;j<5;j++)box(377,494+j*36,782,34,4,'#653a22','#281c1c',3);
-          oval(532,684,107,107,'#311f15','#986336',13);
-          for(var k=0;k<8;k++)line([532,684,532+98*Math.cos(k*.785),684+98*Math.sin(k*.785)],'#95643f',8);
-          line([402,644,1227,724],'#452518',22);
-        }
         if(c===15)box(0,0,1500,1000,0,'#2d4d7026');
       },
       returned:function(i,c){

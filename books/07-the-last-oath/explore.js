@@ -6,16 +6,23 @@ var expeditions6=(function(){
     ['Via di Finstown~Finstown road','strada','sacca','Al cambio dei cavalli si può guadagnare mezza giornata.~A change of horses can save half a day.'],
     ['Archivio~Archive','archivio','cera','I fogli di lavoro restano separati dagli originali. Dal banco si raggiunge il sigillaio.~Working sheets are kept apart from originals. The seal maker is close by.'],
     ['Molo~Quay','porto','corda','Con questa marea da Rousay si arriva dopo l’apertura del mercato.~On this tide the Rousay ferry lands after the market opens.'],
-    ['Catena~Chain','passerella','anello','Con la catena sollevata le barche devono aspettare al largo.~When the chain is raised boats must wait offshore.'],
+    ['Catena~Chain','luogo6a','anello','Con la catena sollevata le barche devono aspettare al largo.~When the chain is raised boats must wait offshore.'],
     ['Depositi~Stores','stanza','legno','Fra le casse c’è spazio per una fila fino al pontile.~There is room between the crates for a line all the way to the jetty.'],
     ['Pontile~Jetty','nave','panno','Una macchia di vernice sul fasciame segna il limite del carico.~A mark on the planks gives the load limit.'],
-    ['Vicolo~Alley','cortile','bastone','Muro a sinistra, legna a destra. Dal varco vedo le passerelle.~Wall to the left, firewood on the right. I can see the gangways through a gap.']
+    ['Vicolo~Alley','luogo6b','bastone','Muro a sinistra, legna a destra. Dal varco vedo le passerelle.~Wall to the left, firewood on the right. I can see the gangways through a gap.']
   ];
   var emergency=port.slice();
   emergency[0]=['Sala~Hall','sala','panno','Un panno bianco e uno rosso. Servono a ritrovare le famiglie e i feriti.~One white rag and one red. They help locate families and the wounded.'];
   emergency[3]=['Camere~Rooms','focolare','carta','Le famiglie cercano chi manca. Non c’è un campo per il vessillo.~Families look for those missing. There is no column for banners.'];
   emergency[6]=['Depositi~Stores','stanza','corda','Una corda grezza attraversa il deposito fino alla passerella. Si può seguire al buio.~A coarse rope leads through to the gangway. It can be followed in darkness.'];
   return {
+    // Walkable floor interval, depth, then the feature to inspect.
+    views:{
+      luogo6a:[232,1241,829,625,488],
+      luogo6b:[231,1271,830,841,513],
+      luogo6c:[260,1228,819,558,557],
+      luogo6d:[200,1184,820,746,511]
+    },
     people:{
       einar:'Voglio custodire i racconti senza decidere da solo chi possa leggerli.~I want to keep the stories without deciding alone who can read them.',
       sigurd:'Voglio finire la guerra senza riaprire la rete di mio padre.~I want to end the war without reviving my father’s network.',
@@ -35,7 +42,7 @@ var expeditions6=(function(){
       lock:function(e,c,d){if(e==='25'&&!d.seen.includes(2))return 'Devo verificare dove si cambiano i cavalli.~First find where riders change horses.';},
       paint:function(i,c){
         if(i===1&&c>=9)icon('carta',1191,508,144);
-        if(i===5)for(var j=0;j<20;j++)oval(63+j*72,639+36*Math.sin(j/6),45,17,null,'#423022',11);
+
       },
       returned:function(i,c){if(i===1&&c>=9)return 'Il foglio è già qui. Dal molo il traghetto sembra un punto.~The page is here already. The ferry is still a speck offshore.';},
       actions:['c01s4','c03s0','c07s0','c09s0','c09s2','c10s0','c10s1']
@@ -65,7 +72,7 @@ var expeditions6=(function(){
       on:function(c){return c===13&&!f('c13s4');},start:0,edges:'01 12 03 14 25 34 45',
       sites:[
         ['Cortile~Yard','assedio','panno','Dalla porta sud si sente un urto. Fra il fumo distinguo i muri bassi.~A blow at the south door. Low walls show through the smoke.'],
-        ['Porta sud~South door','caveau','legno','Una trave raschia il legno dall’interno.~A beam scrapes the wood from inside.'],
+        ['Porta sud~South door','luogo6c','legno','Una trave raschia il legno dall’interno.~A beam scrapes the wood from inside.'],
         ['Sala delle casse~Crate hall','archivio','libro','Una cassa si può lasciare a terra. Con le mani occupate non posso sollevare nessuno.~A crate can stay behind. I cannot lift anyone with my hands full.'],
         ['Parete~Wall','camera','sasso','La pietra continua sulla sinistra anche dopo che spariscono le travi.~Stone continues on the left even when the beams disappear.'],
         ['Angolo~Corner','stanza','fuoco','Una corrente fredda arriva dalla fessura sul fondo.~A cold draught comes from a gap at the far end.'],
@@ -89,7 +96,7 @@ var expeditions6=(function(){
         ['Strada~Road','strada','sasso','La strada del ritorno è chiusa. Nessuno rientra al Vallo.~The road back is closed. No one returns to the Wall.'],
         ['Casa del mugnaio~Miller’s house','stanza','panno','A ogni giro della macina vibra il pavimento.~The floor trembles with each turn of the millstone.'],
         ['Casse salve~Saved crates','archivio','libro','Nove casse sono qui. Il numero sul legno non indica la quantità.~Nine crates here. The number on the wood is not a count.'],
-        ['Macina~Millstone','camera','sasso','Le tacche sul bordo ritornano al punto di partenza.~Notches on the rim return to their starting place.'],
+        ['Macina~Millstone','luogo6d','sasso','Le tacche sul bordo ritornano al punto di partenza.~Notches on the rim return to their starting place.'],
         ['Lista~List','sala','penna','I segni per le altre undici casse sono rimasti senza spunta.~The marks for eleven other crates remain unchecked.'],
         ['Tavolo~Desk','focolare','carta','Dopo il diciassette la riga è bianca.~After seventeen there is a blank line.']
       ],

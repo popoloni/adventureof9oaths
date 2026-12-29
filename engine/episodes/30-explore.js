@@ -80,12 +80,12 @@ var walkingAtlas6=(function(){
     return out;
   }
   function paintRoom(key){
-    var r=floors[key];
+    var r=expeditions6.views[key]||floors[key];
     if(r.length===5){scenePic(key);return;}
     draw('img','world'+r[5],0,0,1500,1000,4+(r[6]%2)*768,4+Math.floor(r[6]/2)*512,760,504);
   }
   function node(a,d){
-    var n=a.sites[d.at],room=(a.room&&a.room(d.at,page().ch,d))||n[1],lane=floors[room];
+    var n=a.sites[d.at],room=(a.room&&a.room(d.at,page().ch,d))||n[1],lane=expeditions6.views[room]||floors[room];
     return {key:room,floor:lane,name:L(n[0]),item:n[2],about:L(n[3]),
       x:n[4]||lane[3],y:n[5]||lane[4]};
   }
