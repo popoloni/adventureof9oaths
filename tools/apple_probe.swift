@@ -16,7 +16,7 @@ private extension Motore {
         return result
     }
 
-    func drawFrame(_ ms: Double, with renderer: Disegnatore) throws {
+    func drawFrame(_ ms: Double, with renderer: Disegnatore, capture: URL? = nil) throws {
         _ = aggiorna(ms)
         try verify(problema == nil && !comandi.isEmpty, problema ?? "Empty command stream")
         let format = UIGraphicsImageRendererFormat()
@@ -32,6 +32,12 @@ private extension Motore {
         }
         try verify(renderer.problema == nil && image.cgImage != nil,
                    renderer.problema ?? "No bitmap rendered")
+        if let file = capture {
+            guard let png = image.pngData() else {
+                throw NSError(domain: "AppleProbe.PNG", code: 3)
+            }
+            try png.write(to: file, options: .atomic)
+        }
     }
 
     func tap(_ id: String, at time: Double) throws {
@@ -91,17 +97,26 @@ enum AppleProbe {
             try verify(manual.toBool(), "Manual slot did not persist")
             try progress("Autosave, restore and manual save passed")
             let count = Int(try resumed.evaluate("buildList.length").toInt32())
+            // The test runner creates this directory only for --capture.
+            let frames = folder.appendingPathComponent("frames", isDirectory: true)
+            let capture = FileManager.default.fileExists(atPath: frames.path)
             for i in 0..<count {
-                try autoreleasepool {
-                    let script = """
-                        boot('');S.lang=\(i % 2 == 0 ? "'it'" : "'en'");
-                        U.mode='play';enter(buildList[\(i)]);U.entered=-500;
-                        """
-                    _ = try resumed.evaluate(script)
-                    try resumed.drawFrame(0, with: graphics)
-                    _ = try resumed.evaluate("U.talk=null;U.choices=null")
-                    try resumed.drawFrame(75, with: graphics)
-                    try resumed.drawFrame(157, with: graphics)
+                let languages = capture ? ["it", "en"] : [i % 2 == 0 ? "it" : "en"]
+                for lang in languages {
+                    try autoreleasepool {
+                        let script = """
+                            boot('');S.lang='\(lang)';
+                            U.mode='play';enter(buildList[\(i)]);U.entered=-500;
+                            """
+                        let key = String(format: "%02d", i) + "-" + lang
+                        _ = try resumed.evaluate(script)
+                        try resumed.drawFrame(0, with: graphics, capture: capture ?
+                            frames.appendingPathComponent(key + "-intro.png") : nil)
+                        _ = try resumed.evaluate("U.talk=null;U.choices=null")
+                        try resumed.drawFrame(75, with: graphics)
+                        try resumed.drawFrame(157, with: graphics, capture: capture ?
+                            frames.appendingPathComponent(key + "-play.png") : nil)
+                    }
                 }
                 try progress("Scene \(i + 1)/\(count)")
                 if i == count/2 { graphics.svuotaImmagini() }

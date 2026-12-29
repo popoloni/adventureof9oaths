@@ -8,6 +8,7 @@ function session(){return {mode:'title',selected:'',walk:null,reach:null,choices
 function boot(str){
   var q=str?decodeSave(str):null,valid=!!q;
   if(str&&!valid&&S)return false;
+  duckUntil=0;
   protectedSave=!!(str&&!valid);
   S=valid?q:defaults();
   T=0;hand=null;U=session();U.talk=S.talk;U.light=S.light||0;
@@ -127,6 +128,7 @@ function lines(t){return t.split('|').map(function(l){var j=l.indexOf('>');retur
 function logged(l){S.log.push([names[l[0]]||l[0],l[1]]);}
 function say(t,next,flag){
   if(!t){if(next)enter(next);return;}
+  if(S.room==='eco'||/(^|[|])eco>|\bEco\b/.test(t))soundCue('echo');
   U.talk={lines:lines(t),index:0,next:next||''};cueShot(U.talk,flag);logged(U.talk.lines[0]);U.reveal=0;U.until=0;save();
 }
 function advance(skip){
@@ -219,6 +221,7 @@ function act(q,k){
     if(!guided())note(tr(labels[q.need])+' · '+tr('Tocca l’oggetto a terra per riprenderlo.'),2300);
   }else{
     var before={flags:JSON.parse(JSON.stringify(S.flags)),bag:S.bag.slice(),newItems:S.newItems.slice()};
+    if(k&&(k==='corda'||typeof storyIcons!=='undefined'&&storyIcons[k]==='corda'))soundCue('rope');
     q.action(k);
     if(U.choices)U.choices.source={kind:'action',id:q.id,item:k||'',before:before};
   }
@@ -235,7 +238,8 @@ function tick(t){
     var w=U.walk,leg=w.via&&w.via.length?w.via[0]:w,dx=leg.x-S.x,dy=leg.y-S.y,r=Math.hypot(dx,dy),delta=dt*(S.fast?.72:.405);
     if(Math.abs(dx)>3)S.facing=dx<0?-1:1;
     if(r>delta){
-      S.x+=dx*delta/r; if(Math.abs(leg.x-S.x)<.001)S.x=leg.x; S.y=Math.max(floorY(S.x),S.y+dy*delta/r);U.distance+=delta;
+      S.x+=dx*delta/r; if(Math.abs(leg.x-S.x)<.001)S.x=leg.x; S.y=Math.max(floorY(S.x),S.y+dy*delta/r);if(Math.floor((U.distance+delta)/153)>Math.floor(U.distance/153))soundCue('step');
+      U.distance+=delta;
       if(T-(U.lastStepSave||0)>=400){U.lastStepSave=T;save();}
     }else{
       U.distance+=r;S.x=leg.x;S.y=leg.y;

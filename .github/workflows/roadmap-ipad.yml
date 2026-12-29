@@ -1,0 +1,30 @@
+name: Seven standalone adventures for iPad
+on:
+  push:
+    branches: [feature/roadmap-beta5]
+    paths: ['.github/workflows/roadmap-ipad.yml', 'platforms/ipad/**', 'tools/apple*', 'engine/**', 'books/**', 'tools/build.py', 'tools/foley.py', 'tools/episode.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apple:
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [device, simulator, originals]
+    runs-on: macos-26-intel
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 tools/test_apple_launch.py
+      - run: python3 tools/build.py all
+      - if: matrix.check == 'device'
+        run: |
+          python3 tools/apple.py --only device
+          python3 tools/apple_package.py --only device
+      - if: matrix.check == 'simulator'
+        run: python3 tools/apple.py --only simulator
+      - if: matrix.check == 'originals'
+        run: python3 tools/apple_package.py --only simulator

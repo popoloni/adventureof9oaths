@@ -124,12 +124,15 @@ def build_probe(pkg, folder):
     return app, ident
 
 
-def test_one(device, info, app, ident):
+def test_one(device, info, app, ident, capture=None):
     name = info["package"]
     sim("install", device, app, timeout=480)
     data = Path(sim("get_app_container", device, ident, "data", timeout=360))
     report = data/"Documents"/"beta2-qa.json"
     progress = report.with_suffix(".progress")
+    frames = data/"Documents"/"frames"
+    if capture:
+        frames.mkdir(parents=True, exist_ok=True)
     try:
         print(launch_installed(device, ident), flush=True)
         # A fresh simulator may need over a minute just to present the
@@ -157,12 +160,17 @@ def test_one(device, info, app, ident):
             raise RuntimeError(f"Simulator failure for {name}: {result}")
         if result["scenes"] != (20 if info.get("series") else 33):
             raise RuntimeError("Incomplete scene coverage for " + name)
+        if capture:
+            images = list(frames.glob("*.png"))
+            if len(images) != 4 * result["scenes"] or not all(p.stat().st_size for p in images):
+                raise RuntimeError("Incomplete iPad screenshots for " + name)
+            shutil.copytree(frames, capture/"ipad"/name)
     finally:
         sim("terminate", device, ident, check=False)
         sim("uninstall", device, ident, check=False)
 
 
-def run_phase(manifests, phase):
+def run_phase(manifests, phase, capture=None):
     failures = []
     summary = [f"### {phase}", "", "| Project | Result |", "| --- | --- |"]
 
@@ -202,7 +210,7 @@ def run_phase(manifests, phase):
                 sim("bootstatus", device, "-b", timeout=600)
                 for info, app, ident in probes:
                     try:
-                        test_one(device, info, app, ident)
+                        test_one(device, info, app, ident, capture)
                     except Exception as exc:
                         record(info["package"], exc)
                     else:
@@ -219,7 +227,10 @@ def run_phase(manifests, phase):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--only", choices=["device", "simulator"])
+    parser.add_argument("--capture", type=Path, help="Export both languages at 0 and 157 ms to DIR/ipad")
     args = parser.parse_args()
+    if args.capture and (args.only == "device" or (args.capture/"ipad").exists()):
+        parser.error("--capture requires the simulator and a fresh destination")
     if sys.platform != "darwin":
         raise SystemExit("Requires macOS, Xcode, and an iOS Simulator runtime")
     manifests = sorted((ROOT/"books").glob("*/book.json"))
@@ -230,7 +241,7 @@ def main():
     if args.only != "simulator":
         failed.extend(run_phase(manifests, "device"))
     if args.only != "device":
-        failed.extend(run_phase(manifests, "simulator"))
+        failed.extend(run_phase(manifests, "simulator", args.capture))
     if failed:
         raise SystemExit("Failed checks: " + ", ".join(failed))
 

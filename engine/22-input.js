@@ -40,6 +40,7 @@ function click(id,x,y){
   if(id==='wait')return;
   if(id==='skipShot'){skipShot();return;}
   if(id.startsWith('verb:')){performVerb(Number(id.slice(5)));return;}
+  if(mixControl(id))return;
   if(caseClick(id))return;
   if(U.panel==='puzzle'){puzzleClick(id);return;}
   if(id==='saves'||id==='doSave'||id==='doLoad'||/^(save|load):[1-3]$/.test(id)){slotAction(id);return;}
