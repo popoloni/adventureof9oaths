@@ -187,7 +187,7 @@ function play(source, files, volume, lang, guided) {
     assert(!g.hand && !g.U.walk && !g.U.choices && !g.U.talk);
     // Look for a free patch of walkable ground in this chapter.
     for (let x = 1190; x > 320; x -= 110) {
-      if (g.hits(x, 917).length) continue;
+      if (g.hits(x, 917).length || !g.navigationMesh().areas.some(a => g.inside(a, x, 917))) continue;
       tap(x, 917);
       arrive();
       assert.equal(g.S.x, x);

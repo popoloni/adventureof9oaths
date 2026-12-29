@@ -51,6 +51,7 @@ function visit6(k){
    });
  }else{data.where=k;S.walk6=data;S.room=house6[k][0];}
  S.x=loc?loc.x:490;S.y=loc?loc.y:840;S.facing=loc?loc.facing:1;S.loose=loc?loc.loose:[];
+ if(S.room==='ala')settleFeet(false);
  U.walk=U.reach=U.context=null;U.until=U.reveal=U.stage=U.perform=U.distance=0;U.entered=T;U.selected='';
  if(k==='salita'&&page().ch===1&&!f('salita6')){
   mark('salita6');say('runa>In cortile trovi la sala. Per dormire, cerca la porta a ovest.|E per mangiare?|runa>Cerca il rumore.');
@@ -117,7 +118,7 @@ function homeData6(){
   });
   if(ch<17)n('haldor',558,724,'haldor>Chi vuole qualcosa da me sceglie sempre l’ora in cui ho il pane in mano.');
  }else if(key==='ala'){
-  n('sigurd',1184,782,late?'sigurd>A volte mi manca addirittura il rumore che fai salendo a letto.':'sigurd>La cassa va ai piedi del letto. Attento alla trave, qui sotto è bassa.');
+  n('sigurd',949,790,late?'sigurd>A volte mi manca addirittura il rumore che fai salendo a letto.':'sigurd>La cassa va ai piedi del letto. Attento alla trave, qui sotto è bassa.');
   h('lettoOvest','Giaciglio',630,488,424,181,function(){
    if(first&&hold){S.flags.cassa6='ala';mark('letto6');return say('Quella notte avrei dormito con i piedi sulla serratura.');}
    say(f('letto6')?'La mia coperta. Finalmente qualcosa che ha l’odore di casa.':'Qui manca una cassa.');

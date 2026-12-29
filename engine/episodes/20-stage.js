@@ -1,14 +1,8 @@
 // Coordinates use a 1500 by 1000 stage. Actor lanes leave space for the
 // player. The item bounds and artwork share coordinates at every scale.
 function castPoints(n){
- if(S.room==='cattedrale'){
-   return n===3?[[293,912],[804,813],[1070,890]]:
-    n===2?[[362,906],[1015,871]]:[[943,876]];
- }
- var depth={open:[704,783,846],crossing:[817,693,771],council:[772,713,815],
-            near:[783,744,805],close:[803,763,816]}[direction().stage];
- return n===3?[[222,depth[0]],[903,depth[1]],[1249,depth[2]]]:
-  n===2?[[295,depth[0]],[S.room==='archivio'?1030:1144,depth[1]]]:[[1038,depth[0]]];
+ var slots=episodeFloors[S.room].slots;
+ return [[],[slots[2]],[slots[0],slots[3]],[slots[0],slots[2],slots[3]]][n];
 }
 function objectPoint(a){
  var c=episode(),i=a.pos,room=c.room;

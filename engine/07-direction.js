@@ -69,7 +69,7 @@ function directPlaces(group){
       var toLamp=f('c00s2')?1:cue==='lamp'?cueEase(progress,.32,.78):0;
       var toLine=f('c00s4')?1:cue==='line'?cueEase(progress,.08,.82):0;
       var travel=toLamp*329+toLine*209;
-      dec.mx=1038-travel;dec.foot=704+toLamp*44+toLine*67;
+      dec.mx=1038-travel;dec.foot=740+toLamp*8+toLine*67;
       dec.ht=actorHeight(dec.actor,dec.foot);
       dec.px=dec.mx+(dec.mx>710?-189:189);dec.py=clamp(dec.foot+34,floorY()+28,883);
       blockActor(dec);
