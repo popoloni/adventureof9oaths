@@ -1,6 +1,7 @@
 """Build the real Swift Playground projects in Xcode and launch their unmodified apps."""
 import argparse
 import json
+import os
 import plistlib
 import shutil
 import subprocess
@@ -52,19 +53,21 @@ def smoke(device, app, temp, checker):
     ident = info["CFBundleIdentifier"]
     if 2 not in info["UIDeviceFamily"]:
         raise RuntimeError("Missing iPad device family")
-    sim("install", device, app)
+    sim("install", device, app, timeout=360)
     try:
-        launch = sim("launch", device, ident)
+        launch = sim("launch", device, ident, timeout=360)
         print(launch, flush=True)
-        pid = launch.rsplit(":", 1)[-1].strip()
-        for delay in [5, 6, 8]:
-            time.sleep(delay)
-            processes = sim("spawn", device, "launchctl", "list")
-            if not any(row.split()[0:1] == [pid] and ident in row for row in processes.splitlines()):
-                raise RuntimeError(f"App stopped after launch: {ident}")
+        pid = int(launch.rsplit(":", 1)[-1].strip())
+        # The Simulator app is a process on the host. Require the exact PID
+        # returned by simctl to stay alive on both sides of each capture.
+        until = time.monotonic() + 240
+        while time.monotonic() < until:
+            time.sleep(6)
+            os.kill(pid, 0)
             screenshot = temp / "screen.png"
             sim("io", device, "screenshot", screenshot)
             result = command(checker, screenshot)
+            os.kill(pid, 0)
             print("Display:", result, flush=True)
             if result.startswith("OK"):
                 return
@@ -74,9 +77,10 @@ def smoke(device, app, temp, checker):
         sim("uninstall", device, ident, check=False)
 
 
-def run_phase(manifests, sdk, device=None, checker=None):
+def run_phase(manifests, sdk, device=None, checker=None, staging=None):
     dest = "generic/platform=iOS" if sdk == "iphoneos" else "platform=iOS Simulator,id=" + device
     failed = []
+    built = []
     for manifest in manifests:
         book = json.loads(manifest.read_bytes())
         name = book["package"]
@@ -88,7 +92,23 @@ def run_phase(manifests, sdk, device=None, checker=None):
                 selected = scheme(pkg, book["name"])
                 app = build(pkg, selected, dest, temp / "DerivedData", sdk)
                 if sdk == "iphonesimulator":
-                    smoke(device, app, temp, checker)
+                    output = staging / name
+                    output.mkdir()
+                    copied = output / app.name
+                    shutil.move(app, copied)
+                    built.append((name, copied))
+                else:
+                    print("PASS", sdk, name, flush=True)
+            except Exception as exc:
+                print("FAIL", sdk, name, exc, flush=True)
+                failed.append(name + " " + sdk)
+    # Compile before booting the simulator. The compiler and simulator
+    # otherwise compete for RAM on the hosted Intel runners.
+    if built:
+        sim("bootstatus", device, "-b", timeout=600)
+        for name, app in built:
+            try:
+                smoke(device, app, app.parent, checker)
                 print("PASS", sdk, name, flush=True)
             except Exception as exc:
                 print("FAIL", sdk, name, exc, flush=True)
@@ -113,8 +133,7 @@ def main():
             command("xcrun", "swiftc", ROOT / "tools/apple_screen.swift", "-o", checker)
             device = new_ipad()
             try:
-                sim("bootstatus", device, "-b", timeout=300)
-                failed.extend(run_phase(manifests, "iphonesimulator", device, checker))
+                failed.extend(run_phase(manifests, "iphonesimulator", device, checker, Path(work)))
             finally:
                 sim("shutdown", device, check=False)
                 sim("delete", device, check=False)

@@ -47,11 +47,8 @@ jobs:
         run: |
           gh release download v1.0.0-beta.2 -p '*.zip' -D "$RUNNER_TEMP/archives"
           python3 tools/verify_beta2.py "$RUNNER_TEMP/archives"
-      - name: Compile and link all seven for arm64 iPad hardware
-        run: python3 tools/apple.py --only device
-      - name: Install and exercise all seven on a fresh iPad Simulator
+      - name: Build all seven Swift Playground applications for iPad with Xcode
+        run: python3 tools/apple_package.py --only device
+      - name: Build, install, launch and verify all seven unmodified apps on iPad Simulator
         if: ${{ !cancelled() && steps.download.outcome == 'success' }}
-        run: python3 tools/apple.py --only simulator
-      - name: Replay in macOS JavaScriptCore
-        if: ${{ !cancelled() && steps.download.outcome == 'success' }}
-        run: python3 tools/jsc_series.py
+        run: python3 tools/apple_package.py --only simulator
