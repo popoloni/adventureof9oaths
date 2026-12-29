@@ -2,30 +2,44 @@ name: Test the seven games
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, feature/roadmap-beta5]
   pull_request:
 permissions:
   contents: read
 jobs:
   games:
     runs-on: ubuntu-24.04
-    timeout-minutes: 18
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Retrieve Beta 2 for the migration tests
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          path: reference
+          ref: f47f62c44176e81d2ad5afe10b422dab8317ba22
       - name: Build and verify independent projects
         run: |
           python3 tools/build.py all
           python3 tools/test_volumes.py
           python3 tools/isolation.py
-          python3 tools/package_beta2.py
+          python3 tools/test_logic.py
+          python3 tools/package_beta5.py
+          (cd dist/beta5 && sha256sum -c SHA256SUMS)
+          python3 reference/tools/build.py all
+          node tools/legacy.js reference/dist
+          python3 tools/devtools/build.py
+          node tools/devtools/test.js
           for game in dist/*.swiftpm; do
             swiftc -parse "$game/Package.swift"
             swiftc -parse "$game"/{App,Disegnatore,Motore,Palcoscenico}.swift
           done
       - name: Story routes, touch controls, inventory, weather and movement
         run: |
+          export TRACES="$RUNNER_TEMP/traces"
+          mkdir -p "$TRACES"
           node books/01-house-of-tides/qa/percorso.js
           node books/01-house-of-tides/qa/scelta.js
           node books/01-house-of-tides/qa/touch.js
@@ -35,6 +49,11 @@ jobs:
           node tools/weather.js
           node tools/series.js
           node tools/touch-series.js
+          node tools/roadmap.js
+          node tools/web_clock.js
+          node tools/navigation.js
+          node tools/investigation.js
+          node tools/puzzles.js
       - name: Install browser test dependencies
         run: |
           python3 -m venv "$RUNNER_TEMP/qa"
@@ -51,3 +70,13 @@ jobs:
           python3 books/01-house-of-tides/qa/webkit.py
           python3 books/01-house-of-tides/qa/websave.py
           python3 tools/web_series.py
+
+      - name: Replay 28 bilingual paths from the archives in both players
+        run: |
+          mkdir -p "$RUNNER_TEMP/extracted"
+          for file in dist/beta5/*.zip; do
+            unzip -oq "$file" -d "$RUNNER_TEMP/extracted"
+          done
+          test "$(find "$RUNNER_TEMP/traces" -name '*.json' | wc -l)" -eq 28
+          python3 tools/jsc_routes.py "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted"
+          python3 tools/web_routes.py "$RUNNER_TEMP/traces" --dist "$RUNNER_TEMP/extracted"

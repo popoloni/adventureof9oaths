@@ -1,11 +1,17 @@
-# Adventure of the Nine Oaths
+# Adventure of the Nine Oaths · Beta 5
 
-An illustrated point-and-click adventure series based on Enrico Papalini’s *I nove giuramenti / The Nine Oaths*. Each novel is a separate game built with the same touch controls, interface and save system.
+Sette avventure punta e clicca tratte da *I nove giuramenti / The Nine Oaths* di Enrico Papalini. Puoi cominciare da qualsiasi volume. Ogni avventura comprende un prologo, 18 capitoli e un epilogo. Ogni ZIP contiene un progetto per iPad, un gioco HTML offline e la guida bilingue `Inizia_qui_Start_here.txt`.
 
-[Beta 2 · Seven downloads / Sette ZIP](https://github.com/popoloni/adventureof9oaths/releases/tag/v1.0.0-beta.2)
+Seven standalone point-and-click games. Each book includes a prologue with an optional tutorial, 18 chapters, an epilogue and its own saves. You can play the extracted files without building the source.
 
-**Seven standalone games / Sette avventure indipendenti**
-Start with any book. Each game contains its own prologue, 18 chapters and epilogue, plus Italian and English text, an optional touch tutorial, an automatic save and three manual slots. Each game carries the original medallion from its book cover.
+[Beta 5 · Note e verifiche / Release notes and checks](BETA5.md) · [Sorgenti / Source](https://github.com/popoloni/adventureof9oaths/tree/feature/roadmap-beta5) · [Guida per gli autori / Editing the games](BOOKS.md)
+
+## Avvio / Start playing
+
+1. **ZIP** · Estrai l’archivio del volume scelto. Su iPad, toccalo nell’app File. / Extract the archive of your chosen volume. On iPad, tap it in Files.
+2. **iPadOS 17+** · Apri il progetto `.swiftpm` in Swift Playground e tocca ▶. Ruota l’iPad in orizzontale per ingrandire la scena. / Open the complete `.swiftpm` project in Swift Playground and tap ▶. Landscape gives you a larger play area.
+3. **Browser** · In alternativa, apri il file `.html` in un browser con JavaScript attivo. L’anteprima di un file può bloccare il gioco e i salvataggi. / Alternatively, open the `.html` file in a JavaScript-enabled browser. File previews can block scripts and saves.
+4. **IT / EN** · Scegli **IT**, lascia attivo **Prologo guidato** e tocca **Inizia**. / Select **EN**, leave **Guided prologue** on and tap **Begin**.
 
 | Book | Titolo | Title | Swift Playground | Offline browser |
 | --- | --- | --- | --- | --- |
@@ -17,13 +23,40 @@ Start with any book. Each game contains its own prologue, 18 chapters and epilog
 | 06 | [Il martire delle isole](books/06-the-martyr-of-the-islands) | The Martyr of the Islands | `MartireDelleIsole.swiftpm` | `06_MartireDelleIsole.html` |
 | 07 | [L’ultimo giuramento](books/07-the-last-oath) | The Last Oath | `UltimoGiuramento.swiftpm` | `07_UltimoGiuramento.html` |
 
-Book I uses 33 scenes. Books II–VII condense each narrative section into one playable scene, with core actions and optional exchanges drawn from that book. The six new games contain 668 required actions and 132 optional interactions across 120 scenes. The cast ages across volumes. NPCs move independently until a gesture, conversation or approach starts, so a moving target remains tappable.
-
 ![The islands in Book I](books/01-house-of-tides/assets/titolo.webp)
 
-## Play / Gioca
+## Come si gioca / Controls
 
-Build the game with Python 3 and Node.js. The standard build needs no third-party packages.
+| Comandi / Controls | Italiano | English |
+| --- | --- | --- |
+| Movimento / Movement | Tocca il terreno per camminare, un oggetto per esaminarlo o una persona per parlarle. | Tap the ground to walk, an object to inspect it or a person to talk. |
+| Azioni / Actions | Tieni premuto per mostrare i punti attivi. Se appare **Altre azioni**, alza il dito e tocca il pulsante. | Hold to reveal hotspots. If **More actions** appears, lift your finger and tap the button. |
+| Borsa / Bag | Scegli un oggetto e tocca il bersaglio. Trascina un oggetto su un altro per combinarli o a terra per posarlo. Toccalo per riprenderlo. | Select an item and tap a target. Drag one item onto another to combine them or onto clear ground to set it down. Tap to retrieve it. |
+| Dialoghi / Dialogue | Tocca per avanzare. Tieni ferme due dita per rileggere il dialogo, scorri in basso con due dita per saltarlo. Le scelte restano a te. | Tap to advance. Hold two fingers still for the transcript or swipe down with two fingers to skip dialogue. You still make the choices. |
+| Enigmi / Puzzles | Puoi trascinare i pezzi o toccare prima il pezzo e poi la destinazione. **Riprova** azzera la tavola. Chiudila con **×** per riprenderla più tardi. Quando hai finito, tocca **Continua**. | Drag pieces or tap a piece and then its destination. **Reset** clears the board. Close it with **×** to pick up later. Tap **Continue** when solved. |
+| Audio | In **Pausa → Audio** regola separatamente musica, ambiente, azioni ed eventi. | Use **Pause → Audio** to adjust music, ambience, actions and events separately. |
+
+**Taccuino e indizi** · Apri il taccuino in alto a sinistra, dalla borsa o dalla pausa. Nella prima pagina, il pulsante in basso a sinistra cambia gli aiuti. **Avventura** offre due indizi e poi la soluzione su richiesta. **Narrativa** permette di chiedere subito la soluzione. **Classica** nasconde l’obiettivo. Questa scelta è indipendente dal prologo guidato. In **Prove** distingui ciò che hai osservato, ciò che ti è stato riferito e ciò che resta da dimostrare. Quando disponibili, usa **Cita a** o **I fili di Aila** per condividere una prova o collegare le fonti.
+
+**Journal and hints** · Tap the journal at the top left or open it from the bag or pause menu. Use the bottom-left button on page one to cycle assistance independently of the guided prologue. **Adventure** offers two hints and a solution on request. **Story** offers the solution immediately on request. **Classic** hides the objective. Open **Evidence** to compare observations, reports and inferences. Where available, use **Cite to** to tell someone or **Aila’s threads** to connect sources.
+
+## Cosa cambia / What changed
+
+**IT** · A riposo i personaggi tengono la posa. I gesti e gli spostamenti di scena seguono l’azione. Le 153 scene principali comprendono 33 scene nel primo volume e 20 in ciascuno degli altri. Gli undici enigmi visivi sono distribuiti fra i volumi I, II, III, IV, V e VII. Nel VI prova a riparare lo sgabello di Leif raccogliendo gli oggetti nell’ordine che preferisci. Nel cortile del volume I apri **Luoghi** per esplorare archivio e porto. Ogni spostamento costa un turno e gli oggetti posati restano nella stanza in cui li hai lasciati finché puoi tornare. I percorsi alternativi e i nuovi dialoghi riguardano scene specifiche.
+
+**EN** · Characters hold their pose at rest. Story cues drive gestures and staged movement. The seven games share 153 main scenes, with 33 in Book I and 20 in each later book. Eleven visual puzzles appear across Books I–V and VII. Try gathering Leif’s tools in either order in Book VI. In Book I, open **Places** from the courtyard to visit the archive and harbour. Each trip takes a turn. Items stay where you left them while you can return. The new routes, alternate solutions and conversations apply to selected scenes.
+
+## Salvataggi / Saves
+
+**IT** · **Continua** riprende la copia automatica. Da **Pausa → Salvataggi → Salva** puoi creare tre copie manuali, anche durante un enigma. **Carica** riprende una copia dopo conferma. Una nuova partita conserva gli spazi manuali. Le partite Beta 2 vengono convertite se si trovano nello stesso archivio. Conserva una copia del vecchio progetto. Se il salvataggio automatico è sospeso, usa uno spazio manuale libero.
+
+**EN** · **Continue** resumes the autosave. Use **Pause → Saved games → Save** for a manual copy, including during a puzzle. **Load** asks for confirmation. Starting over keeps the three manual slots. The game checks and converts Beta 2 saves found in the same storage. Keep a copy of the old project. If an unreadable autosave suspends automatic saving, use a free manual slot.
+
+**Limiti / Limits** · I salvataggi sono locali e separati per volume. Non si sincronizzano fra iPad e browser. Mantieni lo stesso progetto o lo stesso browser e percorso del file. Eliminare l’app o cancellare i dati del browser può far perdere i progressi. / Each volume has its own local storage. iPad uses Application Support and the browser uses local storage where available. Keep the same installed project or the same browser and file location. Deleting the app or clearing browser data can remove saves. There is no cross-device sync.
+
+## Build from source
+
+On `feature/roadmap-beta5`, run the following from the repository root with Python 3 and Node.js. The standard build needs no third-party packages. Open the generated files in `dist/` as described above.
 
 ```sh
 python3 tools/build.py all
@@ -31,28 +64,7 @@ python3 tools/build.py all
 python3 tools/build.py 02-the-last-roman
 ```
 
-- **iPad** — Open the chosen `.swiftpm` project from `dist/` with Swift Playground and tap ▶. The project targets iPadOS 17 and later. Use landscape for a larger play area.
-- **Browser** — Open the corresponding HTML file in `dist/` in a JavaScript-enabled browser. The file embeds the game, illustrations and music. It works offline. A file preview may block scripts or local storage.
-
-Su iPad apri il progetto `.swiftpm` del volume scelto con Swift Playground e tocca ▶. Scegli **IT**, lascia attivo **Prologo guidato** e premi **Inizia**. Per giocare bastano le dita. Nel menu di pausa puoi cambiare lingua, regolare il passo, spegnere la musica o consultare gli indizi.
-
-## Beta 2
-
-**IT** · Gli oggetti raccolti spariscono dalla scena. Trascina un oggetto dalla borsa su un punto libero del terreno oppure selezionalo e tocca il terreno. Toccalo per riprenderlo. Quando non puoi più tornare nella scena, gli oggetti lasciati a terra rientrano nella borsa prima degli eventuali cambi di equipaggiamento previsti dalla storia. Un oggetto consegnato a qualcuno o consumato da una combinazione rimane usato.
-
-**EN** · Pickups disappear when collected. Drag an item out of the bag to open ground or select it and tap the ground. Tap it to pick it up again. Loose gear travels with you when you leave a scene, before any scripted inventory change. Items given away or used in a recipe stay consumed.
-
-Each scene has its own direction. Characters turn towards the speaker, react to decisions and change size with distance. Weather, surf, firelight and smoke respond to events. The performance and movement clocks stop in menus and resume from a saved game.
-
-See [automated game checks](https://github.com/popoloni/adventureof9oaths/actions/workflows/games.yml) and [iPad builds](https://github.com/popoloni/adventureof9oaths/actions/workflows/ipad.yml) for the status of each revision. The device build and iPad Simulator checks require a macOS runner. Testing in Swift Playground on a physical iPad remains a separate step.
-
-## Stop and resume / Salvataggi
-
-**Continue / Continua** restores the latest automatic save. Progress is captured during play, on pause and when leaving the app. Open **Pause → Saved games → Save** to make a separate copy. Three manual slots survive starting over. Tap **Load** at the title or in the pause menu and confirm to resume from a slot. The current language and control preferences are retained.
-
-**Pausa → Salvataggi → Salva** crea una copia manuale in uno dei tre spazi. **Continua** riparte dal salvataggio automatico, anche da una scelta in sospeso. **Carica** permette di tornare a un salvataggio manuale. Sovrascrittura e caricamento richiedono conferma. Una nuova partita conserva le copie manuali.
-
-Each book has a separate local storage key. iPad saves live in Application Support, with an atomic write and a backup for each slot. Browser saves use local storage if available. Deleting the app or clearing browser data can remove saves. Keep using the same installed project or the same browser and file location. There is no cross-device or cross-player sync.
+To package the seven titles, run `python3 tools/package_beta5.py` with Python 3.10+ after a clean build of all games. The script reopens each archive, checks the file list and CRCs, compares the contained games with the build and writes `dist/beta5/SHA256SUMS` alongside the seven numbered ZIPs.
 
 ## Repository layout
 
@@ -69,40 +81,66 @@ Each book has a separate local storage key. iPad saves live in Application Suppo
 
 The story and artwork are designed for this adaptation. Source manuscripts are not included. See [Editing the games](BOOKS.md) for the story formats and build instructions.
 
-## Test
+## Regression tests
 
-After building all seven games, run these from the repository root. The test route contains spoilers.
+Build all seven games first. The routes contain spoilers. The two touch suites generate 28 runs covering each title in both languages with the guide on and off. Set `TRACES` as shown to save input for the optional cross-player checks.
 
 ```sh
-node books/01-house-of-tides/qa/percorso.js
-node books/01-house-of-tides/qa/scelta.js
-node books/01-house-of-tides/qa/touch.js
 python3 tools/test_volumes.py
 python3 tools/isolation.py
+python3 tools/test_apple_launch.py
+node books/01-house-of-tides/qa/percorso.js
+node books/01-house-of-tides/qa/scelta.js
 node tools/motion.js
+node tools/navigation.js
 node tools/objects.js
 node tools/performance.js
 node tools/weather.js
+node tools/puzzles.js
+node tools/investigation.js
+node tools/roadmap.js
 node tools/series.js
-node tools/touch-series.js
+mkdir -p dist/traces
+TRACES=dist/traces node books/01-house-of-tides/qa/touch.js
+TRACES=dist/traces node tools/touch-series.js
 ```
 
-Optional tests use JavaScriptCoreGTK 4.1 on Linux and Playwright for Python with WebKit installed.
+The navigation, puzzle and investigation suites exercise selected scenes, alternate gestures, incorrect attempts and saved progress. The roadmap suite checks alternate orders, hints, manual saves and audio levels in Books IV and VI. The isolation suite rebuilds each title without the other six book directories and compares the output byte for byte. To check migration, run `node tools/legacy.js /path/to/beta2/dist` against a separate, clean Beta 2 build containing the seven original `.swiftpm` projects.
+
+### Other runtimes and visual checks
+
+JavaScriptCore tests on Linux use JavaScriptCoreGTK 4.1. Browser tests require Playwright for Python with WebKit installed. The two `*_routes.py` scripts read the JSON input produced above and include a reload during play.
 
 ```sh
-python3 tools/jsc_series.py
 python3 books/01-house-of-tides/qa/jscore.py
+python3 tools/jsc_series.py
+python3 tools/jsc_routes.py dist/traces
 python3 books/01-house-of-tides/qa/webkit.py
 python3 books/01-house-of-tides/qa/websave.py
 python3 tools/web_series.py
+python3 tools/web_routes.py dist/traces
 ```
 
+Use [local playtest tools](tools/devtools/README.md) for a scene inspector, opt-in attempt logging and replay with first-difference reporting. These tools run in separate offline development copies. Their recordings and the route files above use different formats.
 
-The two touch suites play to the ending in each language with the guide both on and off, giving 28 simulated runs. The series suite also checks skipped dialogue, incorrect replies, inventory mistakes, overlapping targets and reloading pending decisions. The isolation suite rebuilds each title with the other six book directories removed and compares the outputs byte for byte. These checks cover gameplay routes. They do not measure line or branch coverage or replace a physical iPad test.
+On a Mac with Xcode and an installed iPad Simulator, run `python3 tools/apple.py` for the native engine checks and `python3 tools/apple_package.py` to build the actual manifests, verify resources and launch the unmodified apps. Each accepts `--only device` for a device build or `--only simulator` for Simulator checks. See [the branch’s iPad workflow](.github/workflows/roadmap-ipad.yml).
 
+For screenshots, use [visual.py](tools/visual.py) with a fresh destination and a reviewed reference captured on the same renderer, OS and fonts. Pixel comparison requires Pillow. WebKit and the iPad Simulator have separate references.
 
-On a Mac with Xcode and an installed iPad Simulator, run `python3 tools/apple.py` after the build. It links the production Swift files for arm64, then launches separately instrumented copies in the simulator. The simulator checks first launch, language selection, control events at the engine boundary, persistence and UIKit rendering of all 153 scenes. It records progress separately from the launch timeout.
+```sh
+python3 tools/visual.py capture dist/run
+python3 tools/visual.py compare dist/reference dist/run --platform webkit
+# On macOS
+python3 tools/apple.py --only simulator --capture dist/run
+python3 tools/visual.py compare dist/reference dist/run --platform ipad
+```
 
-Run `python3 tools/apple_package.py` to build the actual Swift Playground manifests with Xcode for iPad and Simulator, check the bundled resources, then launch the unmodified apps and sample the screen for visible artwork. Both Apple scripts accept `--only device` or `--only simulator`. The [Beta 2 archive workflow](https://github.com/popoloni/adventureof9oaths/actions/workflows/ipad-beta-2.yml) checks the SHA-256 digests of the published ZIPs before extracting and testing their original projects.
+**Limiti dei test** · I percorsi automatici verificano le azioni previste. Per valutare il movimento e la risposta al tocco serve una prova diretta su iPad con Swift Playground.
 
-To recreate the distribution, start with a clean build and run `python3 tools/package_beta2.py` with Python 3.10 or later. Each numbered ZIP under `dist/beta2/` contains a Swift Playground project, a standalone HTML game and bilingual first-run instructions. The script reopens each archive, checks the CRCs and writes `SHA256SUMS`.
+**Test limits** · These commands describe how to reproduce checks. See [Beta 5 notes](BETA5.md) for actual results. Automated routes do not measure branch coverage or determine how the controls and motion feel in Swift Playground on a physical iPad.
+
+## Archivio / Archive
+
+[Beta 2 · Sette ZIP storici / Seven historical ZIPs](https://github.com/popoloni/adventureof9oaths/releases/tag/v1.0.0-beta.2) · [Archive checks](.github/workflows/ipad-beta-2.yml)
+
+To reproduce the earlier distribution, check out `v1.0.0-beta.2` in a separate directory and use that revision’s build instructions. The historical workflow checks the published archive digests before testing those projects.
