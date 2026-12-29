@@ -8,12 +8,20 @@ permissions:
   contents: read
 jobs:
   ipad:
-    runs-on: macos-15-intel
-    timeout-minutes: 20
+    runs-on: macos-26-intel
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: python3 tools/build.py all
-      - run: python3 tools/jsc_series.py
-      - run: python3 tools/apple.py
+      - name: Build all seven projects
+        id: projects
+        run: python3 tools/build.py all
+      - name: Compile and link for arm64 iPad hardware
+        run: python3 tools/apple.py --only device
+      - name: Run 153 scenes and native save checks on iPad Simulator
+        if: ${{ !cancelled() && steps.projects.outcome == 'success' }}
+        run: python3 tools/apple.py --only simulator
+      - name: Play both languages in JavaScriptCore
+        if: ${{ !cancelled() && steps.projects.outcome == 'success' }}
+        run: python3 tools/jsc_series.py

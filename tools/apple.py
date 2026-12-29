@@ -80,7 +80,7 @@ def build(src, binary, sdk, arch, workspace):
     print("Linked", src.name, target, flush=True)
 
 
-def test_one(device, pkg, info, folder):
+def build_probe(pkg, folder):
     name = pkg.stem
     ident = "org.nineoaths.beta2." + name.lower()
     app = folder/(name+".app")
@@ -100,8 +100,13 @@ def test_one(device, pkg, info, folder):
         dict(CFBundleName=name+"Resources", CFBundleIdentifier=ident+".resources",
              CFBundlePackageType="BNDL", CFBundleVersion="1")))
     command("codesign", "--force", "--sign", "-", "--timestamp=none", app)
-    sim("install", device, app, timeout=360)
-    data = Path(sim("get_app_container", device, ident, "data"))
+    return app, ident
+
+
+def test_one(device, info, app, ident):
+    name = info["package"]
+    sim("install", device, app, timeout=480)
+    data = Path(sim("get_app_container", device, ident, "data", timeout=360))
     report = data/"Documents"/"beta2-qa.json"
     progress = report.with_suffix(".progress")
     print(sim("launch", device, ident, timeout=360), flush=True)
@@ -136,30 +141,54 @@ def test_one(device, pkg, info, folder):
         sim("uninstall", device, ident, check=False)
 
 
-def run_phase(manifests, phase, device=None):
+def run_phase(manifests, phase):
     failures = []
     summary = [f"### {phase}", "", "| Project | Result |", "| --- | --- |"]
-    for file in manifests:
-        name = file.parent.name
-        try:
-            info = json.loads(file.read_bytes())
-            name = info["package"]
-            pkg = ROOT/"dist"/(name+".swiftpm")
-            if not (pkg/"Package.swift").is_file():
-                raise RuntimeError(f"Build {pkg.name} first")
-            with tempfile.TemporaryDirectory() as work:
-                if phase == "device":
-                    build(pkg, Path(work)/name, "iphoneos", "arm64", Path(work))
-                else:
-                    test_one(device, pkg, info, Path(work))
-        except Exception as exc:
+
+    def record(name, error=None):
+        if error is not None:
             failures.append(name)
-            print("FAIL", phase, name, exc, getattr(exc, "stdout", ""), flush=True)
+            print("FAIL", phase, name, error, getattr(error, "stdout", ""), flush=True)
             result = "FAIL"
         else:
             print("PASS", phase, name, flush=True)
             result = "PASS"
         summary.append(f"| {name} | {result} |")
+
+    with tempfile.TemporaryDirectory() as work:
+        probes = []
+        for file in manifests:
+            name = file.parent.name
+            try:
+                info = json.loads(file.read_bytes())
+                name = info["package"]
+                pkg = ROOT/"dist"/(name+".swiftpm")
+                if not (pkg/"Package.swift").is_file():
+                    raise RuntimeError(f"Build {pkg.name} first")
+                folder = Path(work)/name
+                folder.mkdir()
+                if phase == "device":
+                    build(pkg, folder/name, "iphoneos", "arm64", folder)
+                    record(name)
+                else:
+                    probes.append((info, *build_probe(pkg, folder)))
+            except Exception as exc:
+                record(name, exc)
+        # Keep swiftc and SDK discovery out of the simulator's cold start.
+        if probes:
+            device = new_ipad()
+            try:
+                sim("bootstatus", device, "-b", timeout=600)
+                for info, app, ident in probes:
+                    try:
+                        test_one(device, info, app, ident)
+                    except Exception as exc:
+                        record(info["package"], exc)
+                    else:
+                        record(info["package"])
+            finally:
+                sim("shutdown", device, check=False)
+                sim("delete", device, check=False)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
             print("\n".join(summary), file=out)
@@ -180,13 +209,7 @@ def main():
     if args.only != "simulator":
         failed.extend(run_phase(manifests, "device"))
     if args.only != "device":
-        device = new_ipad()
-        try:
-            sim("bootstatus", device, "-b", timeout=600)
-            failed.extend(run_phase(manifests, "simulator", device))
-        finally:
-            sim("shutdown", device, check=False)
-            sim("delete", device, check=False)
+        failed.extend(run_phase(manifests, "simulator"))
     if failed:
         raise SystemExit("Failed checks: " + ", ".join(failed))
 
