@@ -1,0 +1,60 @@
+name: Verify published Beta 2 on iPad
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa/beta-2-ipad]
+permissions:
+  contents: read
+jobs:
+  archives:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Compare release projects with the sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v1.0.0-beta.2 -p '*.zip' -D "$RUNNER_TEMP/archives"
+          python3 tools/build.py all
+          python3 tools/verify_beta2.py "$RUNNER_TEMP/archives" --compare
+      - name: Parse Swift files and simulator probe
+        run: |
+          for game in dist/*.swiftpm; do
+            swiftc -parse "$game/Package.swift"
+            swiftc -parse "$game"/{App,Disegnatore,Motore,Palcoscenico}.swift
+          done
+          swiftc -parse tools/apple_probe.swift
+      - name: Replay all stories in Italian and English
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libjavascriptcoregtk-4.1-0
+          python3 tools/jsc_series.py
+  apple:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-26-intel, xcode-27]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Extract verified Swift Playgrounds projects from the release
+        id: download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v1.0.0-beta.2 -p '*.zip' -D "$RUNNER_TEMP/archives"
+          python3 tools/verify_beta2.py "$RUNNER_TEMP/archives"
+      - name: Compile and link all seven for arm64 iPad hardware
+        run: python3 tools/apple.py --only device
+      - name: Install and exercise all seven on a fresh iPad Simulator
+        if: ${{ !cancelled() && steps.download.outcome == 'success' }}
+        run: python3 tools/apple.py --only simulator
+      - name: Replay in macOS JavaScriptCore
+        if: ${{ !cancelled() && steps.download.outcome == 'success' }}
+        run: python3 tools/jsc_series.py

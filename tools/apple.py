@@ -5,7 +5,9 @@ Run tools/build.py all first. Compile and link unmodified Swift sources for
 physical iPad hardware (unsigned), then run a separately instrumented copy on
 a disposable iPad Simulator. No signing identity or connected device required.
 """
+import argparse
 import json
+import os
 import platform
 import plistlib
 import re
@@ -83,7 +85,6 @@ def test_one(device, pkg, info, folder):
     ident = "org.nineoaths.beta2." + name.lower()
     app = folder/(name+".app")
     app.mkdir()
-    build(pkg, folder/name, "iphoneos", "arm64", folder)
     build(pkg, app/name, "iphonesimulator", platform.machine(), folder)
     # Match the resource bundle structure produced by SwiftPM's .process().
     package = app/(name+"_AppModule.bundle")
@@ -123,27 +124,59 @@ def test_one(device, pkg, info, folder):
         sim("uninstall", device, ident, check=False)
 
 
-def main():
-    if sys.platform != "darwin":
-        raise SystemExit("Requires macOS, Xcode, and an iOS Simulator runtime")
-    manifests = sorted((ROOT/"books").glob("*/book.json"))
-    if len(manifests)!=7:
-        raise RuntimeError("Expected seven volumes")
-    print(command("xcodebuild", "-version"), flush=True)
-    device = new_ipad()
-    try:
-        sim("bootstatus", device, "-b", timeout=300)
-        for file in manifests:
+def run_phase(manifests, phase, device=None):
+    failures = []
+    summary = [f"### {phase}", "", "| Project | Result |", "| --- | --- |"]
+    for file in manifests:
+        name = file.parent.name
+        try:
             info = json.loads(file.read_bytes())
-            pkg = ROOT/"dist"/(info["package"]+".swiftpm")
+            name = info["package"]
+            pkg = ROOT/"dist"/(name+".swiftpm")
             if not (pkg/"Package.swift").is_file():
                 raise RuntimeError(f"Build {pkg.name} first")
             with tempfile.TemporaryDirectory() as work:
-                test_one(device, pkg, info, Path(work))
-    finally:
-        sim("shutdown", device, check=False)
-        sim("delete", device, check=False)
-    print("PASS: seven iOS builds and seven iPad Simulator probes (153 scenes)")
+                if phase == "device":
+                    build(pkg, Path(work)/name, "iphoneos", "arm64", Path(work))
+                else:
+                    test_one(device, pkg, info, Path(work))
+        except Exception as exc:
+            failures.append(name)
+            print("FAIL", phase, name, exc, getattr(exc, "stdout", ""), flush=True)
+            result = "FAIL"
+        else:
+            print("PASS", phase, name, flush=True)
+            result = "PASS"
+        summary.append(f"| {name} | {result} |")
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+            print("\n".join(summary), file=out)
+    return failures
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--only", choices=["device", "simulator"])
+    args = parser.parse_args()
+    if sys.platform != "darwin":
+        raise SystemExit("Requires macOS, Xcode, and an iOS Simulator runtime")
+    manifests = sorted((ROOT/"books").glob("*/book.json"))
+    if len(manifests) != 7:
+        raise RuntimeError("Expected seven volumes")
+    print(command("xcodebuild", "-version"), flush=True)
+    failed = []
+    if args.only != "simulator":
+        failed.extend(run_phase(manifests, "device"))
+    if args.only != "device":
+        device = new_ipad()
+        try:
+            sim("bootstatus", device, "-b", timeout=300)
+            failed.extend(run_phase(manifests, "simulator", device))
+        finally:
+            sim("shutdown", device, check=False)
+            sim("delete", device, check=False)
+    if failed:
+        raise SystemExit("Failed checks: " + ", ".join(failed))
 
 
 if __name__ == "__main__":
