@@ -7,10 +7,13 @@
   "storage": "maree.casa.partita.v1",
   "opening": "sveglia",
   "sheets": [
+    "act1",
     "adulti",
     "cammino",
     "einar",
     "giovani",
+    "moodadulti",
+    "moodgiovani",
     "oggetti",
     "ospiti"
   ],
@@ -24,6 +27,7 @@
   ],
   "volume": 1,
   "assets": [
+    "act1",
     "adulti",
     "archivio",
     "camera",
@@ -31,6 +35,8 @@
     "focolare",
     "giovani",
     "marea",
+    "moodadulti",
+    "moodgiovani",
     "muro",
     "nave",
     "oggetti",

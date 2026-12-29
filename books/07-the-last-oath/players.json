@@ -1,0 +1,13 @@
+{
+  "aila": {"still": ["act7", 152, 522, 203, 496], "steady": ["act7", 205, 522, 143]},
+  "astrid": {"sad": ["moodroles3", 34, 10, 315], "warm": ["moodroles3", 418, 10, 315]},
+  "edric": {"sad": ["moodroles2", 802, 351, 315], "warm": ["moodroles2", 1186, 351, 315]},
+  "einar": {"still": ["act7", 111, 22, 322, 482], "steady": ["act7", 249, 22, 139]},
+  "fionn": {"still": ["act7", 629, 521, 208, 497], "steady": ["act7", 688, 521, 144]},
+  "lifolf": {"sad": ["moodroles3", 802, 692, 315], "warm": ["moodroles3", 1186, 692, 315]},
+  "runa": {"sad": ["moodroles3", 34, 692, 315], "warm": ["moodroles3", 418, 692, 315]},
+  "sigurd": {"still": ["act7", 643, 10, 225, 495], "steady": ["act7", 706, 10, 143]},
+  "svan": {"sad": ["moodroles3", 802, 351, 315], "warm": ["moodroles3", 1186, 351, 315]},
+  "yrsa": {"still": ["act7", 1137, 21, 210, 484], "steady": ["act7", 1196, 21, 140]},
+  "yue": {"still": ["act7", 1137, 525, 267, 494], "steady": ["act7", 1184, 525, 143]}
+}

@@ -8,9 +8,12 @@
   "storage": "nine-oaths.02-the-last-roman.v1",
   "opening": "c00",
   "sheets": [
+    "act2",
     "adulti",
     "age2",
     "giovani",
+    "moodadulti",
+    "moodgiovani",
     "oggetti",
     "roles0",
     "tools"
@@ -19,11 +22,14 @@
   "closeups": [],
   "bottomDialogue": [],
   "assets": [
+    "act2",
     "adulti",
     "age2",
     "archivio",
     "cortile",
     "giovani",
+    "moodadulti",
+    "moodgiovani",
     "nave",
     "oggetti",
     "ovest",

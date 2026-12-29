@@ -1,0 +1,22 @@
+{
+  "c00": {"mood": "dread", "stage": "close"},
+  "c01": {"mood": "alert", "stage": "open"},
+  "c02": {"mood": "intent", "stage": "crossing", "cast": {"fionn": "warm"}},
+  "c03": {"mood": "warm", "stage": "open", "cast": {"einar": "intent"}},
+  "c04": {"mood": "uneasy", "stage": "near", "cast": {"yue": "intent"}},
+  "c05": {"mood": "firm", "stage": "crossing"},
+  "c06": {"mood": "intent", "stage": "near"},
+  "c07": {"mood": "dread", "stage": "close"},
+  "c08": {"mood": "intent", "stage": "near", "cast": {"fionn": "warm"}},
+  "c09": {"mood": "uneasy", "stage": "near"},
+  "c10": {"mood": "alert", "stage": "crossing"},
+  "c11": {"mood": "grief", "stage": "open"},
+  "c12": {"mood": "intent", "stage": "council"},
+  "c13": {"mood": "dread", "stage": "crossing"},
+  "c14": {"mood": "grief", "stage": "close"},
+  "c15": {"mood": "intent", "stage": "near"},
+  "c16": {"mood": "uneasy", "stage": "crossing"},
+  "c17": {"mood": "intent", "stage": "near"},
+  "c18": {"mood": "uneasy", "stage": "open"},
+  "c19": {"mood": "firm", "stage": "council", "cast": {"sigurd": "grief"}}
+}

@@ -7,7 +7,7 @@ function heroId(){return episode().hero;}
 function actorHeight(id,y){
  var size=['edwin','halli','yuebambina','ragazzo','bambina'].includes(id)?258:
    ['einar','sigurd','fionn','yrsa','aila','yue'].includes(id)?[0,300,310,333,339,348,350,352][book.volume]:352;
- return size+(id==='sigurd'?16:0)+(y-740)*.43;
+ return inPerspective(size+(id==='sigurd'?16:0),y);
 }
 function floorY(){return 735;}
 function sprite(id){return id;}

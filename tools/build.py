@@ -35,7 +35,8 @@ def build(volume,originals=None):
             raise ValueError(f"{code}: incomplete translation catalogue")
     payload={"book":meta,"translations":translations,"titles":data(src/"titoli.json"),
              "cast":data(src/"cast.json"),"props":data(src/"props.json")}
-    for key, filename in (("weather","weather.json"), ("directionData","direction.json")):
+    for key, filename in (("weather","weather.json"), ("directionData","direction.json"),
+                          ("players","players.json")):
         path=src/filename
         payload[key]=data(path) if path.exists() else {}
     if meta.get('series'):

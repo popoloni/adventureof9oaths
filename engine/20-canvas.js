@@ -59,9 +59,15 @@ function hover(x,y,selected){
   }
 }
 function cameo(id,x,y,w){
+ var expression=faceState(id);
  id=sprite(id);
  var q=faces[id];oval(x,y,w*.5,w*.5,'#284455',gold,2);
- if(q){draw('save');draw('clip',x-w/2,y-w/2,w,w,w/2);draw('img',portraitSheet(id),x-w/2,y-w/2,w,w,q[0],q[1],q[2],q[2]);draw('restore');}
+ if(q||expression){
+   draw('save');draw('clip',x-w/2,y-w/2,w,w,w/2);
+   if(expression)draw('img',expression[0],x-w/2,y-w/2,w,w,expression[1],expression[2],expression[3],expression[3]);
+   else draw('img',portraitSheet(id),x-w/2,y-w/2,w,w,q[0],q[1],q[2],q[2]);
+   draw('restore');
+ }
  else sigil(x,y,w*.35);
  oval(x,y,w*.5,w*.5,null,gold,2.4);
 }

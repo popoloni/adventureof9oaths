@@ -1,7 +1,10 @@
 // Coordinates use a 1500 by 1000 stage. Actor lanes leave space for the
 // player. The item bounds and artwork share coordinates at every scale.
 function castPoints(n){
- return n===3?[[209,760],[908,728],[1269,793]]:n===2?[[290,753],[1144,775]]:[[1038,757]];
+ var depth={open:[704,783,846],crossing:[817,693,771],council:[772,713,815],
+            near:[783,744,805],close:[803,763,816]}[direction().stage];
+ return n===3?[[222,depth[0]],[903,depth[1]],[1249,depth[2]]]:
+  n===2?[[295,depth[0]],[1144,depth[1]]]:[[1038,depth[0]]];
 }
 function objectPoint(a){
  var c=episode(),i=a.pos,room=c.room;
@@ -9,6 +12,7 @@ function objectPoint(a){
  var lineup=high?[[688,715],[1387,602],[94,559],[1081,861],[688,876],[424,351],[1168,335]]:
   [[713,623],[139,376],[1347,363],[688,876],[1123,883],[511,301],[956,317]];
  // Objects that can be picked up need a resting place on the ground.
+ if(room==='focolare'&&a.take)return [1138,487];
  if(a.take)lineup=[[622,737],[1385,784],[96,751],[1081,882],[734,905],[417,766],[1245,744]];
  // Different corners come into play on revisiting the same setting.
  var shift=page().ch%3;
@@ -24,9 +28,9 @@ function drawRoom(room){
  if(src)draw('img',src[0],0,0,1500,1000,src[1],src[2],src[3],src[4]);
  else scenePic(room);
 }
-function hero(){
+function hero(points){
  var id=heroId(),ht=actorHeight(id,S.y),speak=U.talk&&U.talk.lines[U.talk.index][0]===id;
- peopleSprite(cast[id],S.x,S.y,ht,S.facing*facesRight(id),U.distance/34,!!U.walk,speak,actorSeed(id),!!U.reach);
+ actBody(id,S.x,S.y,ht,faceSpeaker(points),U.distance/34,!!U.walk,speak,actorSeed(id),!!U.reach);
 }
 function scenery(){
  var c=episode(),p=places(),s=currentStep(),time=U.perform||0;
@@ -43,7 +47,8 @@ function scenery(){
  });
  if(U.walk){oval(U.walk.x,U.walk.y,21,10,null,'#ffecbbb3',3);oval(U.walk.x,U.walk.y,4,3,gold);}
  var list=p.filter(function(q){return q.actor;});list.push({foot:S.y});
- list.sort(function(a,b){return a.foot-b.foot;}).forEach(function(q){if(q.actor)performNPC(q);else hero();});
+ orientCast(list);
+ list.sort(function(a,b){return a.foot-b.foot;}).forEach(function(q){if(q.actor)performNPC(q);else hero(list);});
  atmosphere(true);
 }
 function cover(){

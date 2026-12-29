@@ -1,0 +1,22 @@
+{
+  "c00": {"mood": "uneasy", "stage": "close"},
+  "c01": {"mood": "grief", "stage": "open"},
+  "c02": {"mood": "intent", "stage": "council", "cast": {"yue": "firm"}},
+  "c03": {"mood": "alert", "stage": "open"},
+  "c04": {"mood": "uneasy", "stage": "near"},
+  "c05": {"mood": "grief", "stage": "close"},
+  "c06": {"mood": "intent", "stage": "crossing"},
+  "c07": {"mood": "dread", "stage": "council"},
+  "c08": {"mood": "firm", "stage": "council"},
+  "c09": {"mood": "alert", "stage": "crossing"},
+  "c10": {"mood": "uneasy", "stage": "near"},
+  "c11": {"mood": "dread", "stage": "council"},
+  "c12": {"mood": "grief", "stage": "crossing"},
+  "c13": {"mood": "dread", "stage": "open"},
+  "c14": {"mood": "firm", "stage": "near"},
+  "c15": {"mood": "grief", "stage": "open"},
+  "c16": {"mood": "firm", "stage": "council"},
+  "c17": {"mood": "intent", "stage": "near"},
+  "c18": {"mood": "intent", "stage": "council"},
+  "c19": {"mood": "warm", "stage": "open", "cast": {"ragazzo": "intent"}}
+}

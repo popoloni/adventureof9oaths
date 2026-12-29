@@ -8,7 +8,10 @@
   "storage": "nine-oaths.07-the-last-oath.v1",
   "opening": "c00",
   "sheets": [
+    "act7",
     "age7",
+    "moodroles2",
+    "moodroles3",
     "oggetti",
     "roles1",
     "roles2",
@@ -20,8 +23,11 @@
   "closeups": [],
   "bottomDialogue": [],
   "assets": [
+    "act7",
     "age7",
     "archivio",
+    "moodroles2",
+    "moodroles3",
     "muro",
     "oggetti",
     "passerella",

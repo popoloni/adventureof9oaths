@@ -12,27 +12,39 @@ function stageTime(dt){
 }
 function blockActor(q){
   var t=U.stage||0,seed=actorSeed(q.actor),stage=typeof storyData!=='undefined';
-  var limit=stage?66:34,leg=1350+seed%520,rest=1200+seed%2600;
+  var mood=emotion(q.actor),quiet=mood==='grief'||direction().stage==='close';
+  var limit=quiet?28:stage?66:34,leg=1350+seed%520,rest=1200+seed%2600;
   var period=leg+rest,local=Math.max(0,t-(seed%1350)),segment=Math.floor(local/period);
   var progress=clamp(local%period/leg,0,1),dir=(segment%2?1:-1)*(seed%2?1:-1);
   var step=progress*progress*(3-2*progress);
   var distance=dir*limit*(step-.5);
-  var dy=Math.sin((step-.5)*Math.PI)*dir*6;
+  var dy=Math.sin((step-.5)*Math.PI)*dir*(stage&&!quiet?19:6);
   q.baseX=q.mx;q.baseY=q.foot;
   q.x+=distance;q.mx+=distance;q.px+=distance;
-  q.foot+=dy;q.y+=dy;q.my+=dy;q.py+=dy;
-  q.walking=progress>.015&&progress<.985;
+  q.foot+=dy;q.py+=dy;
+  q.ht=actorHeight(q.actor,q.foot);
+  q.walking=progress>.015&&progress<.985&&!U.talk&&!U.choices&&!U.walk&&!U.reach;
+  // Match the projected sprite even while it moves across the floor.
+  var body=bodyFor(q.actor,poseFor(q.actor,q.walking,voice()===q.actor,false)).image;
+  q.w=Math.max(125,body[3]/body[4]*q.ht*.88);
+  q.h=q.ht*.99;q.my=q.foot-q.ht*.52;
+  q.x=q.mx-q.w*.5;q.y=q.my-q.h*.5;
   q.gait=(segment+step)*Math.PI*2;
   q.direction=q.walking&&!U.talk&&!U.choices&&!U.walk&&!U.reach?dir:(S.x<q.mx?-1:1);
   q.voice=!!(U.talk&&U.talk.lines[U.talk.index][0]===q.actor);
   q.seed=seed;
 }
-function peopleSprite(region,x,y,ht,face,gait,moving,talking,seed,reach){
+function peopleSprite(region,x,y,ht,face,gait,moving,talking,seed,reach,pose){
   var w=region[3]*ht/region[4],wave=Math.sin(gait),swing=Math.sin(gait*2);
   var time=(U.perform||0)/1000,breath=Math.sin(time*2.35+seed)*1.6;
   var beat=talking?Math.sin(time*6+seed):0;
   var lift=moving?Math.abs(swing)*ht*.013:0;
-  var tilt=(moving?.028*wave:0)+beat*.025+(reach?.084:0);
+  var tilt={step:.028*wave,brace:.083,bow:.097,ponder:.044,listen:.024,
+            speak:.018,insist:-.028,reach:.19,relax:-.018,stand:0}[pose]||0;
+  tilt+=beat*(pose==='bow'?.007:.019);
+  if(pose==='brace')tilt+=.015*Math.sin(time*3.1+seed);
+  if(pose==='reach')breath+=.08*ht;
+  if(pose==='bow')breath+=.032*ht;
   oval(x,y-2,w*.46,ht*.041,'#030d17a6');
   draw('save');draw('move',x,y);draw('scale',face,1);
   var sx=region[1],sy=region[2],sw=region[3],sh=region[4];
@@ -56,7 +68,5 @@ function peopleSprite(region,x,y,ht,face,gait,moving,talking,seed,reach){
   draw('restore');
 }
 function performNPC(q){
-  var region=cast[sprite(q.actor)];
-  var facing=typeof facesRight==='function'?facesRight(q.actor):1;
-  peopleSprite(region,q.mx,q.foot,q.ht,q.direction*facing,q.gait,q.walking&&!U.talk&&!U.choices&&!U.walk&&!U.reach,q.voice,q.seed,false);
+  actBody(q.actor,q.mx,q.foot,q.ht,q.direction,q.gait,q.walking,q.voice,q.seed,false);
 }
