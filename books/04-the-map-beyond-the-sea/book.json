@@ -1,6 +1,7 @@
 {
   "id": "04-the-map-beyond-the-sea",
   "volume": 4,
+  "beta": 6,
   "name": "La mappa oltre il mare",
   "edition": "The Map Beyond the Sea",
   "package": "MappaOltreIlMare",
