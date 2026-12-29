@@ -59,7 +59,7 @@ def embedded(path):
             line = line.strip()
             if line.startswith("var "):
                 key, _, value = line[4:].partition("=")
-                if key in fields:
+                if key in fields and key not in data:
                     data[key] = json.loads(value.rstrip(";"))
             elif line.startswith("const dati = {"):
                 pictures = json.loads(line[len("const dati = "):].rstrip(";"))
