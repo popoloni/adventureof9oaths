@@ -1,4 +1,4 @@
-name: Beta 5 original iPad projects on Apple Silicon
+name: Beta 5 original iPad projects on macOS 15 Intel
 on:
   push:
     branches: [qa/beta5-ipad-originals]
@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   originals:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 45
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
