@@ -77,3 +77,75 @@ module.exports = [
  ["occidente","ocra","lettera",null],
  ["occidente","cima","",1]
 ];
+
+if (require.main === module) {
+ const assert=require('node:assert/strict'), vm=require('node:vm'), fs=require('node:fs'), path=require('node:path');
+ const script=new vm.Script(fs.readFileSync(process.argv[2]||path.resolve(__dirname,'../../../dist/Maree.swiftpm/Resources/gioco.js'),'utf8'));
+ const route=require('./rotta.json'), tail=route.findIndex(r=>r[0]==='rientro14');
+ assert.deepEqual(route.slice(tail),module.exports);
+ for(const lang of ['it','en']){
+  const g=vm.createContext({persist:()=>true});script.runInContext(g);
+  let checks=0,stops=0;
+  function drain(){while(g.U.talk)g.advance(true);}
+  function resume(raw){
+   assert(g.boot(raw));g.play();assert.equal(g.S.lang,lang);g.frame(310);checks++;
+  }
+  function doStep([scene,id,item='',choice=null]){
+   assert.equal(g.S.id,scene,id);
+   if(id==='+')g.combine(item,choice);
+   else {
+    const target=g.places().find(p=>p.id===id);assert(target,id);
+    g.act(target,item);
+    if(choice!==null){assert(g.U.choices,id);g.decision(choice);}
+   }
+   assert(!g.U.choices,id);drain();
+  }
+  function hold(row,flag){
+   doStep(row);assert.equal(g.S.id,row[0]);assert(!g.f(flag));stops++;
+  }
+  g.boot('');g.S.lang=lang;g.play();drain();
+  for(const row of route.slice(0,tail))doStep(row);
+  const beginning=g.save();
+  for(let n=0;n<6;n++){
+   resume(beginning);
+   for(const base of module.exports){
+    let [scene,id,item,answer]=base;
+    if(scene==='corsa'&&id==='torsten')answer=n%2;
+    if(scene==='patto'){
+     if(id!=='coperta')hold([scene,'coperta','sasso'],'pegno');
+     assert(g.has('sasso'));
+     if(id==='aila'&&answer!==null)answer=n%3;
+     if(id==='yrsa'||id==='sigurd')answer=n%2;
+     if(id==='coperta'){
+      assert(g.f('p17Dado')&&g.f('p17Spilla')&&g.f('p17Carbone')&&g.f('p17Moneta'));
+      hold([scene,'coperta','fardello'],'pegno');
+     }
+    }
+    if(scene==='fratelli17'&&answer!==null){
+     hold([scene,'spiaggia'],'p17Promessa');
+     hold([scene,'sigurd','',0],'p17Scuse');
+     answer=1+n%2;
+    }
+    if(scene==='camera'&&id==='aila'){
+     hold([scene,'lettere','fardello'],'patto');
+     answer=n%3;
+    }
+    if(scene==='eco18'&&id==='eco'&&n%2)continue;
+    if(scene==='nome'&&id==='aila'){
+     hold([scene,id,'',0],'voce');
+     answer=1+n%2;
+    }
+    doStep([scene,id,item,answer]);
+    if(!g.S.won){
+     const key=g.S.id,flags=JSON.stringify(g.S.flags);resume(g.save());
+     assert.equal(g.S.id,key);assert.equal(JSON.stringify(g.S.flags),flags);
+    }
+   }
+   assert(g.S.won&&g.f('insieme')&&g.f('p17Promessa')&&g.f('p18Pallore'));
+   assert(g.f(['p17Madre','p17Canto','p17Fuoco'][n%3]));
+   assert(g.f(['p18Nome','p18Madre','p18Paura'][n%3]));
+   assert(g.f(n%2?'p18Lacuna':'p18Lucius'));
+  }
+  console.log('PASS',lang,'6 oath variants,',checks,'loads,',stops,'premature actions stopped');
+ }
+}
