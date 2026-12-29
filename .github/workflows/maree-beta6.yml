@@ -29,4 +29,6 @@ jobs:
           persist-credentials: false
       - run: python3 tools/build.py 01-house-of-tides
       - run: node books/01-house-of-tides/qa/percorso.js
-      - run: node books/01-house-of-tides/qa/touch.js
+      - run: mkdir traces && TRACES=traces node books/01-house-of-tides/qa/touch.js
+      - run: python3 -m pip install playwright
+      - run: python3 books/01-house-of-tides/qa/browsers6.py traces --chromium --browser "$(which google-chrome)"

@@ -56,7 +56,10 @@ function spot(g, name) {
   return match[0];
 }
 function inspectScene(g, stats) {
-  assert.equal(g.page().room, g.S.room);
+  if (g.S.walk6) {
+    assert.equal(g.S.walk6.id, g.S.id, 'Escursione fuori capitolo');
+    assert.equal(g.house6[g.S.walk6.where][0],g.S.room,'Luogo di ritorno errato');
+  } else assert.equal(g.page().room, g.S.room);
   assert.ok(g.hint()?.trim());
   const ids = new Set();
   for (const p of g.places()) {
@@ -124,11 +127,12 @@ function journey(verbose) {
   const mirror = verbose ? game().g : null;
   const stats = {rooms:new Set(),levels:new Set(),chapters:new Set(),items:new Set(),
     voices:new Set(),points:new Set(),lines:0,dialogues:0,peak:0,choices:0};
-  const alternatives = [], entries = new Map();
+  const alternatives = [], entries = [], first = new Map();
+  let prior = '';
   function checkpoint() {
     const stored = JSON.parse(box.raw);
     assert.deepEqual(stored,clone(g.S),'Il salvataggio non rispecchia la partita');
-    mirror.boot(box.raw);
+    assert.ok(mirror.boot(box.raw),'Salvataggio rifiutato');
     assert.deepEqual(clone(mirror.S),stored,'Dati persi al caricamento');
     assert.deepEqual(clone(g.U.talk),stored.talk,'Posizione nel dialogo non salvata');
     mirror.play();
@@ -147,11 +151,14 @@ function journey(verbose) {
     context = 'azione ' + (i+1) + ' • ' + JSON.stringify(step);
     inspectScene(g,stats);
     const before = box.raw;
-    if (verbose && !entries.has(id)) entries.set(id,before);
+    const key = [id,g.S.room,g.S.walk6?.where].join('/');
+    if (verbose && key !== prior) entries.push([id,before]);
+    if (verbose && !first.has(g.page().ch)) first.set(g.page().ch,JSON.parse(before));
+    prior = key;
     if (verbose && point !== '+') {
       const wrong = g.S.bag.find(item => item !== spot(g,point).need);
       if (wrong) {
-        mirror.boot(before);
+        assert.ok(mirror.boot(before));
         mirror.U.mode = 'play';
         mirror.act(spot(mirror,point),wrong);
         finishSpeech(mirror);
@@ -167,9 +174,11 @@ function journey(verbose) {
       if (verbose) {
         // Un'interruzione mentre si sceglie non deve consumare un oggetto.
         const old = JSON.parse(before);
-        mirror.boot(box.raw);
+        assert.ok(mirror.boot(box.raw),'Salvataggio rifiutato');
         assert.deepEqual(clone(mirror.S.bag),old.bag,'Oggetto perso durante la scelta');
         assert.deepEqual(clone(mirror.S.flags),old.flags,'Stato alterato durante la scelta');
+        mirror.play();
+        assert.deepEqual(clone(mirror.U.choices?.options||[]),clone(g.U.choices.options),'Scelta persa alla ripresa');
         ++pending;
         for (let j=0; j<g.U.choices.options.length; ++j) {
           if (j !== choice) alternatives.push({i,choice:j,before,light:g.U.light});
@@ -180,24 +189,21 @@ function journey(verbose) {
     assert.ok(!g.U.choices);
     drain();
     if (verbose) checkpoint();
-    for (const test of alternatives) if (test.i === i) {
-      test.nextId = g.S.id;
-      test.nextWon = g.S.won;
-      test.newFlags = Object.keys(g.S.flags).filter(key => !JSON.parse(before).flags[key]);
-    }
+
   }
   assert.ok(g.S.won && g.U.mode === 'end','Finale non raggiunto');
   assert.deepEqual([...stats.levels],canonicalScenes);
-  assert.deepEqual(Object.keys(g.S.seen).sort(),Object.keys(g.scenes).sort());
+  // A replay follows one valid route. Optional paths are explored separately.
+  for (const key of canonicalScenes) assert.ok(g.S.seen[key], 'Visita non registrata: '+key);
+  for (const key of Object.keys(g.S.seen)) assert.ok(g.scenes[key], 'Scena sconosciuta: '+key);
   assert.equal(stats.chapters.size,20);
   assert.equal(g.S.log.length,stats.lines + stats.chapters.size,'Cronologia incompleta');
   assert.ok(g.S.flags.padre && g.S.flags.brigid && g.S.flags.voce && g.S.flags.latino);
   assert.ok(!g.has('lettera') && !g.has('rapporto'));
-  return {stats,alternatives,entries,finale:box.raw};
+  return {stats,alternatives,entries,first,finale:box.raw};
 }
 
-// Una risposta sbagliata deve consentire un altro tentativo. Una risposta
-// alternativa valida deve permettere di proseguire anche nei capitoli successivi.
+// Esecuzione di una sezione senza saltare i rientri nello stesso luogo.
 function continueGame(g, start, end = route.length) {
   for (let i=start; i<end; ++i) {
     const step = route[i];
@@ -208,36 +214,48 @@ function continueGame(g, start, end = route.length) {
   if (end === route.length) assert.ok(g.S.won && g.U.mode === 'end');
   else assert.equal(g.S.id,route[end][0]);
 }
+// A different answer can change the next room, the number of turns in the
+// fog or another character's response. Check it from the real pre-action
+// save. The local graph below verifies recovery without prescribing a script.
 function variations(alternatives) {
-  const {g} = game();
+  const {g,box} = game(), mirror = game().g;
   for (const a of alternatives) {
     const step = route[a.i];
     context = 'variante ' + JSON.stringify(step) + ' • risposta ' + a.choice;
-    g.boot(a.before);
-    g.U.mode = 'play';
+    assert.ok(g.boot(a.before));
+    g.play();
     g.U.light = a.light;
     action(g,step);
     select(g,a.choice);
     finishSpeech(g);
-    const next = g.S.id === a.nextId && g.S.won === a.nextWon &&
-      (g.S.id !== step[0] || g.S.won || a.newFlags.some(key => g.f(key)));
-    continueGame(g, next ? a.i+1 : a.i);
+    verifyBag(g);
+    assert.ok(mirror.boot(box.raw));
+    mirror.play();
+    assert.deepEqual(clone(mirror.S),clone(g.S),'Esito alternativo perso alla ripresa');
+    if (!g.S.won) {
+      const ids = x => Array.from(x.places(),p=>p.id);
+      assert.ok(ids(g).length,'Nessuna azione disponibile');
+      assert.deepEqual(ids(mirror),ids(g),'Punti diversi dopo la ripresa');
+    }
   }
 }
-function chapters(save) {
+function chapters(save,first) {
   const {g} = game();
   const starts = route.map(([id]) => g.scenes[id].ch);
   for (let ch=0; ch<20; ++ch) {
     context = 'riavvio capitolo ' + ch;
-    g.boot(save);
+    assert.ok(g.boot(save));
     const snap = JSON.parse(g.S.memory[ch]);
     g.rewind(ch);
     if(ch===0) assert.equal(Object.keys(g.S.gesti).length,0);
     assert.equal(g.S.id,snap.id);
-    assert.deepEqual(clone(g.S.bag),snap.bag,'Inventario errato a inizio capitolo');
-    assert.deepEqual(clone(g.S.flags),snap.flags,'Variabili errate a inizio capitolo');
-    assert.deepEqual(clone(g.S.notes),snap.notes,'Note errate a inizio capitolo');
+    // enter() takes the chapter snapshot before the introduction. Some
+    // introductions record the arrival itself. Compare after hearing it.
     finishSpeech(g);
+    const original = first.get(ch);
+    for(const key of ['id','room','bag','flags','notes']){
+      assert.deepEqual(clone(g.S[key]),original[key],'Ripresa del capitolo: '+key);
+    }
     continueGame(g, starts.indexOf(ch), starts.lastIndexOf(ch)+1);
   }
 }
@@ -251,10 +269,17 @@ function exits(entries) {
   const {g} = game();
   let states = 0, edges = 0;
   for (const [id, initial] of entries) {
-    context = 'raggiungibilità dell’uscita • ' + id;
+    const start = JSON.parse(initial);
+    const origin = start.walk6?.where;
+    context = 'raggiungibilità dell’uscita • ' + id + ' / ' + start.room;
     const queue = [], known = new Map(), parents = [], exits = new Set();
     function add() {
-      const flags = Object.keys(g.S.flags).filter(k => g.f(k)).sort();
+      // A bearing of 1 and a bearing of 2 are different puzzle states.
+      // The short log of old orders and the clock of the arrival gesture
+      // have no effect on available moves.
+      const flags = Object.keys(g.S.flags)
+        .filter(k => !['v6Trail','p14Ora'].includes(k))
+        .sort().map(k=>[k,g.S.flags[k]]);
       const signature = JSON.stringify([flags, [...g.goods()].sort(), g.U.light]);
       if (known.has(signature)) return known.get(signature);
       const n = queue.length;
@@ -265,11 +290,11 @@ function exits(entries) {
       return n;
     }
     function restore(state) {
-      g.boot(state.snapshot);
+      assert.ok(g.boot(state.snapshot),'Ripristino stato locale rifiutato');
       g.U.mode = 'play';
       g.U.light = state.light;
     }
-    restore({snapshot:initial,light:0});
+    restore({snapshot:initial,light:start.light||0});
     add();
     for (let i=0; i<queue.length; ++i) {
       restore(queue[i]);
@@ -295,10 +320,14 @@ function exits(entries) {
           assert.ok(!g.U.choices, 'Scelta in sospeso • ' + name);
           verifyBag(g);
           ++edges;
-          if (g.S.id !== id || g.S.won) {
-            const next = canonicalScenes[canonicalScenes.indexOf(id)+1];
-            if (next) assert.equal(g.S.id,next);
-            else assert.ok(g.S.won);
+          if (g.S.id !== id || g.S.room !== start.room || g.S.walk6?.where !== origin || g.S.won) {
+            assert.ok(g.validStory(g.S),'Dati invalidi all’uscita da '+id);
+            if (g.S.won) assert.equal(g.scenes[id].ch,19);
+            else {
+              assert.ok(g.scenes[g.S.id], 'Uscita verso una scena inesistente');
+              assert.ok([0,1].includes(g.page().ch-g.scenes[id].ch),'Salto di capitolo da '+id+' a '+g.S.id);
+              assert.ok(g.places().length,'Destinazione senza azioni: '+g.S.id);
+            }
             exits.add(i);
           } else parents[add()].add(i);
         }
@@ -316,14 +345,14 @@ function exits(entries) {
 }
 
 try {
-  const {stats:s, alternatives, entries, finale} = journey(true);
+  const {stats:s, alternatives, entries, first, finale} = journey(true);
   const skipped = journey(false);
   const {gesti:gestiLettura,...letto}=JSON.parse(finale);
   const {gesti:gestiSalto,...saltato}=JSON.parse(skipped.finale);
   assert(gestiSalto.skip && gestiLettura.dialogo);
   assert.deepEqual(saltato,letto,'Saltare le battute modifica la storia');
   variations(alternatives);
-  chapters(finale);
+  chapters(finale,first);
   const graph = exits(entries);
   const end = JSON.parse(finale);
   console.log([
@@ -333,7 +362,7 @@ try {
     s.dialogues + ' sequenze, ' + s.lines + ' battute e righe narrative, ' + s.voices.size + ' voci, ' + end.log.length + ' righe di cronologia con intestazioni.',
     s.items.size + ' oggetti, massimo ' + s.peak + ' simultanei. ' + [...s.items].join(', ') + '.',
     Object.keys(end.flags).length + ' variabili attivate, ' + end.notes.length + ' annotazioni.',
-    loads + ' salvataggi riletti, ' + pending + ' scelte sospese, ' + wrongItemTests + ' usi errati, ' + alternatives.length + ' risposte alternative seguite fino al finale.',
+    loads + ' salvataggi riletti, ' + pending + ' scelte sospese, ' + wrongItemTests + ' usi errati, ' + alternatives.length + ' risposte alternative eseguite e ricaricate.',
     graph.states + ' stati locali degli enigmi, ' + graph.edges + ' transizioni. Ogni stato esplorato permette di uscire dalla scena.',
     'Verificati dialoghi saltati, ordine inverso delle combinazioni e riavvio di ogni sezione.'
   ].join('\n'));
