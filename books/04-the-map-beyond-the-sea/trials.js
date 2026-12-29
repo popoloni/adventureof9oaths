@@ -4,7 +4,7 @@
  shelf.goal=shelf.label=casePhrase('Esamina la mensola','Inspect the shelf');
  shelf.hint=casePhrase('Puoi misurare la parete con Yue anche senza cercare un Eco.','You can measure the wall with Yue even if you decline the Echo.');
  trialDefine6('c07s1',{title:t('Il muro di Astrid','Astrid’s wall'),label:t('Prima del contatto','Before contact'),
-  alternative:'einar>'+casePhrase('Voglio ritrovare mia madre. Rischio di sentirla anche se non c’è. Yue, mi presti il metro?','I want to find my mother. I might hear her even if she was never here. Yue, may I borrow your ruler?'),
+  alternative:'einar>'+casePhrase('Voglio ritrovare mia madre. Rischio di sentirla anche se non c’è. Yue, mi presti la corda?','I want to find my mother. I might hear her even if she was never here. Yue, may I borrow your measuring cord?'),
   pages:[
    {question:t('Vorrei riconoscere mia madre. Che cosa posso verificare già con gli occhi?','I hope to recognise my mother. What can I already verify by sight?'),
     draw:function(p,button){
@@ -40,7 +40,7 @@
   points:[
    [279,447,'water',t('Sulla pelle','On my skin'),t('Pietra bagnata, sale. Le spalle sfiorano entrambe le pareti.','Wet stone, salt. My shoulders brush both walls.')],
    [739,356,'pulse',t('Il passaggio','The crossing'),t('Nove impulsi asciutti. Cadono uno dopo l’altro.','Nine sharp beats. They fall one after another.')],
-   [1203,450,'anello',t('Nel metallo','In the metal'),t('Resta un fischio lungo. Le dita tremano.','One long whistle lingers. My fingers shake.')]],
+   [1203,450,'buckle',t('Nel metallo','In the metal'),t('Resta un fischio lungo. Le dita tremano.','One long whistle lingers. My fingers shake.')]],
   art:function(p){
    if(p.seen&2)for(var j=0;j<9;j++)line([496+54*j,521,496+54*j,565],gold,8);
    if(p.seen&4)line([484,590,944,590],cream,4);

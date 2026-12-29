@@ -100,7 +100,7 @@ for(const name of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm'))){
     if(!seen.has(i)){
      seen.add(i);
      if(g.trialsByStep6[step.flag].pages[i].echo)counts.echoes++;
-     if(process.env.TRIAL_FRAMES)fs.writeFileSync(path.join(process.env.TRIAL_FRAMES,key.replace('/','-')+'-'+i+'-'+lang+'.json'),raw);
+     if(process.env.TRIAL_FRAMES)fs.writeFileSync(path.join(process.env.TRIAL_FRAMES,key.replace('/','-')+'-'+i+'-'+lang+'.json'),JSON.stringify(g.S));
     }
     tap(id);
     if(g.U.panel==='trial6')load(raw);

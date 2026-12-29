@@ -55,14 +55,19 @@ function trialText6(label){
 }
 // Pale line drawings belong to the perception, ochre and iron to the desk.
 // The glyphs are stills. Neither timers nor sound convey required information.
-function trialGlyph6(name,x,y,r){
-  var g='#ffe4a6',w='#d8fff9',n='#123544',j;
+function trialGlyph6(name,x,y,r,stroke){
+  var g=stroke||'#ffe4a6',w='#d8fff9',n='#123544',j;
   draw('save');draw('move',x,y);draw('scale',r/100,r/100);
   if(name==='horse'){
     poly([-61,64,-45,15,-58,-17,-25,-77,-27,-98,-7,-82,13,-97,16,-66,72,5,85,36,67,50,23,24,7,5,26,71],n,w,4);
     line([-47,7,-66,-10,-44,-13,-57,-33,-32,-35,-42,-51,-25,-60],w,4);
     oval(18,-30,6,6,g);line([-30,-57,8,-46,47,5,66,-4],g,5);
     line([38,-4,25,30,-15,47,-46,45,-89,29],g,4);
+  }else if(name==='buckle'){
+    box(-83,-63,166,126,29,n,g,13);
+    line([-30,-61,-30,61],g,10);
+    line([-30,-3,79,-3],w,8);oval(-30,-3,9,10,g);
+    for(j=0;j<9;j++)line([-58+14*j,-70,-58+14*j,-56],n,4);
   }else if(name==='root'){
     line([-82,-69,-38,-22,-48,32,-83,67],g,18);
     line([-20,-91,-20,-44,7,-23,54,-7,68,31,86,57],g,20);
@@ -192,7 +197,7 @@ var trialBench6=(function(){
     if(v.tokens&&p.hold>=0)return v.tokens[p.hold][2];
     if(v.points&&p.focus>=0)return v.points[p.focus][4];
     if(v.caption)return v.caption(p);
-    if(ready())return l('Controlla i collegamenti prima di confermare.','Check your connections before confirming.');
+    if(ready()&&v.tokens)return l('Controlla i collegamenti prima di confermare.','Check your connections before confirming.');
     return v.prompt||(v.tokens?
       l('Scegli una scheda e poi la sua destinazione. Puoi cambiare un filo.','Choose a card and then its destination. You can move a thread.'):
       l('Esplora ogni traccia. Puoi tornare su un particolare.','Examine each trace. You can look again at a detail.'));

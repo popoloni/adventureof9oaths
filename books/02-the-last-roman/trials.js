@@ -7,7 +7,7 @@
  trialDefine6('c02s0',{title:metal,pages:[
   echo(metal,t('La stoffa scivola. Che cosa mi arriva attraverso il metallo?','The cloth slips. What reaches me through the metal?'),'strada',[
    [294,451,'horse',t('La redine','The rein'),t('Tira da destra. Nel fango il cavallo scarta, di colpo.','A pull from the right. The horse swerves in the mud.')],
-   [751,365,'anello',t('Il fermaglio','The fastening'),t('Nove tagli. Il dolore è al fianco, ma non vedo il viso di chi lo sente.','Nine cuts. A pain in the side, but I cannot see whose face it is.')],
+   [751,365,'buckle',t('Il fermaglio','The fastening'),t('Nove tagli. Il dolore è al fianco, ma non vedo il viso di chi lo sente.','Nine cuts. A pain in the side, but I cannot see whose face it is.')],
    [1210,451,'niche',t('La soglia','The threshold'),t('«Più a nord». Poi «Non entrare dalla porta». Non so se è la stessa voce.','“Further north.” Then “Do not use the door.” I cannot tell if it is the same voice.')]
   ],[t('Segui la tensione della redine.','Follow the tension on the rein.'),t('Il dolore non ha un volto.','The pain has no face.'),t('Esamina cavallo, fermaglio e soglia.','Examine horse, fastening and threshold.')],t('Ritrova Runa','Return to Runa'))
  ]});
@@ -30,7 +30,7 @@
       draw('save');draw('move',x,444);draw('turn',i?(2+Math.max(0,p.focus))*Math.PI/2:0);
       line([-140,-115,-93,-80,-93,-23,-131,27,-104,116],'#307486',16);
       line([6,-113,-15,-62,0,-13,-5,57,15,113],'#624932',7);
-      trialGlyph6('root',86,-45,60);trialGlyph6('croce',36,62,50);
+      trialGlyph6('root',86,-45,60,'#783c22');trialGlyph6('croce',36,62,50);
       draw('restore');
     });
     button('turn',caseL('Ruota','Turn'),1095,636,275,true);

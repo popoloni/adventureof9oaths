@@ -33,6 +33,7 @@
    },
    tap:function(p,id){if(/^word[0-3]$/.test(id))p.seen^=1<<Number(id.slice(-1));},
    ready:function(p){return !!p.seen;},
+   prompt:t('Confronta anche il ritaglio con la variante più lunga.','Compare the clipping against the longer variant too.'),
    check:function(p){if(p.seen!==5)return t('Un rinnovo non è il primo accordo. Rileggi le parole precise che ha scelto Aila.','A renewal is not the first agreement. Reread Aila’s exact choice of words.');},
    hints:[t('Confronta il testo affisso con quello ascoltato al mercato.','Compare the posted text with the market version.'),t('La lettera di Haldor non usa quel verbo.','Haldor’s letter does not use this verb.'),t('Abbina la variante lunga alla copia di lavoro.','Pair the longer variant with the working copy.')],confirm:t('Segui le copie','Trace the copies')},
   {title:t('Da centododici a nove','From 112 to nine'),question:t('Ricostruisci i passaggi in ordine. Il conteggio si apre a ogni consegna.','Rebuild the chain in order. Each delivery reveals a word count.'),
