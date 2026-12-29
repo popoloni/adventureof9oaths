@@ -134,7 +134,7 @@ function event(type,id,x,y,ms){
   var target=at(x,y),dx=x-h.x0,dy=y-h.y0;
   if(h.moved&&h.panel==='inquiry'){caseDrag(h,x,y);return;}
   if(h.moved&&!U.panel&&activeShot())return;
-  if(h.moved&&U.panel==='puzzle'){puzzleDrag(h.start,target);return;}
+  if(h.moved&&U.panel==='puzzle'){puzzleDrag(h.start,target,h);return;}
   if(h.moved&&(h.panel==='book'||h.panel==='chapters'||h.panel==='help'||h.panel==='log')){
     var dist=Math.abs(dx)>Math.abs(dy)?dx:dy;
     if(Math.abs(dist)>62)turnPage(dist<0?1:-1);

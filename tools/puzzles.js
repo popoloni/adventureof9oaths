@@ -107,6 +107,20 @@ function play(code,lang,dragging){
       const b=g.puzzleBoards[key],start=fixture(key,b),flags=j(g.S.flags),bag=j(g.S.bag);
       const txts=g.commands.filter(c=>c[0]==='txt').map(c=>c[1]);
       assert(txts.includes(b.title[lang==='en'?1:0]));
+      if(key==='maps'&&dragging){
+        // The finger can end on B or off both towns while the *left spoon*
+        // is exactly on A. The final placement must agree with the preview.
+        for(const [a,b] of [[[471,448],[1018,448]],[[613,399],[1160,399]]]){
+          actions(routes.maps.slice(0,4),key);
+          assert.equal(g.at(...a),'pz:pair');
+          assert.notEqual(g.at(...b),'pz:town2');
+          touch('down',a);touch('move',b);paint();
+          assert(g.commands.some(c=>c[0]==='oval'&&c[1]===877&&c[2]===399&&c[3]===21));
+          touch('up',b);paint();
+          assert.equal(g.openPuzzle().data.transfer,1);
+          tap('pz:reset');
+        }
+      }
       actions(wrong[key],key);
       assert(!g.targets.some(t=>t.id==='pz:continue'),'accepted wrong answer');
       assert.equal(j(g.S.flags),flags);assert.equal(j(g.S.bag),bag);

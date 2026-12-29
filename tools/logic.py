@@ -5,6 +5,7 @@ from collections import deque
 def validate(c):
     actions=c['steps']
     by_key={a['flag']:a for a in actions}
+    if len(by_key)!=len(actions): raise ValueError(f"{c['id']}: duplicate action")
     for key,a in by_key.items():
         missing=set(a['requires'])-by_key.keys()
         if missing: raise ValueError(f"{key}: unknown prerequisites {missing}")
@@ -15,10 +16,11 @@ def validate(c):
     while queue:
         done,bag=state=queue.popleft()
         if goal in done: continue
+        bypassed={flag for key in done for flag in by_key[key].get('bypass',[])}
         moves=0
         for key,a in by_key.items():
             ingredients=set(a.get('pair',[]))|({a['need']} if a['need'] else set())
-            if key in done or not set(a['requires'])<=done or not ingredients<=bag: continue
+            if key in done or key in bypassed or not set(a['requires'])<=done or not ingredients<=bag: continue
             left=bag-(ingredients-set(a.get('keep',[])))
             if a['take']:
                 if a['take'] in left: raise ValueError('duplicate '+a['take'])
@@ -43,6 +45,8 @@ def compile_logic(src,episodes):
         prev=[]
         for a in c['steps']:
             rule=custom.pop(a['flag'],{})
+            unknown=set(rule)-{'requires','bypass','keep'}
+            if unknown: raise ValueError(f"{a['flag']}: unknown rule keys {unknown}")
             a['requires']=rule.get('requires',prev)
             a['keep']=rule.get('keep',[])
             a['bypass']=rule.get('bypass',[])

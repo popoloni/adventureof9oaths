@@ -96,9 +96,9 @@ private final class ArchivioPartite {
             if let copia = leggi(url, indice: indice) ?? leggi(riserva, indice: indice) {
                 return copia.testo
             }
-            // Una posizione manuale danneggiata richiede conferma prima di
+            // Una posizione danneggiata richiede conferma prima di
             // essere sovrascritta. La stringa vuota identifica solo quelle libere.
-            if indice != 0 && (file.fileExists(atPath: url.path) || file.fileExists(atPath: riserva.path)) {
+            if file.fileExists(atPath: url.path) || file.fileExists(atPath: riserva.path) {
                 return "null"
             }
         }

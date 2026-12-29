@@ -85,7 +85,7 @@ function scenery(){
  if(U.walk){var a=U.walk;oval(a.x,a.y,22,10,null,'#ffecbbb3',3);oval(a.x,a.y,4,3,gold);}
  var list=places().filter(function(q){return q.actor;});list.push({foot:S.y});
  orientCast(list);
- list.sort(function(a,b){return a.foot-b.foot;}).forEach(function(q){if(q.actor)npc(q);else hero(list);});
+ maskFurniture(list);
  atmosphere(true);
  if(U.talk&&U.talk.lines[U.talk.index][0]==='eco')box(0,0,1500,1000,0,'#62232755');
 }

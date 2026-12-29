@@ -2,7 +2,7 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const seen=new Set();
-let total=0;
+let total=0,routes=0;
 for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  const g=vm.createContext({persist:()=>true});
  vm.runInContext(fs.readFileSync('dist/'+folder+'/Resources/gioco.js','utf8'),g);
@@ -35,6 +35,34 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
    assert(g.clearSegment(areas,prev,g.S),'path crossed furniture');
   }
  }
+ // A seeded walk exercises fast and slow movement, irregular frame
+ // times and a reload between arbitrary legs. Sample each travelled
+ // segment independently of the routing algorithm used by the game.
+ function exerciseMesh(){
+  const {areas,blocked}=g.navigationMesh();
+  let seed=9127;
+  const rand=range=>((seed=(seed*1664525+1013904223)>>>0)/4294967296*range);
+  function valid(x,y){
+   const e=1e-5;
+   assert(areas.some(a=>x>=a.x-e&&y>=a.y-e&&x<=a.x+a.w+e&&y<=a.y+a.h+e));
+   assert(!blocked.some(a=>x>a.x+e&&y>a.y+e&&x<a.x+a.w-e&&y<a.y+a.h-e));
+  }
+  for(let i=0;i<800;i++){
+   const x=rand(1500),y=580+rand(420);
+   g.S.fast=rand(1)>.55;g.depart(x,y);
+   const goal=[g.U.walk.x,g.U.walk.y];
+   for(let j=0;g.U.walk;j++){
+    assert(j<300);
+    const sx=g.S.x,sy=g.S.y;
+    g.tick(g.T+rand(200)+9);
+    for(const k of [.1,.25,.5,.75,.9,1])valid(sx+(g.S.x-sx)*k,sy+(g.S.y-sy)*k);
+    if(rand(1)<.01)resume();
+   }
+   assert.deepEqual([g.S.x,g.S.y],goal);
+   const site=g.depositSite(Math.round(g.clamp(x,180,1430)),Math.round(g.clamp(y,g.floorY(),935)));
+   valid(site.x,site.y);routes++;
+  }
+ }
  function trigger(id){
   const q=point(id);assert(q,id);
   g.U.selected=q.need||'';
@@ -51,9 +79,30 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
    assert(g.hits(target.mx,target.my).some(q=>q.id===target.id),folder+' '+id+' '+target.id);
   }
  }
- if(!g.book.series)continue;
+ if(!g.book.series){
+  start('candela');assert.equal(g.S.room,'archivio');
+  g.depart(1315,752);walk();assert.deepEqual([g.S.x,g.S.y],[1315,752]);
+  g.paint();assert(draws('clip',1329,592));exerciseMesh();
+  start('scrivano');g.paint();assert(!draws('clip',1329,592));
+  g.S.x=1340;g.S.y=752;g.paint();
+  const over=g.commands.indexOf(draws('clip',1329,592));
+  const wash=g.commands.find(c=>c[0]==='box'&&c[1]===0&&c[2]===0&&c[3]===1500&&c[4]===1000);
+  assert(over>0&&wash&&g.commands.slice(over).some(c=>c[0]==='box'&&c[6]===wash[6]));
+  continue;
+ }
  const vol=g.book.volume;
  seen.add(vol);
+ const gesture={3:['c09',0,'aila','ponder'],4:['c03',4,'fionn','reach'],5:['c05',1,'leif','listen']}[vol];
+ if(gesture){
+  const [chapter,index,person,pose]=gesture;
+  start(chapter);
+  const a=g.episode().steps[index];
+  g.say(a.after,'',a.flag);g.tick(g.T+80);
+  const p=point(person);assert.equal(p.gesture,pose);
+  if(p.prop)assert(g.props[p.prop]);
+  resume();assert.equal(point(person).gesture,pose);
+  g.advance(true);assert(!point(person).gesture);
+ }
  if(vol===7){
   start('c01');assert.equal(g.S.room,'cattedrale');
   g.S.x=175;g.S.y=936;
@@ -70,7 +119,7 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
   assert(placed&&placed.mx>=180&&(placed.mx>=308||placed.my>=917));
   assert(g.hits(placed.mx,placed.my).some(q=>q.loose===key));
   trigger(placed.id);complete();assert(g.has(key)&&!g.onGround(key));
-  start('c15');
+  exerciseMesh();start('c15');
   for(const step of g.episode().steps.slice(0,3))g.mark(step.flag);
   g.event('down',2,815,427,g.T+4);g.tick(g.T+650);g.paint();
   assert(!point('mast-man')&&!g.commands.some(c=>c.includes('Il sesto uomo')));
@@ -100,7 +149,7 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
    assert(body>0&&desk>0);assert.equal(body<desk,y===749);
   }
   g.depart(1320,742);walk();assert.deepEqual([g.S.x,g.S.y],[1320,742]);
-  start('c02');g.depart(1090,650);walk();assert.equal(g.S.y,735);
+  exerciseMesh();start('c02');g.depart(1090,650);walk();assert.equal(g.S.y,735);
   let tablet;
   for(const [id,shot] of [['c02s0','refused'],['c02s1','admitted']]){
    trigger(id);assert.equal(g.activeShot(),shot);complete();g.paint();
@@ -109,7 +158,7 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
    const elder=g.commands.some(c=>c[0]==='img'&&c[1]==='roles1'&&c[2]===494&&c[3]===335);
    assert.equal(elder,shot==='admitted');g.advance(true);
   }
-  g.depart(1090,650);walk();assert.deepEqual([g.S.x,g.S.y],[1090,650]);
+  g.depart(1090,650);walk();assert.deepEqual([g.S.x,g.S.y],[1090,650]);exerciseMesh();
  }
  if(vol===2){
   let expected;
@@ -155,4 +204,4 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  }
 }
 assert([2,4,7].every(i=>seen.has(i)),'build all volumes first');
-console.log(total,'scenes checked. Routes, depth, interactions, pauses, skips and restored decisions verified.');
+console.log(total,'scenes and',routes,'routes checked. Depth, interactions, pauses, skips and restored decisions verified.');

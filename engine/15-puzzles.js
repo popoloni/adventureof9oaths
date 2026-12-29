@@ -38,7 +38,7 @@ function validPuzzles(q){
 }
 function paintPuzzle(){fieldwork.paint();}
 function puzzleClick(id){fieldwork.tap(id);}
-function puzzleDrag(from,to){fieldwork.drag(from,to);}
+function puzzleDrag(from,to,gesture){fieldwork.drag(from,to,gesture);}
 
 var fieldwork=(function(){
   var sea='#164553',pale='#fff3d4',rust='#94391e',green='#125447',water='#86babc';
@@ -99,6 +99,13 @@ var fieldwork=(function(){
     if(!target||!board.canStart(target,item)){close();save();return;}
     P.done=true;close();act(target,item);
   }
+  // A pair can be lifted by either handle or in the middle. Honour both the
+  // fingertip and the actual left spoon at release, exactly as in the preview.
+  function pairPosition(h,underFinger){
+    var left=towns[0]+h.x-h.x0,top=399+h.y-h.y0;
+    var aligned=underFinger==='pz:town2'||at(left,top)==='pz:town2';
+    return aligned?{x:towns[2],y:399,snap:true}:{x:left,y:top,snap:false};
+  }
   function paint(){
     if(!bind())return;
     controls={};
@@ -120,9 +127,7 @@ var fieldwork=(function(){
       var c=controls[hand.start];
       if(c&&c.kind==='source'){
         if(hand.start==='pz:pair'){
-          // Keep the actual span under the finger, including an off-centre grab.
-          var left=hand.x-(hand.x0-c.cx)-spoonSpan/2,top=hand.y-(hand.y0-c.cy)-49;
-          if(at(hand.x,hand.y)==='pz:town2'){left=towns[2];top=399;}
+          var pair=pairPosition(hand,at(hand.x,hand.y)),left=pair.x,top=pair.y;
           spoon(left,top);spoon(left+spoonSpan,top);
           line([left,top+92,left+spoonSpan,top+92],ink,5);
           return;
@@ -144,8 +149,9 @@ var fieldwork=(function(){
     else return;
     if(U.panel==='puzzle'||id==='back'||id==='pz:pause')save();
   }
-  function drag(from,to){
+  function drag(from,to,gesture){
     if(!bind())return;
+    if(from==='pz:pair'&&gesture&&pairPosition(gesture,to).snap)to='pz:town2';
     var a=controls[from],b=controls[to];
     if(!a||a.kind!=='source')return;
     if(!b||b.kind!=='sink'){

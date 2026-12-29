@@ -9,7 +9,8 @@ function boot(str){
   var q=str?decodeSave(str):null,valid=!!q;
   if(str&&!valid&&S)return false;
   duckUntil=0;
-  protectedSave=!!(str&&!valid);
+  protectedSave=!!(str&&!valid);autoFailed=protectedSave;
+  protectedReason=protectedSave?loadIssue:"";
   S=valid?q:defaults();
   T=0;hand=null;U=session();U.talk=S.talk;U.light=S.light||0;
   return valid||!str;
@@ -44,7 +45,7 @@ function validStory(q){
 // Un tocco in corso è descritto dal punto della scena, mai dalla sua funzione.
 // In copertina si possono cambiare le preferenze senza cancellare la ripresa.
 function save(){
-  if(protectedSave||restoringChoice)return '';
+  if(restoringChoice)return '';
   var raw='';
   try{
     if(U.mode!=='title'){
@@ -57,7 +58,7 @@ function save(){
       else S.resume=r;
     }
     raw=JSON.stringify(S);
-    autoFailed=persist(raw)===false;
+    autoFailed=protectedSave||persist(raw)===false;
   }catch(e){autoFailed=true;}
   return raw;
 }

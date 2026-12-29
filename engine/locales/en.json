@@ -151,5 +151,7 @@
   "Azioni": "Actions",
   "Eventi": "Events",
   "Silenzio": "Mute all",
-  "Ripristina": "Defaults"
+  "Ripristina": "Defaults",
+  "Salvataggio automatico sospeso. Usa uno spazio manuale.": "Autosave suspended. Use a manual slot.",
+  "Tieni premuto per vedere i punti attivi. Se appare «Altre azioni», toccalo per scegliere.": "Hold to see hotspots. If “More actions” appears, tap it to choose."
 }

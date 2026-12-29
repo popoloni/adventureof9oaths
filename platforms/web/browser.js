@@ -35,6 +35,12 @@
   const samples = /*EFFECTS*/{};
   const players = new Map(), levels = new Map(), ramps = new Map();
   let primoTocco = false, inPrimoPiano = !document.hidden;
+  // Lo stesso orologio serve per gesti, animazioni e scadenze delle scene.
+  // Più notifiche di sospensione consecutive contano come una sola pausa.
+  let sospesoDa = inPrimoPiano ? null : performance.now(), durataPause = 0;
+  function oraDiGioco() {
+    return (sospesoDa ?? performance.now()) - durataPause;
+  }
   function canPlay() { return primoTocco && inPrimoPiano && !document.hidden; }
   function stopEffects() {
     for (const [k,p] of players) if (!p.loop) p.pause();
@@ -227,7 +233,7 @@
 
   function fotogramma() {
     if (rapporto !== (window.devicePixelRatio || 1)) dimensiona();
-    const comandi = gioco.frame(performance.now());
+    const comandi = gioco.frame(oraDiGioco());
     if (comandi !== ultimo) {
       disegna(JSON.parse(comandi));
       ultimo = comandi;
@@ -236,7 +242,7 @@
   }
 
   function interrompi() {
-    const ora = performance.now();
+    const ora = oraDiGioco();
     for (const dito of dita.values()) gioco.event('cancel', dito.id, dito.x, dito.y, ora);
     dita.clear();
   }
@@ -248,8 +254,8 @@
     if (tipo === 'down') {
       if (e.button !== 0 || dita.has(puntatore)) return;
       primoTocco = true;
-      inPrimoPiano = !document.hidden;
-      aggiornaMusica();
+      attiva(true);
+      if (!inPrimoPiano) return;
       dita.set(puntatore, { id: ++numero });
       try { tela.setPointerCapture(puntatore); } catch (_) {}
     }
@@ -261,7 +267,7 @@
       dito.y = (e.clientY - r.top) * 1000 / r.height;
     }
     if (tipo === 'up' || tipo === 'cancel') dita.delete(puntatore);
-    gioco.event(tipo, dito.id, dito.x, dito.y, performance.now());
+    gioco.event(tipo, dito.id, dito.x, dito.y, oraDiGioco());
     if (tipo === 'up') aggiornaMusica();
   }
 
@@ -273,8 +279,16 @@
     document.addEventListener(tipo, e => e.preventDefault(), {passive: false});
   }
   function attiva(stato) {
-    inPrimoPiano = stato;
-    if (!stato && pronto) {
+    const visibile = stato && !document.hidden;
+    if (visibile !== inPrimoPiano) {
+      const ora = performance.now();
+      if (visibile) {
+        durataPause += ora - sospesoDa;
+        sospesoDa = null;
+      } else sospesoDa = ora;
+      inPrimoPiano = visibile;
+    }
+    if (!visibile && pronto) {
       interrompi();
       // Una scheda in chiusura non deve sovrascrivere una partita più recente
       // salvata in un'altra scheda dello stesso libro.
@@ -288,6 +302,7 @@
   addEventListener('pageshow', () => attiva(true));
   document.addEventListener('visibilitychange', () => attiva(!document.hidden));
   document.addEventListener('freeze', () => attiva(false));
+  document.addEventListener('resume', () => attiva(true));
   addEventListener('resize', dimensiona);
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(dimensiona).observe(schermo);
   tela.addEventListener('contextrestored', () => { ultimo = null; });

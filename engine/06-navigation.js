@@ -4,7 +4,7 @@
 function navRect(l,t,r,b){return {x:l,y:t,w:r-l,h:b-t};}
 function navigationMesh(){
   var mesh={areas:[navRect(108,floorY(),1401,940)],blocked:[],masks:[]};
-  if(!book.series)return mesh;
+  if(!book.series&&S.room!=='archivio')return mesh;
   function mask(l,t,r,b,z){
     var a=navRect(l,t,r,b);a.depth=z;mesh.masks.push(a);
   }
@@ -15,7 +15,7 @@ function navigationMesh(){
   }else if(S.room==='archivio'){
     // Short strips along the diagonal edge of the scribe's desk. The
     // foreground is cut from the background itself on both players.
-    mesh.areas=[navRect(108,735,1401,755),navRect(108,755,1100,803),navRect(108,803,1401,940)];
+    mesh.areas=[navRect(108,floorY(),1401,755),navRect(108,755,1100,803),navRect(108,803,1401,940)];
     mesh.blocked=[navRect(1100,755,1401,803)];
     mask(1132,505,1201,657,795);
     mask(1201,528,1270,656,795);
@@ -31,18 +31,27 @@ function navigationMesh(){
   return mesh;
 }
 function visibleTouch(q,x,y){
-  if(!book.series||!q.actor)return true;
+  if(!q.actor)return true;
   return !navigationMesh().masks.some(function(m){return q.foot<m.depth&&inside(m,x,y);});
 }
 function maskFurniture(people){
   var masks=navigationMesh().masks;
   // Insert the painted foreground between the two depth groups. A region
   // is never repainted above a person standing in front of it.
+  // Keep the original room tint, including a night or Echo wash, on
+  // any fragment cut out of the picture and painted in front of a body.
+  var washes=masks.length?commands.filter(function(c){
+    return c[0]==='box'&&c[1]===0&&c[2]===0&&c[3]===1500&&c[4]===1000;
+  }):[];
   var index=0;
   function flush(y){
     while(index<masks.length&&masks[index].depth<=y){
       var m=masks[index++];
-      draw('save');draw('clip',m.x,m.y,m.w,m.h,0);drawRoom(S.room);draw('restore');
+      if(!people.length||people[0].foot>=m.depth)continue;
+      draw('save');draw('clip',m.x,m.y,m.w,m.h,0);
+      if(book.series)drawRoom(S.room);else scenePic(S.room);
+      washes.forEach(function(c){commands.push(c);});
+      draw('restore');
     }
   }
   people.sort(function(a,b){return a.foot-b.foot;}).forEach(function(q){
@@ -115,7 +124,6 @@ function walkRoute(areas,from,target){
   return route;
 }
 function planWalk(w){
-  if(!book.series)return;
   var mesh=navigationMesh();
   if(mesh.areas.length===1)return;
   var start=navClosest(mesh.areas,S);
@@ -126,7 +134,6 @@ function planWalk(w){
   if(route.length)w.via=route;
 }
 function depositSite(x,y){
-  if(!book.series)return {x:x,y:y};
   var mesh=navigationMesh();
   if(mesh.areas.length===1)return {x:x,y:y};
   // Keep the entire footprint clear of masked furniture, including when

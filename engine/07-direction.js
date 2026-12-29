@@ -96,7 +96,7 @@ function directPlaces(group){
   if(!U.talk||!U.talk.cue)return;
   group.forEach(function(q){
     if(cue==='map'&&q.actor==='aila'){q.gesture='ponder';q.prop='carta';}
-    if(cue==='sketch'&&q.actor==='fionn'){q.gesture='reach';q.prop='lettera';}
+    if(cue==='sketch'&&q.actor==='fionn'){q.gesture='reach';q.prop='mappa';}
     if(cue==='listen'&&(q.actor==='sigurd'||q.actor==='leif')){
       q.direction=q.mx>S.x?-1:1;q.gesture='listen';
     }
@@ -109,7 +109,8 @@ function performDirectedNPC(q){
   peopleSprite(body.image,q.mx,q.foot,q.ht,q.direction*body.sign,q.gait,false,q.voice,q.seed,false,q.gesture);
   if(q.prop){
     var handUp=cueEase(cueElapsed(),0,560);
-    icon(q.prop,q.mx+q.direction*q.ht*.12,q.foot-q.ht*(.37+handUp*.18),q.ht*.21);
+    var extension=q.actor==='fionn'?.334:.105;
+    icon(q.prop,q.mx+q.direction*q.ht*extension,q.foot-q.ht*(.43+handUp*.18),q.ht*.21);
   }
 }
 // By the time the speaker names the obstruction five men are visible.
@@ -123,9 +124,14 @@ function arrivingBoat(){
   poly([-196,-53,-145,-69,-11,-173,0,-204,-11,-80,-136,-36],'#914c3a','#59392d',2);
   line([-190,-56,-120,-65,-63,-83,-11,-118],'#d49c68',4);
   line([-130,-56,143,-111],'#3e2e26',6);
+  line([-136,-67,-122,-48,-109,-45,-52,-68,-14,-89],'#d2a27d',2);
+  line([-91,-99,-70,-61,-58,-56],'#552f28',2);
+  line([-29,-153,-18,-138,-10,-134],'#56332b',2);
+  line([-6,-216,3,-211,3,-111],'#987049',3);
   function sailor(dx,cloak){
     oval(dx,-43,9,10,'#b38969','#30292a',2);
     oval(dx,-47,10,6,'#392b2c');
+    line([dx+4,-45,dx+8,-42,dx+5,-36],'#d1a578',2);
     poly([dx-13,-8,dx-10,-33,dx-6,-37,dx+8,-35,dx+13,-9],cloak,'#382e2b',2);
   }
   var crew=[[-151,'#845849'],[-98,'#a58145'],[-47,'#5d686f'],[101,'#596473'],[151,'#7c3d2c']];
@@ -136,7 +142,12 @@ function arrivingBoat(){
   poly([-222,-59,-185,-26,-95,-17,95,-17,187,-27,220,-55,195,-4,168,12,-169,12,-195,-3],
        '#583523','#2d2726',3);
   line([-213,-47,-181,-24,-90,-14,90,-14,182,-24,213,-45],'#e1ad72',4);
+  line([-196,-24,-162,-9,-90,-4,88,-4,165,-10,194,-24],'#9c6742',3);
+  line([-192,-9,-162,4,0,9,161,4,193,-10],'#2d2726',3);
+  for(i=-5;i<=5;i++)oval(31*i,-9-Math.abs(i)*1.1,2.4,2.4,'#c89e73');
   line([-214,7,-158,11,-89,10,-10,15,34,11,166,12,216,3],'#eeefe4b0',3);
+  line([-182,18,-136,14,-109,20,-28,19,30,22,153,16,197,6],'#332e3159',6);
+  line([-148,23,-122,22,-86,26,-67,22,-32,23],'#eeefe4a4',2);
   draw('restore');
 }
 function directedBackground(){
@@ -145,7 +156,9 @@ function directedBackground(){
 function lamplight(k){
   var low=cueEase(k,0,.24),light=cueEase(k,.10,.41),detail=cueEase(k,.45,.67);
   var x=148,y=536+90*low;
+  draw('save');draw('alpha',.28+light*.72);
   for(var i=6;i>0;i--)oval(x,y-22,i*35,i*31,'#ffb84e11');
+  draw('restore');
   icon('fuoco',x,y,87);
   if(!detail)return;
   draw('save');draw('alpha',detail);
@@ -194,8 +207,8 @@ function directedForeground(group){
     var dec=group.find(function(q){return q.actor==='decimus';});
     if(!dec)return;
     var heroHt=actorHeight(heroId(),S.y);
-    var x=dec.mx+dec.ht*(dec.walking?-.085:.236),y=dec.foot-dec.ht*.35;
-    var ex=S.x-heroHt*.252,ey=S.y-heroHt*.639;
+    var x=dec.mx+dec.ht*(dec.walking?-.20:.236),y=dec.foot-dec.ht*(dec.walking?.403:.35);
+    var ex=S.x-heroHt*.385,ey=S.y-heroHt*.62;
     var slack=(1-k)*120;
     var rope=[x,y,(x+ex)*.5,(y+ey)*.5+slack,ex,ey];
     line(rope,'#432d1b',7);line(rope,'#dbaf71',3);

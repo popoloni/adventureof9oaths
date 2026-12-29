@@ -16,6 +16,7 @@ assert.equal(route.length, 119);
 assert.equal(new Set(route.map(row => row[0])).size, 33);
 
 function playthrough(language, guide=true) {
+  const trace=[];
   let saved = '', time = 0, events = 0, frames = 0, speech = 0, overlaps = 0;
   let step = 'Titolo', drawing;
   const seen = new Set();
@@ -28,6 +29,7 @@ function playthrough(language, guide=true) {
       time += dt;
       ms -= dt;
       drawing = JSON.parse(g.frame(time));
+      if(process.env.TRACES)trace.push([time,g.S.id,g.U.mode]);
       frames++;
       let depth = 0;
       assert(drawing.length, 'Fotogramma vuoto');
@@ -50,6 +52,7 @@ function playthrough(language, guide=true) {
   function send(type, x, y, finger = 1) {
     assert(x >= 0 && x <= 1500 && y >= 0 && y <= 1000, 'Tocco fuori scena');
     g.event(type, finger, x, y, time);
+    if(process.env.TRACES)trace.push([time,type,finger,x,y]);
     events++;
   }
 
@@ -207,7 +210,7 @@ function playthrough(language, guide=true) {
       if (scene === 'partenza' && id === 'fionn') {
         // Simula un nuovo avvio con il salvataggio emesso dal gioco.
         const inventory = [...g.S.bag];
-        g.boot(saved);
+        trace.push(null);g.boot(saved);
         wait();
         button('play');
         assert.equal(g.S.id, scene, 'Ripristino della scena fallito');
@@ -255,6 +258,7 @@ function playthrough(language, guide=true) {
       assert(!g.U.choices, 'Scelta irrisolta');
       read();
     }
+    if(process.env.TRACES)fs.writeFileSync(path.join(process.env.TRACES,'1'+language+Number(guide)+'.json'),JSON.stringify(trace));
     assert.equal(seen.size, 33);
     assert.equal(Object.keys(g.S.seen).length, 33);
     assert.equal(Object.keys(g.S.memory).length, 20);

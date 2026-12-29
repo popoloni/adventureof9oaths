@@ -58,7 +58,7 @@ function caseTransit(room,route){
  m.rooms[S.room]={x:S.x,y:S.y,facing:S.facing,loose:S.loose||[],stage:U.stage||0,perform:U.perform||0};
  delete m.rooms[room];
  m.turn++;S.room=room;
- S.x=pos?pos.x:419;S.y=pos?pos.y:828;S.facing=pos?pos.facing:1;S.loose=pos?pos.loose:[];
+ S.x=pos?pos.x:room==='porto'?704:419;S.y=pos?pos.y:828;S.facing=pos?pos.facing:1;S.loose=pos?pos.loose:[];
  U.stage=pos?pos.stage:0;U.perform=pos?pos.perform:0;
  U.walk=U.reach=null;U.selected='';U.reveal=U.until=0;U.entered=T;U.distance=0;
  panel('');
@@ -134,10 +134,10 @@ function caseConfide(){
 }
 function casePlaces(){
  if(!caseHub()||S.room==='cortile')return false;
- if(S.room==='archivio')h('caseChart',caseRoomText.chart,896,518,210,157,caseChart);
+ if(S.room==='archivio')h('caseChart',caseRoomText.chart,737,417,210,157,caseChart);
  if(S.room==='porto'){
    var d=S.inquiry;
-   h('casePole',caseRoomText.pole,724,522,185,208,casePole);
+   h('casePole',caseRoomText.pole,464,546,148,167,casePole);
    n('fionn',1080,795,caseConfide);
    if(d.topics.pending&&d.topics.interrupt===d.site.turn%4)n('sigurd',245,756,'sigurd>'+caseRoomText.ignorant);
  }
@@ -146,12 +146,39 @@ function casePlaces(){
 function caseDirections(){
  if(!caseHub()||S.room==='cortile')return;
  if(S.room==='archivio'){
-   icon('schizzo',896,518,132);
-   oval(917,546,20,13,'#85482f65');
-   line([907,542,911,552,918,542,921,554],ink,3);oval(931,549,6,6,null,ink,3);
+   // The chart follows the four corners of the sloped desk in the study.
+   poly([680,384,802,388,808,451,664,459],'#291510a2');
+   poly([677,380,792,382,800,442,656,452,663,427,669,424,665,419],'#e9bf7c','#885525',2);
+   line([660,449,791,440,789,387,678,385],'#ffe7a4',2);
+   line([670,444,681,433,687,436,693,417,714,413,716,404,720,398,715,395,718,388],'#995927',2);
+   poly([689,442,701,423,721,420,725,401,747,390,786,390,793,435],'#9fb5a499');
+   line([690,443,702,423,722,420,725,402,746,390],'#b48748',2);
+   line([678,396,693,396,699,394,706,394],'#9b6937',2);
+   line([677,401,691,401,696,399],'#9b6937',2);
+   oval(758,410,19,14,'#97534740','#93553352',2);
+   oval(751,424,12,8,'#84472b49');
+   line([737,404,741,416,745,404,752,415],'#663321',3);
+   oval(766,410,7,6,null,'#642f1c',3);
+   poly([797,426,799,442,781,443],'#b2793a');
+   poly([797,426,795,438,781,443],'#fff4c2');
  }else{
-   box(693,428,66,249,12,'#593e2c','#362332',5);
-   line([700,487,716,512,726,489,735,515],'#ead59d',5);
-   oval(725,548,15,16,null,'#ead59d',5);
+   // Continue the existing mooring post above the ropes, with split wood,
+   // light on the seaward edge and two deep cuts visible at touch scale.
+   poly([440,492,486,490,488,601,479,605,470,602,458,606,442,604],'#462e1c','#221b17',2);
+   poly([443,499,453,502,456,603,444,600],'#916b44');
+   poly([453,502,467,501,469,569,466,603,456,602],'#715332');
+   poly([480,497,485,493,487,600,477,603],'#251f19');
+   for(var k=0;k<8;k++){
+     var x=443+5.4*k;
+     line([x,498,x+2,533,x+1,573,x+(k%3),597],k%2?'#e7bf795f':'#100f11a1',1.8);
+   }
+   oval(463,492,24,7,'#b99462','#41291a',2);
+   oval(463,492,16,4,'#755538','#eed29a',1.5);
+   line([446,491,461,494,481,490],'#332417',2);
+   line([444,503,445,551,447,561],'#ffc977',1.5);
+   line([450,516,458,536,465,516,475,536],'#1a1310',7);
+   line([450,515,458,535,465,515,475,535],'#ecbe7b',4);
+   oval(463,559,11,12,null,'#180d09',7);
+   oval(463,558,11,12,null,'#e7b770',4);
  }
 }

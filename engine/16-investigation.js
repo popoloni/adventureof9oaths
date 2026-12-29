@@ -144,10 +144,10 @@ function caseHUD(){
  if(U.walk||U.reach)return;
  if(caseHub()){
    ribbon('case:travel',caseL('Luoghi','Places')+' · '+casePlaceName(S.room),1147,74,360,76,true);
-   if(S.room!=='cortile'){
+   if(S.room!=='cortile'&&S.assist!=='classic'){
      // In a side room the courtyard task is suspended but remains in the journal.
      var t=S.inquiry.topics;
-     var goal=S.room==='porto'?(t.sign?caseL('Rileggi la carta in archivio','Read the chart back in the archive'):caseL('Esamina il palo d’ormeggio','Look at the mooring post')):
+     var goal=S.room==='porto'?(t.harbour?caseL('Ritorna al cortile','Return to the courtyard'):t.sign?caseL('Rileggi la carta in archivio','Read the chart back in the archive'):caseL('Esamina il palo d’ormeggio','Look at the mooring post')):
        t.harbour?caseL('Ritorna al cortile','Return to the courtyard'):t.chart&&!t.sign?caseL('Cerca il segno al porto','Look for the mark at the harbour'):caseL('Guarda la carta sul tavolo','Look at the chart on the table');
      var tw=targets.find(function(o){return o.id==='book';});
      if(tw){

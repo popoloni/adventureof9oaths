@@ -15,7 +15,7 @@ function help(){
     ['Tocco a terra','Il personaggio cammina fino al punto che hai indicato.'],
     ['Tocco su un oggetto','Il personaggio si avvicina e interagisce. Se ci sono più oggetti, scegli quale toccare.'],
     ['Trascinamento','Esplora con un dito. Quando compare il nome, solleva il dito sull’oggetto.'],
-    ['Un dito fermo','Tieni premuto per mostrare tutti i punti interattivi.'],
+    ['Un dito fermo','Tieni premuto per vedere i punti attivi. Se appare «Altre azioni», toccalo per scegliere.'],
     ['Scorrimento','Sfoglia queste pagine e il taccuino in orizzontale o in verticale.']
   ]:[
     ['Un tocco','Avanza di una battuta. Per rispondere, tocca una delle frasi proposte.'],
@@ -161,8 +161,8 @@ function paint(){
    }
  }
  tutorial();
- if(protectedSave&&!U.panel)badge(750,255,tr(loadIssue),1180);
- if(autoFailed&&!U.panel&&U.mode!=='end')badge(750,202,tr('Salvataggio automatico non disponibile.'),979);
+ if(protectedSave&&!U.panel&&U.mode==='title')badge(750,255,tr(protectedReason),1180);
+ if(autoFailed&&!U.panel&&U.mode==='play')badge(750,202,tr('Salvataggio automatico sospeso. Usa uno spazio manuale.'),1090);
  if(hand&&hand.moved&&!hand.multi&&!hand.held&&U.mode==='play'){
    if(hand.item&&U.panel==='bag'){
      if(overStage(hand.x,hand.y)){

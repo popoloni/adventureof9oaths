@@ -40,6 +40,7 @@ function optionsFor(q){
   if(leifRoom()&&q.id==='c04s3')return [
     ['Prova il giunto','La gamba gira nella sua sede. Sul bordo è rimasta polvere di legno.','stone'],
     ['Chiedi a Lifolf','Lifolf mi mostra la punta consunta. «Togli poco legno alla volta.»']];
+  if(leifRoom()&&q.id==='lifolf')return [optionsFor({id:'c04s3'})[1]];
   if(q.actor)return [['Osserva','Seguo il suo sguardo prima di parlare.']];
   if(kind==='lettera'||kind==='carta'||kind==='sigillo')return [
     ['Esamina i bordi','La piega e il sigillo possono raccontare due storie diverse.']];
@@ -68,6 +69,19 @@ function actionControl(){
 }
 function actionPanel(){
   paper();txt('Altre azioni',750,164,50,ink,'book');
+  if(astridRoom()&&U.context&&U.context.includes('c07s4')&&actionChoices().length<=3){
+    box(394,598,712,220,15,'#d7c8a9','#9b774f',3);
+    box(397,634,706,37,5,'#89512f','#593522',2);
+    line([415,645,609,651,769,642,1035,652],'#c8915c',3);
+    [534,750,966].forEach(function(x,i){
+      var y=i===2?695:729;
+      oval(x+3,y+6,19,17,'#48392951');
+      oval(x,y,17,16,i===2?'#687474':'#835839','#48362a',3);
+      line([x-9,y-4,x-2,y-9,x+5,y-7],i===2?'#e1e3d6':'#b98958',4);
+    });
+    line([917,815,945,773,939,748,964,726,966,711],'#745849',4);
+    line([941,750,907,738,902,722],'#a7886a',3);
+  }
   actionChoices().slice(0,5).forEach(function(row,i){ribbon('verb:'+i,row.title,750,300+110*i,965,87);});
 }
 function performVerb(i){
@@ -84,12 +98,30 @@ function objective(){
  if(S.assist==='classic')return tr('Taccuino');
  if(astridRoom())return tr('Che cosa è cambiato in questa stanza?');
  if(leifRoom())return tr('Come rendere stabile lo sgabello?');
- if(S.assist==='story'||!book.series)return tr(task()[1]);
- return tr(titles[page().ch][1]);
+ if(S.assist==='story')return tr(task()[1]);
+ var question={
+  '1:prova':['Da che parte porta la marea?','Which way does the tide run?'],
+  '1:fuori':['Quanto spazio c’è dietro la parete?','How much space lies behind the wall?'],
+  '1:giunto':['Che cosa nasconde la muratura?','What is hidden inside the wall?'],
+  '2:c01':['Dove spinge la corrente?','Which way is the current pulling?'],
+  '3:c09':['Dove porta il messaggio di Astrid?','Where does Astrid’s message lead?'],
+  '3:c16':['Che cosa unisce le copie?','What connects the copies?'],
+  '4:c08':['Le carte raccontano lo stesso viaggio?','Do both maps show the same journey?'],
+  '4:c09':['Le due fonti sono indipendenti?','Are the two sources independent?'],
+  '5:c05':['Che cosa è cambiato nella canzone?','What changed in the song?'],
+  '5:c08':['Il grano basterà per tutti?','Is there enough grain for everyone?'],
+  '6:c11':['Di chi era davvero la fibbia?','Who really owned the buckle?'],
+  '7:c00':['Chi ha portato il messaggio?','Who carried the message?'],
+  '7:c07':['Quando è stata impressa la cera?','When was the wax stamped?']
+ }[book.volume+':'+S.id];
+ if(question)return bilingual(question[0],question[1]);
+ return tr(book.series?titles[page().ch][1]:task()[1]);
 }
 function advice(level){
   if(openPuzzle()&&typeof puzzleAdvice==='function')return puzzleAdvice(level);
   var a=book.series&&currentStep(),keys=a?(a.pair||[a.need]):S.loose.map(function(p){return p.key;});
+  if(astridRoom())keys=['itemc07s3'];
+  if(leifRoom())keys=f('c04s2')?['itemc04s2']:['itemc04s0','itemc04s1'];
   var k=keys.find(function(key){return key&&onGround(key);});
   if(k){
     var p=onGround(k);
@@ -116,7 +148,9 @@ function advice(level){
 }
 function assistPage(){
   var level=U.hintLevel||0;
-  txt(objective(),750,267,39,ink,'book','center',1000);
+  var goal=objective();
+  if(goal===tr(titles[page().ch][1]))goal=tr(titles[page().ch][0])+'   ·   '+names[heroId()];
+  txt(goal,750,267,39,ink,'book','center',1000);
   var done=page().tasks.filter(function(row){return row[0]&&f(row[0]);}).slice(-3);
   done.forEach(function(row,j){checkMark(242,354+50*j);txt(row[1],303,354+50*j,30,'#34604c','book','left',930);});
   if(level)wrap(advice(level),57).slice(0,3).forEach(function(l,j){txt(l,750,534+j*40,32,'#7e3023','normal','center',1060);});

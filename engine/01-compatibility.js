@@ -1,6 +1,6 @@
 // The Beta 2 identifiers are now literal script keys. Migration is deliberately
 // an identity map for the old actions, including in chapter snapshots.
-var saveRevision=2, contentRevision=5, loadIssue='', protectedSave=false;
+var saveRevision=2, contentRevision=5, loadIssue='', protectedSave=false, protectedReason='';
 function upgradeSave(q){
   if(!q||q.rev!==1)return q;
   if(q.volumeId&&q.volumeId!==book.id)return null;
