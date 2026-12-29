@@ -68,6 +68,12 @@ function inscription(){
 }
 function scenery(){
  scenePic(S.room);
+ if(S.walk6){
+   casaPaint6();
+   var guests=places().filter(function(q){return q.actor;});
+   guests.push({foot:S.y});orientCast(guests);maskFurniture(guests);
+   houseSigns6();return;
+ }
  if(typeof islandBefore6==='function')islandBefore6();
  if(typeof seaBefore6==='function')seaBefore6();
  atmosphere(false);
@@ -82,7 +88,7 @@ function scenery(){
  if(S.id==='assenza')box(0,0,1500,1000,0,'#0e273960');
  if(typeof pact6Paint==='function')pact6Paint();
  if(typeof casaPaint6==='function')casaPaint6();
- if(book.closeups.indexOf(S.room)>=0){finishView6();return;}
+ if(S.id==='reperti5'||book.closeups.indexOf(S.room)>=0){finishView6();return;}
  if(U.walk){var a=U.walk;oval(a.x,a.y,22,10,null,'#ffecbbb3',3);oval(a.x,a.y,4,3,gold);}
  var list=places().filter(function(q){return q.actor;});list.push({foot:S.y});
  orientCast(list);
