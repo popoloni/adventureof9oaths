@@ -1,31 +1,41 @@
-name: Seven standalone adventures for iPad
+name: Beta 5 original iPad projects on Apple Silicon
 on:
   push:
-    branches: [feature/roadmap-beta5]
-    paths: ['.github/workflows/roadmap-ipad.yml', 'platforms/ipad/**', 'tools/apple*', 'tools/test_apple_launch.py', 'engine/**', 'books/**', 'tools/build.py', 'tools/foley.py', 'tools/episode.py']
+    branches: [qa/beta5-ipad-originals]
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  apple:
-    strategy:
-      fail-fast: false
-      matrix:
-        check: [device, simulator, originals]
-    # Same pool as the iPad workflow on main. The device target is still arm64.
-    runs-on: macos-26-intel
+  originals:
+    runs-on: macos-15
     timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.3.app/Contents/Developer
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: python3 tools/test_apple_launch.py
-      - run: python3 tools/build.py all
-      - if: matrix.check == 'device'
+          ref: b9d6fcfa3031fe1215cbc0267924fa86ec4a4654
+      - name: Confirm the projects match all seven Beta 5 downloads
         run: |
-          python3 tools/apple.py --only device
-          python3 tools/apple_package.py --only device
-      - if: matrix.check == 'simulator'
-        run: python3 tools/apple.py --only simulator
-      - if: matrix.check == 'originals'
+          python3 tools/build.py all
+          PYTHONPATH=tools python3 - <<'PY'
+          from pathlib import Path
+          from apple import project_digest
+          expected = {
+              "Maree.swiftpm": "4215b2a7285f475df434ef151312346935c5eece3c84d16853a15ee951b23aed",
+              "UltimoRomano.swiftpm": "8f1413f262b09979c9868d89f426a6e32823f799bff0d25a9b660ac41d6587c4",
+              "NonoGiuramento.swiftpm": "ad1432be4c31ccf043e3cf5eae212f8f35c97226c995b00f56209b82700a82d9",
+              "MappaOltreIlMare.swiftpm": "1e7d0291247857da014e80bb62cf989e1dd691bd0742d101a4960c5793825235",
+              "CoroneDelMareFreddo.swiftpm": "92ecc661b00a5c5d57b5b33e58f36d23ba3558d264442344a7d8129f38aabe19",
+              "MartireDelleIsole.swiftpm": "0b1ed98f920c9f345bdb37e5ae72cd952531e467813096016780f886d6cf6247",
+              "UltimoGiuramento.swiftpm": "aa9abf5471b2783aeb315cffbd80a1a552d1a9757b80f479f7187bd62ebf5385",
+          }
+          found = {p.name:project_digest(p) for p in Path("dist").glob("*.swiftpm")}
+          for name, value in sorted(found.items()):
+              print("PROJECT-SHA256", name, value)
+          if found != expected:
+              raise SystemExit("Package files differ from Beta 5")
+          PY
+      - name: Build, install, launch and inspect the seven unmodified apps on iPad Simulator
         run: python3 tools/apple_package.py --only simulator
