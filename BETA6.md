@@ -47,6 +47,21 @@ Riparti dal prologo se vuoi vedere anche le nuove sequenze dei capitoli superati
 - **Beta 5 del I** · Sono state provate 1.083 riprese su un percorso registrato. In 15 delle 40 domande rimaste aperte è necessario toccare nuovamente il personaggio o l’oggetto. La scena e i progressi si conservano.
 - **Beta 2** · Sono state provate 2.630 riprese sui sette titoli. Nel I, 29 gesti o domande relativi ad azioni sostituite ripartono dalla scena. Il gioco conserva la copia quando incontra un riferimento sconosciuto.
 
+## Esito della build consegnata
+
+Il [controllo finale su GitHub Actions](https://github.com/popoloni/adventureof9oaths/actions/runs/52632724222) si è concluso con quattro verifiche superate sul [commit di gioco 7b0be1d](https://github.com/popoloni/adventureof9oaths/commit/7b0be1d1bae34cd68519ee8f29e5a9b4e60703cb). Gli aggiornamenti successivi riguardano il collaudo, la documentazione e le impronte di distribuzione. La ricostruzione da una copia pulita del ramo ha prodotto sette ZIP identici byte per byte a quelli consegnati.
+
+| Ambiente | Verifica completata |
+| --- | --- |
+| [Xcode 26.6 · ARM64](https://github.com/popoloni/adventureof9oaths/actions/runs/52632724222/job/162874862365) | Compilazione per iPadOS 17 o successivo dei sette progetti senza firma. Le sette impronte dei progetti compilati coincidono con quelle dei progetti estratti dagli ZIP. |
+| [iPad A16 · sistema 26.5](https://github.com/popoloni/adventureof9oaths/actions/runs/52632724222/job/162874862291) | Avvio con tocco, salvataggio automatico e manuale, ripresa in un nuovo contesto JavaScriptCore. Il simulatore ha disegnato 227 scene e altre 80 schermate, di cui 30 tavole, 22 ingressi nelle aree e 28 pannelli di prova. |
+| [Sette app originali](https://github.com/popoloni/adventureof9oaths/actions/runs/52632724222/job/162874862222) | Compilazione, installazione, avvio e controllo dell’immagine a schermo. Nel IV la prima cattura era uniforme. Il processo è rimasto attivo e alla cattura successiva, circa 12 secondi dopo, il controllo è passato senza riavvio. |
+| [Percorsi e interazioni](https://github.com/popoloni/adventureof9oaths/actions/runs/52632724222/job/162874861934) | Entrambe le lingue, con e senza guida. Sei modalità di consegna della cassa e 24 ricariche per lingua. Tutti i 24 fondali nuovi sono raggiungibili. Controllate 390 posizioni nelle scene di base e 2.559 posizioni durante le esplorazioni. |
+| HTML e JavaScript degli ZIP estratti | 28 percorsi dal titolo al finale con ricarica intermedia per ciascuno di WebKit 26.5, Chromium 151 e JavaScriptCoreGTK. Sono 84 riproduzioni degli stessi 28 percorsi. Le verifiche mirate su entrambi i browser coprono anche le tavole, le prove e i testi nelle due lingue. |
+| Compatibilità dei seguiti | 22.328 salvataggi automatici ottenuti dai 24 percorsi della Beta 5 nei volumi II–VII. Riapertura in Beta 6 con confronto di lingua, scena, inventario, progressi, cronologia e appunti. |
+
+Il simulatore ha eseguito verifiche mirate sui progetti Swift. Le partite automatiche complete sono state eseguite nei tre motori sopra indicati. La prova su un iPad fisico resta da fare.
+
 ## Riprodurre il collaudo
 
 Usa `python3 tools/package_beta6.py` per ricostruire i sette ZIP, aprirli, verificarne i CRC e confrontare ogni file con la build. Dalla cartella `dist/saga-beta6` verifica le impronte distribuite con `shasum -a 256 -c ../../tools/beta6_sha256.txt`. Il volume I ha il suffisso Rev2 per distinguerlo dalla prima consegna della Beta 6.
