@@ -27,17 +27,14 @@ jobs:
             swiftc -parse "$game"/{App,Disegnatore,Motore,Palcoscenico}.swift
           done
           swiftc -parse tools/apple_probe.swift
+          swiftc -parse tools/apple_screen.swift
       - name: Replay all stories in Italian and English
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y libjavascriptcoregtk-4.1-0
           python3 tools/jsc_series.py
   apple:
-    strategy:
-      fail-fast: false
-      matrix:
-        runner: [macos-26-intel, xcode-27]
-    runs-on: ${{ matrix.runner }}
+    runs-on: macos-26-intel
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -58,3 +55,6 @@ jobs:
       - name: Replay in macOS JavaScriptCore
         if: ${{ !cancelled() && steps.download.outcome == 'success' }}
         run: python3 tools/jsc_series.py
+      - name: Build shipping Swift Playground projects in Xcode and verify their unmodified displays
+        if: ${{ !cancelled() && steps.download.outcome == 'success' }}
+        run: python3 tools/apple_package.py
