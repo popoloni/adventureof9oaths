@@ -443,7 +443,7 @@ function islandBefore6(){
    }
  }
  if(S.id==='tempesta'&&f('i_lancio')&&!(U.talk&&sceneCue()==='lancioIsola'&&U.talk.index===0)){
-   var v=sceneCue()==='lancioIsola'&&U.talk.index===1?cueEase(cueElapsed(),0,570):1;
+   var v=!S.still6&&sceneCue()==='lancioIsola'&&U.talk.index===1?cueEase(cueElapsed(),0,570):1;
    icon('esca',S.x+(235-S.x)*v,548-218*v-144*Math.sin(Math.PI*v),67);
  }
 }

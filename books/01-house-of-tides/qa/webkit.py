@@ -227,6 +227,8 @@ def test(browser, html, screenshots):
         assert snapshot()["items"]==["fardello"]
         quiet()
         action("uscita")
+        scene("tracce0")
+        action("astrid")
         scene("domani")
         btn("bag")
         btn("item:fardello")
@@ -248,11 +250,25 @@ def test(browser, html, screenshots):
         quiet()
         assert snapshot()["story"]["flags"]["battuta"]
         action("costa")
+        scene("sbarco")
+        action("runa")
+        action("cassa6")
+        action("vai_salita")
+        for place in ["cortile","ala"]:
+            hotspot("vai_"+place)
+            wait(lambda s:s["story"]["walk6"]["where"]==place, place)
+        action("cassa6")
+        hotspot("vai_sala")
+        wait(lambda s:s["story"]["room"]=="sala","dinner")
+        action("runa",0)
+        scene("cena6")
+        action("haldor")
+        action("sigurd")
         scene("vela")
         btn("menu")
         btn("en")
         btn("back")
-        text("Examine the sail")
+        text("How long will the sail last?")
         log("Prologo, errore recuperabile, combinazione, uso a due tocchi e trascinamento su Sigurd OK")
         # Stop the actors before the lifecycle checkpoint so the snapshots
         # describe exactly the same instant, including the saved stage clock.
@@ -265,7 +281,7 @@ def test(browser, html, screenshots):
         text("Continue")
         assert s["story"]==before
         btn("play")
-        text("Examine the sail")
+        text("How long will the sail last?")
         btn("menu")
         btn("chapters")
         btn("ch:1")

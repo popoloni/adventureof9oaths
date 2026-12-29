@@ -17,7 +17,7 @@ function pact6Paint(){
  var id=S.id,t=U.perform||0;
  if(id==='rientro14'&&U.talk&&U.talk.p14Arm){
   // The father's hand comes to rest before Sigurd leaves.
-   var reach=cueEase(t-U.talk.p14Arm.at,0,620);
+   var reach=S.still6?1:cueEase(t-U.talk.p14Arm.at,0,620);
    line([1340,514,1295,557-54*reach,1284-57*reach,622-105*reach],'#332629',37);
    line([1340,511,1295,554-54*reach,1284-57*reach,619-105*reach],'#614636',27);
    oval(1284-57*reach,621-105*reach,22,12,'#cf9664','#573326',3);
