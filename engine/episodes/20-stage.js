@@ -35,7 +35,7 @@ function drawRoom(room){
 }
 function hero(points){
  var id=heroId(),ht=actorHeight(id,S.y),speak=U.talk&&U.talk.lines[U.talk.index][0]===id;
- actBody(id,S.x,S.y,ht,faceSpeaker(points),U.distance/34,!!U.walk,speak,actorSeed(id),!!U.reach);
+ actBody(id,S.x,S.y,ht,faceSpeaker(points),U.distance/49,!!U.walk,speak,actorSeed(id),!!U.reach);
 }
 function scenery(){
  var c=episode(),p=places(),s=currentStep(),time=U.perform||0;

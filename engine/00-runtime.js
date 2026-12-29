@@ -148,7 +148,7 @@ function enter(id){
   if(id==='fin'){S.won=true;U.mode='end';U.entered=T;save();return;}
   var p=scenes[id];if(!p)throw Error('Scena mancante '+id);
   var prev=page().ch;
-  U.stage=0;U.perform=0;S.id=id;S.started=true;S.room=p.room;S.x=p.x;S.y=Math.max(809,floorY(0)+25);S.facing=p.x>790?-1:1;
+  U.stage=0;U.perform=0;S.id=id;S.started=true;S.room=p.room;U.distance=0;S.x=p.x;S.y=Math.max(809,floorY(0)+25);S.facing=p.x>790?-1:1;
   U.walk=U.reach=U.choices=U.talk=null;U.reveal=U.until=0;U.entered=T;U.selected='';U.shot='';U.light=0;
   if(p.gear){S.bag=p.gear.slice();S.newItems=[];}
   S.seen[id]=true;
@@ -225,13 +225,13 @@ function tick(t){
   stageTime(dt);
   if(U.panel||U.mode!=='play')return;
   if(U.walk){
-    var w=U.walk,dx=w.x-S.x,dy=w.y-S.y,r=Math.hypot(dx,dy),delta=dt*(S.fast?1.10:0.54);
+    var w=U.walk,dx=w.x-S.x,dy=w.y-S.y,r=Math.hypot(dx,dy),delta=dt*(S.fast?.72:.405);
     if(Math.abs(dx)>3)S.facing=dx<0?-1:1;
     if(r>delta){
       S.x+=dx*delta/r; if(Math.abs(w.x-S.x)<.001)S.x=w.x; S.y=Math.max(floorY(S.x),S.y+dy*delta/r);U.distance+=delta;
       if(T-(U.lastStepSave||0)>=400){U.lastStepSave=T;save();}
     }else{
-      S.x=w.x;S.y=w.y;U.walk=null;if(!w.obj)learned('walk');
+      U.distance+=r;S.x=w.x;S.y=w.y;U.walk=null;if(!w.obj)learned('walk');
       if(w.obj){
         S.facing=w.obj.mx>=S.x?1:-1;
         U.reach={obj:w.obj,item:w.item,at:T+((w.obj.actor||S.fast)?50:236)};

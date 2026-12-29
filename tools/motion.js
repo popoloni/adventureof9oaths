@@ -13,22 +13,25 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
   const a=cast();
   if(!a.length)continue;
   const values=a.map(()=>new Set());
-  for(let i=0;i<101;i++){
-   g.tick(i*60);
+  for(let i=0;i<151;i++){
+   g.tick(i*80);
    cast().forEach((q,index)=>{
-     values[index].add(Math.round(q.mx));
+     if(!q.routine){
+       g.commands=[];g.performNPC(q);
+       values[index].add(JSON.stringify([q.mx,q.my,q.foot,q.direction,g.commands]));
+     }
      assert(g.hits(q.mx,q.my).some(h=>h.id===q.id));
      assert(Number.isFinite(q.gait)&&q.x>0&&q.mx<1500);
    });
   }
-  assert(values.every(v=>v.size>9),id+' no movement');
+  assert(values.every(v=>v.size<=1),id+' unmotivated idle sway');
   const current=cast().map(q=>[q.mx,q.my]);
-  g.click('menu');g.frame(8000);
+  g.click('menu');g.frame(15000);
   assert.deepEqual(cast().map(q=>[q.mx,q.my]),current);
   assert(g.boot(raw));g.play();
   assert.deepEqual(cast().map(q=>[q.mx,q.my]),current);
   actors+=a.length;
  }
  assert(actors>0);
- console.log(folder,actors,'moving actors verified');
+ console.log(folder,actors,'idle anchors and silhouettes verified');
 }

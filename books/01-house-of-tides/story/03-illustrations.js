@@ -32,16 +32,16 @@ function cover(){
  languages(1326,922);
 }
 function hero(points){
- var id=heroId(),f=U.reach?5:U.walk?1+(Math.floor(U.distance/54)%4):0;
+ var id=heroId(),f=U.reach?5:U.walk?1+(Math.floor(U.distance/76)%4):0;
  var height=actorHeight(id,S.y),dir=faceSpeaker(points);
  if(!f&&(U.talk||U.choices||emotion(id)==='dread'||emotion(id)==='grief')&&players[id]&&players[id].still&&poseFor(id,false,voice()===id,false)!=='relax'){
    actBody(id,S.x,S.y,height,dir,0,false,voice()===id,actorSeed(id),false);
    return;
  }
  var p=id==='einar'?[[276,479],[257,475],[239,476],[271,490],[240,490],[242,493]][f]:[[275,491],[256,487],[239,489],[265,491],[240,493],[241,496]][f];
- var k=height/(id==='einar'?479:491),bob=f===0?Math.sin((U.perform||0)*.0031)*.003:0;
+ var k=height/(id==='einar'?479:491);
  oval(S.x,S.y-3,124*k,22*k,'#03111fb3');
- draw('save');draw('move',S.x,S.y);draw('scale',dir*k,k+bob);
+ draw('save');draw('move',S.x,S.y);draw('scale',dir*k,k);
  draw('img',id==='einar'?'einar':'cammino',-p[0],-p[1],512,512,(f%3)*512,Math.floor(f/3)*512,512,512);
  draw('restore');
 }

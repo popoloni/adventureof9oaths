@@ -322,7 +322,7 @@ function run(script, assets, lang) {
     }
     assert((g.U.stage || 0) > initial);
     for (const q of actors) {
-      assert(moved.has(q.id), 'idle actor did not move: ' + q.id);
+      assert(q.routine || !moved.has(q.id), 'unscripted idle jitter: ' + q.id);
       count('actors');
     }
     const before = g.U.stage;
