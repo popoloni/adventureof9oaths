@@ -13,7 +13,39 @@ var puzzleRoutes = {
   wax: ['copy','die','edge1'],
   date: ['register']
 };
+// Exercise every new board through public controls. Keep the fixture out
+// of shipped games and independent of their card answers.
+var trialRoutes6={
+ '2/c02s0':'p1 p2 p0 ok',
+ '2/c08s1':'p0 p1 p2 ok turn turn ok',
+ '2/c09s0':'p2 p1 p0 ok',
+ '2/c15s1':'l1 r0 l2 r1 l0 r1 ok p0 p2 p1 ok',
+ '2/c15s4':'l1 r0 l0 r2 l2 r1 ok',
+ '3/c02s2':'p0 p1 p2 ok',
+ '3/c10s3':'p0 p1 p2 ok',
+ '3/c15s1':'crew0 ok',
+ '3/c15s3':'room0 room2 room3 room4 ok',
+ '4/c07s1':'nail0 nail2 nail1 ok p0 p1 p2 ok',
+ '4/c09s0':'p2 p0 p1 ok',
+ '4/c09s2':'l1 r1 l0 r0 ok l1 r1 l0 r1 ok',
+ '5/c01s1':'beam1 ok',
+ '5/c15s4':'route1 ok p1 p0 p2 ok l0 r0 l1 r1 l2 r2 ok',
+ '5/c16s4':'line1 ok',
+ '6/c08s3':'walk2 walk0 walk1 ok l0 r1 l1 r0 l2 r0 l3 r2 ok',
+ '6/c10s1':'p1 p0 p2 ok',
+ '7/c09s1':'p2 p1 p0 ok',
+ '7/c10s4':'word0 word2 ok copy1 copy3 copy0 copy4 copy2 ok',
+ '7/c19s3':'look ok'
+};
+function solveTrial6(g,button){
+  if(g.U.panel!=='trial6')return;
+  var key=g.book.volume+'/'+g.U.trial6;
+  if(!trialRoutes6[key])throw Error('Missing trial route '+key);
+  trialRoutes6[key].split(' ').forEach(function(id){button('t6:'+id);});
+  if(g.U.panel==='trial6')throw Error('Unsolved trial '+key);
+}
 function solvePuzzleRoute(g,button){
+  solveTrial6(g,button);
   if(g.U.panel!=='puzzle')return;
   var key=g.U.puzzle;
   if(!puzzleRoutes[key])throw Error('Missing puzzle route '+key);
@@ -23,4 +55,5 @@ function solvePuzzleRoute(g,button){
 if(typeof module!=='undefined'&&module.exports){
   module.exports=solvePuzzleRoute;
   module.exports.routes=puzzleRoutes;
+  module.exports.trials=trialRoutes6;
 }
