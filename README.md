@@ -2,7 +2,20 @@
 
 An illustrated point-and-click adventure series based on Enrico Papalini’s *I nove giuramenti / The Nine Oaths*. Each novel is a separate game built with the same touch controls, interface and save system.
 
-**Book I · La Casa delle Maree / The House of Tides** covers the prologue, all eighteen chapters and the epilogue in 33 scenes. Italian and English can be switched in mid-conversation. The prologue teaches movement, exploration, dialogue and inventory through the story. You can turn the guide off at the title or in the pause menu.
+**Seven standalone games / Sette avventure indipendenti**
+Start with any book. Each game contains its own prologue, 18 chapters and epilogue, plus Italian and English text, an optional touch tutorial, an automatic save and three manual slots. Each game carries the original medallion from its book cover.
+
+| Book | Titolo | Title | Swift Playground | Offline browser |
+| --- | --- | --- | --- | --- |
+| 01 | [La Casa delle Maree](books/01-house-of-tides) | The House of Tides | `Maree.swiftpm` | `La_Casa_delle_Maree.html` |
+| 02 | [L’ultimo romano](books/02-the-last-roman) | The Last Roman | `UltimoRomano.swiftpm` | `02_UltimoRomano.html` |
+| 03 | [Il nono giuramento](books/03-the-ninth-oath) | The Ninth Oath | `NonoGiuramento.swiftpm` | `03_NonoGiuramento.html` |
+| 04 | [La mappa oltre il mare](books/04-the-map-beyond-the-sea) | The Map Beyond the Sea | `MappaOltreIlMare.swiftpm` | `04_MappaOltreIlMare.html` |
+| 05 | [Corone del mare freddo](books/05-crowns-of-the-cold-sea) | Crowns of the Cold Sea | `CoroneDelMareFreddo.swiftpm` | `05_CoroneDelMareFreddo.html` |
+| 06 | [Il martire delle isole](books/06-the-martyr-of-the-islands) | The Martyr of the Islands | `MartireDelleIsole.swiftpm` | `06_MartireDelleIsole.html` |
+| 07 | [L’ultimo giuramento](books/07-the-last-oath) | The Last Oath | `UltimoGiuramento.swiftpm` | `07_UltimoGiuramento.html` |
+
+Book I uses 33 scenes. Books II–VII condense each narrative section into one playable scene, with core actions and optional exchanges drawn from that book. The six new games contain 668 required actions and 132 optional interactions across 120 scenes. The cast ages across volumes. NPCs move independently until a gesture, conversation or approach starts, so a moving target remains tappable.
 
 ![The islands in Book I](books/01-house-of-tides/assets/titolo.webp)
 
@@ -11,13 +24,15 @@ An illustrated point-and-click adventure series based on Enrico Papalini’s *I 
 Build the game with Python 3 and Node.js. The standard build needs no third-party packages.
 
 ```sh
-python3 tools/build.py
+python3 tools/build.py all
+# Or build just one game
+python3 tools/build.py 02-the-last-roman
 ```
 
-- **iPad** — Open the entire generated `dist/Maree.swiftpm` with Swift Playground and tap ▶. The project targets iPadOS 17 and later. Use landscape for a larger play area.
-- **Browser** — Open `dist/La_Casa_delle_Maree.html` in a JavaScript-enabled browser. The file embeds the game, illustrations and music. It works offline. A file preview may block scripts or local storage.
+- **iPad** — Open the chosen `.swiftpm` project from `dist/` with Swift Playground and tap ▶. The project targets iPadOS 17 and later. Use landscape for a larger play area.
+- **Browser** — Open the corresponding HTML file in `dist/` in a JavaScript-enabled browser. The file embeds the game, illustrations and music. It works offline. A file preview may block scripts or local storage.
 
-Su iPad apri il progetto generato `Maree.swiftpm` con Swift Playground e tocca ▶. Scegli **IT**, lascia attivo **Prologo guidato** e premi **Inizia**. Per giocare bastano le dita. Nel menu di pausa puoi cambiare lingua, regolare il passo, spegnere la musica o consultare gli indizi.
+Su iPad apri il progetto `.swiftpm` del volume scelto con Swift Playground e tocca ▶. Scegli **IT**, lascia attivo **Prologo guidato** e premi **Inizia**. Per giocare bastano le dita. Nel menu di pausa puoi cambiare lingua, regolare il passo, spegnere la musica o consultare gli indizi.
 
 The Swift sources have been syntax-checked. Apple SDK compilation and physical iPad testing remain outstanding. Automated playthroughs cover both languages, with the tutorial on and off.
 
@@ -37,20 +52,26 @@ Each book has a separate local storage key. iPad saves live in Application Suppo
 | `platforms/ipad/` | SwiftUI application, UIKit touch handling, Core Graphics display, JavaScriptCore runtime, audio and storage |
 | `platforms/web/` | Offline Canvas player, local storage and lifecycle events |
 | `books/01-house-of-tides/` | Book manifest, story, characters, cinematics, puzzles, tutorial, artwork, translations and tests |
+| `books/02-*` to `books/07-*` | Bilingual scripts, actor profiles, chapter titles, item definitions and volume emblems |
+| `art/` | Shared scenery, portraits, age-specific sprites, props and music |
 | `tools/` | Build and cross-volume regression tests |
 | `dist/` | Generated files, excluded from version control |
 
-The story and artwork are designed for this adaptation. Source manuscripts are not included. See [Adding a volume](BOOKS.md) to work on the next six books.
+The story and artwork are designed for this adaptation. Source manuscripts are not included. See [Editing the games](BOOKS.md) for the story formats and build instructions.
 
 ## Test
 
-After building, run these from the repository root. The test route contains spoilers.
+After building all seven games, run these from the repository root. The test route contains spoilers.
 
 ```sh
 node books/01-house-of-tides/qa/percorso.js
 node books/01-house-of-tides/qa/scelta.js
 node books/01-house-of-tides/qa/touch.js
 python3 tools/test_volumes.py
+python3 tools/isolation.py
+node tools/motion.js
+node tools/series.js
+node tools/touch-series.js
 ```
 
 Optional tests use JavaScriptCoreGTK 4.1 on Linux and Playwright for Python with WebKit installed.
@@ -59,5 +80,8 @@ Optional tests use JavaScriptCoreGTK 4.1 on Linux and Playwright for Python with
 python3 books/01-house-of-tides/qa/jscore.py
 python3 books/01-house-of-tides/qa/webkit.py
 python3 books/01-house-of-tides/qa/websave.py
+python3 tools/web_series.py
 ```
 
+
+The two touch suites play to the ending in each language with the guide both on and off, giving 28 simulated runs. The series suite also checks skipped dialogue, incorrect replies, inventory mistakes, overlapping targets and reloading pending decisions. The isolation suite rebuilds each title with the other six book directories removed and compares the outputs byte for byte. These checks cover gameplay routes. They do not measure line or branch coverage or replace a physical iPad test.

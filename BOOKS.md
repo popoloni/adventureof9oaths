@@ -1,6 +1,27 @@
-# Adding a volume
+# Editing the seven games
 
-The seven novels share a runtime. Only Book I currently contains an adaptation. Each future volume gets its own directory, release package and storage namespace.
+Run `python3 tools/build.py all` for the whole series or give the directory name of a single game, for instance `python3 tools/build.py 07-the-last-oath`. Each output runs on its own. The first book has custom scene scripts. The other six use the bilingual format below.
+
+## Bilingual scripts for Books II–VII
+
+Each `adventure.story` contains 20 sections. In a header such as `@01 nave einar sigurd yrsa fionn`, the fields are the chapter index, background, playable character and up to three visible NPCs. Section 00 is the tutorial and 19 is the epilogue. Match the chapter names in `titoli.json`, the cast and translated names in `characters.json`, and the sprite coordinates in `cast.json` and `props.json`.
+
+Each pair of visible strings uses `Italian~English`. Separate speech lines with `^` and start a line with a speaker identifier and a colon for spoken dialogue. A leading `>` introduces the scene. The remaining lines define actions, with a vertical bar between fields. See [the second volume](books/02-the-last-roman/adventure.story) for examples and [the compiler](tools/episode.py) for validation.
+
+| Prefix | Action |
+| --- | --- |
+| `.` | Inspect an object or perform an action |
+| `:` | Talk to a visible character |
+| `+` | Pick up an item |
+| `!` | Use an item on an object or give it to a character |
+| `&` | Combine two items into one in the bag |
+| `=` | Ask a question with two possible replies, feedback on error and a successful outcome |
+| `-` | Take an exit |
+| `?` or `*` | Optional conversation or scenery detail |
+
+An action may supply a custom goal and hint as the last two fields. Inventory belongs to the current chapter. The compiler assigns flags by chapter and step number. Preserve existing mandatory step indices when editing a released game or migrate the saves. Optional details have their own index sequence. Use `art/` for reusable sheets and `books/<id>/assets/emblema.webp` for the unique medallion of a volume. The `assets` array in each manifest selects the shared images to embed.
+
+## Custom scene scripting for Book I
 
 ## 1. Set the identity
 
