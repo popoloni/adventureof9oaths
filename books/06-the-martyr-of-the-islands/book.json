@@ -9,6 +9,8 @@
   "opening": "c00",
   "sheets": [
     "act6",
+    "actroles2",
+    "actroles3",
     "age6",
     "mood6",
     "moodroles2",
@@ -23,6 +25,8 @@
   "bottomDialogue": [],
   "assets": [
     "act6",
+    "actroles2",
+    "actroles3",
     "age6",
     "archivio",
     "marea",

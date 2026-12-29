@@ -2,6 +2,8 @@
 
 An illustrated point-and-click adventure series based on Enrico Papalini’s *I nove giuramenti / The Nine Oaths*. Each novel is a separate game built with the same touch controls, interface and save system.
 
+[Beta 2 · Seven downloads / Sette ZIP](https://github.com/popoloni/adventureof9oaths/releases/tag/v1.0.0-beta.2)
+
 **Seven standalone games / Sette avventure indipendenti**
 Start with any book. Each game contains its own prologue, 18 chapters and epilogue, plus Italian and English text, an optional touch tutorial, an automatic save and three manual slots. Each game carries the original medallion from its book cover.
 
@@ -34,7 +36,15 @@ python3 tools/build.py 02-the-last-roman
 
 Su iPad apri il progetto `.swiftpm` del volume scelto con Swift Playground e tocca ▶. Scegli **IT**, lascia attivo **Prologo guidato** e premi **Inizia**. Per giocare bastano le dita. Nel menu di pausa puoi cambiare lingua, regolare il passo, spegnere la musica o consultare gli indizi.
 
-The Swift sources have been syntax-checked. Apple SDK compilation and physical iPad testing remain outstanding. Automated playthroughs cover both languages, with the tutorial on and off.
+## Beta 2
+
+**IT** · Gli oggetti raccolti spariscono dalla scena. Trascina un oggetto dalla borsa su un punto libero del terreno oppure selezionalo e tocca il terreno. Toccalo per riprenderlo. Quando non puoi più tornare nella scena, gli oggetti lasciati a terra rientrano nella borsa prima degli eventuali cambi di equipaggiamento previsti dalla storia. Un oggetto consegnato a qualcuno o consumato da una combinazione rimane usato.
+
+**EN** · Pickups disappear when collected. Drag an item out of the bag to open ground or select it and tap the ground. Tap it to pick it up again. Loose gear travels with you when you leave a scene, before any scripted inventory change. Items given away or used in a recipe stay consumed.
+
+Each scene has its own direction. Characters turn towards the speaker, react to decisions and change size with distance. Weather, surf, firelight and smoke respond to events. The performance and movement clocks stop in menus and resume from a saved game.
+
+See [automated game checks](https://github.com/popoloni/adventureof9oaths/actions/workflows/games.yml) and [iPad builds](https://github.com/popoloni/adventureof9oaths/actions/workflows/ipad.yml) for the status of each revision. The device build and iPad Simulator checks require a macOS runner. Testing in Swift Playground on a physical iPad remains a separate step.
 
 ## Stop and resume / Salvataggi
 
@@ -70,6 +80,9 @@ node books/01-house-of-tides/qa/touch.js
 python3 tools/test_volumes.py
 python3 tools/isolation.py
 node tools/motion.js
+node tools/objects.js
+node tools/performance.js
+node tools/weather.js
 node tools/series.js
 node tools/touch-series.js
 ```
@@ -77,6 +90,7 @@ node tools/touch-series.js
 Optional tests use JavaScriptCoreGTK 4.1 on Linux and Playwright for Python with WebKit installed.
 
 ```sh
+python3 tools/jsc_series.py
 python3 books/01-house-of-tides/qa/jscore.py
 python3 books/01-house-of-tides/qa/webkit.py
 python3 books/01-house-of-tides/qa/websave.py
@@ -85,3 +99,8 @@ python3 tools/web_series.py
 
 
 The two touch suites play to the ending in each language with the guide both on and off, giving 28 simulated runs. The series suite also checks skipped dialogue, incorrect replies, inventory mistakes, overlapping targets and reloading pending decisions. The isolation suite rebuilds each title with the other six book directories removed and compares the outputs byte for byte. These checks cover gameplay routes. They do not measure line or branch coverage or replace a physical iPad test.
+
+
+On a Mac with Xcode and an installed iPad Simulator, run `python3 tools/apple.py` after the build. It links the production Swift files for arm64, then launches separately instrumented copies in the simulator. The Swift Playground project manifest is syntax-checked separately.
+
+To recreate the distribution, start with a clean build and run `python3 tools/package_beta2.py` with Python 3.10 or later. Each numbered ZIP under `dist/beta2/` contains a Swift Playground project, a standalone HTML game and bilingual first-run instructions. The script reopens each archive, checks the CRCs and writes `SHA256SUMS`.

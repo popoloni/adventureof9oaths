@@ -1,16 +1,17 @@
 {
   "aila": {"still": ["act3", 161, 528, 195, 485], "steady": ["act3", 210, 528, 140], "sad": ["mood3", 802, 351, 315], "warm": ["mood3", 1186, 351, 315]},
-  "edwin": {"sad": ["moodroles4", 34, 351, 315], "warm": ["moodroles4", 418, 351, 315]},
+  "edwin": {"still": ["actroles4", 1181, 7, 161, 504], "steady": ["actroles4", 1181, 7, 146], "sad": ["moodroles4", 34, 351, 315], "warm": ["moodroles4", 418, 351, 315]},
   "einar": {"still": ["act3", 132, 22, 293, 481], "steady": ["act3", 246, 22, 139], "sad": ["mood3", 34, 10, 315], "warm": ["mood3", 418, 10, 315]},
   "fionn": {"still": ["act3", 628, 526, 204, 486], "steady": ["act3", 690, 526, 140], "sad": ["mood3", 34, 692, 315], "warm": ["mood3", 418, 692, 315]},
   "haldor": {"still": ["actadulti", 621, 4, 247, 505], "steady": ["actadulti", 693, 4, 146], "sad": ["moodadulti", 802, 10, 315], "warm": ["moodadulti", 1186, 10, 315]},
-  "lucius": {"sad": ["moodroles1", 802, 692, 315], "warm": ["moodroles1", 1186, 692, 315]},
-  "mara": {"sad": ["moodroles0", 802, 351, 315], "warm": ["moodroles0", 1186, 351, 315]},
+  "lucius": {"still": ["actroles1", 1095, 517, 240, 505], "steady": ["actroles1", 1179, 517, 146], "sad": ["moodroles1", 802, 692, 315], "warm": ["moodroles1", 1186, 692, 315]},
+  "mara": {"still": ["actroles0", 152, 520, 221, 504], "steady": ["actroles0", 200, 520, 146], "sad": ["moodroles0", 802, 351, 315], "warm": ["moodroles0", 1186, 351, 315]},
   "niall": {"still": ["act3", 1112, 522, 303, 492], "steady": ["act3", 1199, 522, 142], "sad": ["mood3", 802, 692, 315], "warm": ["mood3", 1186, 692, 315]},
   "otryg": {"still": ["actadulti", 629, 521, 236, 501], "steady": ["actadulti", 719, 521, 145], "sad": ["moodadulti", 34, 692, 315], "warm": ["moodadulti", 418, 692, 315]},
   "runa": {"still": ["actgiovani", 1105, 512, 268, 509], "steady": ["actgiovani", 1166, 512, 147], "sad": ["moodgiovani", 802, 692, 315], "warm": ["moodgiovani", 1186, 692, 315]},
   "sigurd": {"still": ["act3", 687, 17, 153, 488], "steady": ["act3", 698, 17, 141], "sad": ["mood3", 802, 10, 315], "warm": ["mood3", 1186, 10, 315]},
   "svan": {"still": ["actadulti", 1147, 3, 206, 506], "steady": ["actadulti", 1168, 3, 146], "sad": ["moodadulti", 34, 351, 315], "warm": ["moodadulti", 418, 351, 315]},
-  "torlak": {"sad": ["moodroles4", 802, 10, 315], "warm": ["moodroles4", 1186, 10, 315]},
-  "yrsa": {"still": ["act3", 1153, 19, 192, 485], "steady": ["act3", 1201, 19, 140], "sad": ["mood3", 34, 351, 315], "warm": ["mood3", 418, 351, 315]}
+  "torlak": {"still": ["actroles4", 634, 3, 228, 508], "steady": ["actroles4", 686, 3, 147], "sad": ["moodroles4", 802, 10, 315], "warm": ["moodroles4", 1186, 10, 315]},
+  "yrsa": {"still": ["act3", 1153, 19, 192, 485], "steady": ["act3", 1201, 19, 140], "sad": ["mood3", 34, 351, 315], "warm": ["mood3", 418, 351, 315]},
+  "halli": {"still": ["actguests", 165, 524, 172, 493], "steady": ["actguests", 159, 524, 147], "sad": ["actguests", 548, 519, 423], "warm": ["actguests", 1060, 519, 423], "sign": -1}
 }

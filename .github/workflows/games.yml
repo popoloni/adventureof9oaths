@@ -19,12 +19,18 @@ jobs:
           python3 tools/build.py all
           python3 tools/test_volumes.py
           python3 tools/isolation.py
+          python3 tools/package_beta2.py
+          for game in dist/*.swiftpm; do
+            swiftc -parse "$game/Package.swift"
+            swiftc -parse "$game"/{App,Disegnatore,Motore,Palcoscenico}.swift
+          done
       - name: Story routes, touch controls, inventory, weather and movement
         run: |
           node books/01-house-of-tides/qa/percorso.js
           node books/01-house-of-tides/qa/scelta.js
           node books/01-house-of-tides/qa/touch.js
           node tools/motion.js
+          node tools/performance.js
           node tools/objects.js
           node tools/weather.js
           node tools/series.js
@@ -36,6 +42,8 @@ jobs:
           "$RUNNER_TEMP/qa/bin/playwright" install --with-deps webkit
           sudo apt-get install -y libjavascriptcoregtk-4.1-0
           echo "$RUNNER_TEMP/qa/bin" >> "$GITHUB_PATH"
+      - name: Parse the native simulator harness
+        run: swiftc -parse tools/apple_probe.swift
       - name: JavaScriptCore and offline WebKit
         run: |
           python3 books/01-house-of-tides/qa/jscore.py

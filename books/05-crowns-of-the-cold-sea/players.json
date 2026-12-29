@@ -1,13 +1,13 @@
 {
-  "aila": {"still": ["act5", 154, 518, 223, 498], "steady": ["act5", 216, 518, 144]},
-  "arnald": {"sad": ["moodroles2", 34, 10, 315], "warm": ["moodroles2", 418, 10, 315]},
-  "arni": {"sad": ["moodroles2", 34, 351, 315], "warm": ["moodroles2", 418, 351, 315]},
-  "astrid": {"still": ["act5", 1075, 518, 334, 497], "steady": ["act5", 1196, 518, 144]},
-  "einar": {"still": ["act5", 120, 21, 330, 483], "steady": ["act5", 256, 21, 140]},
-  "fionn": {"still": ["act5", 611, 516, 228, 499], "steady": ["act5", 684, 516, 144]},
+  "aila": {"still": ["act5", 154, 518, 223, 498], "steady": ["act5", 216, 518, 144], "sad": ["mood5", 802, 351, 315], "warm": ["mood5", 1186, 351, 315]},
+  "arnald": {"still": ["actroles2", 151, 5, 310, 503], "steady": ["actroles2", 207, 5, 145], "sad": ["moodroles2", 34, 10, 315], "warm": ["moodroles2", 418, 10, 315]},
+  "arni": {"still": ["actroles2", 1150, 6, 193, 501], "steady": ["actroles2", 1168, 6, 145], "sad": ["moodroles2", 34, 351, 315], "warm": ["moodroles2", 418, 351, 315]},
+  "astrid": {"still": ["act5", 1075, 518, 334, 497], "steady": ["act5", 1196, 518, 144], "sad": ["mood5", 802, 692, 315], "warm": ["mood5", 1186, 692, 315]},
+  "einar": {"still": ["act5", 120, 21, 330, 483], "steady": ["act5", 256, 21, 140], "sad": ["mood5", 34, 10, 315], "warm": ["mood5", 418, 10, 315]},
+  "fionn": {"still": ["act5", 611, 516, 228, 499], "steady": ["act5", 684, 516, 144], "sad": ["mood5", 34, 692, 315], "warm": ["mood5", 418, 692, 315]},
   "leif": {"still": ["act6", 1083, 519, 299, 500], "steady": ["act6", 1167, 519, 145], "sad": ["mood6", 802, 692, 315], "warm": ["mood6", 1186, 692, 315]},
-  "runa": {"sad": ["moodroles3", 802, 10, 315], "warm": ["moodroles3", 1186, 10, 315]},
-  "sigurd": {"still": ["act5", 621, 8, 231, 497], "steady": ["act5", 690, 8, 144]},
-  "svan": {"sad": ["moodroles3", 34, 351, 315], "warm": ["moodroles3", 418, 351, 315]},
-  "yrsa": {"still": ["act5", 1141, 9, 199, 495], "steady": ["act5", 1180, 9, 143]}
+  "runa": {"still": ["actroles3", 619, 5, 263, 504], "steady": ["actroles3", 695, 5, 146], "sad": ["moodroles3", 802, 10, 315], "warm": ["moodroles3", 1186, 10, 315]},
+  "sigurd": {"still": ["act5", 621, 8, 231, 497], "steady": ["act5", 690, 8, 144], "sad": ["mood5", 802, 10, 315], "warm": ["mood5", 1186, 10, 315]},
+  "svan": {"still": ["actroles3", 1153, 3, 189, 506], "steady": ["actroles3", 1164, 3, 146], "sad": ["moodroles3", 34, 351, 315], "warm": ["moodroles3", 418, 351, 315]},
+  "yrsa": {"still": ["act5", 1141, 9, 199, 495], "steady": ["act5", 1180, 9, 143], "sad": ["mood5", 34, 351, 315], "warm": ["mood5", 418, 351, 315]}
 }

@@ -11,5 +11,7 @@
   "sigurd": {"still": ["act1", 687, 8, 161, 501], "steady": ["act1", 696, 8, 145], "sad": ["mood1", 802, 10, 315], "warm": ["mood1", 1186, 10, 315]},
   "svan": {"still": ["actadulti", 1147, 3, 206, 506], "steady": ["actadulti", 1168, 3, 146], "sad": ["moodadulti", 34, 351, 315], "warm": ["moodadulti", 418, 351, 315]},
   "torsten": {"still": ["actadulti", 1099, 512, 280, 511], "steady": ["actadulti", 1182, 512, 148], "sad": ["moodadulti", 802, 692, 315], "warm": ["moodadulti", 1186, 692, 315]},
-  "yrsa": {"still": ["act1", 1145, 6, 215, 502], "steady": ["act1", 1204, 6, 145], "sad": ["mood1", 34, 351, 315], "warm": ["mood1", 418, 351, 315]}
+  "yrsa": {"still": ["act1", 1145, 6, 215, 502], "steady": ["act1", 1204, 6, 145], "sad": ["mood1", 34, 351, 315], "warm": ["mood1", 418, 351, 315]},
+  "cicatrice": {"still": ["actguests", 89, 9, 254, 499], "steady": ["actguests", 176, 9, 142], "sad": ["actguests", 555, 12, 420], "warm": ["actguests", 1067, 12, 420]},
+  "halli": {"still": ["actguests", 165, 524, 172, 493], "steady": ["actguests", 159, 524, 147], "sad": ["actguests", 548, 519, 423], "warm": ["actguests", 1060, 519, 423], "sign": -1}
 }

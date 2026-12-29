@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['platforms/ipad/**', 'tools/apple*', '.github/workflows/ipad.yml']
+    paths: ['tools/package_beta2.py', 'platforms/ipad/**', 'tools/apple*', '.github/workflows/ipad.yml']
 permissions:
   contents: read
 jobs:

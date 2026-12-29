@@ -60,3 +60,15 @@ Add a solution route and tests under the new book’s `qa/`. Include alternate a
 
 Keep engine changes, book content and art in separate commits when possible. Check the branch head before updating the remote. Leave generated packages, local saves, working manuscripts and development captures out of Git.
 
+
+## Directing a scene
+
+Keep the story and its art direction in the same book folder. These optional files are embedded at build time. Other books never need them at run time.
+
+- `direction.json` maps each scene ID to a camera setup (`open`, `crossing`, `council`, `near` or `close`) and a default mood (`intent`, `alert`, `firm`, `uneasy`, `warm`, `dread` or `grief`). Set individual reactions in `cast`. Apply a new mood at a permanent story flag with `after`. Later matching cues take priority. For example, the storm in Book I changes from danger to grief at `i_lancio`.
+- `players.json` assigns the alternate full-body pose (`still`) and three dialogue portraits (`steady`, `sad`, `warm`). Coordinates are pixels in the original WebP, in sheet, x, y, width, height order. Portraits use a square and omit height. Use `sign: -1` for left-facing standing poses. Include every referenced atlas in both `sheets` and `assets` of the manifest. Movement keeps the walking sheet from `cast.json`.
+- `weather.json` selects effects by scene ID. The room identifies the surface of the water, windows, fire and other features of the painting. Set a signed wind strength. Apply changes to any subset of settings using the same flag keys in `after`. A level of zero turns an effect off. Keep effects behind the speakers unless they pass in front of the camera.
+
+Leave collectible objects out of background paintings. Book I uses `pickup` for physical props. In the later books the `+` step supplies the item and its hotspot. Only that discovery flag controls its original appearance. Use `drop` to consume or hand over an item in the story. The player can set down an item with `leaveItem` and retrieve it with a tap. The saved `loose` array retains its exact coordinates in that scene.
+
+Run `node tools/performance.js`, `node tools/weather.js` and `node tools/objects.js` after rebuilding. They cover atlas bounds, pose and portrait changes, perspective, hit testing, display order, lighting changes, manual placement and recovery across saves.

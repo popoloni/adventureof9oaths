@@ -42,7 +42,7 @@ function save(){
   var raw='';
   try{
     if(U.mode!=='title'){
-      S.talk=U.talk;S.light=U.light;S.stage=U.stage||0;
+      S.talk=U.talk;S.light=U.light;S.stage=U.stage||0;S.perform=U.perform||0;
       var r={scene:S.id,selected:U.selected||'',distance:U.distance},w=U.walk,a=U.reach,c=U.choices;
       if(c&&c.source)r.choice={source:c.source,title:c.title,options:c.options,anchor:c.anchor};
       else if(w)r.walk={x:w.x,y:w.y,id:w.obj?w.obj.id:'',item:w.item};
@@ -67,6 +67,7 @@ function resumeSpot(id){
 }
 function restoreSession(){
   U.talk=S.talk||null;U.light=S.light||0;U.stage=Number.isFinite(S.stage)?S.stage:0;
+  U.perform=Number.isFinite(S.perform)?S.perform:0;
   var r=S.resume;
   if(!r||r.scene!==S.id||S.won||U.talk)return;
   U.selected=has(r.selected)?r.selected:'';
