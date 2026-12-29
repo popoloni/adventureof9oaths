@@ -31,7 +31,7 @@ def sim(*args, **kwargs):
     return command("xcrun", "simctl", *args, **kwargs)
 
 
-def new_ipad():
+def new_ipad(*, prefer_standard=False):
     devices = json.loads(sim("list", "devices", "available", "-j"))["devices"]
     choices = []
     for runtime, entries in devices.items():
@@ -41,8 +41,12 @@ def new_ipad():
         for device in entries:
             if "iPad" not in device["name"] or not device.get("deviceTypeIdentifier"):
                 continue
-            choices.append((int(m[1]), int(m[2]), "11-inch" in device["name"],
-                            runtime, device["deviceTypeIdentifier"]))
+            # A large Pro device can exhaust the hosted Mac's capacity after
+            # Xcode has built every project. Prefer a standard iPad for smoke tests.
+            regular = device["name"].startswith("iPad (")
+            mini = "mini" in device["name"].lower()
+            rank = (2 if regular else 1 if mini else 0) if prefer_standard else int("11-inch" in device["name"])
+            choices.append((int(m[1]), int(m[2]), rank, runtime, device["deviceTypeIdentifier"]))
     if not choices:
         raise RuntimeError("No compatible iPad Simulator runtime installed")
     _, _, _, runtime, kind = max(choices)

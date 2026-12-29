@@ -73,8 +73,12 @@ def smoke(device, app, temp, checker):
                 return
         raise RuntimeError("No visible artwork in the central area of the display")
     finally:
-        sim("terminate", device, ident, check=False)
-        sim("uninstall", device, ident, check=False)
+        # Keep a stalled cleanup command from masking launch or screen errors.
+        for operation in ("terminate", "uninstall"):
+            try:
+                sim(operation, device, ident, check=False, timeout=40)
+            except subprocess.TimeoutExpired:
+                print(operation, "timed out for", ident, flush=True)
 
 
 def run_phase(manifests, sdk, device=None, checker=None, staging=None):
@@ -131,7 +135,7 @@ def main():
         with tempfile.TemporaryDirectory() as work:
             checker = Path(work) / "check-screen"
             command("xcrun", "swiftc", ROOT / "tools/apple_screen.swift", "-o", checker)
-            device = new_ipad()
+            device = new_ipad(prefer_standard=True)
             try:
                 failed.extend(run_phase(manifests, "iphonesimulator", device, checker, Path(work)))
             finally:

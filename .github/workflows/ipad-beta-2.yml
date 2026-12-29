@@ -34,6 +34,10 @@ jobs:
           sudo apt-get install -y libjavascriptcoregtk-4.1-0
           python3 tools/jsc_series.py
   apple:
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [device, simulator]
     runs-on: macos-26-intel
     timeout-minutes: 50
     steps:
@@ -47,8 +51,5 @@ jobs:
         run: |
           gh release download v1.0.0-beta.2 -p '*.zip' -D "$RUNNER_TEMP/archives"
           python3 tools/verify_beta2.py "$RUNNER_TEMP/archives"
-      - name: Build all seven Swift Playground applications for iPad with Xcode
-        run: python3 tools/apple_package.py --only device
-      - name: Build, install, launch and verify all seven unmodified apps on iPad Simulator
-        if: ${{ !cancelled() && steps.download.outcome == 'success' }}
-        run: python3 tools/apple_package.py --only simulator
+      - name: Verify the seven Swift Playground applications with Xcode
+        run: python3 tools/apple_package.py --only "${{ matrix.target }}"
