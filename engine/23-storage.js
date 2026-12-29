@@ -6,9 +6,9 @@ function slotRead(i){
     if(typeof readSlot!=='function')return {failed:true};
     var raw=readSlot(i);
     if(!raw)return null;
-    var state=JSON.parse(raw);
-    if(!validStory(state)||!state.started)return {failed:true};
-    return {raw:raw,chapter:scenes[state.id].ch,when:state.savedAt,won:state.won};
+    var state=decodeSave(raw);
+    if(!state||!state.started)return {failed:true,issue:loadIssue};
+    return {raw:raw,room:state.room,chapter:scenes[state.id].ch,when:state.savedAt,won:state.won};
   }catch(e){return {failed:true};}
 }
 function slotsOpen(origin,status){
@@ -33,7 +33,7 @@ function slotAction(id){
     }catch(e){}
     slotsOpen(origin,ok?'Partita salvata.':'Salvataggio non riuscito. Controlla lo spazio disponibile.');
   }else if(id==='doLoad'){
-    var slot=slotRead(i),prefs={lang:S.lang,music:S.music,fast:S.fast,guida:S.guida};
+    var slot=slotRead(i),prefs={lang:S.lang,music:S.music,fast:S.fast,guida:S.guida,assist:S.assist,mix:S.mix};
     if(!slot||slot.failed||!boot(slot.raw)){
       slotsOpen(origin,'Impossibile leggere la partita.');return;
     }
@@ -57,10 +57,12 @@ function slotPage(){
   for(var i=1;i<=3;i++){
     var s=U.records[i],y=346+(i-1)*164;
     line([198,y-81,1301,y-81],'#874e305c',2);
-    oval(258,y,38,38,ink);txt(String(i),258,y,37,cream,'book');
-    var title=!s?'Spazio libero':s.failed?'Partita non leggibile':titles[s.chapter][1];
-    txt(title,328,y-(s&&!s.failed?21:0),35,ink,'book','left',482);
-    if(s&&!s.failed)txt(tr(titles[s.chapter][0])+'   ·   '+slotDate(s.when),328,y+31,26,'#723b1f','normal','left',482);
+    if(s&&!s.failed)slotPicture(s.room,191,y-48);
+    var cx=s&&!s.failed?212:258,cy=s&&!s.failed?y+29:y;
+    oval(cx,cy,26,26,ink);txt(String(i),cx,cy,27,cream,'book');
+    var title=!s?'Spazio libero':s.failed?s.issue||'Partita non leggibile':titles[s.chapter][1];
+    txt(title,355,y-(s&&!s.failed?21:0),35,ink,'book','left',462);
+    if(s&&!s.failed)txt(tr(titles[s.chapter][0])+'   ·   '+slotDate(s.when),355,y+31,26,'#723b1f','normal','left',462);
     if(ok)ribbon('save:'+i,'Salva',938,y,189,76);
     if(s&&!s.failed)ribbon('load:'+i,'Carica',1171,y,215,76,true);
   }

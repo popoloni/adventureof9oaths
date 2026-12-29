@@ -3,18 +3,20 @@
 var S,U,T=0,hand=null,commands=[],targets=[],scenes={},building,buildList=[];
 var autoFailed=false, restoringChoice=false;
 var items={};Object.keys(labels).forEach(function(k){items[k]=[k,labels[k]];});
-function defaults(){return {rev:1,lang:"it",guida:true,gesti:{},started:false,won:false,x:440,y:810,facing:1,music:true,fast:false,room:scenes[book.opening].room,id:book.opening,flags:{},bag:[],loose:[],newItems:[],log:[],seen:{},memory:{},notes:[],talk:null};}
+function defaults(){return {rev:saveRevision,content:contentRevision,volumeId:book.id,assist:'adventure',mix:[65,45,75,90],lang:"it",guida:true,gesti:{},started:false,won:false,x:440,y:810,facing:1,music:true,fast:false,room:scenes[book.opening].room,id:book.opening,flags:{},bag:[],loose:[],newItems:[],log:[],seen:{},memory:{},notes:[],talk:null};}
 function session(){return {mode:'title',selected:'',walk:null,reach:null,choices:null,talk:null,previous:-1,panel:'',back:'',reveal:0,page:0,logPage:0,distance:0,entered:-10000,until:0,hint:false,notice:'',anchor:[500,500],shot:'',light:0};}
 function boot(str){
-  var q;try{q=JSON.parse(str);}catch(e){}
-  var valid=validStory(q);
+  var q=str?decodeSave(str):null,valid=!!q;
   if(str&&!valid&&S)return false;
+  protectedSave=!!(str&&!valid);
   S=valid?q:defaults();
   T=0;hand=null;U=session();U.talk=S.talk;U.light=S.light||0;
   return valid||!str;
 }
 function validStory(q){
-  if(!q||q.rev!==1||typeof q.id!=='string'||!Object.prototype.hasOwnProperty.call(scenes,q.id))return false;
+  if(!q||q.rev!==saveRevision||q.volumeId!==book.id||q.content!==contentRevision||
+     !['adventure','classic','story'].includes(q.assist)||!Array.isArray(q.mix)||q.mix.length!==4||
+     !q.mix.every(function(x){return Number.isFinite(x)&&x>=0&&x<=100;})||typeof q.id!=='string'||!Object.prototype.hasOwnProperty.call(scenes,q.id))return false;
   if(q.room!==scenes[q.id].room||!Number.isFinite(q.x)||!Number.isFinite(q.y))return false;
   if(!['flags','memory','seen'].every(function(k){return q[k]&&typeof q[k]==='object'&&!Array.isArray(q[k]);}))return false;
   if(!['bag','newItems','log','notes'].every(function(k){return Array.isArray(q[k]);}))return false;
@@ -24,7 +26,8 @@ function validStory(q){
   if(!Object.keys(q.memory).every(function(ch){
     var snap;
     try{snap=JSON.parse(q.memory[ch]);}catch(e){return false;}
-    return snap&&Object.prototype.hasOwnProperty.call(scenes,snap.id)&&String(scenes[snap.id].ch)===ch&&
+    return snap&&(!snap.inquiry||typeof caseStateValid!=='function'||caseStateValid(snap))&&
+      (!snap.puzzles||typeof validPuzzles==='function'&&validPuzzles(snap))&&Object.prototype.hasOwnProperty.call(scenes,snap.id)&&String(scenes[snap.id].ch)===ch&&
       snap.flags&&typeof snap.flags==='object'&&!Array.isArray(snap.flags)&&
       Array.isArray(snap.bag)&&validInventory(snap)&&snap.bag.every(isItem)&&Array.isArray(snap.notes)&&snap.notes.every(isNote);
   }))return false;
@@ -38,7 +41,7 @@ function validStory(q){
 // Un tocco in corso è descritto dal punto della scena, mai dalla sua funzione.
 // In copertina si possono cambiare le preferenze senza cancellare la ripresa.
 function save(){
-  if(restoringChoice)return '';
+  if(protectedSave||restoringChoice)return '';
   var raw='';
   try{
     if(U.mode!=='title'){
@@ -153,7 +156,7 @@ function enter(id){
   if(p.gear){S.bag=p.gear.slice();S.newItems=[];}
   S.seen[id]=true;
   if(prev!==p.ch||!S.memory[p.ch]){
-    S.memory[p.ch]=JSON.stringify({id:id,flags:S.flags,notes:S.notes,bag:S.bag});
+    S.memory[p.ch]=chapterCopy();
     S.log.push([titles[p.ch][0],titles[p.ch][1]]);
   }
   var intro=typeof p.intro==='function'?p.intro():p.intro;
@@ -161,7 +164,7 @@ function enter(id){
 }
 function rewind(ch){
   if(ch===0)S.gesti={};
-  var snap=JSON.parse(S.memory[ch]);S.flags=snap.flags;S.notes=snap.notes;S.bag=snap.bag;S.loose=[];S.newItems=[];S.log=[];S.won=false;
+  var snap=JSON.parse(S.memory[ch]);restoreChapterData(snap);S.flags=snap.flags;S.notes=snap.notes;S.bag=snap.bag;S.loose=[];S.newItems=[];S.log=[];S.won=false;
   U=session();U.mode='play';enter(snap.id);
 }
 function task(){var a=page().tasks;for(var i=0;i<a.length;i++)if(!f(a[i][0]))return a[i];return a[a.length-1];}

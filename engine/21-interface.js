@@ -162,6 +162,7 @@ function paint(){
    }
  }
  tutorial();
+ if(protectedSave&&!U.panel)badge(750,255,tr(loadIssue),1180);
  if(autoFailed&&!U.panel&&U.mode!=='end')badge(750,202,tr('Salvataggio automatico non disponibile.'),979);
  if(hand&&hand.moved&&!hand.multi&&!hand.held&&U.mode==='play'){
    if(hand.item&&U.panel==='bag'){

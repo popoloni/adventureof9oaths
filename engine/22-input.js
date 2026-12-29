@@ -47,7 +47,7 @@ function click(id,x,y){
     case 'chapters':panel('chapters',U.panel);U.page=Math.floor(page().ch/5);break;
     case 'rewind':rewind(U.chapter);break;
     case 'play':play();break;
-    case 'fresh':var lang=S.lang,music=S.music,guida=S.guida;S=defaults();S.lang=lang;S.music=music;S.guida=guida;play();break;
+    case 'fresh':var assist=S.assist,mix=S.mix,lang=S.lang,music=S.music,guida=S.guida;S=defaults();S.mix=mix;S.assist=assist;S.lang=lang;S.music=music;S.guida=guida;play();break;
     case 'reset':panel('reset');break;
     case 'home':save();U=session();U.talk=S.talk;U.light=S.light||0;break;
     
