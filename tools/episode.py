@@ -135,5 +135,7 @@ def compile_story(src,meta,props,actors,english):
     for c in episodes:
         n=sum('pos' in s for s in c['steps']+c['extras'])
         assert n<=7,(c['id'],n)
+    from logic import compile_logic
+    compile_logic(src,episodes)
     return dict(storyData=episodes,labels=labels,storyIcons=icons,names=names,faces=actors['faces'],bio=actors['bio'],orientation=actors['facing'],roomAtlas=actors['rooms'])
 

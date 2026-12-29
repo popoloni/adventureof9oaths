@@ -65,11 +65,11 @@
 
 @07 camera einar yue aila svan
 >La stanza della donna del nord. Inchiostro sul tavolo, una finestra sul tetto basso. Una seconda uscita, se uno era Astrid.~The northern woman’s room. Ink on the table, a window over a low roof. A second way out, if you were Astrid.
-:[c07s0] aila|aila:Prima dell’Eco, dimmi cosa ti aspetti.~Before you try for an Echo, tell me what you expect.^einar:Voglio riconoscere mia madre. Potrei anche non sentire niente.~I want to recognise my mother. I might get nothing at all.
+:[c07s0] aila|aila:Prima dell’Eco, dimmi cosa ti aspetti.~Before you try for an Echo, tell me what you expect.^einar:Voglio riconoscere mia madre. Potrei anche non sentire niente.~I want to recognise my mother. I might get nothing at all.|Che cosa è cambiato in questa stanza?~What has changed in this room?|Quale parte della parete è stata rifatta?~Which part of the wall has been repaired?
 .[c07s1] Sfiora la mensola~Brush the shelf|Calce, bruciore al pollice, pressione in una fessura. «Prima». Il pavimento si inclinò.~Lime, a burning thumb, pressure in a crack. ‘First.’ The floor tilted.^einar:Non so di chi fosse la voce.~I don’t know whose voice it was.
 :[c07s2] yue|yue:Misuro. Due chiodi pari. Terzo più alto, ferro diverso.~I measured. Two nails level. Third one higher, different iron.
 +[c07s3] lama Coltello sottile di Svan~Svan’s thin knife|svan:Piano. La malta si stacca già da sola.~Gently. The mortar’s coming off by itself.
-![c07s4] lama Taglio sotto il terzo chiodo~Cut beneath the third nail|Dietro la malta, una striscia di pergamena. Aila decifrò il latino.~Behind the mortar lay a strip of parchment. Aila made out the Latin.^aila:«Cercare la prima strada, non il primo Giuramento.»~‘Seek the first road, not the first Oath.’
+![c07s4] lama Parete sotto la mensola~Wall beneath the shelf|Dietro la malta, una striscia di pergamena. Aila decifrò il latino.~Behind the mortar lay a strip of parchment. Aila made out the Latin.^aila:«Cercare la prima strada, non il primo Giuramento.»~‘Seek the first road, not the first Oath.’|Che cosa è cambiato in questa stanza?~What has changed in this room?|Quale parte della parete è stata rifatta?~Which part of the wall has been repaired?
 .[c07s5] Confronta la nota del Vallo~Compare the note from the Wall|aila:Stesso modo di stringere le lettere a fine riga. Per me è lei.~Same way of squeezing letters together at the end of a line. I think it’s her.^einar:È buffo. Me la immagino a comprare inchiostro. Ha avuto giornate intere senza di me.~Funny. I can picture her buying ink. She had whole days without me in them.
 ?[c07x0] svan|svan:Piano con la mano. L’intonaco chiaro è nuovo. Sotto, la crepa arriva quasi a terra.~Mind your hand. The pale plaster’s new. Underneath, the crack runs almost to the floor.
 *[c07x1] Letto corto~Short bed|einar:Nella mia testa le avevo dato un letto più lungo.~In my head I’d given her a longer bed.
@@ -77,7 +77,7 @@
 @08 archivio yue einar fionn
 >einar:Questa è tutta la Cina?~Is that the whole of China?^yue:Qui finisce carta. Qui finisce fonte. Qui finisce fiducia.~Here the paper ends. Here the source ends. Here my confidence ends.
 +[c08s0] lama Coltello di Fionn~Fionn’s knife|fionn:Temo per i miei diritti di proprietà.~I fear for my rights as a property owner.
-![c08s1] lama Angolo della carta~Corner of the map|Ora si vedeva la stessa strada su entrambi i fogli. Su uno era più corta.~Now the same road lay in view on both sheets. It was shorter on one.
+![c08s1] lama Angolo della carta~Corner of the map|Il coltello fermò il foglio. La stessa strada comparve su entrambe le carte.~The knife held the sheet flat. The same road appeared on both maps.
 +[c08s2] legno Due cucchiai~Two spoons|A Yue mancava una parola in norreno. Avvicinò i cucchiai, poi li allontanò.~Yue was a word short in Norse. She moved the spoons close together, then apart.
 ![c08s3] legno Stesse città sui due fogli~Same towns on both sheets|einar:La scala! Potevi dirmi che avevo sbagliato.~The scale! You could have told me I’d got it wrong.^yue:Tu chiedi perché.~You’d ask why.
 :[c08s4] einar|Yue gli mostrò la copia della carta salvata dal fuoco. Quattro segni e il bianco a occidente.~Yue showed him her copy of the map saved from the fire. Four signs and a blank to the west.^einar:Dove porta?~Where does it lead?^yue:Non lo sappiamo.~We don’t know.
