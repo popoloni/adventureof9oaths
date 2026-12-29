@@ -18,7 +18,7 @@ const wrong={
  '6/c08s3':'walk2 walk0 walk1 ok l0 r1 l1 r0 l2 r1 l3 r2 ok',
  '7/c10s4':'word0 word1 ok'
 };
-const counts={plays:0,optional:0,echoes:0,loads:0,errors:0,slots:0};
+const counts={plays:0,optional:0,echoes:0,loads:0,errors:0,slots:0,corrupt:0};
 const tested=new Set();
 for(const name of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm'))){
  const res=path.join(dist,name,'Resources');
@@ -99,6 +99,23 @@ for(const name of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm'))){
     const i=g.S.trials6[step.flag].index;
     if(!seen.has(i)){
      seen.add(i);
+     // Every page, including later ones, can be a manual save or a resumed
+     // chapter. Invalid selectors must fail before painting a caption.
+     function reject(change){
+      const bad=JSON.parse(JSON.stringify(g.S));
+      Object.assign(bad.trials6[step.flag],change);
+      assert.equal(g.decodeSave(JSON.stringify(bad)),null,key+' '+i+' '+JSON.stringify(change));
+      counts.corrupt++;
+     }
+     reject({choice:3});reject({focus:5});reject({seen:32});reject({hold:5});
+     const page=g.trialsByStep6[step.flag].pages[i];
+     if(page.points){
+      reject({focus:page.points.length,seen:1});
+      reject({focus:0,seen:0});
+     }
+     if(page.order)reject({focus:0,seen:0});
+     if(page.tokens)reject({links:[page.to.length]});
+     if(key==='5/c15s4'&&i>0)reject({choice:-1});
      if(g.trialsByStep6[step.flag].pages[i].echo)counts.echoes++;
      if(process.env.TRIAL_FRAMES)fs.writeFileSync(path.join(process.env.TRIAL_FRAMES,key.replace('/','-')+'-'+i+'-'+lang+'.json'),JSON.stringify(g.S));
     }

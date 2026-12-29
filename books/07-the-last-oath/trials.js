@@ -23,7 +23,7 @@
    t('Edric ha diffuso la sintesi. La frase più breve è passata per altre mani.','Edric sent the summary. Other hands shaped the shortest version.')]},
   pages:[
   {question:t('Seleziona i due testi in cui compare «consolidato».','Select the two texts containing “consolidated”.'),
-   draw:function(p,button){
+   sites:4,draw:function(p,button){
     [caseL('Variante del mercato','Market variant'),caseL('Lettera di Haldor','Haldor’s letter'),caseL('Copia di lavoro','Working copy'),caseL('Nove parole','Nine words')].forEach(function(word,i){
      var x=451+600*(i%2),y=348+240*Math.floor(i/2);
      icon('lettera',x-214,y-15,137);
@@ -37,7 +37,7 @@
    check:function(p){if(p.seen!==5)return t('Un rinnovo non è il primo accordo. Rileggi le parole precise che ha scelto Aila.','A renewal is not the first agreement. Reread Aila’s exact choice of words.');},
    hints:[t('Confronta il testo affisso con quello ascoltato al mercato.','Compare the posted text with the market version.'),t('La lettera di Haldor non usa quel verbo.','Haldor’s letter does not use this verb.'),t('Abbina la variante lunga alla copia di lavoro.','Pair the longer variant with the working copy.')],confirm:t('Segui le copie','Trace the copies')},
   {title:t('Da centododici a nove','From 112 to nine'),question:t('Ricostruisci i passaggi in ordine. Il conteggio si apre a ogni consegna.','Rebuild the chain in order. Each delivery reveals a word count.'),
-   draw:function(p,button){
+   sites:5,order:route,draw:function(p,button){
     copies.forEach(function(label,i){
       var x=i<3?284+i*467:511+(i-3)*478;
       button('copy'+i,label,x,i<3?320:454,437,!!(p.seen&(1<<i)));
@@ -66,7 +66,7 @@
   alternative:'n>'+casePhrase('Il carbone grattava la pietra. Einar rimase ad ascoltare il ragazzo più grande.','Charcoal scratched on stone. Einar kept listening to the older boy.'),
   pages:[{
    question:t('Il più piccolo disegna sulla pietra. L’altro è ancora a metà della storia.','The younger boy draws on stone. The other is only halfway through his story.'),
-   draw:function(p,button){
+   focusCount:2,look:true,draw:function(p,button){
     if(p.focus===1){
      box(129,303,1242,217,25,'#aba293','#706963',4);
      for(var i=0;i<9;i++){

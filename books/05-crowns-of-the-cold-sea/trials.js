@@ -4,7 +4,7 @@
  trialDefine6('c01s1',{title:t('Il legno bruciato','Charred timber'),label:t('Einar · Il ritorno','Einar · Homecoming'),
   pages:[{
    question:t('Il fumo e il sangue li ricordo già. Come posso proteggere il ricordo di quella notte?','I remember the smoke and blood already. How can I keep that memory safe?'),
-   draw:function(p,button){
+   focusCount:2,draw:function(p,button){
     icon('legno',448,449,337);
     button('beam0',caseL('Cerca conferma nel legno','Seek confirmation in the wood'),991,375,661,p.focus===0);
     button('beam1',caseL('Abbassa la mano','Lower your hand'),991,523,661,p.focus===1);
@@ -18,7 +18,7 @@
    },
    hints:[t('Pensa a ciò che conoscevi prima di sbarcare.','Think about what you knew before landing.'),t('Per verificare serve una fonte diversa.','You need a different source to verify this.'),t('Abbassa la mano. Conserva il ricordo.','Lower your hand. Keep the memory.')],confirm:t('Torna da Svan','Return to Svan')
   }]});
- trialDefine6('c15s4',{title:t('Le dodici copie','Twelve copies'),label:reading,
+ trialDefine6('c15s4',{choices:3,title:t('Le dodici copie','Twelve copies'),label:reading,
   record:{title:t('Quel che arriva alle porte','What reaches each door'),source:t('Einar · Lettura','Einar · Reading'),columns:[
    t('La versione breve conserva nomi e cifre.','The short version keeps names and sums.'),
    t('Le dodici copie distinguevano prove e ipotesi.','The twelve copies distinguished evidence from conjecture.'),
@@ -60,7 +60,7 @@
   ]});
  trialDefine6('c16s4',{title:t('Due giorni dopo · Caithness','Two days later · Caithness'),label:t('Un altro testo','A different text'),pages:[{
   question:t('Quale riga dell’annuncio di Aila ha perso questa copia?','Which line of Aila’s notice did this copy lose?'),
-  draw:function(p,button){
+  focusCount:3,draw:function(p,button){
     box(95,272,1310,156,17,'#f3e5c4','#9d6841',3);
     txt(caseL('«Einar non è più consigliere. È libero di lavorare.»','“Einar is no longer an adviser. He is free to work.”'),750,348,34,ink,'italic','center',1226);
     [caseL('Consiglio','The council'),caseL('Nessuna accusa','No charges'),caseL('Il lavoro','His work')].forEach(function(s,i){

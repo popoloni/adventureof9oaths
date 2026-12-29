@@ -9,7 +9,7 @@
    t('La cera resta vuota. Nessun Eco vale come testimone.','The wax remains blank. No Echo counts as a witness.')]},
   pages:[
   {question:t('Rifai i tre percorsi dalla soglia. Quanto lontano erano i testimoni?','Retrace three paths from the threshold. How far away were the witnesses?'),
-   draw:function(p){
+   sites:3,inspect:true,draw:function(p){
     box(154,246,1192,423,26,'#e5d4ac','#9b6c3a',4);
     [[735,453,621,369,597,329,391,326],[735,453,739,514,649,602],[735,453,899,398,1070,513,1188,459]].forEach(function(path,i){
      line(path,(p.seen&(1<<i))?'#9a442c':'#887f70',6);

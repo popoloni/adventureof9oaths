@@ -11,6 +11,21 @@ function trialDefine6(flag, spec) {
 function trialFresh6(){
   return {open:true,done:false,index:0,links:[],seen:0,focus:-1,hold:-1,help:0,alt:false,choice:-1};
 }
+// Never use a saved focus or route to index a caption before checking the
+// current page. For ordered walks the visited sites must be an exact prefix.
+function trialCursorValid6(p,page){
+  var count=page.points?page.points.length:page.sites||0;
+  if(!caseInt(p.seen,0,(1<<count)-1))return false;
+  if(page.points||page.inspect)return caseInt(p.focus,-1,count-1)&&
+    (p.focus===-1?p.seen===0:!!(p.seen&(1<<p.focus)));
+  if(page.order){
+    if(!caseInt(p.focus,-1,page.order.length-1))return false;
+    var mask=0;
+    for(var i=0;i<=p.focus;i++)mask|=1<<page.order[i];
+    return p.seen===mask;
+  }
+  return caseInt(p.focus,-1,(page.focusCount||0)-1)&&(!page.look||p.focus!==0);
+}
 function trialValid6(saveData){
   var all=saveData.trials6,open=0;
   if (all===undefined)return true;
@@ -19,10 +34,11 @@ function trialValid6(saveData){
     if(!caseOwn(trialsByStep6,flag)||!caseDict(p)||!caseInt(p.index,0,b.pages.length-1))return false;
     var page=b.pages[p.index],n=page.tokens? page.tokens.length : 0;
     return ['open','done','alt'].every(function(key){return typeof p[key]==='boolean';})&&
-      (!p.alt||!!b.alternative)&&caseInt(p.choice,-1,8)&&caseInt(p.focus,-1,10)&&
-      caseInt(p.hold,-1,n-1)&&caseInt(p.seen,0,2047)&&caseInt(p.help,0,3)&&
+      (!p.alt||p.done&&!!page.offer&&!!b.alternative)&&
+      caseInt(p.choice,b.choices&&p.index>0?0:-1,(b.choices||0)-1)&&trialCursorValid6(p,page)&&
+      caseInt(p.hold,-1,n-1)&&caseInt(p.help,0,page.hints.length)&&
       Array.isArray(p.links)&&p.links.length<=n&&p.links.every(function(v){
-        return v===null||caseInt(v,-1,page.to.length-1);
+        return v===null||caseInt(v,0,page.to.length-1);
       })&&(!p.open||(++open===1&&!p.done&&!saveData.won&&!saveData.talk&&
         saveData.id===flag.slice(0,3)&&!saveData.flags[flag]));
   });

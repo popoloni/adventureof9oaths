@@ -7,7 +7,7 @@
   alternative:'einar>'+casePhrase('Voglio ritrovare mia madre. Rischio di sentirla anche se non c’è. Yue, mi presti la corda?','I want to find my mother. I might hear her even if she was never here. Yue, may I borrow your measuring cord?'),
   pages:[
    {question:t('Vorrei riconoscere mia madre. Che cosa posso verificare già con gli occhi?','I hope to recognise my mother. What can I already verify by sight?'),
-    draw:function(p,button){
+    sites:3,draw:function(p,button){
      box(184,299,1132,274,10,'#c7af86','#765938',4);
      for(var j=0;j<12;j++)line([193+j*41,305,220+j*41,566],'#a7885c55',4);
      line([775,557,908,426,1100,484,1266,325],'#856143',3);

@@ -30,7 +30,7 @@
   }]});
  trialDefine6('c15s1',{title:t('Due luci alte e una bassa','Two high lights, one low'),label:siege,pages:[{
   question:t('Ventuno persone mobili. Solo tre sanno lavorare sulle barche. Chi mandi al porto?','Twenty-one people can move. Only three know the boats. Who goes to the harbour?'),
-  draw:function(p,button){
+  sites:3,draw:function(p,button){
     var a=p.seen&1,b=p.seen&2,d=p.seen&4;
     var total=(a?3:0)+(b?9:0)+(d?9:0);
     box(80,255,622,385,20,'#092436dc','#70b8b2',3);
@@ -57,7 +57,7 @@
  var pt=[[195,474],[678,344],[532,596],[948,596],[1268,430]];
  trialDefine6('c15s3',{title:t('Raggiungi i sei bambini','Reach the six children'),label:siege,pages:[{
   question:t('Traccia il percorso delle due guardie dal cortile alle cucine.','Trace the two guards’ route from the yard to the kitchens.'),
-  draw:function(p){
+  sites:5,order:[0,2,3,4],draw:function(p){
     [[0,1],[1,4],[0,2],[2,3],[3,4]].forEach(function(e){
      var a=pt[e[0]],b=pt[e[1]];
      line([a[0],a[1],b[0],b[1]],(p.seen&(1<<e[0]))&&(p.seen&(1<<e[1]))?gold:'#cabcaa',10);

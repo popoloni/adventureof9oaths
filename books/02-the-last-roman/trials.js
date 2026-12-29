@@ -23,7 +23,7 @@
    [1198,377,'water',t('Il torrente','The stream'),t('Acqua alla mia destra. Quando siamo arrivati era a sinistra.','Water on my right. It was on the left when we arrived.')]
   ],[t('Tocca le tre tracce.','Touch all three traces.'),t('Da che lato è il fiume nei miei ricordi?','Which side was the river on in my memories?'),t('Da qui scende alla mia sinistra.','From here it runs down my left side.')],t('Traccia le rive','Trace the banks')),
   {title:t('Due disegni di una riva','Two drawings of a bank'),question:t('Ruota la seconda traccia finché acqua e radice sono sullo stesso lato del sentiero.','Turn the second trace until the water and root lie on the same side of the path.'),
-   draw:function(p,button){
+   focusCount:4,draw:function(p,button){
     [403,1095].forEach(function(x,i){
       box(x-297,251,594,335,19,'#edd9ad','#a5814d',3);
       txt(i?caseL('Il segno','The mark'):caseL('La nostra strada','Our road'),x,282,30,ink,'book');
