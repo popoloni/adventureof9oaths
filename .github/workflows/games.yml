@@ -26,8 +26,8 @@ jobs:
           python3 tools/test_volumes.py
           python3 tools/isolation.py
           python3 tools/test_logic.py
-          python3 tools/package_beta5.py
-          (cd dist/beta5 && sha256sum -c SHA256SUMS)
+          python3 tools/package_beta6.py --built
+          (cd dist/saga-beta6 && sha256sum -c SHA256SUMS)
           python3 reference/tools/build.py all
           node tools/legacy.js reference/dist
           python3 tools/devtools/build.py
@@ -43,6 +43,12 @@ jobs:
           node books/01-house-of-tides/qa/percorso.js
           node books/01-house-of-tides/qa/scelta.js
           node books/01-house-of-tides/qa/touch.js
+          for name in sea6 island6 pact6 house6 chest6; do
+            node books/01-house-of-tides/qa/$name.js dist/Maree.swiftpm/Resources/gioco.js
+          done
+          node tools/floors6.js
+          node tools/explore6.js
+          node tools/trials6.js
           node tools/motion.js
           node tools/performance.js
           node tools/objects.js
@@ -70,11 +76,12 @@ jobs:
           python3 books/01-house-of-tides/qa/webkit.py
           python3 books/01-house-of-tides/qa/websave.py
           python3 tools/web_series.py
+          python3 tools/expansion_web6.py --dist dist --engine webkit
 
       - name: Replay 28 bilingual paths from the archives in both players
         run: |
           mkdir -p "$RUNNER_TEMP/extracted"
-          for file in dist/beta5/*.zip; do
+          for file in dist/saga-beta6/*.zip; do
             unzip -oq "$file" -d "$RUNNER_TEMP/extracted"
           done
           test "$(find "$RUNNER_TEMP/traces" -name '*.json' | wc -l)" -eq 28
