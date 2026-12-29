@@ -26,7 +26,7 @@ function validStory(q){
     try{snap=JSON.parse(q.memory[ch]);}catch(e){return false;}
     return snap&&Object.prototype.hasOwnProperty.call(scenes,snap.id)&&String(scenes[snap.id].ch)===ch&&
       snap.flags&&typeof snap.flags==='object'&&!Array.isArray(snap.flags)&&
-      Array.isArray(snap.bag)&&snap.bag.every(isItem)&&Array.isArray(snap.notes)&&snap.notes.every(isNote);
+      Array.isArray(snap.bag)&&validInventory(snap)&&snap.bag.every(isItem)&&Array.isArray(snap.notes)&&snap.notes.every(isNote);
   }))return false;
   if(!q.log.every(function(l){return Array.isArray(l)&&typeof l[0]==='string'&&typeof l[1]==='string';}))return false;
   var d=q.talk;
@@ -207,7 +207,8 @@ function act(q,k){
   U.anchor=[q.mx,q.my];U.selected='';U.until=0;
   if(k&&k!==q.need&&!q.loose)say(unusable(k));
   else if(q.need&&!k&&onGround(q.need)){
-    U.reveal=T+2700;note(tr(labels[q.need])+' · '+tr('Tocca l’oggetto a terra per riprenderlo.'),2300);
+    U.reveal=T+2700;
+    if(!guided())note(tr(labels[q.need])+' · '+tr('Tocca l’oggetto a terra per riprenderlo.'),2300);
   }else{
     var before={flags:JSON.parse(JSON.stringify(S.flags)),bag:S.bag.slice(),newItems:S.newItems.slice()};
     q.action(k);

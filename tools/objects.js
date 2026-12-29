@@ -98,6 +98,11 @@ function test(program, lang) {
     }
     check(k,'bag');
     arrive('place:'+k+':'+x+':'+y);
+    if (g.guided()) {
+      g.paint();
+      const tip = g.tr('Tocca l’oggetto a terra per riprenderlo.');
+      assert.equal(g.commands.filter(c=>c[0]==='txt' && c[1]===tip).length,1);
+    }
     resume();
     check(k,'ground');
     visible(k,x,y,true);
@@ -132,6 +137,11 @@ function test(program, lang) {
     const duplicate = JSON.parse(raw);
     duplicate.bag.push(k);
     assert.equal(g.boot(json(duplicate)),false);
+    const invalidRewind = JSON.parse(raw), chapter = g.page().ch;
+    const snap = JSON.parse(invalidRewind.memory[chapter]);
+    snap.bag.push(k,k);
+    invalidRewind.memory[chapter] = json(snap);
+    assert.equal(g.boot(json(invalidRewind)),false);
     check(k,'ground');
   }
   function roundTrip(k) {

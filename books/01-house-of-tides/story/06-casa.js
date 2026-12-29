@@ -4,6 +4,7 @@ scene('stivali',1,'nave',704,'n>Tre mesi dopo la scomparsa di Astrid. Einar avev
  ['costa','Cerca la Casa delle Maree','Guarda le case sulla costa, sopra il ponte.']],function(){
  n('sigurd',906,754,function(k){
    if(f('scuse'))return say('sigurd>Non ricompare se la fissi.|Non sto fissando.|Tu non guardi mai indietro?|sigurd>Di solito c’è più roba davanti.');
+   if(!k&&has('straccio'))return note(hint());
    if(!k)return say('Uno straccio. Ce ne sarà uno sul baule.');
    ask('Sigurd guarda gli stivali.',[
     ['Mi dispiace.',function(){drop('straccio');earn('scuse','n>La nave si inclinò. Il mondo con lei. Einar si sporse di nuovo.|sigurd>Oh, no. Stavolta scegli qualcun altro.')();}],

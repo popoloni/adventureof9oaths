@@ -47,7 +47,7 @@ function placement(k,x,y){
     drop(k);
     if(!S.loose)S.loose=[];
     S.loose.push({key:k,x:x,y:y});
-    note('Tocca l’oggetto a terra per riprenderlo.',1700);
+    if(!guided())note('Tocca l’oggetto a terra per riprenderlo.',1700);
   }};
 }
 function leaveItem(k,x,y){
