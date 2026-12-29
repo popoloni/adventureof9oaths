@@ -356,7 +356,8 @@ def run(browser, options, engine):
     total = 0
     size = (1180, 820) if engine == "webkit" else (820, 1180)
     for book in options.books:
-        files = list(options.dist.rglob(f"{book:02d}_*.html"))
+        pattern = f"{book:02d}_*.html"
+        files = list(options.dist.glob(pattern)) or list(options.dist.rglob(pattern))
         assert len(files) == 1, (options.dist, book, files)
         path = files[0]
         page = browser.new_page(viewport=dict(zip(("width", "height"), size)),
