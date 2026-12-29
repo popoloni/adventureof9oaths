@@ -54,7 +54,23 @@ python3 "$qa/visual6.py" "$tmp/extracted" --dist "$tmp" --reference "$tmp/refere
 
 Per ripetere la prova dei vecchi salvataggi, passa a `node books/01-house-of-tides/qa/migrate6.js` il percorso del file `Maree.swiftpm/Resources/gioco.js` estratto dalla Beta 5. Serve una copia Git che comprenda il commit di partenza.
 
-[GitHub Actions per questo pacchetto](https://github.com/popoloni/adventureof9oaths/actions/runs/52610947361) esegue le partite in Chrome. Su macOS, con Xcode e un simulatore iPad, il controllo delle scene usa una copia strumentata. Una seconda prova apre il progetto originale compilato e controlla che l’app resti attiva e mostri la grafica. Una terza compila per dispositivo senza firma. I risultati sono separati nel registro. La verifica su un iPad fisico e una valutazione con giocatori restano fuori dalle prove automatiche.
+## Risultati della build distribuita
+
+Le quattro partite hanno raggiunto il finale in [Chrome](https://github.com/popoloni/adventureof9oaths/actions/runs/52610947361/job/162800735817), WebKit 26.5 e JavaScriptCore. Ho confrontato le 428 immagini di WebKit ottenute dopo aver estratto l’archivio con le corrispondenti immagini della build. Tutte le coppie coincidono.
+
+Sul [simulatore iPad A16 con sistema 26.5](https://github.com/popoloni/adventureof9oaths/actions/runs/52610947361/job/162800736600) Xcode 26.6 ha superato due verifiche separate.
+
+1. La copia strumentata ha iniziato la partita in inglese con input nativo, ripristinato il salvataggio automatico in un nuovo contesto, verificato un salvataggio manuale e disegnato 107 scene su 107, alternando le lingue.
+2. Il progetto originale compilato ha superato il controllo delle risorse e l’avvio sul simulatore. La verifica dello schermo ha rilevato la grafica mentre il processo era attivo.
+
+Il registro complessivo indica l’annullamento perché la terza fase, destinata al dispositivo, ha raggiunto il limite di tempo del processo condiviso. La [compilazione ARM64 senza firma](https://github.com/popoloni/adventureof9oaths/actions/runs/52616390057) è riuscita su un Mac separato. Xcode ha verificato tutte le risorse. L’impronta del progetto nei due registri coincide con quella dei file estratti dallo ZIP. Le prove non includono installazione su un iPad fisico o sessioni con giocatori.
+
+| Impronta SHA-256 | Valore |
+| --- | --- |
+| ZIP, 46.984.587 byte | `0fac0a4b35ea7545ed0d1a8e3f679b9e60f3ef22cb2b80cb338572d8d2f361e1` |
+| Contenuto del progetto Swift, calcolato con `tools/apple.py` | `bf26ad94b68a481269dc4e76bc2a67f2c41c2b718e97dcc47244d916a65629a5` |
+
+Per ripetere le verifiche Apple su macOS con Xcode e simulatore iPad installati, esegui le tre fasi dopo la build.
 
 ```bash
 python3 "$qa/apple6.py" scenes
