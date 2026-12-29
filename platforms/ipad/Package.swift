@@ -10,7 +10,7 @@ let package = Package(
             name: "__TITLE__",
             targets: ["AppModule"],
             displayVersion: "1.0",
-            bundleVersion: "1",
+            bundleVersion: "2",
             appIcon: .placeholder(icon: .camera),
             accentColor: .presetColor(.orange),
             supportedDeviceFamilies: [.pad],

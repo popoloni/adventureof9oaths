@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Check all seven native builds with Xcode on a macOS runner.
+
+Run tools/build.py all first. Compile and link unmodified Swift sources for
+physical iPad hardware (unsigned), then run a separately instrumented copy on
+a disposable iPad Simulator. No signing identity or connected device required.
+"""
+import json
+import platform
+import plistlib
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+MINIMUM = 17
+
+
+def command(*args, timeout=180, check=True):
+    p = subprocess.run(args, stdout=subprocess.PIPE, text=True, timeout=timeout, check=check)
+    return p.stdout.strip()
+
+
+def sim(*args, **kwargs):
+    return command("xcrun", "simctl", *args, **kwargs)
+
+
+def new_ipad():
+    devices = json.loads(sim("list", "devices", "available", "-j"))["devices"]
+    choices = []
+    for runtime, entries in devices.items():
+        m = re.search(r"\.iOS-(\d+)-(\d+)", runtime)
+        if not m or int(m[1]) < MINIMUM:
+            continue
+        for device in entries:
+            if "iPad" not in device["name"] or not device.get("deviceTypeIdentifier"):
+                continue
+            choices.append((int(m[1]), int(m[2]), "11-inch" in device["name"],
+                            runtime, device["deviceTypeIdentifier"]))
+    if not choices:
+        raise RuntimeError("No compatible iPad Simulator runtime installed")
+    _, _, _, runtime, kind = max(choices)
+    print("New iPad:", kind, runtime, flush=True)
+    return sim("create", "Nine Oaths QA", kind, runtime)
+
+
+def build(src, binary, sdk, arch, workspace):
+    sources = []
+    for path in sorted(src.glob("*.swift")):
+        if path.name == "Package.swift":
+            # AppleProductTypes is resolved by Playgrounds. Syntax-check
+            # that entry point separately from the executable sources.
+            if sdk == "iphoneos":
+                command("xcrun", "swiftc", "-parse", path)
+            continue
+        if sdk == "iphonesimulator" and path.name in ("Motore.swift", "App.swift"):
+            text = path.read_text(encoding="utf-8")
+            if path.name == "Motore.swift":
+                text += "\n" + (ROOT/"tools"/"apple_probe.swift").read_text(encoding="utf-8")
+            else:
+                marker = ".statusBarHidden(true)"
+                if text.count(marker) != 1:
+                    raise RuntimeError("Unknown iPad scene configuration")
+                text = text.replace(marker, marker + "\n                .task { await AppleProbe.run() }")
+            path = workspace/path.name
+            path.write_text(text, encoding="utf-8")
+        sources.append(path)
+    suffix = "-simulator" if sdk == "iphonesimulator" else ""
+    target = f"{arch}-apple-ios{MINIMUM}.0{suffix}"
+    sdk_root = command("xcrun", "--sdk", sdk, "--show-sdk-path")
+    command("xcrun", "--sdk", sdk, "swiftc", "-swift-version", "5", "-parse-as-library",
+            "-sdk", sdk_root, "-target", target, "-module-name", "AppModule",
+            *sources, "-o", binary, timeout=300)
+    print("Linked", src.name, target, flush=True)
+
+
+def test_one(device, pkg, info, folder):
+    name = pkg.stem
+    ident = "org.nineoaths.beta2." + name.lower()
+    app = folder/(name+".app")
+    app.mkdir()
+    build(pkg, folder/name, "iphoneos", "arm64", folder)
+    build(pkg, app/name, "iphonesimulator", platform.machine(), folder)
+    # Match the resource bundle structure produced by SwiftPM's .process().
+    package = app/(name+"_AppModule.bundle")
+    shutil.copytree(pkg/"Resources", package)
+    meta = dict(CFBundleName=name, CFBundleExecutable=name, CFBundleIdentifier=ident,
+                CFBundlePackageType="APPL", CFBundleVersion="1", CFBundleShortVersionString="1.0",
+                MinimumOSVersion=f"{MINIMUM}.0", UIDeviceFamily=[2], LSRequiresIPhoneOS=True,
+                CFBundleSupportedPlatforms=["iPhoneSimulator"], UILaunchScreen={},
+                UISupportedInterfaceOrientations=["UIInterfaceOrientation" + k for k in
+                    ["Portrait", "PortraitUpsideDown", "LandscapeLeft", "LandscapeRight"]])
+    (app/"Info.plist").write_bytes(plistlib.dumps(meta))
+    (package/"Info.plist").write_bytes(plistlib.dumps(
+        dict(CFBundleName=name+"Resources", CFBundleIdentifier=ident+".resources",
+             CFBundlePackageType="BNDL", CFBundleVersion="1")))
+    command("codesign", "--force", "--sign", "-", "--timestamp=none", app)
+    sim("install", device, app)
+    data = Path(sim("get_app_container", device, ident, "data"))
+    report = data/"Documents"/"beta2-qa.json"
+    print(sim("launch", device, ident), flush=True)
+    try:
+        until = time.monotonic() + 90
+        while not report.exists() and time.monotonic() < until:
+            time.sleep(.5)
+        if not report.exists():
+            log = sim("spawn", device, "log", "show", "--last", "2m", "--style", "compact",
+                      "--predicate", f'process == "{name}"', check=False)
+            print(log[-3500:])
+            raise RuntimeError("No iPad Simulator report from " + name)
+        result = json.loads(report.read_bytes())
+        print(name, result, flush=True)
+        if not result["ok"] or result["storage"] != info["storage"]:
+            raise RuntimeError(f"Simulator failure for {name}: {result}")
+        if result["scenes"] != (20 if info.get("series") else 33):
+            raise RuntimeError("Incomplete scene coverage for " + name)
+    finally:
+        sim("terminate", device, ident, check=False)
+        sim("uninstall", device, ident, check=False)
+
+
+def main():
+    if sys.platform != "darwin":
+        raise SystemExit("Requires macOS, Xcode, and an iOS Simulator runtime")
+    manifests = sorted((ROOT/"books").glob("*/book.json"))
+    if len(manifests)!=7:
+        raise RuntimeError("Expected seven volumes")
+    print(command("xcodebuild", "-version"), flush=True)
+    device = new_ipad()
+    try:
+        sim("bootstatus", device, "-b", timeout=300)
+        for file in manifests:
+            info = json.loads(file.read_bytes())
+            pkg = ROOT/"dist"/(info["package"]+".swiftpm")
+            if not (pkg/"Package.swift").is_file():
+                raise RuntimeError(f"Build {pkg.name} first")
+            with tempfile.TemporaryDirectory() as work:
+                test_one(device, pkg, info, Path(work))
+    finally:
+        sim("shutdown", device, check=False)
+        sim("delete", device, check=False)
+    print("PASS: seven iOS builds and seven iPad Simulator probes (153 scenes)")
+
+
+if __name__ == "__main__":
+    main()

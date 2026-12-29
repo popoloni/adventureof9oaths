@@ -1,0 +1,19 @@
+name: iPad build and simulator
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['platforms/ipad/**', 'tools/apple*', '.github/workflows/ipad.yml']
+permissions:
+  contents: read
+jobs:
+  ipad:
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 tools/build.py all
+      - run: python3 tools/jsc_series.py
+      - run: python3 tools/apple.py

@@ -23,7 +23,18 @@ final class Disegnatore {
     private let fogli = Set(Risorse.libro.sheets ?? [])
     private var ordineFondali: [String] = []
     private var immagini: [String: UIImage] = [:]
-    private var ritagli: [String: [String: UIImage]] = [:]
+    // Più pose possono usare la stessa porzione del foglio con inclinazioni
+    // e dimensioni diverse. Memorizziamo solo le coordinate di origine.
+    private struct Regione: Hashable {
+        let x, y, larghezza, altezza: CGFloat
+        init(_ r: CGRect) {
+            x = r.minX
+            y = r.minY
+            larghezza = r.width
+            altezza = r.height
+        }
+    }
+    private var ritagli: [String: [Regione: UIImage]] = [:]
     private var tinte: [String: UIColor] = [:]
     private var caratteri: [String: UIFont] = [:]
     private(set) var problema: String?
@@ -76,14 +87,17 @@ final class Disegnatore {
         guard let originale = foto(nome) else { return nil }
         guard c.count >= 10, c.numero(8) > 0, c.numero(9) > 0 else { return originale }
         let zona = c.rettangolo(6).integral
-        let indice = String(describing: zona)
+        let indice = Regione(zona)
         if let presente = ritagli[nome]?[indice] { return presente }
         guard let ritaglio = originale.cgImage?.cropping(to: zona) else {
             problema = "Ritaglio non valido in " + nome
             return nil
         }
         let immagine = UIImage(cgImage: ritaglio)
-        if (ritagli[nome]?.count ?? 0) < 16 { ritagli[nome, default: [:]][indice] = immagine }
+        let limite = fogli.contains(nome) ? 64 : 16
+        if (ritagli[nome]?.count ?? 0) < limite {
+            ritagli[nome, default: [:]][indice] = immagine
+        }
         return immagine
     }
 
