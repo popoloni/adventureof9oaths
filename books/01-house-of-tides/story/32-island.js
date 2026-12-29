@@ -457,3 +457,20 @@ function islandAfter6(){
  });
 }
 actorCues['1/trattaIsola']='trattaIsola';
+
+// The prow splits the visible water into two narrow strips. The spray follows
+// the existing scene clock so pause and reduced motion also hold the waves.
+(function(drawWeather){
+ atmosphere=function(front){
+   drawWeather(front);
+   if(front||S.room!=='ponte'||(S.id!=='i_imbarco'&&S.id!=='i_mare'))return;
+   var cue=weather[S.id],t=(U.perform||0)*.001;
+   for(var side=0;side<2;side++)for(var i=0;i<6;i++){
+     var angle=(i*2.39+side*1.6)+t*(.9+.3*cue.sea);
+     var x=62+side*833+100*i+19*Math.cos(angle);
+     var y=435+((i*31+side*17)%94)+6*Math.sin(angle);
+     var width=15+cue.sea*4+10*Math.cos(angle);
+     line([x-width,y+2,x-4,y-2,x+width,y+Math.sin(angle)*3],'#cff9ff69',2);
+   }
+ };
+})(atmosphere);
