@@ -6,7 +6,7 @@ scene('sveglia',0,'focolare',657,'astrid>Alzati.|È ancora notte.|astrid>Lo so.|
   ['Posso restare a letto?',answer('n>Astrid gli strappò la coperta.')],
   ['Cosa devo prendere?',answer('astrid>La lampada sul tavolo. Non accenderla. Se ci vedono sarà stato inutile alzarsi.')],
   ['Ma piove.',answer('n>Dalla parte di Einar, la coperta era ancora calda.')]]);});
- h('lume','Lampada spenta',1037,473,133,130,function(){if(f('lampada'))return say('Ce l’ho già.');give('lume');mark('lampada');say('Dove andiamo?|astrid>Fuori.|L’avevo capito.|astrid>Allora sei già più sveglio del solito.');});
+ pickup('lampada','lume',80,'lume','Lampada spenta',1037,473,133,130,function(){give('lume');mark('lampada');say('Dove andiamo?|astrid>Fuori.|L’avevo capito.|astrid>Allora sei già più sveglio del solito.');});
  h('coltello','Coltello',1124,492,110,104,'Mia madre tocca la corda del coltello quando mente male.');
  h('sacca','Sacchetto di cuoio',1275,466,160,132,'Non mi lascia mai toccare quel sacchetto. Oggi lo tiene più vicino del solito.');
  h('letto','Coperta',532,539,210,165,'Ci starebbe ancora un’ora di sonno. Forse due.');

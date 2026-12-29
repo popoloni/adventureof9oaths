@@ -1,0 +1,216 @@
+#!/usr/bin/env node
+// Run after "python3 tools/build.py all". Follow the story in each volume,
+// interrupting every acquisition to test the touch controls and the saves.
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const root = path.resolve(__dirname, '..');
+const read = p => fs.readFileSync(p, 'utf8');
+const bookOne = JSON.parse(read(path.join(root, 'books/01-house-of-tides/qa/rotta.json')));
+const json = JSON.stringify;
+
+function test(program, lang) {
+  let raw = '', pickups = 0, drops = 0, combinations = 0, reloads = 0;
+  const slots = {};
+  const g = vm.createContext({
+    persist(s) {raw = s; return true;},
+    writeSlot(i, s) {slots[i] = s; return true;},
+    readSlot(i) {return slots[i] || '';}
+  });
+  program.runInContext(g);
+  g.boot('');
+  g.click(lang);
+  g.play();
+  const route = g.storyData ? g.storyData.flatMap(c => c.steps.map(s =>
+    s.pair ? [c.id, '+', ...s.pair] : [c.id, s.id, s.need, s.kind === '=' ? s.right : null]
+  )) : bookOne;
+
+  function done() {while (g.U.talk) g.advance(true);}
+  function tap(x,y) {
+    g.event('down', 1, x, y, g.T + 1);
+    g.event('up', 1, x, y, g.T + 26);
+  }
+  function button(id) {
+    g.paint();
+    const p = g.targets.find(t => t.id === id);
+    assert(p, 'missing control ' + id);
+    tap(p.x + p.w/2, p.y + p.h/2);
+  }
+  function resume(s = raw) {
+    assert(g.boot(s));
+    g.play();
+    assert.equal(json(g.S), s, 'save changed while restoring');
+    reloads++;
+  }
+  function arrive(id) {
+    assert.equal(g.U.walk?.obj?.id, id);
+    resume();
+    assert.equal(g.U.walk?.obj?.id, id);
+    for (let i=0; i<80 && g.U.walk; i++) g.tick(g.T+80);
+    assert.equal(g.U.reach?.obj.id, id);
+    resume();
+    assert.equal(g.U.reach?.obj.id, id);
+    g.tick(g.T+1);
+    g.tick(g.U.reach.at);
+    assert(!g.U.reach && !g.U.walk);
+  }
+  function check(k, location) {
+    const inv = g.S.bag.filter(v => v===k);
+    const ground = (g.S.loose || []).filter(p => p.key===k);
+    const spots = g.places().filter(q => q.pickup===k || q.entry?.take===k || q.loose===k);
+    assert.equal(inv.length, Number(location==='bag'), k + ' in bag');
+    assert.equal(ground.length, Number(location==='ground'), k + ' on ground');
+    assert.equal(spots.length, Number(location==='ground' || location==='scene'), k + ' world target');
+    if (location==='ground') assert.equal(spots[0].loose, k);
+  }
+  // Inspect the draw list, not just flags. Icons can be composed of several
+  // sprite regions, e.g. the unlit lamp. Look for each region near the target.
+  function visible(k,x,y,expected) {
+    g.commands = [];
+    g.icon(k,0,0,80);
+    const art = g.commands.filter(c=>c[0]==='img');
+    assert(art.length, 'missing icon ' + k);
+    g.paint();
+    for (const part of art) {
+      const match = g.commands.some(c => c[0]==='img' && c[1]===part[1] &&
+        json(c.slice(6))===json(part.slice(6)) &&
+        Math.abs(c[2]+c[4]/2-x)<70 && Math.abs(c[3]+c[5]/2-y)<70);
+      assert.equal(match, expected, k + ' rendered near ' + [x,y]);
+    }
+  }
+  function putDown(k, drag, x=835, y=922) {
+    assert(!g.hits(x,y).length, 'test requires empty floor');
+    button('bag');
+    const r = g.itemSlot(g.S.bag.indexOf(k)+1);
+    if (drag) {
+      g.event('down', 1, r.x+80, r.y+65, g.T+5);
+      g.event('move', 1, x,y,g.T+32);
+      g.paint();
+      assert(g.commands.some(c=>c[0]==='txt' && c[1]===g.tr('Lascia a terra')));
+      g.event('up', 1, x,y,g.T+12);
+    } else {
+      button('item:'+k);
+      if (g.U.panel==='bag') button('back');
+      assert.equal(g.U.selected,k);
+      tap(x,y);
+    }
+    check(k,'bag');
+    arrive('place:'+k+':'+x+':'+y);
+    resume();
+    check(k,'ground');
+    visible(k,x,y,true);
+    assert.equal(json(g.onGround(k)),json({key:k,x,y}));
+    drops++;
+  }
+  function takeBack(k) {
+    const p = g.onGround(k);
+    const match = g.hits(p.x,p.y).findIndex(q=>q.loose===k);
+    assert(match>=0);
+    tap(p.x,p.y);
+    if (g.U.choices) {resume(); button('pick:'+match);}
+    arrive('loose:'+k);
+    resume();
+    check(k,'bag');
+    visible(k,p.x,p.y,false);
+  }
+  function manual(k) {
+    const before = json(g.S.loose);
+    button('menu'); button('saves'); button('save:1');
+    assert.equal(json(JSON.parse(slots[1]).loose), before);
+    g.rewind(g.page().ch);
+    assert.equal(g.S.loose.length,0);
+    button('menu'); button('saves'); button('load:1'); button('doLoad');
+    assert.equal(json(g.S.loose), before);
+    check(k,'ground');
+    for (const invalid of [{key:k,x:0,y:0},{key:'unknown',x:800,y:800},g.onGround(k)]) {
+      const save = JSON.parse(raw);
+      save.loose.push(invalid);
+      assert.equal(g.boot(json(save)),false);
+    }
+    const duplicate = JSON.parse(raw);
+    duplicate.bag.push(k);
+    assert.equal(g.boot(json(duplicate)),false);
+    check(k,'ground');
+  }
+  function roundTrip(k) {
+    const prior = json([g.S.flags,g.S.notes,g.S.log]);
+    if (!drops) {
+      // A Beta 1 save has no 'loose' field. Reading it must be side-effect free.
+      const legacy = JSON.parse(raw);
+      delete legacy.loose;
+      resume(json(legacy));
+      button('bag'); button('item:'+k);
+      if (g.U.panel==='bag') button('back');
+      tap(835,922);
+      button('clear');
+      assert(!g.U.walk && !g.U.reach && !g.U.selected);
+      check(k,'bag');
+    }
+    putDown(k, (drops%2===0)===(lang==='it'));
+    if (drops===1) manual(k);
+    takeBack(k);
+    assert.equal(json([g.S.flags,g.S.notes,g.S.log]), prior, 'replayed a story reward');
+  }
+
+  done();
+  for (const [scene,id,key,choice] of route) {
+    try {
+      assert.equal(g.S.id,scene);
+      assert(!g.U.choices && !g.U.talk && !g.S.won);
+      if (key) check(key,'bag');
+      const prior = g.S.bag.slice();
+      if (id==='+') {
+        check(choice,'bag');
+        putDown(key,true,950);
+        putDown(choice,false,1310);
+        takeBack(choice);
+        takeBack(key);
+        g.combine(key,choice);
+        check(key,'used');
+        check(choice,'used');
+        combinations++;
+      } else {
+        const q = g.places().find(p=>p.id===id);
+        assert(q,'missing target '+id);
+        const item = q.pickup || q.entry?.take;
+        if (item) {check(item,'scene'); visible(item,q.mx,q.my,true);}
+        g.act(q,key);
+        if (choice!==null) {assert(g.U.choices); g.decision(choice);}
+        if (item) {
+          check(item,'bag');
+          visible(item,q.mx,q.my,false);
+          assert(!g.places().some(p=>p.id===id), 'pickup still interactive');
+          pickups++;
+        }
+        if (key && !g.has(key)) check(key,'used');
+      }
+      done();
+      if (g.S.won) break;
+      for (const k of g.S.bag.slice()) {
+        if (!prior.includes(k) && !g.book.closeups.includes(g.S.room)) roundTrip(k);
+      }
+      // The linear story never makes an essential object unreachable.
+      if (scene==='sveglia' && id==='lume') putDown('lume',true);
+      if (scene==='sveglia' && id==='porta') {
+        assert.equal(g.S.loose.length,0);
+        check('lume','bag');
+      }
+    } catch (e) {
+      console.error(g.book.id, lang, scene, id, key, g.S.bag, g.S.loose);
+      throw e;
+    }
+  }
+  assert(g.S.won && g.U.mode==='end');
+  assert.equal(pickups, g.storyData ? g.storyData.flatMap(c=>c.steps).filter(a=>a.kind==='+').length : 11);
+  console.log(g.book.volume, lang, {pickups, drops, combinations, reloads});
+}
+
+const books = fs.readdirSync(path.join(root, 'books')).filter(d=>/^0[1-7]-/.test(d)).sort();
+assert.equal(books.length,7);
+for (const d of books) {
+  const pkg = JSON.parse(read(path.join(root,'books',d,'book.json'))).package;
+  const program = new vm.Script(read(path.join(root,'dist',pkg+'.swiftpm/Resources/gioco.js')));
+  for (const lang of ['it','en']) test(program,lang);
+}

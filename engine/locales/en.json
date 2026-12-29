@@ -76,5 +76,14 @@
   "La copia precedente in questo spazio verrà sostituita.": "This will replace the previous save in this slot.",
   "Salvataggio non riuscito. Controlla lo spazio disponibile.": "Could not save. Check the available storage.",
   "Impossibile leggere la partita.": "Could not read the saved game.",
-  "Le copie manuali restano anche se ricominci.": "Starting a new game keeps your manual saves."
+  "Le copie manuali restano anche se ricominci.": "Starting a new game keeps your manual saves.",
+  "Tocca un bersaglio per usarlo o il terreno libero per posarlo.": "Tap a target to use the item or bare ground to put it down.",
+  "Tocca l’oggetto a terra per riprenderlo.": "Tap the item on the ground to pick it back up.",
+  "Chiudi la borsa e riprendi l’oggetto a terra.": "Close the bag and pick up the item on the ground.",
+  "Lascia a terra": "Put down",
+  "Ripreso": "Picked up",
+  "Scegli un oggetto e tocca il bersaglio per usarlo. Trascinalo sul terreno per posarlo e toccalo per riprenderlo.": "Choose an item and tap a target to use it. Drag it to the ground to put it down and tap to pick it up.",
+  "Tocca per usare o trascina": "Tap to use, or drag onto",
+  "su un altro per combinarli.": "another item to combine.",
+  "Trascina a terra per posare.": "Drag to the ground to put down."
 }

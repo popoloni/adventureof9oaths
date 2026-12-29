@@ -33,7 +33,7 @@ function selectItem(key){
   U.selected=U.selected===key?'':key;save();
   if(keepBagOpen())return;
   panel('');
-  if(U.selected&&!guided())note(tr('Tocca il bersaglio o riapri la borsa per combinare.'),2400);
+  if(U.selected&&!guided())note(tr('Tocca un bersaglio per usarlo o il terreno libero per posarlo.'),2400);
 }
 function click(id,x,y){
   if(id==='saves'||id==='doSave'||id==='doLoad'||/^(save|load):[1-3]$/.test(id)){slotAction(id);return;}
@@ -61,7 +61,10 @@ function click(id,x,y){
     case 'speed':S.fast=!S.fast;save();break;
     case 'nextPage':turnPage(1);break;
     case 'prev':turnPage(-1);break;
-    case 'clear':U.selected='';U.until=0;save();break;
+    case 'clear':
+      if(U.walk&&U.walk.obj&&U.walk.obj.placing)U.walk=null;
+      if(U.reach&&U.reach.obj.placing)U.reach=null;
+      U.selected='';U.until=0;save();break;
     case 'skip':advance(true);break;
     case 'next':advance(false);break;
     default:
@@ -127,7 +130,7 @@ function event(type,id,x,y,ms){
   if(h.item&&h.moved&&U.panel==='bag'){
     var b=target.indexOf('item:')===0?target.slice(5):'';
     if(b&&b!==h.item&&b!=='diario'){combine(h.item,b);return;}
-    if(overStage(x,y)&&x>0&&x<1500&&y>=0&&y<=1000&&hits(x,y).length){
+    if(overStage(x,y)&&x>0&&x<1500&&y>=0&&y<=1000&&(hits(x,y).length||canLeave(x,y))){
       U.selected=h.item;S.newItems=[];save();panel('');inspect(x,y);
     }
     return;

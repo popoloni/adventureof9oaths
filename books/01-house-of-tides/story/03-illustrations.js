@@ -1,5 +1,6 @@
 function portraitSheet(id){return id==='einar'?'einar':cast[id][0];}
 function icon(k,x,y,w){
+ if(k==='lume'&&(S.id==='sveglia'||S.id==='salita'))return unlitLamp(x,y,w);
  var aliases={fardello:'lana',esca:'lana',pezza:'lana',pietra:'sasso',calco:'cera',misura:'corda',straccio:'lana',schizzo:'cera',foglio:'lettera'};
  var q=props[aliases[k]||k],p=w/Math.max(q[3],q[4]);
  draw('img',q[0],x-q[3]*p/2,y-q[4]*p/2,q[3]*p,q[4]*p,q[1],q[2],q[3],q[4]);
@@ -62,6 +63,7 @@ function inscription(){
 function scenery(){
  scenePic(S.room);
  atmosphere(false);
+ sceneItems();
  if(S.room==='camera')inscription();
  if(S.id==='riparazione'&&f('p8asse'))line([1157,555,1160,533,1170,524,1187,519],'#d2af77',4);
  if(S.id==='domani')oval(545,711,89,20,'#53432c6c','#e5b36988',2);

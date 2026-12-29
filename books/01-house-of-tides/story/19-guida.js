@@ -27,11 +27,13 @@ function tutorial(){
    oval(l+51,y,27,27,'#edc786');txt(String(step),l+51,y+1,32,ink,'book');
    a.forEach(function(s,j){txt(s,l+101,y+(j-(a.length-1)/2)*36,29,cream,'normal','left',w-131);});
  }
+ if(recoverGuide(pulse,tip))return;
  if(b==='bag'){
    if(drag)return;
    if(id==='ritorno'&&!f('avvolto')){
-    if(m){var target=m==='disco'?501:317;pulse(target,285,73);tip('Tocca il secondo oggetto per unirli.',269,true);}
-    else{demo(493,283,320,283,false);tip('Trascina la lana sul frammento. Puoi anche toccarli uno dopo l’altro.',269,true);}
+    var wool=itemSlot(S.bag.indexOf('lana')+1).x+83,fragment=itemSlot(S.bag.indexOf('disco')+1).x+83;
+    if(m){var target=m==='disco'?wool:fragment;pulse(target,285,73);tip('Tocca il secondo oggetto per unirli.',269,true);}
+    else{demo(wool,283,fragment,283,false);tip('Trascina la lana sul frammento. Puoi anche toccarli uno dopo l’altro.',269,true);}
    }else if(id==='domani'&&!f('nascosto')){
     pulse(317,284,72);tip('Tocca il frammento avvolto per selezionarlo.',269,true);
    }else if(!g.book){pulse(132,279,72);tip('Tocca il taccuino per leggere obiettivi e indizi.',269,true);}

@@ -12,8 +12,7 @@ scene('stivali',1,'nave',704,'n>Tre mesi dopo la scomparsa di Astrid. Einar avev
  n('yrsa',483,736,'Non ridere.|yrsa>Non sto ridendo di te.|Di cosa, allora?|yrsa>Sei riuscito a colpire Sigurd senza nemmeno alzarti.|Yrsa.|yrsa>Vedo che il mal di mare non ti ha mangiato la memoria.');
  n('fionn',230,764,'fionn>Io sono Fionn.|Non te l’ho chiesto.|fionn>Lo so. Mi sembrava che avessi bisogno di una buona notizia.|E tu saresti una buona notizia?|fionn>Rispetto a quello che hai appena fatto agli stivali di Sigurd, sicuramente.');
  n('aila',1136,765,'n>Aila alzò gli occhi dalla tavoletta. Aveva sorpreso Einar a guardare Sigurd alle cime.|aila>Che c’è?|Niente.|aila>Hai la faccia da niente che ti irrita.|Ci conosciamo da un’ora.|aila>È una faccia semplice.');
- h('baule','Straccio',1351,549,221,158,function(){
-  if(f('panno'))return say('Resta solo il baule. Difficile pulirci gli stivali.');
+ pickup('panno','straccio',103,'baule','Straccio',1351,549,221,158,function(){
   mark('panno');give('straccio');say('Sa di pesce. Sarà comunque un miglioramento.');});
  h('costa','Costa',1097,281,510,222,function(){
    if(!f('scuse'))return say('La costa può aspettare. Gli stivali di Sigurd no.');
@@ -48,7 +47,7 @@ scene('candela',3,'archivio',924,'n>La mattina dopo Runa chiuse la porta. Sul fo
     ['E questo?',function(){mark('cauto');say('runa>Non sono affari tuoi.|Se riguarda mia madre lo è.|runa>Una cosa non diventa tua soltanto perché ti ferisce.|Allora ho diritto di sapere.|runa>Ricordati questa frase. Un giorno potresti scoprire che è molto più pericolosa di quanto sembri.','chiave');}],
     ['Tutto qui?',answer('runa>Per oggi.|n>Il disegno sparì nella piega del foglio. Einar ne ricordava ogni linea.','chiave')] ]);});
  h('tacche','Candela segnata',1302,398,156,158,earn('tempo','runa>Ha parlato di Haldor?|No.|n>Questa era una menzogna. Dalle tacche sulla candela Einar sapeva di mentire a Runa da undici minuti.|runa>Di un uomo chiamato Lucius?|No.|n>Quella era vera.',null,'Runa ha chiesto se Astrid mi avesse parlato di Haldor. E di un uomo chiamato Lucius.'));
- h('foglio','Disegno',746,442,383,171,earn('disegno','Un disco spezzato. Non è identico al mio. È abbastanza simile.|Posso ridisegnarlo a memoria.','schizzo','Il disegno di Runa somiglia al frammento di Astrid. Non è identico.'));
+ pickup('disegno','schizzo',118,'foglio','Disegno',746,442,383,171,earn('disegno','Un disco spezzato. Non è identico al mio. È abbastanza simile.|Posso ridisegnarlo a memoria.','schizzo','Il disegno di Runa somiglia al frammento di Astrid. Non è identico.'));
  h('ripiani','Caselle',746,209,452,199,'Se qui si conserva anche solo metà di quello che Runa sa, manca spazio.');
 });
 scene('chiave',3,'cortile',609,'n>A cena Einar aveva intravisto lo stesso profilo sulla tavoletta di Aila. Dopo cena, i cinque si ritrovarono in cortile.|aila>Quello che hai tu è romano.|Io non ho niente.|aila>Se continui così, il giorno in cui dovrai davvero mentire sarai spacciato.',[

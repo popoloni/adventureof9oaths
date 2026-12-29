@@ -46,8 +46,7 @@ scene('camera',18,'camera',630,'n>Einar entrò per ultimo. Nella piccola camera 
  n('sigurd',1158,918,function(){
    if(!f('latino'))return say('sigurd>Come sul muro. Nessuno da solo.');
    say('aila>Questa riga è più profonda.|yrsa>NOS MANEBIMUS?|aila>Sì.|sigurd>Quindi è più importante.|aila>Quindi è più profonda.');});
- h('lume','Lucerna',1362,490,196,245,function(){
-   if(f('fiammella'))return say(f('latino')?'Aila ha già copiato le lettere.':'La lucerna è nella mia borsa.');
+ pickup('fiammella','lume',110,'lume','Lucerna',1362,490,196,245,function(){
    give('lume');mark('fiammella');say('aila>Tienila di taglio. Passala sulla pietra da un bordo all’altro.');});
  if(!f('latino')){
   [514,805,1096].forEach(function(x,j){h('luce'+j,'Superficie della pietra',x,349,290,243,function(k){
@@ -84,13 +83,11 @@ scene('scrivano',19,'archivio',398,'n>Quella notte Fionn aspettò che tutti dorm
  ['cancella','Rileggi il rapporto per tuo padre','Tocca la pergamena al centro del tavolo. Correggi ciò che non hai visto.'],
  ['madre','Apri la lettera di Brigid','Tocca la lettera con il sigillo a destra.'],
  ['parti','Scendi al porto','Esci dalla porta a sinistra.']],function(){
- h('pergamena','Rapporto per Niall',750,439,372,182,function(){
-  if(f('cancella'))return say('Non ho scritto che Yrsa ha pianto. Né della tavoletta di Aila, quella fatta da suo fratello. Queste cose non appartengono a Niall.');
+ pickup('cancella','rapporto',134,'pergamena','Rapporto per Niall',750,439,372,182,function(){
   ask('«Haldor teme il nome Lucius.»',[
     ['Lascialo. A Niall sarà utile.',answer('Utile, certo. Ma ho visto la faccia di Runa. Non quella di Haldor.')],
     ['Cancella. Scrivi che Runa ha reagito al nome.',function(){give('rapporto');mark('cancella');say('È stato percepito un nome che potrebbe essere Lucius.|Runa reagisce al nome Lucius e sembra conoscerlo.|n>Più preciso. Meno potente. Fionn si sentì stranamente meglio.');}] ]);});
- h('lettera','Lettera di Brigid',1331,522,240,143,function(){
-  if(f('madre'))return say('A mia madre ho scritto la cosa più pericolosa.');
+ pickup('madre','lettera',95,'lettera','Lettera di Brigid',1331,522,240,143,function(){
   if(!f('cancella'))return say('Sono due giorni che la tengo chiusa. Prima finisco il rapporto per mio padre.');
   mark('madre');give('lettera');say('brigid>Mangi abbastanza?|brigid>La finestra della stanza di tua sorella perde ancora. Tuo zio sostiene di poterla riparare e questo significa che probabilmente dovremo ricostruire l’intera parete.|brigid>Non devi diventare utile a tutti per meritare di tornare a casa.|n>Fionn cominciò la risposta. Le raccontò di Einar, che vomitava su ogni nave e continuava comunque a salirci.|Credo di avere amici.|n>Rimase a guardare la frase. Poi aggiunse…|Non dirlo a padre.|n>Accostò un angolo del rapporto alla candela. La fiamma prese. Niente rapporto. Niente tradimento.|n>Ma se suo padre avesse deciso che apparteneva ormai alle Orcadi, chi avrebbe protetto un ostaggio?|n>Fionn spense la fiamma. Il bordo del rapporto rimase nero. Una cicatrice.');});
  h('porta','Verso il porto',191,437,247,503,function(){

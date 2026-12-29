@@ -14,8 +14,7 @@ scene('prova',6,'marea',624,'torsten>Ogni quarto d’ora, una tacca sul palo.|si
   ask('Che cosa misuriamo?',[
    ['Quanto manca alla nebbia.',answer('torsten>Se il legno te lo dice, sei un uomo ricco. Riprova.')],
    ['Quanto in fretta sale l’acqua.',earn('p6palo','torsten>La memoria è buona per sopravvivere. Le misure sono buone per discutere con la memoria.|torsten>Ora la zavorra. Cercate fra le alghe dei sassi grandi come un pugno.')]]);});
- h('alghe','Alghe sotto il pontile',124,601,205,158,function(){
-  if(f('p6peso'))return say('Mi è rimasta una manciata di alghe nella manica.');
+ pickup('p6peso','sasso',63,'alghe','Alghe sotto il pontile',124,601,205,158,function(){
   if(!f('p6palo'))return say('Ci sono dei ciottoli presi nelle radici.');
   give('sasso');mark('p6peso');say('Questo va bene. Pesa quasi quanto il mio stomaco.');});
  h('boa','Boa con lo straccio rosso',819,345,168,139,earn('p6acqua','sigurd>La corrente è più forte al largo.|La boa è ferma. La schiuma le corre accanto verso est.'));

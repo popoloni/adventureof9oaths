@@ -9,7 +9,7 @@ var atmosphere = (function () {
   var lights={
     focolare:[842,591,115,0],vecchia:[681,516,76,21],archivio:[1309,404,76,23],
     cortile:[767,536,69,12],stanza:[1116,476,96,23],sala:[810,559,158,42],
-    sotto:[498,556,101,0],camera:[1328,470,95,0],stalle:[1015,504,85,18],
+    sotto:[494,552,101,0],camera:[1320,457,95,0],stalle:[1015,504,85,18],
     muro:[1097,449,93,0],giuramento:[1160,823,126,0],consiglio:[84,654,111,35],
     chiesa:[182,285,108,41],cina:[896,467,118,36],bottega:[1047,344,61,23],
     campo:[815,624,103,34],assedio:[1274,332,305,74]
@@ -54,9 +54,10 @@ var atmosphere = (function () {
   function light(a,t,level,wind,room){
     var x=a[0],y=a[1],flicker=sin(t*8.6)+.45*sin(t*16.5+x)+.32*sin(t*4.3);
     var r=a[2]*(.83+.09*level+.069*flicker);
+    var lamp=room==='sotto'||room==='camera';
     for(var i=1;i<=5;i++){
       var glow=r*i/5;
-      oval(x,y-glow*.15,glow,glow*.91,i===1?'#ffca531a':'#ff922609');
+      oval(x,lamp?y:y-glow*.15,glow,glow*.91,i===1?'#ffca531a':'#ff922609');
     }
     if(a[3]){
       var count=level===3?4:level;

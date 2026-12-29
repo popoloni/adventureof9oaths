@@ -16,13 +16,11 @@ scene('partenza',11,'porto',363,
         ['Quattro giorni alle reti. Tutti e cinque.',earn('i_patto','fionn>Vuole sapere se anche il figlio dello jarl gli pulirà le reti.|sigurd>Se torniamo.|n>Il pescatore smise di ridere. Alla fine accettò quattro giorni.|fionn>Il sasso nella lana ci serve per una prova. Quanto si vede il tuo tesoro sotto la tunica bagnata?')]
       ]);
     });
-    h('pezza','Cesto delle reti',1409,590,160,169,function(){
-      if(f('i_lana'))return say('Ci restano solo gli ami. Lo so perché ne ho preso uno nel pollice.');
+    pickup('i_lana','pezza',74,'pezza','Cesto delle reti',1409,590,160,169,function(){
       mark('i_lana');give('pezza');
       say('aila>Ho preso anche una seconda striscia di lana. La prima potrebbe bagnarsi.|fionn>Se restiamo là un anno, siamo pronti.|aila>Se restiamo là un anno, siamo morti.');
     });
-    h('pietra','Sassi del molo',175,685,245,134,function(){
-      if(f('i_sasso'))return say('Un altro sasso e dovremo chiedere una barca più grande.');
+    pickup('i_sasso','pietra',65,'pietra','Sassi del molo',175,685,245,134,function(){
       mark('i_sasso');give('pietra');
       say('Questo pesa quanto il frammento. Il ciottolo della baia me lo tengo.');
     });
@@ -76,9 +74,8 @@ scene('isola',12,'isola',681,
       if(!f('i_nicchia'))return say('yrsa>Tra quelle pietre sottili ce n’è una quadrata. Sembra un tappo.');
       say('Qui qualcuno stendeva la lana, riparava le reti. Qualcuno viveva qui.|Se pensiamo che tutto servisse al mistero, trasformiamo ogni ciotola in una prova.|aila>Stai davvero migliorando.|fionn>Fermatelo.');
     });
-    h('nicchia','Lastra del muro basso',523,606,160,146,function(){
+    pickup('i_nicchia','filo',60,'nicchia','Lastra del muro basso',523,606,160,146,function(){
       if(!f('i_secco'))return say('Prima devo dare una mano a Sigurd sulla spiaggia.');
-      if(f('i_nicchia'))return say('La lana era umida ai bordi. La lastra l’ha protetta abbastanza da non farla disfare.');
       mark('i_nicchia','Il filo azzurro era fuori dal tumulo, in una nicchia norrena.');
       give('filo');
       say('yrsa>Qui sotto c’è della lana!|aila>Yrsa, non…|yrsa>Scusa.|n>Lana scura. Sul bordo un filo azzurro, cucito male. Einar rivide il mantello di Astrid appeso alla porta.|Mia madre odiava rifare quello che per lei andava già bene. È suo.|aila>Riconosci un bordo. E hai già deciso cosa vuoi vedere.');
@@ -126,10 +123,8 @@ scene('sotto',12,'sotto',705,
         ['Nel tumulo. Tu, Aila, Yrsa, Fionn…',earn('i_qui','sigurd>Quanti siamo?|Cinque.|sigurd>E chi manca?|Io.|n>Il secondo volto di Sigurd si ricongiunse al primo.|n>Fionn trascrisse tutto. Einar aveva ancora il sapore del fumo in gola.|aila>Hai visto una porta?|Ho pensato che fosse una porta. Ho visto una mano che spingeva.',null,'Nell’Eco sentivo il calore a sinistra e guardavo dal basso.')]
       ]);
     });
-    h('lume','Lucerna di Aila',527,568,132,161,function(){
+    pickup('i_lume','lume',86,'lume','Lucerna di Aila',527,578,132,161,function(){
       if(!f('i_qui'))return say(f('i_eco')?'Due fiamme. Due facce di Sigurd. Quale guardo?':'La fiamma si piega verso la parete nera.');
-      if(f('i_gancio'))return say('sigurd>La copro col mantello. Da fuori possono vederla.');
-      if(has('lume'))return say('Devo far scorrere la luce lungo il bordo della lastra a sinistra.');
       ask('Da dove guardava quella persona?',[
         ['In ginocchio, il viso inclinato.',earn('i_lume','yrsa>Che fai?|Provo a stare dove stava lui.|yrsa>Lui chi?|Chiunque fosse. Da qui la lastra a sinistra sporge di un dito.','lume')],
         ['In piedi, la luce davanti agli occhi.',answer('Solo fumo negli occhi. Devo abbassarmi.')]

@@ -21,7 +21,7 @@ function help(){
     ['Un tocco','Avanza di una battuta. Per rispondere, tocca una delle frasi proposte.'],
     ['Due dita ferme','Apri la cronologia dei dialoghi. Scorri per leggere le battute precedenti.'],
     ['Due dita verso il basso','Salta le battute in corso. Le scelte restano a te.'],
-    ['Borsa','Tocca la borsa in basso a sinistra. Scegli un oggetto e tocca la scena, oppure trascinalo sul bersaglio.'],
+    ['Borsa','Scegli un oggetto e tocca il bersaglio per usarlo. Trascinalo sul terreno per posarlo e toccalo per riprenderlo.'],
     ['Combinazioni','Nella borsa, trascina un oggetto sopra un altro. Il taccuino tiene traccia degli obiettivi.']
   ];
   rows.forEach(function(a,i){
@@ -72,7 +72,7 @@ function bag(){
     zone('item:'+id,r.x,r.y,r.w,r.h);
   });
   line([52,621,536,621],'#e1ac6966',2);
-  var l=list.length<2?['Qui tengo il taccuino e','gli oggetti che raccolgo.']:['Tocca un oggetto per usarlo.','Trascinalo su un altro','per combinarli.'];
+  var l=list.length<2?['Qui tengo il taccuino e','gli oggetti che raccolgo.']:['Tocca per usare o trascina','su un altro per combinarli.','Trascina a terra per posare.'];
   l.forEach(function(t,i){txt(t,299,667+i*42,29,cream,'normal','center',485);});
 }
 function bookCount(){return 1+Math.ceil(bio.length/5)+Math.max(1,Math.ceil(S.notes.length/5));}
@@ -141,7 +141,7 @@ function paint(){
  if(U.mode==='title')cover();
  else if(U.mode==='end')finale();
  else{
-  scenery();
+  scenery();worldItems();
   if(U.talk)speech();
   else if(U.choices)options();
   else{
@@ -165,7 +165,10 @@ function paint(){
  if(autoFailed&&!U.panel&&U.mode!=='end')badge(750,202,tr('Salvataggio automatico non disponibile.'),979);
  if(hand&&hand.moved&&!hand.multi&&!hand.held&&U.mode==='play'){
    if(hand.item&&U.panel==='bag'){
-     if(overStage(hand.x,hand.y))hover(hand.x,hand.y,hand.item);
+     if(overStage(hand.x,hand.y)){
+       if(canLeave(hand.x,hand.y)&&!hits(hand.x,hand.y).length)badge(hand.x,hand.y-132,'Lascia a terra');
+       else hover(hand.x,hand.y,hand.item);
+     }
      icon(hand.item,hand.x,hand.y-35,115);
    }else if(!hand.panel&&!hand.start&&!U.panel&&!U.talk&&!U.choices)hover(hand.x,hand.y,U.selected);
  }

@@ -27,6 +27,7 @@ function tutorial(){
    oval(l+51,y,27,27,'#edc786');txt(String(step),l+51,y+1,32,ink,'book');
    a.forEach(function(s,j){txt(s,l+101,y+(j-(a.length-1)/2)*36,29,cream,'normal','left',w-131);});
  }
+ if(recoverGuide(pulse,tip))return;
  if(b==='bag'){
    if(drag)return;
    var k=a.need;
