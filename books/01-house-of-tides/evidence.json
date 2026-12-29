@@ -1,0 +1,98 @@
+{
+  "primo": {
+    "title": [
+      "La mano rossa",
+      "The red hand"
+    ],
+    "source": [
+      "Eco · Frammento",
+      "Echo · Fragment"
+    ],
+    "columns": [
+      [
+        "Ho visto una mano sporca di sangue.",
+        "I saw a hand smeared with blood."
+      ],
+      [
+        "Astrid non ha dato un nome alla mano.",
+        "Astrid gave the hand no name."
+      ],
+      [
+        "Feriva qualcuno o cercava di aiutarlo?",
+        "Was it harming someone or helping them?"
+      ]
+    ]
+  },
+  "p6rotta": {
+    "title": [
+      "La deriva",
+      "Drift"
+    ],
+    "source": [
+      "Mare · Boa e faraglioni",
+      "Sea · Buoy and stacks"
+    ],
+    "columns": [
+      [
+        "La schiuma corre verso est. La baia è a nord.",
+        "Foam runs east. The bay lies north."
+      ],
+      [
+        "Aila ha tenuto il timone.",
+        "Aila took the helm."
+      ],
+      [
+        "La correzione a ovest compensa lo scarroccio.",
+        "Steering west offsets the drift."
+      ]
+    ]
+  },
+  "i_leif": {
+    "title": [
+      "Una richiesta di Leif",
+      "A request from Leif"
+    ],
+    "source": [
+      "Confidenza · Porto",
+      "Confidence · Harbour"
+    ],
+    "columns": [
+      [
+        "Leif mi ha preso da parte.",
+        "Leif took me aside."
+      ],
+      [
+        "Mi ha chiesto di riportargli Sigurd.",
+        "He asked me to bring Sigurd home."
+      ],
+      [
+        "Per ora resta fra noi.",
+        "For now this stays between us."
+      ]
+    ]
+  },
+  "landing": {
+    "title": [
+      "La macchia sulla carta",
+      "The stain on the chart"
+    ],
+    "source": [
+      "Carta · Archivio della Casa",
+      "Chart · House archive"
+    ],
+    "columns": [
+      [
+        "Due tacche e un cerchio sul margine.",
+        "Two notches and a circle in the margin."
+      ],
+      [
+        "Al porto è il segno dei barcaioli.",
+        "At the harbour this is the ferrymen’s mark."
+      ],
+      [
+        "L’approdo era nella baia. La carta non dice chi sia sbarcato.",
+        "The landing was in the bay. The chart does not say who came ashore."
+      ]
+    ]
+  }
+}

@@ -32,16 +32,16 @@ function cover(){
  languages(1326,922);
 }
 function hero(points){
- var id=heroId(),f=U.reach?5:U.walk?1+(Math.floor(U.distance/54)%4):0;
+ var id=heroId(),f=U.reach?5:U.walk?1+(Math.floor(U.distance/76)%4):0;
  var height=actorHeight(id,S.y),dir=faceSpeaker(points);
  if(!f&&(U.talk||U.choices||emotion(id)==='dread'||emotion(id)==='grief')&&players[id]&&players[id].still&&poseFor(id,false,voice()===id,false)!=='relax'){
    actBody(id,S.x,S.y,height,dir,0,false,voice()===id,actorSeed(id),false);
    return;
  }
  var p=id==='einar'?[[276,479],[257,475],[239,476],[271,490],[240,490],[242,493]][f]:[[275,491],[256,487],[239,489],[265,491],[240,493],[241,496]][f];
- var k=height/(id==='einar'?479:491),bob=f===0?Math.sin((U.perform||0)*.0031)*.003:0;
+ var k=height/(id==='einar'?479:491);
  oval(S.x,S.y-3,124*k,22*k,'#03111fb3');
- draw('save');draw('move',S.x,S.y);draw('scale',dir*k,k+bob);
+ draw('save');draw('move',S.x,S.y);draw('scale',dir*k,k);
  draw('img',id==='einar'?'einar':'cammino',-p[0],-p[1],512,512,(f%3)*512,Math.floor(f/3)*512,512,512);
  draw('restore');
 }
@@ -69,6 +69,7 @@ function scenery(){
  scenePic(S.room);
  atmosphere(false);
  sceneItems();
+ caseDirections();
  if(S.room==='camera')inscription();
  if(S.id==='riparazione'&&f('p8asse'))line([1157,555,1160,533,1170,524,1187,519],'#d2af77',4);
  if(S.id==='domani')oval(545,711,89,20,'#53432c6c','#e5b36988',2);
@@ -84,7 +85,7 @@ function scenery(){
  if(U.walk){var a=U.walk;oval(a.x,a.y,22,10,null,'#ffecbbb3',3);oval(a.x,a.y,4,3,gold);}
  var list=places().filter(function(q){return q.actor;});list.push({foot:S.y});
  orientCast(list);
- list.sort(function(a,b){return a.foot-b.foot;}).forEach(function(q){if(q.actor)npc(q);else hero(list);});
+ maskFurniture(list);
  atmosphere(true);
  if(U.talk&&U.talk.lines[U.talk.index][0]==='eco')box(0,0,1500,1000,0,'#62232755');
 }

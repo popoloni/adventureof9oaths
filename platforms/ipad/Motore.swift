@@ -96,9 +96,9 @@ private final class ArchivioPartite {
             if let copia = leggi(url, indice: indice) ?? leggi(riserva, indice: indice) {
                 return copia.testo
             }
-            // Una posizione manuale danneggiata richiede conferma prima di
+            // Una posizione danneggiata richiede conferma prima di
             // essere sovrascritta. La stringa vuota identifica solo quelle libere.
-            if indice != 0 && (file.fileExists(atPath: url.path) || file.fileExists(atPath: riserva.path)) {
+            if file.fileExists(atPath: url.path) || file.fileExists(atPath: riserva.path) {
                 return "null"
             }
         }
@@ -137,49 +137,60 @@ private final class ArchivioPartite {
     }
 }
 
-// La posizione nella traccia resta invariata quando l'app va in pausa.
-// Il suono segue la modalità silenziosa e non interrompe le altre app.
+// One player per sound. Restore loops, never one-shots, when the app returns.
 private final class Musica {
-    private var lettore: AVAudioPlayer?
-    private var abilitata = true
-    private var inPrimoPiano = false
-    private var primoTocco = false
-
-    func preferenze(_ testo: String) {
-        let salvataggio = try? JSONSerialization.jsonObject(with: Data(testo.utf8)) as? [String: Any]
-        let stato = (salvataggio?["S"] as? [String: Any]) ?? salvataggio
-        let richiesta = stato?["music"] as? Bool ?? true
-        guard richiesta != abilitata else { return }
-        abilitata = richiesta
-        aggiorna()
-    }
+    private var players: [String: AVAudioPlayer] = [:]
+    private var levels: [String: Float] = [:]
+    private var foreground = false
+    private var started = false
 
     func primoPiano(_ attiva: Bool) {
-        guard inPrimoPiano != attiva else { return }
-        inPrimoPiano = attiva
-        aggiorna()
+        foreground = attiva
+        if !attiva {
+            for player in players.values { player.pause() }
+        } else { resume() }
     }
 
     func interazione() {
-        primoTocco = true
-        if abilitata && lettore?.isPlaying != true { aggiorna() }
+        if !started {
+            try? AVAudioSession.sharedInstance().setCategory(.ambient, mode: .default)
+            started = true
+        }
+        resume()
     }
 
-    private func aggiorna() {
-        guard abilitata && primoTocco && inPrimoPiano else {
-            lettore?.pause()
+    private func resume() {
+        guard foreground && started else { return }
+        let cached = levels
+        for (key, value) in cached where value > 0 && players[key]?.isPlaying != true {
+            adjust(key, Double(value))
+        }
+    }
+
+    func adjust(_ key: String, _ amount: Double) {
+        if key == "stopEffects" {
+            for (name, player) in players where levels[name] == nil { player.stop() }
             return
         }
-        if lettore == nil {
-            guard let nome = Risorse.libro.music, !nome.isEmpty,
-                  let url = Risorse.file(nome, "mp3") else { return }
-            try? AVAudioSession.sharedInstance().setCategory(.ambient, mode: .default)
-            guard let audio = try? AVAudioPlayer(contentsOf: url) else { return }
-            audio.numberOfLoops = -1
-            audio.volume = 0.45
-            lettore = audio
+        let volume = Float(max(0, min(1, amount)))
+        let loop = ["music", "sea", "wind"].contains(key)
+        if loop { levels[key] = volume }
+        guard started && foreground && volume > 0 else {
+            players[key]?.pause()
+            return
         }
-        if let lettore, !lettore.isPlaying { _ = lettore.play() }
+        if players[key] == nil {
+            let name = key == "music" ? (Risorse.libro.music ?? "") : key
+            guard let url = Risorse.file(name, key == "music" ? "mp3" : "wav"),
+                  let player = try? AVAudioPlayer(contentsOf: url) else { return }
+            player.numberOfLoops = loop ? -1 : 0
+            player.volume = 0
+            players[key] = player
+        }
+        guard let player = players[key] else { return }
+        if !loop { player.currentTime = 0 }
+        if !player.isPlaying { player.play() }
+        player.setVolume(volume, fadeDuration: loop ? 0.36 : 0)
     }
 }
 
@@ -209,7 +220,6 @@ final class Motore {
         }
         let salva: @convention(block) (String) -> Bool = { [weak self] testo in
             guard let self else { return false }
-            self.musica.preferenze(testo)
             return self.archivio.scrivi(testo, indice: 0)
         }
         let scrivi: @convention(block) (Double, String) -> Bool = { [weak self] posizione, testo in
@@ -220,6 +230,10 @@ final class Motore {
             guard let indice = Int(exactly: posizione), (1...3).contains(indice) else { return "" }
             return self?.archivio.riprendi(indice) ?? ""
         }
+        let sound: @convention(block) (String, Double) -> Void = { [weak self] key, volume in
+            self?.musica.adjust(key, volume)
+        }
+        js.setObject(sound, forKeyedSubscript: "audioBus" as NSString)
         js.setObject(salva, forKeyedSubscript: "persist" as NSString)
         js.setObject(scrivi, forKeyedSubscript: "writeSlot" as NSString)
         js.setObject(leggi, forKeyedSubscript: "readSlot" as NSString)
@@ -237,7 +251,6 @@ final class Motore {
             checkpoint = funzione
         }
         let partita = archivio.riprendi(0)
-        musica.preferenze(partita)
         _ = avvio.call(withArguments: [partita])
     }
 

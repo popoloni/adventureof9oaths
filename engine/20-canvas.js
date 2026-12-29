@@ -116,10 +116,10 @@ function hud(){
   txt(tr('Usa'),282,885,22,gold,'bold','left');txt(labels[U.selected],282,923,28,cream,'bold','left',232);
   line([534,895,555,916],cream,4);line([534,916,555,895],cream,4);zone('clear',160,837,440,140);
  }}
- var w=Math.min(726,Math.max(335,tr(task()[1]).length*16+82));
+ var w=Math.min(726,Math.max(335,objective().length*16+82));
  box(26,27,w,103,10,shade,'#d8b5768d',1.8);
  txt(tr(titles[c][0]).toUpperCase()+'   ·   '+names[heroId()].toUpperCase(),56,59,22,gold,'bold','left',w-93);
- txt(task()[1],56,99,31,cream,'book','left',w-63);
+ txt(objective(),56,99,31,cream,'book','left',w-63);
  zone('book',26,27,w,104);
 
 }

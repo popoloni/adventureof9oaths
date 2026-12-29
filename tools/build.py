@@ -39,6 +39,7 @@ def build(volume,originals=None):
                           ("players","players.json")):
         path=src/filename
         payload[key]=data(path) if path.exists() else {}
+    payload["caseFiles"]=data(src/"evidence.json") if (src/"evidence.json").exists() else {}
     if meta.get('series'):
         from episode import compile_story
         translations["en"].update(data(engine/'episodes/en.json'))
@@ -87,8 +88,13 @@ def build(volume,originals=None):
         audio=ROOT/"art/shared"/(meta["music"]+".mp3")
     if audio.exists():
         shutil.copyfile(audio,res/audio.name)
+    from foley import sounds
+    bank=sounds()
+    for sound,sample in bank.items():
+        (res/(sound+'.wav')).write_bytes(sample)
     runtime=read(web/"browser.js").replace('/*STORAGE*/""',json.dumps(meta["storage"]),1)
     runtime=runtime.replace("data:image/png;base64,","data:image/webp;base64,")
+    runtime=runtime.replace('/*EFFECTS*/{}',json.dumps({k:'data:audio/wav;base64,'+b64encode(v).decode('ascii') for k,v in bank.items()}),1)
     runtime=runtime.replace('/*AUDIO*/""',json.dumps("data:audio/mpeg;base64,"+encode(audio) if audio.exists() else ""),1)
     runtime=runtime.replace('/*IMMAGINI*/{}',json.dumps({p.stem:encode(p) for p in images},separators=(',',':')),1)
     runtime=runtime.replace("/*GIOCO*/",game,1)

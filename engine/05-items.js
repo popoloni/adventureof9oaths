@@ -42,6 +42,7 @@ function placement(k,x,y){
   if(!has(k)||!Number.isFinite(x)||!Number.isFinite(y))return null;
   // All supported items fit within this strip, outside the bag and menu.
   x=Math.round(clamp(x,180,1430));y=Math.round(clamp(y,Math.max(floorY(x),500),935));
+  var site=depositSite(x,y);x=site.x;y=site.y;
   return {id:'place:'+k+':'+x+':'+y,placing:k,need:k,mx:x,my:y,action:function(){
     if(!has(k))return;
     drop(k);

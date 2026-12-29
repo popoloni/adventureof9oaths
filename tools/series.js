@@ -195,6 +195,7 @@ function run(script, assets, lang) {
       count('overlaps');
     }
     arrive();
+    require('./puzzle-route.js')(g,button);
   }
   function rejection(runBad) {
     const flags = json(g.S.flags), bag = json(g.S.bag), scene = g.S.id;
@@ -271,7 +272,7 @@ function run(script, assets, lang) {
       g.event('move', 1, ...center(b), g.T + 32);
       g.event('up', 1, ...center(b), g.T + 32);
     }
-    assert(!g.has(a) && !g.has(b));
+    for(const k of [a,b])assert.equal(g.has(k),step.keep.includes(k));
     count('recipes');
   }
   function perform(step, extra = false) {
@@ -296,7 +297,7 @@ function run(script, assets, lang) {
     if (step.kind === '&') craft(step);
     else approach(step.id, dragged);
     if (step.kind === '=') choose(step);
-    if (step.need) assert(!g.has(step.need));
+    if (step.need) assert.equal(g.has(step.need),step.keep.includes(step.need));
     if (step.take) {
       assert(g.has(step.take));
       assert(g.labels[step.take]);
@@ -322,7 +323,7 @@ function run(script, assets, lang) {
     }
     assert((g.U.stage || 0) > initial);
     for (const q of actors) {
-      assert(moved.has(q.id), 'idle actor did not move: ' + q.id);
+      assert(q.routine || !moved.has(q.id), 'unscripted idle jitter: ' + q.id);
       count('actors');
     }
     const before = g.U.stage;
@@ -370,7 +371,7 @@ function run(script, assets, lang) {
       assert(g.U.hint); paint(); button('back');
       // Inspect a real future hotspot too early. The hint is transient, and
       // neither dialogue nor a quest flag for that step should be revealed.
-      const later = chapter.steps.slice(1).find(s => s.pos !== undefined);
+      const later = chapter.steps.slice(1).find(s => s.pos !== undefined && !g.available(s));
       if (later) {
         const flags = json(g.S.flags), log = g.S.log.length;
         approach(later.id);

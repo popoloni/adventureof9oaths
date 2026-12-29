@@ -1,7 +1,7 @@
 """Simulate FrontBoard registration delays without a Mac."""
 from subprocess import CalledProcessError, CompletedProcess
 from unittest import TestCase, main
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 from contextlib import redirect_stderr, redirect_stdout
 import io
 import apple
@@ -36,6 +36,26 @@ class AppRegistration(TestCase):
         with self.assertRaises(CalledProcessError):
             self.launch([self.missing] * 5 + [self.started])
         self.assertEqual(self.run_calls.call_count, 5)
+
+
+class ProbeLifecycle(TestCase):
+    def test_running(self):
+        with patch.object(apple.os, "kill") as check:
+            apple.probe_alive(321, Mock(), "Maree")
+            check.assert_called_once_with(321, 0)
+
+    def test_crash_before_report(self):
+        report = Mock()
+        report.exists.return_value = False
+        with patch.object(apple.os, "kill", side_effect=ProcessLookupError):
+            with self.assertRaisesRegex(RuntimeError, "Maree exited.*321"):
+                apple.probe_alive(321, report, "Maree")
+
+    def test_report_completed_between_polls(self):
+        report = Mock()
+        report.exists.return_value = True
+        with patch.object(apple.os, "kill", side_effect=ProcessLookupError):
+            apple.probe_alive(321, report, "Maree")
 
 
 if __name__ == "__main__":

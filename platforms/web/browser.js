@@ -31,36 +31,59 @@
   const traccia = /*AUDIO*/"";
   const iniziale = leggi(chiave);
   let ultimoSalvataggio = iniziale;
-  function desideraMusica(testo) {
-    try {
-      const dati = JSON.parse(testo);
-      return (dati?.S ?? dati)?.music !== false;
-    } catch (_) { return true; }
+  // Only loop levels survive blur. The brief effects are never queued.
+  const samples = /*EFFECTS*/{};
+  const players = new Map(), levels = new Map(), ramps = new Map();
+  let primoTocco = false, inPrimoPiano = !document.hidden;
+  // Lo stesso orologio serve per gesti, animazioni e scadenze delle scene.
+  // Più notifiche di sospensione consecutive contano come una sola pausa.
+  let sospesoDa = inPrimoPiano ? null : performance.now(), durataPause = 0;
+  function oraDiGioco() {
+    return (sospesoDa ?? performance.now()) - durataPause;
   }
-  let audio = null, primoTocco = false, inPrimoPiano = !document.hidden;
-  let abilitata = desideraMusica(iniziale);
-  function aggiornaMusica() {
-    if (!traccia || !primoTocco || !inPrimoPiano || document.hidden || !abilitata) {
-      if (audio) audio.pause();
+  function canPlay() { return primoTocco && inPrimoPiano && !document.hidden; }
+  function stopEffects() {
+    for (const [k,p] of players) if (!p.loop) p.pause();
+  }
+  function audioBus(k,v) {
+    if (k === 'stopEffects') { stopEffects(); return; }
+    const loop = ['music','wind','sea'].includes(k);
+    if (loop) levels.set(k,v);
+    if (!canPlay() || !v) {
+      const current = players.get(k);
+      clearInterval(ramps.get(k));
+      if (current) { current.pause(); current.volume=0; }
       return;
     }
-    if (!audio) {
-      audio = new Audio(traccia);
-      audio.loop = true;
-      audio.volume = 0.45;
+    const src = k==='music' ? traccia : samples[k];
+    if (!src || typeof Audio==='undefined') return;
+    let p=players.get(k);
+    if (!p) {
+      p=new Audio(src); p.loop=loop; p.volume=0; players.set(k,p);
     }
-    // Safari può autorizzare l'audio solo alla fine del primo tocco.
-    // Se il sistema lo sospende, il prossimo gesto tenta la ripresa.
-    if (audio.paused) audio.play()?.catch(() => {});
+    if (!loop) { p.currentTime=0; p.volume=v; }
+    else {
+      clearInterval(ramps.get(k));
+      const from=p.volume;
+      let step=0;
+      const timer=setInterval(()=>{
+        p.volume=Math.max(0,Math.min(1,from+(v-from)*++step/10));
+        if (step>=10) clearInterval(timer);
+      },36);
+      ramps.set(k,timer);
+    }
+    if (p.paused) p.play()?.catch(()=>{});
+  }
+  function aggiornaMusica() {
+    if (!canPlay()) {
+      for (const [k,p] of players) { clearInterval(ramps.get(k)); p.pause(); }
+      return;
+    }
+    for (const [k,v] of levels) if (v && players.get(k)?.paused!==false) audioBus(k,v);
   }
   window.persist = testo => {
     const salvato = scrivi(chiave, testo);
     if (salvato) ultimoSalvataggio = testo;
-    const nuova = desideraMusica(testo);
-    if (nuova !== abilitata) {
-      abilitata = nuova;
-      aggiornaMusica();
-    }
     return salvato;
   };
   const gioco = (function (persist, writeSlot, readSlot) {
@@ -210,7 +233,7 @@
 
   function fotogramma() {
     if (rapporto !== (window.devicePixelRatio || 1)) dimensiona();
-    const comandi = gioco.frame(performance.now());
+    const comandi = gioco.frame(oraDiGioco());
     if (comandi !== ultimo) {
       disegna(JSON.parse(comandi));
       ultimo = comandi;
@@ -219,7 +242,7 @@
   }
 
   function interrompi() {
-    const ora = performance.now();
+    const ora = oraDiGioco();
     for (const dito of dita.values()) gioco.event('cancel', dito.id, dito.x, dito.y, ora);
     dita.clear();
   }
@@ -231,8 +254,8 @@
     if (tipo === 'down') {
       if (e.button !== 0 || dita.has(puntatore)) return;
       primoTocco = true;
-      inPrimoPiano = !document.hidden;
-      aggiornaMusica();
+      attiva(true);
+      if (!inPrimoPiano) return;
       dita.set(puntatore, { id: ++numero });
       try { tela.setPointerCapture(puntatore); } catch (_) {}
     }
@@ -244,8 +267,8 @@
       dito.y = (e.clientY - r.top) * 1000 / r.height;
     }
     if (tipo === 'up' || tipo === 'cancel') dita.delete(puntatore);
-    gioco.event(tipo, dito.id, dito.x, dito.y, performance.now());
-    if (tipo === 'up' && audio?.paused && abilitata) aggiornaMusica();
+    gioco.event(tipo, dito.id, dito.x, dito.y, oraDiGioco());
+    if (tipo === 'up') aggiornaMusica();
   }
 
   for (const tipo of ['down', 'move', 'up', 'cancel']) {
@@ -256,8 +279,16 @@
     document.addEventListener(tipo, e => e.preventDefault(), {passive: false});
   }
   function attiva(stato) {
-    inPrimoPiano = stato;
-    if (!stato && pronto) {
+    const visibile = stato && !document.hidden;
+    if (visibile !== inPrimoPiano) {
+      const ora = performance.now();
+      if (visibile) {
+        durataPause += ora - sospesoDa;
+        sospesoDa = null;
+      } else sospesoDa = ora;
+      inPrimoPiano = visibile;
+    }
+    if (!visibile && pronto) {
       interrompi();
       // Una scheda in chiusura non deve sovrascrivere una partita più recente
       // salvata in un'altra scheda dello stesso libro.
@@ -271,6 +302,7 @@
   addEventListener('pageshow', () => attiva(true));
   document.addEventListener('visibilitychange', () => attiva(!document.hidden));
   document.addEventListener('freeze', () => attiva(false));
+  document.addEventListener('resume', () => attiva(true));
   addEventListener('resize', dimensiona);
   if (typeof ResizeObserver !== 'undefined') new ResizeObserver(dimensiona).observe(schermo);
   tela.addEventListener('contextrestored', () => { ultimo = null; });

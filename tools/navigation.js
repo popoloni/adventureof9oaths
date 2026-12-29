@@ -1,0 +1,207 @@
+// Run against the same compiled scripts used by Swift and the offline player.
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const seen=new Set();
+let total=0,routes=0;
+for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
+ const g=vm.createContext({persist:()=>true});
+ vm.runInContext(fs.readFileSync('dist/'+folder+'/Resources/gioco.js','utf8'),g);
+ function start(id){
+  g.boot('');g.U.mode='play';g.S.guida=false;g.enter(id);
+  g.advance(true);g.tick(0);g.tick(250);
+ }
+ function resume(){
+  const raw=g.save();assert(raw&&g.boot(raw),'valid snapshot');g.play();g.tick(0);
+ }
+ function tap(x,y){
+  g.event('down',1,x,y,g.T+1);g.event('up',1,x,y,g.T+23);
+ }
+ function control(id){
+  g.paint();
+  const t=g.targets.find(v=>v.id===id);
+  assert(t,'control '+id);tap(t.x+t.w/2,t.y+t.h/2);
+ }
+ function swipe(){
+  for(const [type,y] of [['down',355],['move',550],['up',565]])
+   for(let id=1;id<=2;id++)g.event(type,id,id*300,y,g.T+11);
+ }
+ function point(id){return g.places().find(p=>p.id===id);}
+ function walk(){
+  const areas=g.navigationMesh().areas;
+  for(let i=0;g.U.walk;i++){
+   assert(i<160,'walk must end');
+   const prev={x:g.S.x,y:g.S.y};
+   g.tick(g.T+48);
+   assert(g.clearSegment(areas,prev,g.S),'path crossed furniture');
+  }
+ }
+ // A seeded walk exercises fast and slow movement, irregular frame
+ // times and a reload between arbitrary legs. Sample each travelled
+ // segment independently of the routing algorithm used by the game.
+ function exerciseMesh(){
+  const {areas,blocked}=g.navigationMesh();
+  let seed=9127;
+  const rand=range=>((seed=(seed*1664525+1013904223)>>>0)/4294967296*range);
+  function valid(x,y){
+   const e=1e-5;
+   assert(areas.some(a=>x>=a.x-e&&y>=a.y-e&&x<=a.x+a.w+e&&y<=a.y+a.h+e));
+   assert(!blocked.some(a=>x>a.x+e&&y>a.y+e&&x<a.x+a.w-e&&y<a.y+a.h-e));
+  }
+  for(let i=0;i<800;i++){
+   const x=rand(1500),y=580+rand(420);
+   g.S.fast=rand(1)>.55;g.depart(x,y);
+   const goal=[g.U.walk.x,g.U.walk.y];
+   for(let j=0;g.U.walk;j++){
+    assert(j<300);
+    const sx=g.S.x,sy=g.S.y;
+    g.tick(g.T+rand(200)+9);
+    for(const k of [.1,.25,.5,.75,.9,1])valid(sx+(g.S.x-sx)*k,sy+(g.S.y-sy)*k);
+    if(rand(1)<.01)resume();
+   }
+   assert.deepEqual([g.S.x,g.S.y],goal);
+   const site=g.depositSite(Math.round(g.clamp(x,180,1430)),Math.round(g.clamp(y,g.floorY(),935)));
+   valid(site.x,site.y);routes++;
+  }
+ }
+ function trigger(id){
+  const q=point(id);assert(q,id);
+  g.U.selected=q.need||'';
+  if(q.need)assert(g.has(q.need));
+  g.go(q);walk();assert(g.U.reach,'reach '+id);
+ }
+ function complete(){g.tick(g.U.reach.at);}
+ function draws(kind,x,y){
+  return g.commands.find(c=>c[0]===kind&&c[1]===x&&c[2]===y);
+ }
+ for(const id of g.buildList){
+  start(id);total++;
+  for(const target of g.places()){
+   assert(g.hits(target.mx,target.my).some(q=>q.id===target.id),folder+' '+id+' '+target.id);
+  }
+ }
+ if(!g.book.series){
+  start('candela');assert.equal(g.S.room,'archivio');
+  g.depart(1315,752);walk();assert.deepEqual([g.S.x,g.S.y],[1315,752]);
+  g.paint();assert(draws('clip',1329,592));exerciseMesh();
+  start('scrivano');g.paint();assert(!draws('clip',1329,592));
+  g.S.x=1340;g.S.y=752;g.paint();
+  const over=g.commands.indexOf(draws('clip',1329,592));
+  const wash=g.commands.find(c=>c[0]==='box'&&c[1]===0&&c[2]===0&&c[3]===1500&&c[4]===1000);
+  assert(over>0&&wash&&g.commands.slice(over).some(c=>c[0]==='box'&&c[6]===wash[6]));
+  continue;
+ }
+ const vol=g.book.volume;
+ seen.add(vol);
+ const gesture={3:['c09',0,'aila','ponder'],4:['c03',4,'fionn','reach'],5:['c05',1,'leif','listen']}[vol];
+ if(gesture){
+  const [chapter,index,person,pose]=gesture;
+  start(chapter);
+  const a=g.episode().steps[index];
+  g.say(a.after,'',a.flag);g.tick(g.T+80);
+  const p=point(person);assert.equal(p.gesture,pose);
+  if(p.prop)assert(g.props[p.prop]);
+  resume();assert.equal(point(person).gesture,pose);
+  g.advance(true);assert(!point(person).gesture);
+ }
+ if(vol===7){
+  start('c01');assert.equal(g.S.room,'cattedrale');
+  g.S.x=175;g.S.y=936;
+  g.depart(175,795);
+  assert(g.U.walk.via.length>=2);
+  assert(g.U.walk.via.every(v=>v.x>=296));
+  g.tick(g.T+80);resume();walk();
+  assert.deepEqual([g.S.x,g.S.y],[175,795]);
+  g.S.fast=true;g.depart(170,855);walk();
+  assert.deepEqual([g.S.x,g.S.y],[170,804]);
+  const key=Object.keys(g.labels).find(k=>k.startsWith('item'));
+  g.give(key);g.leaveItem(key,2,846);walk();complete();resume();
+  const placed=point('loose:'+key);
+  assert(placed&&placed.mx>=180&&(placed.mx>=308||placed.my>=917));
+  assert(g.hits(placed.mx,placed.my).some(q=>q.loose===key));
+  trigger(placed.id);complete();assert(g.has(key)&&!g.onGround(key));
+  exerciseMesh();start('c15');
+  for(const step of g.episode().steps.slice(0,3))g.mark(step.flag);
+  g.event('down',2,815,427,g.T+4);g.tick(g.T+650);g.paint();
+  assert(!point('mast-man')&&!g.commands.some(c=>c.includes('Il sesto uomo')));
+  g.event('up',2,815,427,g.T+1);
+  trigger('c15s3');complete();
+  assert.equal(g.sceneCue(),'count');assert.equal(point('sigurd').gesture,'reach');
+  function sixth(){
+   g.paint();return g.commands.find(c=>c[0]==='poly'&&c[2]==='#bd8031')[1][0];
+  }
+  assert.equal(sixth(),-13);g.advance(false);assert.equal(sixth(),-13);
+  g.advance(false);for(let n=0;n<4;n++)g.tick(g.T+80);
+  const mid=sixth();assert(mid>-13&&mid<37);resume();assert.equal(sixth(),mid);
+  for(let n=0;n<6;n++)g.tick(g.T+80);
+  assert.equal(sixth(),37);g.advance(false);
+  assert(g.hits(815,427).some(q=>q.id==='mast-man'));
+  assert(!g.hits(765,427).some(q=>q.id==='mast-man'));
+  trigger('mast-man');complete();assert(g.U.talk);
+ }
+ if(vol===4){
+  start('c08');assert.equal(g.S.room,'archivio');
+  assert(!g.visibleTouch({actor:true,foot:748},1195,544));
+  assert(g.visibleTouch({actor:true,foot:818},1195,544));
+  for(const y of [749,837]){
+   g.S.x=1340;g.S.y=y;g.paint();
+   const body=g.commands.indexOf(draws('move',1340,y));
+   const desk=g.commands.indexOf(draws('clip',1329,592));
+   assert(body>0&&desk>0);assert.equal(body<desk,y===749);
+  }
+  g.depart(1320,742);walk();assert.deepEqual([g.S.x,g.S.y],[1320,742]);
+  exerciseMesh();start('c02');g.depart(1090,650);walk();assert.equal(g.S.y,735);
+  let tablet;
+  for(const [id,shot] of [['c02s0','refused'],['c02s1','admitted']]){
+   trigger(id);assert.equal(g.activeShot(),shot);complete();g.paint();
+   const now=draws('box',747,469);
+   assert(now);if(tablet)assert.deepEqual(now,tablet);tablet=now;
+   const elder=g.commands.some(c=>c[0]==='img'&&c[1]==='roles1'&&c[2]===494&&c[3]===335);
+   assert.equal(elder,shot==='admitted');g.advance(true);
+  }
+  g.depart(1090,650);walk();assert.deepEqual([g.S.x,g.S.y],[1090,650]);exerciseMesh();
+ }
+ if(vol===2){
+  let expected;
+  for(const method of ['normal','button','swipe','resume']){
+   start('c00');
+   for(const id of ['c00s0','c00s1']){trigger(id);complete();g.advance(true);}
+   trigger('c00s2');assert.equal(g.activeShot(),'lamp');
+   const dec=()=>point('decimus');
+   g.tick(g.T+940);
+   assert(dec().routine&&dec().walking&&!g.U.talk);
+   const frozen=dec().mx;
+   g.event('down',1,560,630,g.T);g.tick(g.T+1800);
+   assert.equal(dec().mx,frozen);
+   g.event('move',1,990,700,g.T+20);g.event('up',1,990,700,g.T+12);
+   assert.equal(g.activeShot(),'lamp');assert(!g.U.walk);
+   if(method==='resume'){
+    control('menu');assert.equal(g.U.panel,'menu');
+    const before=dec().mx;
+    g.tick(g.T+3500);assert.equal(dec().mx,before);
+    resume();assert.equal(dec().mx,before);assert(dec().walking);
+   }
+   if(method==='button')control('skipShot');
+   else if(method==='swipe')swipe();
+   else complete();
+   g.skipShot();assert(!g.U.reach&&!g.U.choices);
+   assert.equal(g.sceneCue(),'lamp');assert(g.f('c00s2')&&!g.has('itemc00s1'));
+   assert.deepEqual([dec().mx,dec().foot,dec().walking],[709,748,false]);
+   g.paint();assert(g.commands.some(c=>c[0]==='img'&&c[1]==='world0'&&c[2]===877));
+   g.advance(true);trigger('decimus');complete();
+   assert(g.U.choices&&!g.f('c00s3'));
+   const state=()=>JSON.stringify([g.S.flags,g.S.log,g.S.notes,g.S.bag,g.S.x,g.S.y,g.S.facing,
+     dec().mx,dec().foot,g.U.choices.title,g.U.choices.options]);
+   if(!expected)expected=state();assert.equal(state(),expected);
+   resume();assert.equal(state(),expected);
+   g.decision(g.episode().steps[3].right);g.advance(true);
+   trigger('c00s4');assert.equal(g.activeShot(),'line');
+   g.tick(g.T+680);assert(dec().walking&&dec().mx<709&&dec().mx>500);
+   if(method==='resume')resume();
+   if(method==='button')control('skipShot');else complete();
+   assert.deepEqual([dec().mx,dec().foot,dec().walking],[500,815,false]);
+   assert(g.has('itemc00s4')&&g.sceneCue()==='line');
+  }
+ }
+}
+assert([2,4,7].every(i=>seen.has(i)),'build all volumes first');
+console.log(total,'scenes and',routes,'routes checked. Depth, interactions, pauses, skips and restored decisions verified.');

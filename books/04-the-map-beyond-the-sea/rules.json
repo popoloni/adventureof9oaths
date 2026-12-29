@@ -1,0 +1,12 @@
+{
+  "c07": {
+    "c07s1": {"requires": []},
+    "c07s2": {"requires": []},
+    "c07s3": {"requires": []},
+    "c07s4": {"requires": ["c07s3"], "keep": ["itemc07s3"], "bypass": ["c07s0","c07s1","c07s2"]}
+  },
+  "c09": {
+    "c09s1": {"requires": []},
+    "c09s3": {"requires": ["c09s0","c09s2"]}
+  }
+}

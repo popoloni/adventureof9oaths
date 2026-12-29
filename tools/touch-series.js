@@ -11,6 +11,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 
 function play(source, files, volume, lang, guided) {
+  const trace=[];
   let auto = '', now = 0, events = 0, actions = 0, questions = 0, overlaps = 0, frames = 0;
   let stage = 'cover', restored = false, dragged = false, exercise = false;
   const slots = new Map();
@@ -24,6 +25,7 @@ function play(source, files, volume, lang, guided) {
   function frame(dt = 38) {
     now += dt;
     const raw = g.frame(now);
+    if(process.env.TRACES)trace.push([now,g.S.id,g.U.mode]);
     frames++;
     assert(raw && raw !== '[]', 'Empty frame');
     // Inspect the commands already emitted by the renderer instead of parsing
@@ -43,6 +45,7 @@ function play(source, files, volume, lang, guided) {
   function send(type, x, y, id = 1) {
     assert(x >= 0 && x <= 1500 && y >= 0 && y <= 1000, 'Out of bounds ' + [x, y]);
     g.event(type, id, x, y, now);
+    if(process.env.TRACES)trace.push([now,type,id,x,y]);
     events++;
   }
   function point(id) {
@@ -116,7 +119,7 @@ function play(source, files, volume, lang, guided) {
       button('bag');
       button('item:' + a);
     }
-    assert(!g.S.bag.includes(a) && !g.S.bag.includes(b), 'Ingredients still present');
+    for(const key of [a,b])assert.equal(g.S.bag.includes(key),step.keep.includes(key),'Reusable tool or material');
   }
   function overlapPoint(obj) {
     // NPCs move while idle. Look for an actual intersection of the live
@@ -127,7 +130,7 @@ function play(source, files, volume, lang, guided) {
       const y0 = Math.max(obj.y, other.y), y1 = Math.min(obj.y+obj.h, other.y+other.h);
       if (x1-x0 < 5 || y1-y0 < 5) continue;
       const xy = [(x0+x1)/2, (y0+y1)/2];
-      if (!g.at(...xy)) return xy;
+      if (!g.at(...xy) && g.hits(...xy).length>1 && g.hits(...xy).some(q=>q.id===obj.id)) return xy;
     }
     return null;
   }
@@ -159,10 +162,12 @@ function play(source, files, volume, lang, guided) {
       overlaps++;
     }
     arrive();
+    require('./puzzle-route.js')(g,button);
   }
   function saveAndReload() {
     const before = JSON.parse(auto);
     const choice = g.U.choices?.title;
+    trace.push(null);
     assert(g.boot(auto), 'Autosave rejected');
     frame();
     button('play');
@@ -270,11 +275,12 @@ function play(source, files, volume, lang, guided) {
         assert(!g.U.choices);
         assert(g.S.flags[step.flag], 'Action not recorded');
         if (step.take) assert(g.S.bag.includes(step.take), 'Missing reward');
-        if (step.need) assert(!g.S.bag.includes(step.need), 'Unconsumed item');
+        if (step.need) assert.equal(g.S.bag.includes(step.need),step.keep.includes(step.need),'Wrong use of item');
         read();
         actions++;
       }
     }
+    if(process.env.TRACES)fs.writeFileSync(path.join(process.env.TRACES,volume+lang+Number(guided)+'.json'),JSON.stringify(trace));
     stage = 'ending';
     assert(exercise && dragged && restored);
     assert.equal(Object.keys(g.S.seen).length, 20);

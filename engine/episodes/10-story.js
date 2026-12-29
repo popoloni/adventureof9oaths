@@ -2,7 +2,16 @@
 // testimony is intentional: background objects can be explored at any time,
 // while revelations require the evidence in the player's possession.
 function episode(){return storyData[page().ch];}
-function currentStep(){var a=episode().steps;return a.find(function(s){return !f(s.flag);})||a[a.length-1];}
+function available(a){
+ if(!a||f(a.flag)||a.requires.some(function(key){return !f(key);}))return false;
+ // Informational clues stay optional. Skipping them is distinct from seeing them.
+ return !episode().steps.some(function(done){return f(done.flag)&&done.bypass.includes(a.flag);});
+}
+function currentStep(){var a=episode().steps;return a.find(available)||a[a.length-1];}
+function stepStatus(a){
+ return {available:available(a),done:!!f(a.flag),missing:a.requires.filter(function(key){return !f(key);}),
+   missingItems:(a.pair||(a.need?[a.need]:[])).filter(function(key){return !has(key);})};
+}
 function heroId(){return episode().hero;}
 function actorHeight(id,y){
  var size=['edwin','halli','yuebambina','ragazzo','bambina'].includes(id)?258:
@@ -11,7 +20,9 @@ function actorHeight(id,y){
 }
 function floorY(){
  // The cathedral's stonework and cart occupy the upper part of its forecourt.
- return S.room==='cattedrale'?835:735;
+ if(S.room==='cattedrale')return 666;
+ if(book.volume===4&&S.id==='c02'&&f('c02s1'))return 650;
+ return 735;
 }
 function sprite(id){return id;}
 function portraitSheet(id){return cast[id][0];}
@@ -24,24 +35,30 @@ function keepBagOpen(){return currentStep().kind==='&'&&!!U.selected;}
 function unusable(k){return 'Qui non mi serve. Provo a guardare più da vicino.';}
 function finishAction(step){
  var a=episode().steps,final=step===a[a.length-1],dest=storyData[page().ch+1];
- if(step.need)drop(step.need);
- if(step.pair){drop(step.pair[0]);drop(step.pair[1]);}
+ if(step.need&&!step.keep.includes(step.need))drop(step.need);
+ if(step.pair)step.pair.forEach(function(k){if(!step.keep.includes(k))drop(k);});
  if(step.take)give(step.take);
+ if(step.need||step.take||step.pair){
+   var state=S.properties||(S.properties={});
+   if(step.take)state[step.take]=step.pair?'reshaped':'carried';
+   if(step.need)state[step.need]=step.keep.includes(step.need)?'reusable':step.actor?'delivered':'used';
+   (step.pair||[]).forEach(function(k){state[k]=step.keep.includes(k)?'reusable':'transformed';});
+ }
  var thought=step.after.split('|').pop().split('>').pop();
  var memo=step.kind==='='||final?thought:null;
  mark(step.flag,memo);
- say(step.after,final?(dest?dest.id:'fin'):'');
+ say(caseLine(step),final?(dest?dest.id:'fin'):'',step.flag);
 }
 function combine(a,b){
  U.selected='';panel('');S.newItems=[];
- var next=currentStep();
- if(next.pair&&a!==b&&has(a)&&has(b)&&next.pair.indexOf(a)>=0&&next.pair.indexOf(b)>=0)finishAction(next);
+ var next=episode().steps.find(function(s){return s.pair&&available(s)&&s.pair.includes(a)&&s.pair.includes(b);});
+ if(next&&a!==b&&has(a)&&has(b)&&next.pair.indexOf(a)>=0&&next.pair.indexOf(b)>=0)finishAction(next);
  else say('Non stanno bene insieme.');
  save();
 }
 function performStep(step,item){
- if(step.kind==='?'||step.kind==='*'){say(step.after);return;}
- if(step.need&&!item){say('n>'+step.hint);return;}
+ if(step.kind==='?'||step.kind==='*'){var line=caseLine(step);mark(step.flag);say(line);return;}
+ if(step.need&&!item){say('n>'+actionPrompt(step));return;}
  if(step.kind==='='){
    var replies=step.options.map(function(t,i){
      return [t,function(){if(i===step.right)finishAction(step);else{learned('retry');say(step.wrong);}}];
@@ -52,11 +69,9 @@ function performStep(step,item){
 function interactable(label,step,active){
  return function(key){
   if(active){performStep(step,key);return;}
-  if(step&&step.kind==='?'){say(step.after);return;}
-  if(step&&step.kind==='*'){say(step.after);return;}
+  if(step&&(step.kind==='?'||step.kind==='*')){performStep(step,key);return;}
   // Looking early never consumes evidence and never exposes a later line.
-  var goal=task()[1];
-  note(tr(label)+'  ·  '+tr('Prima')+' '+tr(goal),2550);
+  note(earlyResponse(step,label),2550);
  };
 }
 function placeObject(a,active){
@@ -69,13 +84,14 @@ function populate(){
  var c=episode(),current=currentStep(),actors=c.npc;
  var map=castPoints(actors.length);
  actors.forEach(function(id,i){
-    var active=current.actor===id&&!f(current.flag);
-    var a=active?current:c.extras.find(function(e){return e.actor===id;});
-    n(id,map[i][0],map[i][1],interactable(names[id],a,active),active?current.need:'');
+    var live=c.steps.find(function(a){return a.actor===id&&available(a);}),active=!!live;
+    var a=active?live:c.extras.find(function(e){return e.actor===id;});
+    n(id,map[i][0],map[i][1],interactable(names[id],a,active),active?a.need:'');
+    building[building.length-1].dialogue=a;
  });
  c.steps.concat(c.extras).forEach(function(a){
-   if(a.pos===undefined||f(a.flag))return;
-   placeObject(a,a===current);
+   if(a.pos===undefined||a.kind!=='*'&&f(a.flag))return;
+   placeObject(a,a.kind!=='*'&&available(a));
  });
 }
 storyData.forEach(function(c,index){

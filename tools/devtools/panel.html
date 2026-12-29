@@ -1,0 +1,45 @@
+<style>
+#dev-open,#dev-panel {font:14px/1.35 ui-monospace,Menlo,monospace;color:#e5eee9;}
+#dev-open {display:none;position:fixed;right:4px;top:2px;z-index:8}
+#dev-panel {background:#0d1924;position:fixed;top:0;bottom:0;right:0;width:min(344px,55vw);padding:16px;overflow:auto;z-index:7;border-left:1px solid #536775}
+#dev-panel * {touch-action:pan-y}
+body.lab main {right:min(344px,55vw)}
+#dev-panel button,#dev-open {font:inherit;border:1px solid #678395;background:#193345;color:#deeee7;border-radius:6px;padding:8px 10px;cursor:pointer;margin:3px}
+#dev-panel button:disabled {opacity:.45}
+#dev-panel b {color:#ebc87c}
+#dev-panel label {display:block;padding:7px 0}
+#dev-panel section {padding:8px 0;border-bottom:1px solid #3c5260}
+#dev-panel input[type="file"] {max-width:100%;margin:7px 0}
+#dev-panel pre,#dev-panel output {display:block;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+#dev-panel pre {font:12px/1.4 ui-monospace,Menlo,monospace}
+#dev-panel output {color:#ffe28c}
+#dev-layer {position:fixed;cursor:default;z-index:5;pointer-events:none}
+#dev-panel summary {cursor:pointer;padding:7px 0;color:#9dddd0}
+body:not(.lab) #dev-panel,body:not(.lab) #dev-layer {display:none}
+body:not(.lab) #dev-open {display:block}
+</style>
+<button id="dev-open">DEV</button>
+<aside id="dev-panel">
+  <b>NINE OATHS · DEVELOPMENT</b>
+  <button id="dev-hide" aria-label="Hide debugger">×</button>
+  <section>
+    <div id="dev-version"></div>
+    <label><input id="dev-overlay" type="checkbox" checked> Show geometry</label>
+    <span style="color:#80efb6">Floor</span> · <span style="color:#ff826e">Blocked</span> · <span style="color:#cbabff">Mask</span><br>
+    <span style="color:#ffde7f">Hotspot</span> · <span style="color:#83dfff">Approach</span> · <span style="color:#ff70bb">Unreachable</span>
+    <div id="dev-pointer">Touch or move over the scene.</div>
+  </section>
+  <section>
+    <b>Local session</b>
+    <div><button id="dev-start">Record</button><button id="dev-stop" disabled>Stop</button></div>
+    <div><button id="dev-replay" disabled>Replay</button><button id="dev-save" disabled>Export JSON</button></div>
+    <label>Open saved trace<input id="dev-load" type="file" accept=".json,application/json"></label>
+    <output id="dev-result" role="status">No recording. Slots are separate from the release.</output>
+  </section>
+  <section>
+    <label><input type="checkbox" id="dev-collect"> Record unhandled attempts</label>
+    <button id="dev-attempts">Export</button><button id="dev-clear">Clear</button>
+    <small>Kept in this tab only. Nothing is sent.</small>
+  </section>
+  <div id="dev-state"></div>
+</aside>

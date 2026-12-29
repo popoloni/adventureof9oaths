@@ -1,0 +1,74 @@
+{
+  "c05s4": {
+    "title": [
+      "Le parole perdute",
+      "Missing words"
+    ],
+    "source": [
+      "Canto · Yrsa",
+      "Song · Yrsa"
+    ],
+    "columns": [
+      [
+        "La strofa diceva «il prezzo del giorno dopo».",
+        "The verse said “the price of the next day”."
+      ],
+      [
+        "In cortile cantano soltanto «il prezzo».",
+        "In the yard they sing only “the price”."
+      ],
+      [
+        "La versione breve cambia il giudizio su Sigurd.",
+        "The shorter version changes how Sigurd is judged."
+      ]
+    ]
+  },
+  "c08x1": {
+    "title": [
+      "La richiesta della vedova",
+      "The widow’s petition"
+    ],
+    "source": [
+      "Documento · Consiglio",
+      "Document · Council"
+    ],
+    "columns": [
+      [
+        "Sul foglio è annotato il prezzo della farina.",
+        "The price of flour is on the page."
+      ],
+      [
+        "La vedova dice che la stessa somma bastava una settimana fa.",
+        "The widow says the same coins were enough a week ago."
+      ],
+      [
+        "Il rincaro è già arrivato nelle case.",
+        "Higher prices have already reached the households."
+      ]
+    ]
+  },
+  "c08s2": {
+    "title": [
+      "Cinque case",
+      "Five households"
+    ],
+    "source": [
+      "Testimonianza · Aila",
+      "Testimony · Aila"
+    ],
+    "columns": [
+      [
+        "Cinque case attendono il grano.",
+        "Five households are waiting for grain."
+      ],
+      [
+        "Aila conta due, quattro, tre, cinque e tre bambini.",
+        "Aila counts two, four, three, five and three children."
+      ],
+      [
+        "Diciassette bambini dipendono dalla distribuzione.",
+        "Seventeen children depend on the distribution."
+      ]
+    ]
+  }
+}

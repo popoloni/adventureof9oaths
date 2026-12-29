@@ -4,12 +4,13 @@ function at(x,y){
   return '';
 }
 function panel(name,back){
-  U.panel=name;U.back=back||'';U.page=0;U.hint=false;
+  U.panel=name;U.back=back||'';U.page=0;U.hint=false;U.hintLevel=0;
   if(name==='book'){learned('book');if(guided())save();}
   if(name==='log')U.logPage=Math.max(0,Math.ceil(S.log.length/5)-1);
 }
 function back(){
   var returnTo=U.back;
+  if(!returnTo&&U.panel==='menu'&&openPuzzle())returnTo='puzzle';
   if(U.panel==='bag'){S.newItems=[];save();}
   if(U.panel==='checkSlot'){U.panel='saves';U.back=U.slotBack;return;}
   if(U.panel==='rewind'){panel('chapters',U.fromMenu);U.page=Math.floor(U.chapter/5);return;}
@@ -23,7 +24,7 @@ function turnPage(dir){
 function play(){
   var talk=S.talk;U=session();U.mode=S.won?'end':'play';U.entered=T;
   if(!S.started)enter(book.opening);
-  else restoreSession();
+  else {restoreSession();restorePuzzle();}
 }
 function selectItem(key){
   if(key==='diario'){panel('book','bag');return;}
@@ -36,6 +37,12 @@ function selectItem(key){
   if(U.selected&&!guided())note(tr('Tocca un bersaglio per usarlo o il terreno libero per posarlo.'),2400);
 }
 function click(id,x,y){
+  if(id==='wait')return;
+  if(id==='skipShot'){skipShot();return;}
+  if(id.startsWith('verb:')){performVerb(Number(id.slice(5)));return;}
+  if(mixControl(id))return;
+  if(caseClick(id))return;
+  if(U.panel==='puzzle'){puzzleClick(id);return;}
   if(id==='saves'||id==='doSave'||id==='doLoad'||/^(save|load):[1-3]$/.test(id)){slotAction(id);return;}
   if(id.indexOf('pick:')===0){decision(id.slice(5));return;}
   if(id.indexOf('item:')===0){selectItem(id.slice(5));return;}
@@ -47,7 +54,7 @@ function click(id,x,y){
     case 'chapters':panel('chapters',U.panel);U.page=Math.floor(page().ch/5);break;
     case 'rewind':rewind(U.chapter);break;
     case 'play':play();break;
-    case 'fresh':var lang=S.lang,music=S.music,guida=S.guida;S=defaults();S.lang=lang;S.music=music;S.guida=guida;play();break;
+    case 'fresh':var assist=S.assist,mix=S.mix,lang=S.lang,music=S.music,guida=S.guida;S=defaults();S.mix=mix;S.assist=assist;S.lang=lang;S.music=music;S.guida=guida;play();break;
     case 'reset':panel('reset');break;
     case 'home':save();U=session();U.talk=S.talk;U.light=S.light||0;break;
     
@@ -55,7 +62,10 @@ function click(id,x,y){
     case 'menu':save();panel('menu');break;
     case 'bag':U.walk=null;U.reach=null;panel('bag');save();break;
     case 'back':back();break;
-    case 'hint':U.hint=true;break;
+    case 'actions':panel('actions');break;
+    case 'hint':U.hint=true;U.hintLevel=S.assist==='story'?3:Math.min(3,(U.hintLevel||0)+1);break;
+    case 'hideHint':U.hint=false;U.hintLevel=0;break;
+    case 'assist':S.assist={classic:'story',story:'adventure',adventure:'classic'}[S.assist];U.hint=false;U.hintLevel=0;save();break;
     case 'book':panel('book',U.panel);break;
     case 'log':panel('log',U.panel);break;
     case 'speed':S.fast=!S.fast;save();break;
@@ -81,7 +91,7 @@ function recognize(){
     if(pts.length!==2)return;
     var bothDown=pts.every(function(p){return p.y-p.y0>80&&p.y-p.y0>Math.abs(p.x-p.x0)*1.13;});
     if(bothDown){
-      h.done=true;if(U.talk)advance(true);return;
+      h.done=true;if(activeShot())skipShot();else if(U.talk)advance(true);return;
     }
     if(T-h.since>=475&&pts.every(function(p){return p.max<27;})){
       h.done=true;learned('log');panel('log');save();
@@ -119,9 +129,12 @@ function event(type,id,x,y,ms){
   if(Object.keys(h.points).length)return;
   hand=null;
   if(h.done||h.multi||h.mode!==U.mode||h.panel!==U.panel)return;
-  if(h.held){U.reveal=T+2300;return;}
+  if(h.held){U.reveal=T+2300;focusActions(h.x,h.y);return;}
   paint();
   var target=at(x,y),dx=x-h.x0,dy=y-h.y0;
+  if(h.moved&&h.panel==='inquiry'){caseDrag(h,x,y);return;}
+  if(h.moved&&!U.panel&&activeShot())return;
+  if(h.moved&&U.panel==='puzzle'){puzzleDrag(h.start,target,h);return;}
   if(h.moved&&(h.panel==='book'||h.panel==='chapters'||h.panel==='help'||h.panel==='log')){
     var dist=Math.abs(dx)>Math.abs(dy)?dx:dy;
     if(Math.abs(dist)>62)turnPage(dist<0?1:-1);

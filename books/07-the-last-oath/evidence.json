@@ -1,0 +1,146 @@
+{
+  "c00s3": {
+    "title": [
+      "Il messaggio di Astrid",
+      "Astrid’s message"
+    ],
+    "source": [
+      "Lettera di Astrid · Copia di Yue",
+      "Astrid’s letter · Yue’s copy"
+    ],
+    "columns": [
+      [
+        "Due cuciture e due sigilli sulla custodia.",
+        "Two seams and two seals on the case."
+      ],
+      [
+        "Tomas legge il nome di due corrieri su tre.",
+        "Tomas reads the names of two out of three couriers."
+      ],
+      [
+        "Che cosa sappiamo del viaggio dei fogli?",
+        "What do we know of the papers’ journey?"
+      ]
+    ],
+    "board": {
+      "prompt": [
+        "Ricostruisci il viaggio della lettera e della copia. Prima i sigilli, poi i corrieri dal Vallo a York. Non inventare nomi.",
+        "Reconstruct the journey of the letter and copy. Place the seals, then the couriers from the Wall to York. Never invent a name."
+      ],
+      "tokens": [
+        [
+          "Edmund di York",
+          "Edmund of York"
+        ],
+        [
+          "Sigillo del Vallo",
+          "Seal at the Wall"
+        ],
+        [
+          "Petrus di Carlisle",
+          "Petrus of Carlisle"
+        ],
+        [
+          "Uomo senza nome",
+          "Unnamed man"
+        ],
+        [
+          "Sigillo di Costantinopoli",
+          "Constantinople seal"
+        ]
+      ],
+      "targets": [
+        [
+          "1 · Sigillo rotto",
+          "1 · Broken seal"
+        ],
+        [
+          "2 · Sigillo nuovo",
+          "2 · New seal"
+        ],
+        [
+          "3 · Dal Vallo",
+          "3 · From the Wall"
+        ],
+        [
+          "4 · A Carlisle",
+          "4 · At Carlisle"
+        ],
+        [
+          "5 · A York",
+          "5 · At York"
+        ]
+      ],
+      "solution": [
+        4,
+        1,
+        3,
+        2,
+        0
+      ],
+      "hint": [
+        "Il sigillo del Vallo è più recente. Il primo uomo consegna a Petrus. Edmund viene dopo.",
+        "The seal at the Wall is newer. The first man hands it to Petrus. Edmund follows."
+      ],
+      "conclusion": [
+        "La catena dei passaggi è leggibile. Nessuno registra il nome del primo corriere.",
+        "The chain of handovers is visible. Nobody names the first courier."
+      ],
+      "styles": [
+        "line",
+        "line",
+        "gap",
+        "line",
+        "line"
+      ]
+    }
+  },
+  "c07s3": {
+    "title": [
+      "L’impronta scheggiata",
+      "The chipped seal"
+    ],
+    "source": [
+      "Cera · Torsten",
+      "Wax · Torsten"
+    ],
+    "columns": [
+      [
+        "La matrice più recente ha una scheggiatura sul bordo.",
+        "The later die has a chip on its rim."
+      ],
+      [
+        "Torsten ricorda il danno dopo il grande gelo.",
+        "Torsten dates the damage to after the great frost."
+      ],
+      [
+        "Se la cera fu applicata più tardi, il sigillo da solo non data la lettera.",
+        "If wax was applied later, the seal alone cannot date the letter."
+      ]
+    ]
+  },
+  "c07s4": {
+    "title": [
+      "Il registro portuale",
+      "The harbour register"
+    ],
+    "source": [
+      "Documento · Astrid",
+      "Document · Astrid"
+    ],
+    "columns": [
+      [
+        "Astrid mostra una copia del registro.",
+        "Astrid shows a copy of the register."
+      ],
+      [
+        "L’impronta è compatibile con la data di Torsten.",
+        "The impression fits Torsten’s date."
+      ],
+      [
+        "Un riscontro distinto colloca la lettera dopo la fuga, prima di alcuni accordi.",
+        "Separate evidence places the letter after the escape, before certain agreements."
+      ]
+    ]
+  }
+}

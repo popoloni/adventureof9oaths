@@ -6,6 +6,7 @@ physical iPad hardware (unsigned), then run a separately instrumented copy on
 a disposable iPad Simulator. No signing identity or connected device required.
 """
 import argparse
+import hashlib
 import json
 import os
 import platform
@@ -46,6 +47,26 @@ def launch_installed(device, ident):
         if "unknown to FrontBoard" not in proc.stderr or "NotFound" not in proc.stderr:
             proc.check_returncode()
     proc.check_returncode()
+
+
+def project_digest(folder):
+    """Fingerprint the Swift package independently of ZIP compression or times."""
+    manifest = hashlib.sha256()
+    for path in sorted(folder.rglob("*")):
+        if path.is_file():
+            manifest.update(path.relative_to(folder).as_posix().encode("utf-8") + b"\0")
+            manifest.update(hashlib.sha256(path.read_bytes()).digest())
+    return manifest.hexdigest()
+
+
+def probe_alive(pid, report, name):
+    """A simulator process runs on the host. Never wait five minutes after a crash."""
+    try:
+        os.kill(pid, 0)
+    except ProcessLookupError as exc:
+        # The report can be committed between the loop test and the PID check.
+        if not report.exists():
+            raise RuntimeError(f"{name} exited before writing the iPad report (PID {pid})") from exc
 
 
 def new_ipad(*, prefer_standard=False):
@@ -124,14 +145,19 @@ def build_probe(pkg, folder):
     return app, ident
 
 
-def test_one(device, info, app, ident):
+def test_one(device, info, app, ident, capture=None):
     name = info["package"]
     sim("install", device, app, timeout=480)
     data = Path(sim("get_app_container", device, ident, "data", timeout=360))
     report = data/"Documents"/"beta2-qa.json"
     progress = report.with_suffix(".progress")
+    frames = data/"Documents"/"frames"
+    if capture:
+        frames.mkdir(parents=True, exist_ok=True)
     try:
-        print(launch_installed(device, ident), flush=True)
+        launch = launch_installed(device, ident)
+        print(launch, flush=True)
+        pid = int(launch.rsplit(":", 1)[-1].strip())
         # A fresh simulator may need over a minute just to present the
         # first window. Give startup its own allowance and keep an absolute
         # deadline even while the scene counter is moving.
@@ -139,6 +165,7 @@ def test_one(device, info, app, ident):
         until = start + 300
         stage = "launch"
         while not report.exists() and time.monotonic() < until:
+            probe_alive(pid, report, name)
             if progress.exists():
                 latest = progress.read_text()
                 if latest != stage:
@@ -147,9 +174,6 @@ def test_one(device, info, app, ident):
                     until = min(start + 600, time.monotonic() + 180)
             time.sleep(.5)
         if not report.exists():
-            log = sim("spawn", device, "log", "show", "--last", "2m", "--style", "compact",
-                      "--predicate", f'process == "{name}"', check=False)
-            print(log[-3500:])
             raise RuntimeError(f"No iPad Simulator report from {name} after {stage}")
         result = json.loads(report.read_bytes())
         print(name, result, flush=True)
@@ -157,12 +181,29 @@ def test_one(device, info, app, ident):
             raise RuntimeError(f"Simulator failure for {name}: {result}")
         if result["scenes"] != (20 if info.get("series") else 33):
             raise RuntimeError("Incomplete scene coverage for " + name)
+        if capture:
+            images = list(frames.glob("*.png"))
+            if len(images) != 4 * result["scenes"] or not all(p.stat().st_size for p in images):
+                raise RuntimeError("Incomplete iPad screenshots for " + name)
+            shutil.copytree(frames, capture/"ipad"/name)
+    except Exception:
+        # Include the launch itself, even at the 10-minute maximum probe deadline.
+        try:
+            log = sim("spawn", device, "log", "show", "--last", "12m", "--style", "compact",
+                      "--predicate", f'process == "{name}"', check=False, timeout=60)
+            print(log if len(log) <= 8000 else log[:2500] + "\n…\n" + log[-5500:], flush=True)
+        except (OSError, subprocess.SubprocessError) as err:
+            print("Simulator log unavailable", err, flush=True)
+        raise
     finally:
-        sim("terminate", device, ident, check=False)
-        sim("uninstall", device, ident, check=False)
+        for operation in ("terminate", "uninstall"):
+            try:
+                sim(operation, device, ident, check=False, timeout=40)
+            except subprocess.TimeoutExpired:
+                print(operation, "timed out for", ident, flush=True)
 
 
-def run_phase(manifests, phase):
+def run_phase(manifests, phase, capture=None):
     failures = []
     summary = [f"### {phase}", "", "| Project | Result |", "| --- | --- |"]
 
@@ -186,6 +227,7 @@ def run_phase(manifests, phase):
                 pkg = ROOT/"dist"/(name+".swiftpm")
                 if not (pkg/"Package.swift").is_file():
                     raise RuntimeError(f"Build {pkg.name} first")
+                print("PROJECT-SHA256", pkg.name, project_digest(pkg), flush=True)
                 folder = Path(work)/name
                 folder.mkdir()
                 if phase == "device":
@@ -197,12 +239,12 @@ def run_phase(manifests, phase):
                 record(name, exc)
         # Keep swiftc and SDK discovery out of the simulator's cold start.
         if probes:
-            device = new_ipad()
+            device = new_ipad(prefer_standard=True)
             try:
                 sim("bootstatus", device, "-b", timeout=600)
                 for info, app, ident in probes:
                     try:
-                        test_one(device, info, app, ident)
+                        test_one(device, info, app, ident, capture)
                     except Exception as exc:
                         record(info["package"], exc)
                     else:
@@ -219,7 +261,10 @@ def run_phase(manifests, phase):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--only", choices=["device", "simulator"])
+    parser.add_argument("--capture", type=Path, help="Export both languages at 0 and 157 ms to DIR/ipad")
     args = parser.parse_args()
+    if args.capture and (args.only == "device" or (args.capture/"ipad").exists()):
+        parser.error("--capture requires the simulator and a fresh destination")
     if sys.platform != "darwin":
         raise SystemExit("Requires macOS, Xcode, and an iOS Simulator runtime")
     manifests = sorted((ROOT/"books").glob("*/book.json"))
@@ -230,7 +275,7 @@ def main():
     if args.only != "simulator":
         failed.extend(run_phase(manifests, "device"))
     if args.only != "device":
-        failed.extend(run_phase(manifests, "simulator"))
+        failed.extend(run_phase(manifests, "simulator", args.capture))
     if failed:
         raise SystemExit("Failed checks: " + ", ".join(failed))
 

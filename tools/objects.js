@@ -178,8 +178,7 @@ function test(program, lang) {
         takeBack(choice);
         takeBack(key);
         g.combine(key,choice);
-        check(key,'used');
-        check(choice,'used');
+        for(const k of [key,choice])check(k,g.S.properties?.[k]==='reusable'?'bag':'used');
         combinations++;
       } else {
         const q = g.places().find(p=>p.id===id);

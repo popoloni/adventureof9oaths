@@ -1,0 +1,102 @@
+{
+  "c00s0": {
+    "title": [
+      "Le braci",
+      "The embers"
+    ],
+    "source": [
+      "Carta · Lin Wei",
+      "Paper · Lin Wei"
+    ],
+    "columns": [
+      [
+        "Ho visto mio padre bruciare il foglio.",
+        "I saw my father burn the sheet."
+      ],
+      [
+        "Mi ha detto dove conservare l’altra metà.",
+        "He told me where to keep the other half."
+      ],
+      [
+        "Non mi ha detto perché.",
+        "He never told me why."
+      ]
+    ]
+  },
+  "c09s1": {
+    "title": [
+      "L’Eco e la copia",
+      "Echo and copy"
+    ],
+    "source": [
+      "Fibbia · Traduzione di Orm",
+      "Buckle · Orm’s translation"
+    ],
+    "columns": [
+      [
+        "Nell’Eco, nove colpi e un fischio.",
+        "In the Echo, nine knocks and a whistle."
+      ],
+      [
+        "Sul foglio si parla di nove colpi. Chi scrive non si dichiara testimone.",
+        "The sheet mentions nine knocks. The writer claims no firsthand knowledge."
+      ],
+      [
+        "Due supporti bastano per una conferma?",
+        "Are two media enough to confirm the story?"
+      ]
+    ],
+    "board": {
+      "prompt": [
+        "Seme per il bronzo, cera per il testo. Segui entrambi fino al primo nodo comune. Una stessa persona può ricevere due fili.",
+        "Seed for bronze, wax for text. Trace both to the first shared link. Two threads can meet the same person."
+      ],
+      "tokens": [
+        [
+          "Seme · Isaak → Yue",
+          "Seed · Isaak → Yue"
+        ],
+        [
+          "Cera · Orm → Isaak → Einar",
+          "Wax · Orm → Isaak → Einar"
+        ]
+      ],
+      "targets": [
+        [
+          "Orm",
+          "Orm"
+        ],
+        [
+          "Isaak",
+          "Isaak"
+        ],
+        [
+          "Yue",
+          "Yue"
+        ],
+        [
+          "Nessun tramite",
+          "No go-between"
+        ]
+      ],
+      "solution": [
+        1,
+        1
+      ],
+      "hint": [
+        "Orm traduce il racconto. Chi ha avuto fra le mani anche la fibbia?",
+        "Orm translates the account. Who also handled the buckle?"
+      ],
+      "conclusion": [
+        "Entrambi passano da Isaak. L’indipendenza resta da verificare. Non è una prova di falsità.",
+        "Both passed through Isaak. Independence is unproved. This does not make either source false."
+      ],
+      "styles": [
+        "knot",
+        "knot",
+        "knot",
+        "gap"
+      ]
+    }
+  }
+}
