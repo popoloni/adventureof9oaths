@@ -27,7 +27,7 @@ var expeditions6=(function(){
       yrsa:'Voglio conservare i dettagli che la carta non riporta.~I want to keep the details the map leaves out.'
     },areas:[{
       id:'arco',name:'Costantinopoli · il quartiere~Constantinople · the quarter',on:function(c){return c>=3&&c<=10;},
-      edges:streets,sites:places,start:function(c){return [0,0,0,0,1,4,5,4,5,5,4][c];},
+      edges:streets,sites:places,unmapped:7,start:function(c){return [0,0,0,0,1,4,5,4,5,5,4][c];},
       proof:[1,2],here:5,quest:'Come posso registrare il segno senza inventarne l’origine?~How do I record the sign without inventing its origin?',
       ask:'Che cosa deve accompagnare il calco?~What belongs with the rubbing?',
       answers:['Il nome di chi abitò la camera.~The name of the tenant.','Il punto del ritrovamento e il riuso della pietra.~Where we found it, and that the stone was reused.'],right:false,
@@ -38,7 +38,7 @@ var expeditions6=(function(){
       actions:['c03s0','c03s2','c03s3','c06s2','c07s2','c07s3','c08s2','c09s1']
     },{
       id:'retro',name:'Dopo la partenza~After the departure',on:function(c){return c>=12&&c<=18;},
-      edges:streets,sites:attack,start:function(c){return c===13?3:c===18?0:4;},
+      edges:streets,sites:attack,unmapped:7,start:function(c){return c===13?3:c===18?0:4;},
       lock:function(e,c,d){
         if(c===13&&e==='47')return 'Il cortile è presidiato. Meglio percorrere il vicolo.~The court is guarded. Try the alley.';
         if(c===13&&e==='67')return 'Un carro senza ruota chiude la via. Posso aggirarlo dal retro.~A cart with a broken wheel blocks the way. Try going round the back.';

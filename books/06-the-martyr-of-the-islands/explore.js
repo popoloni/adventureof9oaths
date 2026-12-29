@@ -12,7 +12,8 @@ var expeditions6={
   },
   areas:[{
     id:'egilsay',name:'Egilsay · due strade alla sala~Egilsay · two ways to the hall',
-    on:function(c){return [1,2,3,5,7,8].includes(c);},start:function(c){return c===1?0:c===3?1:c===7?7:4;},
+    on:function(c){return [1,2,5,7,8].includes(c)||c===3&&f('c03s2');},start:function(c){return c===1?0:c===3?1:c===7?7:4;},
+    reconstruction:function(c){if(c===8)return 'Ricostruzione dalle deposizioni~Reconstructing the accounts';},
     edges:'01 03 12 13 14 25 34 36 45 47 67 78 58',
     sites:[
       ['Approdo~Landing','riva','corda','Una barca larga senza colori resta ormeggiata lontano dai vessilli.~A broad boat with no colours is moored away from the flags.'],

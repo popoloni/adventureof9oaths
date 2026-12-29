@@ -52,10 +52,14 @@ var walkingAtlas6=(function(){
       var a=expeditions6.areas.find(function(x){return x.id===k;}),d=e.paths[k];
       if(!a||!caseDict(d)||typeof d.solved!=='boolean'||typeof d.map!=='boolean')return false;
       function validNo(n){return Number.isInteger(n)&&n>=0&&n<a.sites.length;}
-      return validNo(d.at)&&Array.isArray(d.visited)&&d.visited.every(validNo)&&
-        d.visited.includes(d.at)&&Array.isArray(d.seen)&&d.seen.every(function(i){return d.visited.includes(i);})&&
+      function uniqueSites(arr){return Array.isArray(arr)&&arr.length<=a.sites.length&&arr.every(function(i,j){return validNo(i)&&arr.indexOf(i)===j;});}
+      if(d.authors!==undefined&&(!caseDict(d.authors)||!Object.keys(d.authors).every(function(i){
+        return validNo(Number(i))&&caseOwn(cast,d.authors[i]);
+      })))return false;
+      return validNo(d.at)&&uniqueSites(d.visited)&&d.visited.includes(d.at)&&
+        uniqueSites(d.seen)&&d.seen.every(function(i){return d.visited.includes(i);})&&
         (!d.solved||a.proof.every(function(i){return d.seen.includes(i);}))&&
-        Number.isFinite(d.x)&&d.x>=0&&d.x<=1500&&typeof d.when==='string';
+        Number.isFinite(d.x)&&d.x>=0&&d.x<=1500&&caseOwn(scenes,d.when);
     });
   }
   function advantage(){
@@ -68,7 +72,8 @@ var walkingAtlas6=(function(){
     expeditions6.areas.forEach(function(a){
       var d=snapshot(a);if(!d)return;
       d.seen.forEach(function(j){
-        var n=a.sites[j];out.push({title:L(n[0]),body:L(n[3])});
+        var n=a.sites[j],author=d.authors&&d.authors[j];
+        out.push({title:L(n[0])+(author?' · '+names[author]:''),body:L(n[3])});
       });
       if(d.solved)out.push({title:L(a.name),body:L(a.result)});
     });
@@ -102,10 +107,15 @@ var walkingAtlas6=(function(){
     U.selected='';U.reveal=0;U.until=0;U.context=null;
     panel('explore6');e.active=S.id;
     U.explore6={arrived:T};
-    if(d.when!==S.id){
+    // A story event can cut off the last vantage point within one chapter,
+    // e.g. the fire at the store or the fighting at the harbour chain.
+    if(d.when!==S.id||!connections(a,d).some(function(e){return e.to>=0&&!e.why;})){
       d.when=S.id;d.map=false;
       visit(a,d,typeof a.start==='function'?a.start(page().ch):a.start||0);
-    }else save();
+    }else{
+      var lane=node(a,d).floor;
+      d.x=clamp(d.x,lane[0],lane[1]);save();
+    }
     return true;
   }
   function close(){
@@ -117,6 +127,20 @@ var walkingAtlas6=(function(){
       return {j:j,k:k,to:j===d.at?k:k===d.at?j:-1,why:L(a.lock&&a.lock(edge,page().ch,d))};
     });
   }
+  // Only previously walked streets can be used as shortcuts. A closed
+  // crossing is excluded even when the player knew it before the event.
+  function reachable(a,d){
+    var edges=connections(a,d),known=[d.at];
+    for(var i=0;i<known.length;i++){
+      var cur=known[i];
+      edges.forEach(function(e){
+        if(e.why)return;
+        var j=e.j===cur?e.k:e.k===cur?e.j:-1;
+        if(d.visited.includes(j)&&!known.includes(j))known.push(j);
+      });
+    }
+    return known;
+  }
   function followUp(a,d){
     if(!d.solved||!a.actions)return null;
     var step=episode().steps.find(function(s){return a.actions.includes(s.flag)&&!s.need&&!s.pair&&available(s);});
@@ -126,7 +150,11 @@ var walkingAtlas6=(function(){
   function ready(a,d){return !d.solved&&a.proof.every(function(i){return d.seen.includes(i);});}
   function inspectNode(a,d){
     var j=d.at,n=node(a,d),u=U.explore6,already=d.seen.includes(j);
-    if(!already)d.seen.push(j);
+    if(!already){
+      d.seen.push(j);
+      if(!d.authors)d.authors={};
+      d.authors[j]=heroId();
+    }
     u.say=n.about;
     if(already&&a.returned)u.say=L(a.returned(j,page().ch,d))||u.say;
     u.head=n.name;u.icon=n.item;
@@ -157,7 +185,13 @@ var walkingAtlas6=(function(){
       if(target){close();go(target);}
       return true;
     }
-    if(d.map)return true;
+    if(d.map){
+      var revisit=Number(id.slice(8));
+      if(id.indexOf('x6again:')===0&&reachable(a,d).includes(revisit)){
+        d.map=false;visit(a,d,revisit);
+      }
+      return true;
+    }
     if(id==='x6dismiss'){u.say='';u.question=false;return true;}
     if(u.question){
       if(id==='x6yes'||id==='x6no'){
@@ -189,7 +223,7 @@ var walkingAtlas6=(function(){
     return L(a.quest);
   }
   function overview(a,d){
-    box(0,0,1500,1000,0,'#051527ca');
+    box(0,130,1500,870,0,'#051527ca');
     box(34,136,1432,822,20,shade,gold,2.4);
     txt(L(a.name),86,196,40,cream,'book','left',720);
     txt(caseL('La mia pista','My lead'),979,194,33,gold,'book','left',424);
@@ -208,10 +242,16 @@ var walkingAtlas6=(function(){
         line([x-9,y,x+9,y],cream,4);
       }
     });
+    var routes=reachable(a,d);
     a.sites.forEach(function(n,j){
       var p=center(j),current=j===d.at,was=d.visited.includes(j);
       box(p[0]-121,p[1]-56,242,112,12,current?gold:was?'#234b55':'#102636',was?gold:'#668683',2);
-      txt(L(n[0]),p[0],p[1]-4,28,current?ink:cream,'book','center',218);
+      var title=a.unmapped===j&&!was?caseL('Fuori carta','Unmapped'):L(n[0]);
+      txt(title,p[0],p[1]-4,28,current?ink:cream,'book','center',218);
+      if(!current&&routes.includes(j)){
+        zone('x6again:'+j,p[0]-121,p[1]-56,242,112);
+        line([p[0]-102,p[1]+24,p[0]-88,p[1]+35,p[0]-68,p[1]+18],gold,4);
+      }
       if(d.seen.includes(j))star(p[0],p[1]+32,13,current?ink:gold);
       else if(current)oval(p[0],p[1]+32,6,6,ink);
     });
@@ -226,7 +266,7 @@ var walkingAtlas6=(function(){
       var rows=wrap(desc,37);rows.forEach(function(row,i){txt(row,981,y+32+i*26,23,cream,'normal','left',427);});
     });
     ribbon('x6map',caseL('Torna sul posto','Back to the scene'),1196,884,421,85,true);
-    txt(caseL('Oro · sei qui      Stella · indizio letto      Rosso · passaggio chiuso','Gold · you are here      Star · clue read      Red · path closed'),486,928,23,cream,'normal','center',812);
+    txt(caseL('Tocca un luogo con la spunta per tornare. Rosso · via chiusa','Tap a checked place to return. Red · closed route'),486,928,24,cream,'normal','center',812);
   }
   function paint(){
     if(!U.explore6||U.panel!=='explore6')return false;
@@ -236,7 +276,11 @@ var walkingAtlas6=(function(){
     paintRoom(n.key);
     if(a.paint)a.paint(j,page().ch,d);
     var walkNow=Math.abs(d.x-x)>1,ht=actorHeight(heroId(),n.floor[2])*.93;
-    actBody(heroId(),x,n.floor[2],ht,(walkNow?d.x:n.x)<x?-1:1,walkNow?Math.abs(x-u.from)/49:0,walkNow,false,actorSeed(heroId()),false);
+    var reconstruction=a.reconstruction&&a.reconstruction(page().ch);
+    if(reconstruction){
+      box(0,0,1500,1000,0,'#805e392d');
+      badge(750,801,L(reconstruction),1100);
+    }else actBody(heroId(),x,n.floor[2],ht,(walkNow?d.x:n.x)<x?-1:1,walkNow?Math.abs(x-u.from)/49:0,walkNow,false,actorSeed(heroId()),false);
     if(!d.map){
       var px=n.x,py=n.y;
       oval(px,py,33,33,'#08182bce',primary&&!light?'#92bead':gold,3);

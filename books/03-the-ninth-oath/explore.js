@@ -47,6 +47,7 @@ var expeditions6={
     actions:['c01s2','c06s3','c12s2','c14s0','c14s1','c14s3','c14s5','c15s2','c15s3','c18s0']
   },{
     id:'tumuli',name:'I due tumuli~The two barrows',on:function(c){return c===9&&f('c09s3')||c===10;},
+    reconstruction:function(c){if(c===9)return 'Ricostruzione sulla carta di Astrid~Tracing Astrid’s chart';},
     start:1,edges:'01 12 03 14 25 34 45',
     sites:[
       ['Sbarco di Svan~Svan’s landing','riva','corda','Da qui partono due piste. Le separa il crinale.~Two tracks leave the shore. A ridge separates them.'],

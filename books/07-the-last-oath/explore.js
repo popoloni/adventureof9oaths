@@ -26,7 +26,7 @@ var expeditions6=(function(){
       yrsa:'Voglio ricordare Svan anche senza cantare.~I want to remember Svan even if I cannot sing.'
     },areas:[{
       id:'porto',name:'Kirkwall · prima della crisi~Kirkwall · before the crisis',
-      on:function(c){return c>=0&&c<=10;},start:function(c){return ({1:0,3:4,6:2,8:0,9:1})[c]===undefined?3:({1:0,3:4,6:2,8:0,9:1})[c];},
+      on:function(c){return c>=0&&c<=10;},start:function(c){return [3,0,3,4,3,3,2,3,0,1,3][c];},
       sites:port,edges:routes,proof:[2,4],here:1,quest:'Che cosa arriva al mercato prima del traghetto?~What could reach the market ahead of the ferry?',
       ask:'Un bando è già sulla porta. Quale pista può spiegare l’anticipo?~The notice is already on the gate. How did it get there so early?',
       answers:['Il traghetto della stessa mattina.~This morning’s ferry.','Un cavaliere con un cambio lungo la strada.~A rider with a change of horse on the road.'],right:false,

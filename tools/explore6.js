@@ -7,7 +7,7 @@ const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const assert=require('node:assert/strict');
 const out=path.resolve(__dirname,'../dist');
 const routeChapters={2:[2,6,7,16],3:[2,10,13],4:[3,12,19],5:[2,4,18,19],6:[2,4,10,17],7:[9,11,13,14]};
-const counts={books:0,areas:0,sites:0,visits:0,taps:0,maps:0,restores:0,wrong:0,solved:0,follow:0,locks:0};
+const counts={books:0,areas:0,sites:0,visits:0,taps:0,maps:0,restores:0,wrong:0,solved:0,follow:0,locks:0,shortcuts:0,feet:0};
 for(const pkg of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
   const res=path.join(out,pkg,'Resources');
   const book=JSON.parse(fs.readFileSync(path.join(res,'book.json'),'utf8'));
@@ -25,6 +25,17 @@ for(const pkg of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
         if(op[0]==='img')assert(images.includes(op[1]+'.webp'),at+' missing asset '+op[1]);
         if(op[0]==='txt')assert(op[1]?.trim()&&!op[1].includes('~'),at+' missing text '+op[1]);
         for(const n of op)if(typeof n==='number')assert(Number.isFinite(n),at+' bad draw');
+      }
+      if(g.U.panel==='explore6'){
+        const a=g.walkingAtlas6.area(),site=d(),i=site.at;
+        const room=a.room?.(i,g.page().ch,site)||a.sites[i][1];
+        if(g.episodeFloors?.[room]){
+          const shadow=g.commands.find(op=>op[0]==='oval'&&op[5]==='#030d17a6');
+          assert(shadow,at+' no foot contact');
+          const y=shadow[2]+2;
+          assert(g.episodeFloor(room).areas.some(r=>g.inside(r,shadow[1],y)),at+' '+room+' unsafe '+shadow[1]+','+y);
+          counts.feet++;
+        }
       }
     }
     function tap(id){
@@ -101,6 +112,11 @@ for(const pkg of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
       }
       assert.equal(d().seen.length,a.sites.length,at);
       assert.equal(g.exploreNotes6().length,a.sites.length+1,at);
+      tap('x6map');
+      const old=d().at;
+      tap('x6again:0');assert.equal(d().at,0);assert(!d().map);
+      tap('x6map');tap('x6again:'+old);assert.equal(d().at,old);
+      counts.shortcuts+=2;
       assert.equal(JSON.stringify([g.S.flags,g.S.bag,g.S.x,g.S.y,g.S.id]),baseline,at+' walk changed story');
       const corrupt=JSON.parse(raw);corrupt.explore6.paths[a.id].at=999;
       assert(!g.validStory(corrupt),at+' bad exploration accepted');
@@ -115,12 +131,21 @@ for(const pkg of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
       const a=chapter(c,flags);navigate(a,from);tap('x6to:'+to);
       assert.equal(d().at,from,at);assert(g.U.explore6.say,at);counts.locks++;tap('x6exit');
     }
+    // The player can leave a location, advance the plot and open the
+    // map again in the very same chapter after it has become inaccessible.
+    function stranded(c,site,flag){
+      const a=chapter(c);navigate(a,site);tap('x6exit');
+      g.S.flags[flag]=true;tap('explore6');
+      assert.notEqual(d().at,site,at+' cut off');
+      tap('x6map');paint();assert(!g.targets.some(t=>t.id==='x6again:'+site),at+' bypass via map');
+      tap('x6exit');
+    }
     if(v===2){blocked(9,1,4);blocked(12,7,8);}
     if(v===3){blocked(15,4,7);blocked(15,8,7);}
     if(v===4){blocked(13,6,7);blocked(13,4,7);blocked(13,8,7);}
-    if(v===5){blocked(16,0,1,['c15s4']);blocked(16,2,1,['c15s4']);}
-    if(v===6){blocked(3,4,5);blocked(5,8,5);blocked(9,1,0);blocked(9,2,5);}
-    if(v===7){blocked(12,4,5);blocked(12,2,5);blocked(12,8,5);blocked(13,2,5,['c13s0']);}
+    if(v===5){blocked(16,0,1,['c15s4']);blocked(16,2,1,['c15s4']);stranded(15,1,'c15s4');}
+    if(v===6){blocked(3,4,5,['c03s2']);blocked(5,8,5);blocked(9,1,0);blocked(9,2,5);}
+    if(v===7){blocked(12,4,5);blocked(12,2,5);blocked(12,8,5);blocked(13,2,5,['c13s0']);stranded(11,5,'c11s4');}
   }
 }
 assert.equal(counts.books,6);assert(counts.follow>0);
