@@ -2,7 +2,7 @@ name: Seven standalone adventures for iPad
 on:
   push:
     branches: [feature/roadmap-beta5]
-    paths: ['.github/workflows/roadmap-ipad.yml', 'platforms/ipad/**', 'tools/apple*', 'engine/**', 'books/**', 'tools/build.py', 'tools/foley.py', 'tools/episode.py']
+    paths: ['.github/workflows/roadmap-ipad.yml', 'platforms/ipad/**', 'tools/apple*', 'tools/test_apple_launch.py', 'engine/**', 'books/**', 'tools/build.py', 'tools/foley.py', 'tools/episode.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -12,7 +12,8 @@ jobs:
       fail-fast: false
       matrix:
         check: [device, simulator, originals]
-    runs-on: macos-26
+    # Same pool as the iPad workflow on main. The device target is still arm64.
+    runs-on: macos-26-intel
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
