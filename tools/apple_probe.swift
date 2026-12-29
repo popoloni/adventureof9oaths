@@ -122,6 +122,48 @@ enum AppleProbe {
                 if i == count/2 { graphics.svuotaImmagini() }
                 await Task.yield()
             }
+            // Exercise the native renderer with each cutaway, local map entry and
+            // trial panel. Only the simulator probe can jump directly to these states.
+            let extras = try resumed.evaluate("""
+                (function(){
+                 if(!book.series)return [];
+                 boot('');
+                 var extra=[];
+                 for(var i=0;i<plates6.length;i++){
+                    extra.push("panel('field6');U.fieldSlide6="+i);
+                 }
+                 for(var a of expeditions6.areas){
+                    var c=storyData.findIndex(function(_,i){return a.on(i);});
+                    if(c<0)throw Error('Missing area '+a.id);
+                    extra.push("enter(buildList["+c+"]);U.talk=U.choices=null;if(!exploreOpen6())throw Error('Exploration')");
+                 }
+                 Object.keys(trialsByStep6).forEach(function(k) {
+                   var start = "enter('"+k.slice(0,3)+"');U.talk=U.choices=null;";
+                   start += "var qaStep=episode().steps.find(function(s){return s.flag==='"+k+"'});";
+                   start += "if(!trialStart6(qaStep,qaStep.need))throw Error('Trial');";
+                   trialsByStep6[k].pages.forEach(function(_,j) {
+                     // In 'Twelve copies' the second panel depends on the courier's route.
+                     var choose = j>0 && book.volume===5 && k==='c15s4' ? 'S.trials6[U.trial6].choice=0;' : '';
+                     extra.push(start+choose+'S.trials6[U.trial6].index='+j);
+                   });
+                 });
+                 return extra;
+                })()
+                """)
+            let extraCount = Int(extras.forProperty("length").toInt32())
+            for i in 0..<extraCount {
+                try autoreleasepool {
+                    let prepare = extras.forProperty(String(i)).toString() ?? ""
+                    let start = "boot('');U.mode='play';enter(buildList[0]);U.talk=U.choices=null;"
+                    _ = try resumed.evaluate(start + prepare + ";U.entered=-500")
+                    try resumed.drawFrame(100, with: graphics)
+                    let rendered = try resumed.evaluate("!!U.panel")
+                    try verify(rendered.toBool(), "Failed to open additional screen \(i)")
+                }
+                try progress("Additional screen \(i + 1)/\(extraCount)")
+                await Task.yield()
+            }
+            report["additional"] = extraCount
             report["scenes"] = count
             report["ok"] = true
         } catch {
