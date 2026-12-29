@@ -138,6 +138,8 @@ enum AppleProbe {
                     extra.push("enter(buildList["+c+"]);U.talk=U.choices=null;if(!exploreOpen6())throw Error('Exploration')");
                  }
                  Object.keys(trialsByStep6).forEach(function(k) {
+                   // The same trial is available at Yue's table after either order of discovery.
+                   if(book.volume===4&&k==='c09s2')return;
                    var start = "enter('"+k.slice(0,3)+"');U.talk=U.choices=null;";
                    start += "var qaStep=episode().steps.find(function(s){return s.flag==='"+k+"'});";
                    start += "if(!trialStart6(qaStep,qaStep.need))throw Error('Trial');";

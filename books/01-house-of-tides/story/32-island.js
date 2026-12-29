@@ -473,4 +473,5 @@ actorCues['1/trattaIsola']='trattaIsola';
      line([x-width,y+2,x-4,y-2,x+width,y+Math.sin(angle)*3],'#cff9ff69',2);
    }
  };
+ atmosphere.cueFor=drawWeather.cueFor;
 })(atmosphere);
