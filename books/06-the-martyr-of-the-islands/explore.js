@@ -53,7 +53,7 @@ var expeditions6={
       ['Soglia~Threshold','stanza','legno','Il legno vibra al peso di chi aspetta dall’altra parte.~The boards bend under those waiting outside.',246,550],
       ['Tavolo~Table','focolare','lama','La lama corta serve a lavorare il legno.~The short blade is meant for wood.',1158,549],
       ['Sgabello~Stool','stanza','legno','Fra gamba e traversa entra la punta del dito.~My fingertip fits between leg and crossbar.',1152,618],
-      ['Parete~Wall','camera','sasso','Se alzo la voce, fuori possono sentirmi senza che nessuno entri.~If I raise my voice they can hear me without coming in.']
+      ['Parete~Wall','stanza','sasso','Se alzo la voce, fuori possono sentirmi senza che nessuno entri.~If I raise my voice they can hear me without coming in.']
     ],
     proof:[2,5],here:1,quest:'Posso farmi sentire senza aprire la porta?~Can I be heard without opening the door?',
     ask:'Come posso evitare che gli uomini entrino?~How can I keep the men outside?',

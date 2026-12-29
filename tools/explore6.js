@@ -1,0 +1,127 @@
+#!/usr/bin/env node
+// Run after tools/build.py all. Start at the listed chapter for each focused
+// probe. All movement, discoveries, wrong turns and deductions use tap targets.
+// These probes are in addition to the complete runs in tools/series.js.
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const assert=require('node:assert/strict');
+const out=path.resolve(__dirname,'../dist');
+const routeChapters={2:[2,6,7,16],3:[2,10,13],4:[3,12,19],5:[2,4,18,19],6:[2,4,10,17],7:[9,11,13,14]};
+const counts={books:0,areas:0,sites:0,visits:0,taps:0,maps:0,restores:0,wrong:0,solved:0,follow:0,locks:0};
+for(const pkg of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
+  const res=path.join(out,pkg,'Resources');
+  const book=JSON.parse(fs.readFileSync(path.join(res,'book.json'),'utf8'));
+  if(!book.series)continue;
+  const v=book.volume,images=fs.readdirSync(res);
+  const compiled=new vm.Script(fs.readFileSync(path.join(res,'gioco.js'),'utf8'));
+  counts.books++;
+  for(const lang of ['it','en']){
+    let raw='',at=v+'/'+lang;
+    const g=vm.createContext({persist(s){raw=s;return true;}});
+    compiled.runInContext(g);
+    function paint(){
+      g.paint();
+      for(const op of g.commands){
+        if(op[0]==='img')assert(images.includes(op[1]+'.webp'),at+' missing asset '+op[1]);
+        if(op[0]==='txt')assert(op[1]?.trim()&&!op[1].includes('~'),at+' missing text '+op[1]);
+        for(const n of op)if(typeof n==='number')assert(Number.isFinite(n),at+' bad draw');
+      }
+    }
+    function tap(id){
+      paint();
+      const p=g.targets.find(t=>t.id===id);
+      assert(p,at+' missing target '+id+' / '+g.targets.map(t=>t.id));
+      const x=p.x+p.w/2,y=p.y+p.h/2;
+      assert.equal(g.at(x,y),id,at+' overlap '+id+' / '+g.at(x,y));
+      g.event('down',1,x,y,g.T+300);
+      g.event('up',1,x,y,g.T+45);
+      counts.taps++;
+    }
+    function chapter(c,flags=[]){
+      at=v+'/'+lang+'/'+c;
+      g.boot('');g.S.lang=lang;g.play();g.enter('c'+String(c).padStart(2,'0'));
+      if(g.U.talk)g.advance(true);
+      // Isolated checkpoints for the post-event gate tests only.
+      for(const f of flags)g.S.flags[f]=true;
+      g.tick(g.T+1200);
+      tap('explore6');assert.equal(g.U.panel,'explore6');
+      return g.walkingAtlas6.area();
+    }
+    function saveLoad(){
+      const str=raw;
+      assert(g.boot(str),at+' load '+g.loadIssue);g.play();
+      assert.equal(g.U.panel,'explore6',at);
+      assert.equal(JSON.stringify(g.S),str,at+' non-idempotent resume');
+      counts.restores++;
+    }
+    function d(){return g.S.explore6.paths[g.walkingAtlas6.area().id];}
+    function navigate(a,dest){
+      const seen=new Set(),pending=[[d().at,[]]];
+      while(pending.length){
+        const [i,trail]=pending.shift();
+        if(seen.has(i))continue;
+        seen.add(i);
+        if(i===dest){
+          for(const j of trail){tap('x6to:'+j);assert.equal(d().at,j,at);counts.visits++;}
+          return;
+        }
+        for(const e of a.edges.split(' ')){
+          if(!e.includes(i)||a.lock?.(e,g.page().ch,d()))continue;
+          const j=Number(e.replace(String(i),''));
+          pending.push([j,trail.concat(j)]);
+        }
+      }
+      throw Error(at+' unreachable '+dest+' from '+d().at);
+    }
+    function solve(a){
+      const order=lang==='it'?a.proof.slice():a.proof.slice().reverse();
+      for(const k of order){
+        navigate(a,k);tap('x6find');assert(d().seen.includes(k),at);
+        tap('x6dismiss');saveLoad();
+      }
+      navigate(a,a.here);tap('x6find');
+      assert(g.U.explore6.question,at);
+      tap(a.right?'x6no':'x6yes');assert(!d().solved,at);
+      counts.wrong++;tap('x6dismiss');tap('x6find');tap(a.right?'x6yes':'x6no');
+      assert(d().solved&&g.exploreAdvantage6(),at);
+      counts.solved++;saveLoad();
+    }
+    const areas=g.expeditions6.areas;
+    assert.equal(areas.length,routeChapters[v].length);
+    for(const [index,chapterNo] of routeChapters[v].entries()){
+      const a=chapter(chapterNo);
+      assert.equal(a.id,areas[index].id,at);
+      if(lang==='it'){counts.areas++;counts.sites+=a.sites.length;}
+      const baseline=JSON.stringify([g.S.flags,g.S.bag,g.S.x,g.S.y,g.S.id]);
+      for(const k of a.actions)assert(g.storyData.some(c=>c.steps.some(t=>t.flag===k)),at+' broken step '+k);
+      tap('x6map');saveLoad();paint();assert(d().map);tap('x6map');counts.maps++;
+      solve(a);
+      for(let j=0;j<a.sites.length;j++){
+        navigate(a,j);tap('x6find');paint();tap('x6dismiss');
+      }
+      assert.equal(d().seen.length,a.sites.length,at);
+      assert.equal(g.exploreNotes6().length,a.sites.length+1,at);
+      assert.equal(JSON.stringify([g.S.flags,g.S.bag,g.S.x,g.S.y,g.S.id]),baseline,at+' walk changed story');
+      const corrupt=JSON.parse(raw);corrupt.explore6.paths[a.id].at=999;
+      assert(!g.validStory(corrupt),at+' bad exploration accepted');
+      const pos=d().at;tap('x6exit');assert(!g.U.panel);tap('explore6');assert.equal(d().at,pos);
+      paint();
+      if(g.targets.some(t=>t.id==='x6track')){
+        tap('x6track');assert(!g.U.panel&&g.U.walk,at);counts.follow++;
+      }else tap('x6exit');
+      g.rewind(chapterNo);assert(!g.S.explore6,at+' rewind kept later observations');
+    }
+    function blocked(c,from,to,flags){
+      const a=chapter(c,flags);navigate(a,from);tap('x6to:'+to);
+      assert.equal(d().at,from,at);assert(g.U.explore6.say,at);counts.locks++;tap('x6exit');
+    }
+    if(v===2){blocked(9,1,4);blocked(12,7,8);}
+    if(v===3){blocked(15,4,7);blocked(15,8,7);}
+    if(v===4){blocked(13,6,7);blocked(13,4,7);blocked(13,8,7);}
+    if(v===5){blocked(16,0,1,['c15s4']);blocked(16,2,1,['c15s4']);}
+    if(v===6){blocked(3,4,5);blocked(5,8,5);blocked(9,1,0);blocked(9,2,5);}
+    if(v===7){blocked(12,4,5);blocked(12,2,5);blocked(12,8,5);blocked(13,2,5,['c13s0']);}
+  }
+}
+assert.equal(counts.books,6);assert(counts.follow>0);
+console.log('PASS exploration IT + EN',counts);

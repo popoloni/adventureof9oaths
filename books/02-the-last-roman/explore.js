@@ -37,7 +37,7 @@ var expeditions6={
       ['Fattoria~Farm','stalle','legno','Due tacche sul battente. Due giorni senza carro.~Two notches on the door. Two days without a cart.'],
       ['Strada~Road','strada','sasso','La carreggiata scende a sinistra. Una ruota storta tirerebbe verso il fosso.~The road falls away to the left. A bent wheel would pull towards the ditch.'],
       ['Amministratore~Steward','archivio','moneta','Sul conto sono scritte giornate di lavoro. Nessuna clausola trattiene il bambino.~The ledger lists days of labour. No clause binds the boy.'],
-      ['Muro caduto~Fallen wall','pietre','sasso','Il campo è coltivato. Non è rimasto nessuno a riparare il muro.~The field is tended. Nobody is left to mend the wall.'],
+      ['Muro caduto~Fallen wall','stalle','sasso','Il campo è coltivato. Non è rimasto nessuno a riparare il muro.~The field is tended. Nobody is left to mend the wall.'],
       ['Il carro~Cart','cortile','legno','Qualcuno ha rinforzato il mozzo con una striscia di cuoio.~Someone has bound the hub with leather.'],
       ['Casa di Muirenn~Muirenn’s house','focolare','panno','La stecca è pronta sul tavolo, a portata della mano buona.~The splint is ready on the table, within reach of the good hand.']
     ],
