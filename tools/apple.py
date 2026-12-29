@@ -179,7 +179,15 @@ def test_one(device, info, app, ident, capture=None):
         print(name, result, flush=True)
         if not result["ok"] or result["storage"] != info["storage"]:
             raise RuntimeError(f"Simulator failure for {name}: {result}")
-        if result["scenes"] != (20 if info.get("series") else 33):
+        expected = 20 if info.get("series") else 33
+        if info.get("volume") == 1 and info.get("beta") == 6:
+            # Count the actual scene registrations independently of Swift.
+            script = ROOT / "dist" / (name + ".swiftpm") / "Resources" / "gioco.js"
+            count = "const g={};require('vm').runInNewContext(require('fs').readFileSync(process.argv[1],'utf8'),g);console.log(new Set(g.buildList).size)"
+            expected = int(command("node", "-e", count, script))
+            if expected < 60:
+                raise RuntimeError("Missing Book I scenes")
+        if result["scenes"] != expected:
             raise RuntimeError("Incomplete scene coverage for " + name)
         if capture:
             images = list(frames.glob("*.png"))
