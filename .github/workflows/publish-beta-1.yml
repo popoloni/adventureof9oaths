@@ -1,0 +1,41 @@
+name: Publish Beta 1
+on:
+  push:
+    branches: [release/beta-1]
+permissions:
+  contents: write
+concurrency: adventureof9oaths-beta-1
+jobs:
+  publish:
+    if: github.repository == 'popoloni/adventureof9oaths'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rebuild the seven games and verify every archive by SHA-256
+        run: |
+          python3 tools/build.py all
+          python3 tools/package_beta1.py
+          test "$(find dist/beta1 -name '*.zip' | wc -l)" -eq 7
+      - name: Publish the verified downloads as a prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          ## I nove giuramenti · Beta 1
+          Sette avventure indipendenti in italiano e inglese. Scarica lo ZIP numerato del libro che vuoi giocare ed estrailo. Ogni volume ha il proprio prologo guidato, il salvataggio automatico e tre spazi manuali.
+
+          - **iPad** — Apri il progetto `.swiftpm` in Swift Playground su iPadOS 17 o successivo e premi ▶. La compilazione con SDK Apple e il collaudo su dispositivo restano da verificare.
+          - **Computer** — Apri il file `.html` in un browser con JavaScript attivo. Il gioco funziona offline.
+
+          ## The Nine Oaths · Beta 1
+          Seven standalone adventures in Italian and English. Download and unzip the numbered archive for the book you want to play. Each game includes a guided prologue, autosave and three manual slots.
+
+          - **iPad** — Open the `.swiftpm` project in Swift Playground on iPadOS 17 or later and press ▶. Apple SDK compilation and device testing are pending.
+          - **Desktop** — Open the `.html` file in a JavaScript-enabled browser. The game works offline.
+          NOTES
+          gh release create v1.0.0-beta.1 dist/beta1/*.zip \
+            --repo "$GITHUB_REPOSITORY" --target 6f96db163deef0a37dac3d4303cd712ebc0d0fd8 \
+            --title "Beta 1" --prerelease --notes-file "$RUNNER_TEMP/notes.md"
