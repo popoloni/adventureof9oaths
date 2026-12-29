@@ -1,4 +1,20 @@
-# Editing the seven games · Beta 5
+# Editing the seven games · Beta 6
+
+## Beta 6 additions
+
+Book I supplies its own scene scripts. The chest has a single owner at any instant. Update its state via `chestMove6` in [24-chest.js](books/01-house-of-tides/story/24-chest.js) and use the floor lanes in that file to keep it clear of furniture. Inventory ownership and the saved room must agree. Check the original Beta 6 in-hand state and the older gesture mappings in [23-legacy.js](books/01-house-of-tides/story/23-legacy.js). Run `chest6.js` and `house6.js` after editing the route.
+
+In Books II–VII, start with [Book II](books/02-the-last-roman). Root-level book scripts are appended after the episode engine. Each file has a separate role.
+
+| File | Editing rule | Test after rebuilding |
+| --- | --- | --- |
+| `chronicle.js` | Keep one bilingual goal per chapter. The array index of an illustration is also its saved album ID. Append new entries without reordering existing ones. Use a scene or action key for the speech that opens it. | `node tools/performance.js` |
+| `explore.js` | Keep route IDs and site indices stable. Declare safe left/right walking limits, foot height and observation point for each custom background. Check both directions after a road closes. | `node tools/explore6.js` |
+| `trials.js` | Keep action flags stable. Define valid intermediate states and test wrong connections, reset and save/reload. Keep `tools/puzzle-route.js` up to date. IV allows two encounter orders for the same comparison. | `node tools/trials6.js` and `node tools/roadmap.js` |
+| `assets/*.webp` | Assets are copied into this book’s Swift project and embedded in its HTML. Verify the backdrops, cutaways and touch targets in both languages. | `python3 tools/expansion_web6.py --dist dist` |
+
+The on-disk save format remains revision 2 with content revision 5. Optional fields carry the album, route notes and trials. Use the book manifest’s `beta` field for the distribution number.
+
 
 Run `python3 tools/build.py all` for the whole series or give the directory name of a single game, for instance `python3 tools/build.py 07-the-last-oath`. Each output runs on its own. The first book has custom scene scripts. The other six use the bilingual format below. See [the player guide and test commands](README.md) and [Beta 5 notes](BETA5.md) for the scope of the changes in [`v1.0.0-beta.5`](https://github.com/popoloni/adventureof9oaths/tree/v1.0.0-beta.5).
 
