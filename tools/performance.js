@@ -6,7 +6,15 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const assert=require('node:assert/strict');
 const root=path.join(__dirname,'..','dist');
 const seen=new Set(),moods=new Set(),poses=new Set(),stages=new Set();
-let scenes=0,roles=0,samples=0,portraits=0;
+let scenes=0,roles=0,samples=0,portraits=0,plates=0,plateLines=0;
+// In volume I some scenes use the engine's neutral direction. Pin those IDs
+// so dropping a directed scene cannot silently turn it into another fallback.
+const neutral=new Set((`v10dietro v10fuoco deposizioni15 leva18 crollo18 eco18
+ sbarco cena6 tracce0 cortile2 colpo2 lavatoio scorte banco6 orzo stipite3 lampo3
+ chiave3 polsi4 risveglio4 misura4 esterno4 reperti5 confronto5 v6capo v6bianco
+ v6parete v6baia v6riva v6alto v6pietra v6ritorno v6porto v7panche v7stalle
+ v8via v8campi v8muro v8cappella v8scafo v7sguardo v9luce i_mappa i_reti
+ i_costa i_rimessa i_imbarco`).split(/\s+/));
 function dimensions(file){
  const b=fs.readFileSync(file);
  assert.equal(b.toString('ascii',8,12),'WEBP');
@@ -17,6 +25,48 @@ function dimensions(file){
   default:throw Error(file);
  }
 }
+function checkPlates(g,dir){
+ const encountered=new Set();
+ assert.equal(g.plates6.length,5);
+ const keys=new Set(g.plates6.flatMap(p=>p.at));
+ for(const [j,p] of g.plates6.entries()){
+  const [w,h]=dimensions(path.join(dir,'scena6_'+j+'.webp'));
+  assert.equal(w,2*h,'illustration aspect ratio '+j);
+  assert(p.at.length&&p.title.length===2&&p.note.length===2);
+ }
+ // Use the real opening lines and responses. Some illustrations switch
+ // between two lines of the same exchange.
+ for(const key of keys){
+  const id=key.slice(0,3),ref=g.book.volume+' '+key;
+  g.boot('');g.U.mode='play';g.S.guida=false;g.enter(id);
+  if(key!==id){
+   const step=g.episode().steps.concat(g.episode().extras).find(s=>s.flag===key);
+   assert(step,ref+' absent dialogue trigger');
+   g.say(g.caseLine(step),'',key);
+  }
+  assert(g.U.talk,ref+' missing dialogue');
+  for(let i=0;g.U.talk;i++,g.advance(false)){
+   const expected=g.plates6.findIndex(p=>p.at.includes(key)&&i>=(p.from??0)&&i<=(p.to??Infinity));
+   assert.equal(g.currentPlate6(g.U.talk),expected,ref+' line '+i);
+   if(expected<0)continue;
+   encountered.add(expected);
+   assert(g.S.album6.includes(expected),ref+' missing in album');
+   assert.equal(new Set(g.S.album6).size,g.S.album6.length,ref+' duplicate');
+   const snap=g.save();
+   for(const lang of ['it','en']){
+    assert(g.boot(snap),ref+' reload');g.play();g.S.lang=lang;g.paint();
+    assert.equal(g.U.talk.index,i,ref+' restored dialogue');
+    const shots=g.commands.filter(op=>op[0]==='img');
+    assert.equal(shots.length,1,ref+' unexpected sprite over a cutaway');
+    assert.equal(shots[0][1],'scena6_'+expected,ref+' wrong frame');
+    assert(g.targets.some(t=>t.id==='next'),ref+' no way to continue');
+    plateLines++;
+   }
+  }
+ }
+ assert.equal(encountered.size,g.plates6.length,'unreachable story illustration');
+ plates+=encountered.size;
+}
 for(const folder of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
  const dir=path.join(root,folder,'Resources');
  const read=f=>fs.readFileSync(path.join(dir,f),'utf8');
@@ -25,7 +75,15 @@ for(const folder of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
  vm.runInContext(read('gioco.js'),g);
  const book=g.book.volume;
  seen.add(book);
- assert.deepEqual(Object.keys(g.directionData),Array.from(g.buildList),folder);
+ assert.equal(g.buildList.length,book===1?107:20,folder);
+ assert.equal(new Set(g.buildList).size,g.buildList.length,folder);
+ if(book===1){
+  assert.deepEqual(Object.keys(g.directionData).sort(),Array.from(g.buildList).filter(id=>!neutral.has(id)).sort(),folder);
+  assert.equal(Object.keys(g.directionData).length,60,folder);
+ }else{
+  assert.deepEqual(Object.keys(g.directionData),Array.from(g.buildList),folder);
+  checkPlates(g,dir);
+ }
  const sheets=new Map();
  for(const [name,player] of Object.entries(g.players)){
   for(const field of ['still','steady','sad','warm']){
@@ -42,6 +100,8 @@ for(const folder of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
  for(const id of g.buildList){
   g.boot('');g.U.mode='play';g.enter(id);g.U.talk=null;g.S.talk=null;g.U.entered=-2000;
   const hero=g.heroId(),cue=g.direction(),where=book+' '+id;
+  if(book===1&&neutral.has(id))assert.deepEqual({...cue},{mood:'intent',stage:'near'},where);
+  else assert.equal(cue,g.directionData[id],where);
   scenes++;stages.add(cue.stage);moods.add(cue.mood);
   const actors=()=>g.places().filter(p=>p.actor);
   const initial=actors();
@@ -62,6 +122,7 @@ for(const folder of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
    }
   }
   roles+=initial.length;
+  let stationary;
   for(const time of [0,500,1300,2200,3800,5100,6700]){
    g.U.stage=g.U.perform=time;
    const places=g.places(),group=places.filter(q=>q.actor);
@@ -80,9 +141,27 @@ for(const folder of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
    }
    g.paint();
    const depth=g.commands.filter(op=>op[0]==='move'&&layout.some(p=>p.mx===op[1]&&p.foot===op[2])).map(op=>op[2]);
-   if(!g.book.closeups.includes(g.S.room)){
+   if(g.book.closeups.includes(g.S.room)||book===1&&id==='reperti5'){
+    // The evidence board is a close-up inside the otherwise walkable archive.
+    assert.equal(depth.length,0,where+' actor on illustration');
+   }else{
     assert.equal(depth.length,layout.length,where);
     assert.deepEqual(depth,depth.slice().sort((a,b)=>a-b),where+' paint order');
+    // The first game's walk sheet uses a three-pixel shadow offset.
+    const feet=g.commands.filter(op=>op[0]==='oval'&&(op[5]==='#030d17a6'||book===1&&op[5]==='#03111fb3'));
+    assert.equal(feet.length,layout.length,where+' contact shadows');
+    for(const a of layout)assert(feet.some(op=>op[1]===a.mx&&op[2]===a.foot-(op[5]==='#03111fb3'?3:2)),where+' '+a.actor+' feet');
+    // Compare the entire resting body, including orientation and the crop,
+    // so a wobbling sprite cannot pass with an identical shadow.
+    const signature=JSON.stringify(feet.map(op=>{
+     const from=g.commands.indexOf(op),end=g.commands.findIndex((q,i)=>i>from&&q[0]==='restore');
+     assert(end>from&&g.commands[from+1][0]==='save',where+' missing actor transform');
+     const body=g.commands.slice(from,end);
+     assert(body.some(q=>q[0]==='img'),where+' missing actor image');
+     return body;
+    }));
+    if(stationary)assert.equal(signature,stationary,where+' idle movement');
+    stationary=signature;
    }
    samples++;
   }
@@ -121,6 +200,6 @@ for(const folder of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
  }
  console.log(folder, Object.keys(g.players).length,'actor sets,',sheets.size,'pose/portrait sheets');
 }
-assert.equal(seen.size,7);assert.equal(scenes,153);
+assert.equal(seen.size,7);assert.equal(scenes,227);assert.equal(plates,30);
 assert(stages.size===5&&moods.size===7&&poses.size===10);
-console.log({scenes,roles,samples,portraits,poses:[...poses],moods:[...moods]});
+console.log({scenes,roles,samples,portraits,plates,plateLines,poses:[...poses],moods:[...moods]});
