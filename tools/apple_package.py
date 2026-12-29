@@ -1,4 +1,5 @@
 """Build the real Swift Playground projects in Xcode and launch their unmodified apps."""
+import argparse
 import json
 import plistlib
 import shutil
@@ -73,45 +74,50 @@ def smoke(device, app, temp, checker):
         sim("uninstall", device, ident, check=False)
 
 
+def run_phase(manifests, sdk, device=None, checker=None):
+    dest = "generic/platform=iOS" if sdk == "iphoneos" else "platform=iOS Simulator,id=" + device
+    failed = []
+    for manifest in manifests:
+        book = json.loads(manifest.read_bytes())
+        name = book["package"]
+        with tempfile.TemporaryDirectory() as folder:
+            temp = Path(folder)
+            try:
+                pkg = temp / (name + ".swiftpm")
+                shutil.copytree(ROOT / "dist" / pkg.name, pkg)
+                selected = scheme(pkg, book["name"])
+                app = build(pkg, selected, dest, temp / "DerivedData", sdk)
+                if sdk == "iphonesimulator":
+                    smoke(device, app, temp, checker)
+                print("PASS", sdk, name, flush=True)
+            except Exception as exc:
+                print("FAIL", sdk, name, exc, flush=True)
+                failed.append(name + " " + sdk)
+    return failed
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--only", choices=["device", "simulator"])
+    args = parser.parse_args()
     manifests = sorted((ROOT / "books").glob("*/book.json"))
     if len(manifests) != 7:
         raise RuntimeError("Expected seven volumes")
     print(command("xcodebuild", "-version"), flush=True)
     failed = []
-    with tempfile.TemporaryDirectory() as work:
-        checker = Path(work) / "check-screen"
-        command("xcrun", "swiftc", ROOT / "tools/apple_screen.swift", "-o", checker)
-        device = new_ipad()
-        try:
-            sim("bootstatus", device, "-b", timeout=300)
-            for manifest in manifests:
-                book = json.loads(manifest.read_bytes())
-                name = book["package"]
-                with tempfile.TemporaryDirectory(dir=work) as folder:
-                    temp = Path(folder)
-                    derived = temp / "DerivedData"
-                    try:
-                        pkg = temp / (name + ".swiftpm")
-                        shutil.copytree(ROOT / "dist" / pkg.name, pkg)
-                        selected = scheme(pkg, book["name"])
-                    except Exception as exc:
-                        print("FAIL manifest", name, exc, flush=True)
-                        failed.append(name + " manifest")
-                        continue
-                    for sdk, dest in [("iphoneos", "generic/platform=iOS"),
-                                      ("iphonesimulator", "platform=iOS Simulator,id=" + device)]:
-                        try:
-                            app = build(pkg, selected, dest, derived, sdk)
-                            if sdk == "iphonesimulator":
-                                smoke(device, app, temp, checker)
-                            print("PASS", sdk, name, flush=True)
-                        except Exception as exc:
-                            print("FAIL", sdk, name, exc, flush=True)
-                            failed.append(name + " " + sdk)
-        finally:
-            sim("shutdown", device, check=False)
-            sim("delete", device, check=False)
+    if args.only != "simulator":
+        failed.extend(run_phase(manifests, "iphoneos"))
+    if args.only != "device":
+        with tempfile.TemporaryDirectory() as work:
+            checker = Path(work) / "check-screen"
+            command("xcrun", "swiftc", ROOT / "tools/apple_screen.swift", "-o", checker)
+            device = new_ipad()
+            try:
+                sim("bootstatus", device, "-b", timeout=300)
+                failed.extend(run_phase(manifests, "iphonesimulator", device, checker))
+            finally:
+                sim("shutdown", device, check=False)
+                sim("delete", device, check=False)
     if failed:
         raise SystemExit("Failed package checks: " + ", ".join(failed))
 
