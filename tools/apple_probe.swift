@@ -55,9 +55,14 @@ enum AppleProbe {
         started = true
         let folder = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         let file = folder.appendingPathComponent("beta2-qa.json")
+        func progress(_ stage: String) throws {
+            let path = file.deletingPathExtension().appendingPathExtension("progress")
+            try Data(stage.utf8).write(to: path, options: .atomic)
+        }
         var report: [String: Any] = ["ok": false, "storage": Risorse.libro.chiave]
         do {
             try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+            try progress("SwiftUI ready")
             let graphics = Disegnatore()
             let game = Motore()
             try game.drawFrame(0, with: graphics)
@@ -67,6 +72,7 @@ enum AppleProbe {
             try game.drawFrame(490, with: graphics)
             let inStory = try game.evaluate("S.lang==='en' && S.started && U.mode==='play' && !autoFailed")
             try verify(inStory.toBool(), "Failed to start using native touch input")
+            try progress("Started in English")
             game.sospendi()
             let stored = try game.evaluate("JSON.stringify(S)")
             let resumed = Motore()
@@ -83,6 +89,7 @@ enum AppleProbe {
             try resumed.drawFrame(730, with: graphics)
             let manual = try resumed.evaluate("!!slotRead(1) && !slotRead(1).failed")
             try verify(manual.toBool(), "Manual slot did not persist")
+            try progress("Autosave, restore and manual save passed")
             let count = Int(try resumed.evaluate("buildList.length").toInt32())
             for i in 0..<count {
                 try autoreleasepool {
@@ -96,6 +103,7 @@ enum AppleProbe {
                     try resumed.drawFrame(75, with: graphics)
                     try resumed.drawFrame(157, with: graphics)
                 }
+                try progress("Scene \(i + 1)/\(count)")
                 if i == count/2 { graphics.svuotaImmagini() }
                 await Task.yield()
             }

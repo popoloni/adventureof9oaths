@@ -100,19 +100,31 @@ def test_one(device, pkg, info, folder):
         dict(CFBundleName=name+"Resources", CFBundleIdentifier=ident+".resources",
              CFBundlePackageType="BNDL", CFBundleVersion="1")))
     command("codesign", "--force", "--sign", "-", "--timestamp=none", app)
-    sim("install", device, app)
+    sim("install", device, app, timeout=360)
     data = Path(sim("get_app_container", device, ident, "data"))
     report = data/"Documents"/"beta2-qa.json"
-    print(sim("launch", device, ident), flush=True)
+    progress = report.with_suffix(".progress")
+    print(sim("launch", device, ident, timeout=360), flush=True)
     try:
-        until = time.monotonic() + 90
+        # A fresh simulator may need over a minute just to present the
+        # first window. Give startup its own allowance and keep an absolute
+        # deadline even while the scene counter is moving.
+        start = time.monotonic()
+        until = start + 300
+        stage = "launch"
         while not report.exists() and time.monotonic() < until:
+            if progress.exists():
+                latest = progress.read_text()
+                if latest != stage:
+                    stage = latest
+                    print(name, stage, round(time.monotonic() - start), "seconds", flush=True)
+                    until = min(start + 600, time.monotonic() + 180)
             time.sleep(.5)
         if not report.exists():
             log = sim("spawn", device, "log", "show", "--last", "2m", "--style", "compact",
                       "--predicate", f'process == "{name}"', check=False)
             print(log[-3500:])
-            raise RuntimeError("No iPad Simulator report from " + name)
+            raise RuntimeError(f"No iPad Simulator report from {name} after {stage}")
         result = json.loads(report.read_bytes())
         print(name, result, flush=True)
         if not result["ok"] or result["storage"] != info["storage"]:
@@ -170,7 +182,7 @@ def main():
     if args.only != "device":
         device = new_ipad()
         try:
-            sim("bootstatus", device, "-b", timeout=300)
+            sim("bootstatus", device, "-b", timeout=600)
             failed.extend(run_phase(manifests, "simulator", device))
         finally:
             sim("shutdown", device, check=False)
