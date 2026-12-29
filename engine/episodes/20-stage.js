@@ -8,6 +8,8 @@ function objectPoint(a){
  var high=room==='nave'||room==='riva'||room==='isola'||room==='strada'||room==='marea'||room==='porto'||room==='vallo'||room==='bosco'||room==='rovine'||room==='scogli';
  var lineup=high?[[688,715],[1387,602],[94,559],[1081,861],[688,876],[424,351],[1168,335]]:
   [[713,623],[139,376],[1347,363],[688,876],[1123,883],[511,301],[956,317]];
+ // Objects that can be picked up need a resting place on the ground.
+ if(a.take)lineup=[[622,737],[1385,784],[96,751],[1081,882],[734,905],[417,766],[1245,744]];
  // Different corners come into play on revisiting the same setting.
  var shift=page().ch%3;
  return lineup[i<3?(shift+i)%3:i];
@@ -29,11 +31,7 @@ function hero(){
 function scenery(){
  var c=episode(),p=places(),s=currentStep(),time=U.perform||0;
  drawRoom(c.room);
- if(['vallo','riva','tempesta','pietre'].includes(c.room))rain(57,.71);
- if(['chiesa','sala','tenda','archivio','cina','consiglio','assedio'].includes(c.room)){
-   var r=121+8*Math.sin(time*.0051);
-   oval(1149,505,r,r,'#ffd4700b');
- }
+ atmosphere(false);
  p.forEach(function(q){
    var a=q.entry;if(!a)return;
    if(a.take){oval(q.mx,q.my+24,46,12,'#150c0859');icon(a.take,q.mx,q.my,80);}
@@ -46,6 +44,7 @@ function scenery(){
  if(U.walk){oval(U.walk.x,U.walk.y,21,10,null,'#ffecbbb3',3);oval(U.walk.x,U.walk.y,4,3,gold);}
  var list=p.filter(function(q){return q.actor;});list.push({foot:S.y});
  list.sort(function(a,b){return a.foot-b.foot;}).forEach(function(q){if(q.actor)performNPC(q);else hero();});
+ atmosphere(true);
 }
 function cover(){
  scenePic('titolo'+book.volume);

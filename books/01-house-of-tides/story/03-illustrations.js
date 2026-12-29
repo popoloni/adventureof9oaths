@@ -61,10 +61,8 @@ function inscription(){
 }
 function scenery(){
  scenePic(S.room);
+ atmosphere(false);
  if(S.room==='camera')inscription();
- if(S.id==='prova'&&f('p6varo')){
-   for(var k=0;k<11;k++)oval(755+Math.sin(k*57+T*.0004)*426,174+23*k,966,128,'#d3e2e920');
- }
  if(S.id==='riparazione'&&f('p8asse'))line([1157,555,1160,533,1170,524,1187,519],'#d2af77',4);
  if(S.id==='domani')oval(545,711,89,20,'#53432c6c','#e5b36988',2);
  if(S.id==='domanda'){
@@ -74,14 +72,12 @@ function scenery(){
  if(S.id==='patto'){
    box(644,480,24,24,4,cream,ink,2);oval(655,492,4,4,ink);icon('fibbia',711,489,48);
    line([758,490,791,499],'#14171f',11);oval(855,496,21,10,'#c6c1a7','#695235',2);}
- if(S.room==='eco'){draw('save');draw('alpha',.1+.055*Math.sin(T*.004));box(0,0,1500,1000,0,'#9b2518');draw('restore');return;}
+ if(S.room==='eco')return;
  if(S.room==='giuramento')return;
  if(U.walk){var a=U.walk;oval(a.x,a.y,22,10,null,'#ffecbbb3',3);oval(a.x,a.y,4,3,gold);}
  var list=places().filter(function(q){return q.actor;});list.push({foot:S.y});
  list.sort(function(a,b){return a.foot-b.foot;}).forEach(function(q){if(q.actor)npc(q);else hero();});
- if(S.room==='tempesta'||S.room==='pietre')rain(S.room==='tempesta'?117:65,S.room==='tempesta'?1.26:.78);
- var lightPos={focolare:[842,584],sala:[808,562],muro:[1102,440],stalle:[994,494],sotto:[537,557],archivio:[1305,359],stanza:[1133,456],vecchia:[679,518]}[S.room];
- if(lightPos){var x=lightPos[0],y=lightPos[1],r=99+7*Math.sin(T*.005);oval(x,y,r,r,'#ffd27c0b');oval(x,y,r*.54,r*.52,'#ffb2350a');}
+ atmosphere(true);
  if(U.talk&&U.talk.lines[U.talk.index][0]==='eco')box(0,0,1500,1000,0,'#62232755');
 }
 function finale(){

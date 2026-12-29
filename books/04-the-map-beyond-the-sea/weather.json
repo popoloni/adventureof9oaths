@@ -1,0 +1,22 @@
+{
+  "c00": {"room": "cina", "fire": 2, "dust": 1, "after": {"c00s0": {"fire": 3}}},
+  "c01": {"room": "nave", "sea": 2, "wind": 2, "after": {"c01s4": {"wind": -3, "sea": 3}}},
+  "c02": {"room": "porto", "sea": 2, "wind": 1, "gulls": 1},
+  "c03": {"room": "costantinopoli", "sea": 1, "wind": 1, "leaves": 2},
+  "c04": {"room": "stanza", "fire": 1, "dust": 2},
+  "c05": {"room": "cortile", "dust": 1, "wind": 1},
+  "c06": {"room": "archivio", "fire": 1, "dust": 2},
+  "c07": {"room": "camera", "dust": 2, "after": {"c07s1": {"echo": 1}, "c07s2": {"echo": 0}}},
+  "c08": {"room": "archivio", "fire": 1, "dust": 1, "tone": "dusk"},
+  "c09": {"room": "archivio", "fire": 1, "dust": 2},
+  "c10": {"room": "cortile", "dust": 2, "wind": -2},
+  "c11": {"room": "nave", "sea": 2, "wind": -3},
+  "c12": {"room": "archivio", "fire": 1, "dust": 1},
+  "c13": {"room": "mercato", "wind": 2, "dust": 2},
+  "c14": {"room": "stanza", "fire": 2, "dust": 1},
+  "c15": {"room": "archivio", "fire": 1, "tone": "blue", "dust": 1},
+  "c16": {"room": "cortile", "wind": -1, "leaves": 2},
+  "c17": {"room": "archivio", "fire": 1, "dust": 2},
+  "c18": {"room": "porto", "sea": 1, "wind": 1, "after": {"c18s5": {"sea": 2, "rain": 2, "wind": -2}}},
+  "c19": {"room": "consiglio", "fire": 1, "dust": 2, "wind": 2}
+}

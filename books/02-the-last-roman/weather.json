@@ -1,0 +1,22 @@
+{
+  "c00": {"room": "vallo", "wind": -2, "rain": 2, "tone": "blue"},
+  "c01": {"room": "nave", "sea": 2, "wind": 2},
+  "c02": {"room": "stanza", "fire": 1, "dust": 1, "after": {"c02s0": {"echo": 1}, "c02s2": {"echo": 0}}},
+  "c03": {"room": "porto", "sea": 1, "wind": 1, "gulls": 1},
+  "c04": {"room": "stanza", "fire": 1, "tone": "night"},
+  "c05": {"room": "nave", "sea": 3, "wind": -3},
+  "c06": {"room": "strada", "wind": -2, "leaves": 1},
+  "c07": {"room": "stalle", "fire": 1, "tone": "dusk", "after": {"c07s3": {"fire": 2}}},
+  "c08": {"room": "bosco", "sea": 2, "leaves": 1, "wind": 2, "after": {"c08s3": {"leaves": 0}}},
+  "c09": {"room": "rovine", "rain": 2, "wind": -1, "sea": 1, "tone": "blue"},
+  "c10": {"room": "stanza", "fire": 1, "drip": 1, "after": {"c10s4": {"drip": 0}}},
+  "c11": {"room": "archivio", "fire": 1, "dust": 2, "drip": 1},
+  "c12": {"room": "archivio", "fire": 1, "dust": 1, "tone": "dusk"},
+  "c13": {"room": "archivio", "fire": 2, "dust": 1},
+  "c14": {"room": "cortile", "fire": 1, "wind": -3},
+  "c15": {"room": "archivio", "fire": 1, "dust": 1, "after": {"c15s1": {"echo": 1}, "c15s2": {"echo": 0}}},
+  "c16": {"room": "vallo", "wind": 1, "tone": "dusk"},
+  "c17": {"room": "cortile", "fire": 1, "wind": -1, "tone": "dusk"},
+  "c18": {"room": "archivio", "fire": 1, "dust": 2},
+  "c19": {"room": "ovest", "sea": 2, "wind": 2, "gulls": 1}
+}
