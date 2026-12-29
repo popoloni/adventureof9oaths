@@ -24,10 +24,36 @@
   "music": "maree",
   "closeups": [
     "giuramento",
-    "eco"
+    "eco",
+    "ferita",
+    "colpo",
+    "canto",
+    "arvid",
+    "crollo",
+    "ecostipite",
+    "ecopolsi",
+    "ecoisola",
+    "ecofine",
+    "duello",
+    "leva",
+    "sguardo",
+    "sottobanco"
   ],
   "bottomDialogue": [
-    "eco"
+    "eco",
+    "ferita",
+    "colpo",
+    "canto",
+    "arvid",
+    "crollo",
+    "ecostipite",
+    "ecopolsi",
+    "ecoisola",
+    "ecofine",
+    "duello",
+    "leva",
+    "sguardo",
+    "sottobanco"
   ],
   "volume": 1,
   "assets": [
@@ -57,5 +83,6 @@
     "stalle",
     "stanza",
     "vecchia"
-  ]
+  ],
+  "beta": 6
 }
