@@ -8,18 +8,21 @@ permissions:
   contents: read
 jobs:
   apple:
-    strategy:
-      fail-fast: false
-      matrix:
-        check: [scenes, device, simulator]
-    runs-on: macos-26
+    runs-on: macos-26-intel
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
       - run: python3 tools/build.py 01-house-of-tides
-      - run: python3 books/01-house-of-tides/qa/apple6.py ${{ matrix.check }}
+      - name: Play all 107 scenes on iPad
+        run: python3 books/01-house-of-tides/qa/apple6.py scenes
+      - name: Launch the unmodified Swift package on iPad
+        if: ${{ !cancelled() }}
+        run: python3 books/01-house-of-tides/qa/apple6.py simulator
+      - name: Compile the device build without signing
+        if: ${{ !cancelled() }}
+        run: python3 books/01-house-of-tides/qa/apple6.py device
   routes:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -29,6 +32,7 @@ jobs:
           persist-credentials: false
       - run: python3 tools/build.py 01-house-of-tides
       - run: node books/01-house-of-tides/qa/percorso.js
+      - run: for name in scelta sea6 island6 pact6 house6; do node books/01-house-of-tides/qa/$name.js dist/Maree.swiftpm/Resources/gioco.js || exit 1; done
       - run: mkdir traces && TRACES=traces node books/01-house-of-tides/qa/touch.js
       - run: python3 -m pip install playwright
       - run: python3 books/01-house-of-tides/qa/browsers6.py traces --chromium --browser "$(which google-chrome)"

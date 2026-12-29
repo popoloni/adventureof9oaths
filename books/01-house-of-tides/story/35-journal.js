@@ -21,8 +21,8 @@
  ['Fixed points','Measure · Passage','Jamb to corner. Eleven paces inside.','Sigurd counted at least fourteen outside.','What occupies the extra three paces?'],['aila','sigurd']);
  evidence('v6Laugh',['La risata di Sigurd','Fatto · Baia','Eravamo in tre con Magnus.','Sigurd ha riso quando si vedeva la baia.','Ridere di sollievo è diverso da sfidare il vento.'],
  ['Sigurd’s laugh','Fact · Bay','There were three of us with Magnus.','Sigurd laughed once we saw the bay.','Relief is different from defiance.'],['aila','sigurd','magnus']);
- evidence('v7Hall',['La strofa di Yrsa','Canto · Sala','Yrsa canta di cinque ragazzi.','La risata arriva nella nebbia.','Di chi è il ricordo che mi rimarrà?'],
- ['Yrsa’s verse','Song · Hall','Yrsa sings of five children.','The laugh comes in the fog.','Whose memory will stay with me?'],['yrsa','sigurd','fionn','haldor']);
+ evidence('v7Hall',['La strofa di Yrsa','Canto · Sala','La sala ripete il verso di Yrsa.','La risata arriva nella nebbia.','Di chi è il ricordo che mi rimarrà?'],
+ ['Yrsa’s verse','Song · Hall','The hall echoes Yrsa’s verse.','The laugh comes in the fog.','Whose memory will stay with me?'],['yrsa','sigurd','fionn','haldor']);
  evidence('p7sguardo',['La moneta','Ricordo · Sala','Sigurd cercava il padre con lo sguardo.','Haldor lo premiò a otto anni.','Quanto conta vincere davanti a lui?'],
  ['The coin','Memory · Hall','Sigurd looked at his father.','Haldor rewarded him at eight.','How much does winning in front of him matter?'],['sigurd']);
  evidence('p9lucius',['Il pezzo spezzato','Lettera · Archivio','Il nome di Lucius è leggibile qui.','Muirenn raccomanda di non rispondere per lettera.','Chi poteva intercettare il foglio?'],
@@ -47,8 +47,8 @@
  ['Our oath','Agreement · Sea wall','First I say what I expect.','If there is danger, no one goes alone.','I tell what I sensed at once. Guesses come later.'],['sigurd','yrsa','aila','fionn']);
  evidence('spessore',['Il conto del muratore','Documento · Camera','Una corda con i nodi conferma lo scarto.','Settant’anni fa tre uomini chiusero un passaggio.','Dobbiamo trovare il tratto cavo.'],
  ['The mason’s bill','Document · Chamber','A knotted rope confirms the gap.','Three men closed a passage seventy years ago.','We must look for the hollow section.'],['aila','sigurd','yrsa','fionn']);
- evidence('p18Pallore',['Il quinto nome','Fatto · Uscita','Runa è impallidita sentendo il nome Lucius.','Tutti e cinque l’abbiamo vista.','Haldor non era presente.'],
- ['The fifth name','Fact · Exit','Runa went pale at the name Lucius.','All five of us saw her.','Haldor was not present.'],['aila','fionn','sigurd','yrsa','runa']);
+ evidence('p18Pallore',['Il volto di Runa','Fatto · Uscita','Runa è impallidita sentendo il nome Lucius.','Tutti e cinque l’abbiamo vista.','Haldor non era presente.'],
+ ['Runa’s face','Fact · Exit','Runa went pale at the name Lucius.','All five of us saw her.','Haldor was not present.'],['aila','fionn','sigurd','yrsa','runa']);
  var add=caseRecord,all=caseRecords,baseTalk=caseListeners,basePage=journal,baseControls=caseControls,
      prevClick=caseClick,prevPanel=casePanel,baseCite=caseCite;
  caseRecords=function(){
@@ -81,7 +81,7 @@
  var pairs={
   'registro6/stuoia6':['Le stesse due razioni figurano nel conto e sotto il banco. Non vanno sommate due volte.','The same two rations are listed and under the seat. Count them only once.'],
   'p6rotta/v7Hall':['La strofa sposta la risata. Prima è tornata visibile la baia. Poi Sigurd ha riso.','The song moves the laugh. First the bay came into view, and then Sigurd laughed.'],
-  'v6Laugh/v7Hall':['Tre erano in barca. Cinque nella strofa. La paura era già passata quando Sigurd ha riso.','Three aboard. Five in the song. Sigurd laughed when the fear had passed.'],
+  'v6Laugh/v7Hall':['Yrsa ne fa una sfida al vento. Sigurd ha riso quando la paura era già passata.','Yrsa makes it sound like defiance. Sigurd laughed when the fear had passed.'],
   'i_confronto/i_nicchia':['Il bordo è compatibile. Rimane da spiegare come la lana sia finita nel muro norreno.','The edging matches. How the wool reached the Norse wall remains open.'],
   'i_qui/i_taglio':['La postura dell’Eco suggerisce dove mettere il lume. Il bordo pulito si vede anche adesso.','The posture suggested a lantern angle. The clean edge is visible now.'],
   'costo/mandato':['Eirik paga dopo la morte di Arvid. I contratti da soli non dimostrano un ordine di Haldor.','Eirik pays after Arvid’s death. Contracts alone cannot establish an order from Haldor.'],

@@ -96,7 +96,6 @@ scene('v6parete',6,'scogli',719,'n>Gabbiani immobili a sinistra. Oltre le grida,
   if(!f('v6Plot'))return plot();
   var p=f('v6Plot');S.flags.v6Tried=p;
   if(p!==3)return say(p===1?'sigurd>La baia ci scivola a sinistra!|magnus>Rimetto la prua sul riferimento. Guarda la crepa prima di riprovare.':'aila>Così aggiungo la forza dei remi alla corrente.|magnus>Indietro. Le rocce a est non perdonano.');
-  mark('p6rotta','La corrente ci spingeva a est. Aila ha virato a nord-ovest. Sigurd ha riso solo quando ha visto la baia.');
   say('sigurd>Se ci schiantiamo, ti odio.|Anche se non ci schiantiamo.|sigurd>Vero.','v6baia');
  }
  seaCrew6(sail,'sigurd>Prima i due fratelli di roccia. Poi la riva color rame. Quella bassa.');
@@ -116,6 +115,7 @@ function bayExit6(){
 }
 scene('v6baia',6,'baia',713,function(){
  if(!f('v6Laugh')){
+  mark('p6rotta','La corrente ci spingeva a est. Aila ha virato a nord-ovest. Sigurd ha riso solo quando ha visto la baia.');
   mark('v6Laugh','Tre ragazzi sulla barca di Magnus. La baia era già visibile quando Sigurd ha riso.');
   return 'n>La baia emerse dal bianco. Solo allora Sigurd rise.|sigurd>Avevi ragione.|aila>Ho il segno della costa. Tu trova la pietra della prova.';
  }
