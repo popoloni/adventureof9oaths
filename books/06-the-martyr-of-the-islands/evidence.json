@@ -1,0 +1,73 @@
+{
+  "c11s0": {
+    "title": [
+      "Il santo dello jarl",
+      "The jarl’s saint"
+    ],
+    "source": [
+      "Fibbia · Donatore",
+      "Buckle · Donor"
+    ],
+    "columns": [
+      [
+        "Una fibbia sul banco.",
+        "A buckle on the table."
+      ],
+      [
+        "Il donatore cita lo zio.",
+        "The donor cites his uncle."
+      ],
+      [
+        "Che cosa possiamo registrare?",
+        "What can we put on record?"
+      ]
+    ],
+    "board": {
+      "prompt": [
+        "Tomas dispone tre colonne. Distingui la cosa in mano, le parole ascoltate e la conclusione da verificare.",
+        "Tomas uses three columns. Separate the object at hand, the words heard and the claim to verify."
+      ],
+      "tokens": [
+        [
+          "«Era di Leif»",
+          "“It belonged to Leif”"
+        ],
+        [
+          "Una fibbia di bronzo",
+          "A bronze buckle"
+        ],
+        [
+          "«Me l’ha detto mio zio»",
+          "“My uncle told me”"
+        ]
+      ],
+      "targets": [
+        [
+          "Osservato",
+          "Observed"
+        ],
+        [
+          "Riferito",
+          "Reported"
+        ],
+        [
+          "Da verificare",
+          "Unverified"
+        ]
+      ],
+      "solution": [
+        2,
+        0,
+        1
+      ],
+      "hint": [
+        "Lo zio non è qui per confermare. Il metallo non porta un nome.",
+        "The uncle is not here to confirm it. The metal bears no name."
+      ],
+      "conclusion": [
+        "La fibbia esiste. Il donatore cita lo zio. L’attribuzione a Leif resta incerta.",
+        "The buckle exists. The donor quotes his uncle. Ownership by Leif remains uncertain."
+      ]
+    }
+  }
+}

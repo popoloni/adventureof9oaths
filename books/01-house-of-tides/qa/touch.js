@@ -246,6 +246,7 @@ function playthrough(language, guide=true) {
           overlaps++;
         }
         arrive();
+        require('../../../tools/puzzle-route.js')(g,button);
         if (choice !== null) {
           assert(g.U.choices && g.U.choices.options[choice], 'Risposta non disponibile ' + choice);
           button('pick:' + choice);

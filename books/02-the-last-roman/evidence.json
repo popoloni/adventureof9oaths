@@ -1,0 +1,50 @@
+{
+  "c00s2": {
+    "title": [
+      "La scheggiatura",
+      "The chip"
+    ],
+    "source": [
+      "Pietra · Luce radente",
+      "Stone · Low light"
+    ],
+    "columns": [
+      [
+        "Una linea incide la rottura. La malta copre un’altra linea.",
+        "A line cuts across the chip. Mortar covers a second line."
+      ],
+      [
+        "Sul blocco non compare alcun nome.",
+        "No name appears on the stone."
+      ],
+      [
+        "L’ordine degli interventi non basta a identificare l’autore.",
+        "The order of the cuts does not identify the maker."
+      ]
+    ]
+  },
+  "c02s1": {
+    "title": [
+      "La fibbia del messo",
+      "The messenger’s buckle"
+    ],
+    "source": [
+      "Eco · Metallo",
+      "Echo · Metal"
+    ],
+    "columns": [
+      [
+        "Un cavallo nel fango, dolore al fianco.",
+        "A horse in the mud. Pain in the side."
+      ],
+      [
+        "Runa chiede quante mani abbiano toccato il metallo.",
+        "Runa asks how many hands have touched the metal."
+      ],
+      [
+        "L’Eco potrebbe precedere l’ultimo viaggio.",
+        "The Echo could predate the final journey."
+      ]
+    ]
+  }
+}

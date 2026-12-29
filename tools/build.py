@@ -39,6 +39,7 @@ def build(volume,originals=None):
                           ("players","players.json")):
         path=src/filename
         payload[key]=data(path) if path.exists() else {}
+    payload["caseFiles"]=data(src/"evidence.json") if (src/"evidence.json").exists() else {}
     if meta.get('series'):
         from episode import compile_story
         translations["en"].update(data(engine/'episodes/en.json'))

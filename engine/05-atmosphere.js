@@ -232,7 +232,7 @@ var atmosphere = (function () {
     return state;
   }
   function render(front){
-    var cue=cueFor(S.id);
+    var cue=cueFor(caseWeather(S.id));
     if(!cue)return;
     var room=cue.room,t=(U.perform||0)*.001,w=breeze(t,cue.wind);
     if(front){

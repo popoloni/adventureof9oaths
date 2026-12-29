@@ -69,6 +69,7 @@ function scenery(){
  scenePic(S.room);
  atmosphere(false);
  sceneItems();
+ caseDirections();
  if(S.room==='camera')inscription();
  if(S.id==='riparazione'&&f('p8asse'))line([1157,555,1160,533,1170,524,1187,519],'#d2af77',4);
  if(S.id==='domani')oval(545,711,89,20,'#53432c6c','#e5b36988',2);

@@ -1,0 +1,102 @@
+{
+  "c09s3": {
+    "title": [
+      "La direzione del cifrario",
+      "Direction of the cipher"
+    ],
+    "source": [
+      "Appunto · Astrid",
+      "Note · Astrid"
+    ],
+    "columns": [
+      [
+        "Fra i due porti ci sono tre parole.",
+        "Three words separate the ports."
+      ],
+      [
+        "La formula cita acqua che non arriva al mare.",
+        "The formula mentions water that never reaches the sea."
+      ],
+      [
+        "La rotta cambia il valore dei numeri.",
+        "The route changes the value of the numbers."
+      ]
+    ]
+  },
+  "c16s0": {
+    "title": [
+      "I fili di Aila",
+      "Aila’s threads"
+    ],
+    "source": [
+      "Copie · Vallo, Camera e Casa",
+      "Copies · Wall, Chamber and House"
+    ],
+    "columns": [
+      [
+        "Una copia indica il suo modello.",
+        "One copy names its original."
+      ],
+      [
+        "Un copista cita un altro copista. Una terza nota non ha firma.",
+        "A scribe quotes another scribe. A third note is unsigned."
+      ],
+      [
+        "Come segnare tre legami diversi?",
+        "How can we mark three different links?"
+      ]
+    ],
+    "board": {
+      "prompt": [
+        "Filo per un legame diretto, nodo se c’è un tramite. Lascia un vuoto se la fonte manca.",
+        "Use thread for a direct link and a knot for a go-between. Leave a gap for a missing source."
+      ],
+      "tokens": [
+        [
+          "Un copista ne cita un altro",
+          "One scribe quotes another"
+        ],
+        [
+          "Modello indicato",
+          "Named original"
+        ],
+        [
+          "Nota senza provenienza",
+          "Unattributed note"
+        ]
+      ],
+      "targets": [
+        [
+          "Filo continuo",
+          "Plain thread"
+        ],
+        [
+          "Passaggio ignoto",
+          "Unknown link"
+        ],
+        [
+          "Nodo intermedio",
+          "Intermediate knot"
+        ]
+      ],
+      "solution": [
+        2,
+        0,
+        1
+      ],
+      "hint": [
+        "Un tramite è una fonte indiretta. Un nome mancante è una lacuna.",
+        "A go-between makes a source indirect. A missing name leaves a gap."
+      ],
+      "conclusion": [
+        "Una fonte indiretta ha un tramite. Una lacuna non ne prova l’esistenza.",
+        "An indirect source has a go-between. A gap does not prove one existed."
+      ],
+      "styles": [
+        "line",
+        "gap",
+        "knot"
+      ]
+    }
+  }
+}

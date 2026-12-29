@@ -8,7 +8,7 @@ function castPoints(n){
  var depth={open:[704,783,846],crossing:[817,693,771],council:[772,713,815],
             near:[783,744,805],close:[803,763,816]}[direction().stage];
  return n===3?[[222,depth[0]],[903,depth[1]],[1249,depth[2]]]:
-  n===2?[[295,depth[0]],[1144,depth[1]]]:[[1038,depth[0]]];
+  n===2?[[295,depth[0]],[S.room==='archivio'?1030:1144,depth[1]]]:[[1038,depth[0]]];
 }
 function objectPoint(a){
  var c=episode(),i=a.pos,room=c.room;
@@ -35,17 +35,20 @@ function drawRoom(room){
 }
 function hero(points){
  var id=heroId(),ht=actorHeight(id,S.y),speak=U.talk&&U.talk.lines[U.talk.index][0]===id;
- actBody(id,S.x,S.y,ht,faceSpeaker(points),U.distance/49,!!U.walk,speak,actorSeed(id),!!U.reach);
+ var bend=activeShot()==='lamp'?cueEase(shotProgress(),0,.22)*.16:0;
+ actBody(id,S.x,S.y,ht*(1-bend),sceneCue()==='line'?-1:faceSpeaker(points),U.distance/49,!!U.walk,speak,actorSeed(id),
+         sceneCue()==='line'||!!U.reach&&(!activeShot()||activeShot()==='lamp'));
 }
 function scenery(){
  var c=episode(),p=places(),s=currentStep(),time=U.perform||0;
  drawRoom(c.room);
  atmosphere(false);
+ directedBackground();
  p.forEach(function(q){
-   var a=q.entry;if(!a)return;
+   var a=q.entry;if(!a||activeShot()==='line'&&a.flag==='c00s4')return;
    if(a.take){oval(q.mx,q.my+24,46,12,'#150c0859');icon(a.take,q.mx,q.my,80);}
    // A glint rather than a permanent label. Long-press reveals all targets.
-   if(!U.talk&&!U.choices&&a.kind!=='*'){
+   if(S.assist!=='classic'&&!U.talk&&!U.choices&&a.kind!=='*'){
     var t=(time+1030*a.pos)%4150;
     if(t<1040)star(q.mx+(a.take?27:0),q.my-(a.take?28:0),Math.sin(t*.003)*12,'#ffe9a7');
    }
@@ -53,8 +56,9 @@ function scenery(){
  if(U.walk){oval(U.walk.x,U.walk.y,21,10,null,'#ffecbbb3',3);oval(U.walk.x,U.walk.y,4,3,gold);}
  var list=p.filter(function(q){return q.actor;});list.push({foot:S.y});
  orientCast(list);
- list.sort(function(a,b){return a.foot-b.foot;}).forEach(function(q){if(q.actor)performNPC(q);else hero(list);});
+ maskFurniture(list);
  atmosphere(true);
+ directedForeground(list);
 }
 function cover(){
  scenePic('titolo'+book.volume);

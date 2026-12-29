@@ -34,7 +34,7 @@ function help(){
 }
 function pages(page,n){
   if(page>0)ribbon('prev','Indietro',366,825,299,76,false);
-  txt((page+1)+'   /   '+n,750,827,32,'#793621','book');
+  if(U.panel!=='book'||page!==0)txt((page+1)+'   /   '+n,750,827,32,'#793621','book');
   if(page<n-1)ribbon('nextPage','Avanti',1138,825,292,76,true);
   else ribbon('back','Chiudi',1138,825,292,76,true);
 }
@@ -80,15 +80,7 @@ function journal(){
  paper();emblem(197,156,87);var last=bookCount(),i;
  if(!U.page){
    txt(titles[page().ch][1],750,173,51,ink,'book','center',1006);
-   var a=page().tasks,idx=a.indexOf(task());
-   a.forEach(function(line,j){
-    var y=272+58*j,done=f(line[0]);if(j>idx&&!done)return;
-    box(222,y-14,30,30,4,null,done?'#33745c':'#a45527',3);
-    if(done)checkMark(222,y);
-    txt(line[1],280,y,32,done?'#386653':ink,'book','left',977);
-   });
-   if(U.hint)wrap(tr(hint()),64).forEach(function(l,j){txt(l,750,655+j*37,31,'#893a25','normal','center',1078);});
-   else ribbon('hint',tr('Un indizio'),750,694,366,76,false);
+   assistPage();
  }else if(U.page<=Math.ceil(bio.length/5)){
   txt(tr('I volti della Casa'),750,166,49,ink,'book');
   bio.slice(5*U.page-5,U.page*5).forEach(function(b,j){
@@ -105,6 +97,7 @@ function journal(){
    a.forEach(function(l,k){txt(l,273,y+31*(k-(a.length-1)/2),29,ink,'normal','left',965);});
   });
  }
+ caseControls();
  pages(U.page,last);
 }
 function checkMark(x,y){line([x-3,y,x+12,y+15,x+39,y-22],'#247459',6);}
@@ -144,8 +137,9 @@ function paint(){
   scenery();worldItems();
   if(U.talk)speech();
   else if(U.choices)options();
+  else if(activeShot())shotControls();
   else{
-   hud();
+   hud();caseHUD();actionControl();
    if(U.reveal>T||(hand&&hand.held&&!hand.multi))marks();
    if(T<U.until&&U.notice)badge(750,174,U.notice,1140);
   }
@@ -155,7 +149,10 @@ function paint(){
  if(U.panel){
    targets=[];
    switch(U.panel){
+    case 'actions':actionPanel();break;
+    case 'puzzle':paintPuzzle();break;
     case 'saves':slotPage();break;case 'checkSlot':slotQuestion();break;
+    case 'inquiry':casePanel();break;
     case 'bag':bag();break;case 'menu':menu();break;case 'book':journal();break;
     case 'help':help();break;case 'log':logs();break;case 'chapters':chapters();break;
     case 'rewind':case 'reset':confirmation();break;

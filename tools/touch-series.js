@@ -116,7 +116,7 @@ function play(source, files, volume, lang, guided) {
       button('bag');
       button('item:' + a);
     }
-    assert(!g.S.bag.includes(a) && !g.S.bag.includes(b), 'Ingredients still present');
+    for(const key of [a,b])assert.equal(g.S.bag.includes(key),step.keep.includes(key),'Reusable tool or material');
   }
   function overlapPoint(obj) {
     // NPCs move while idle. Look for an actual intersection of the live
@@ -127,7 +127,7 @@ function play(source, files, volume, lang, guided) {
       const y0 = Math.max(obj.y, other.y), y1 = Math.min(obj.y+obj.h, other.y+other.h);
       if (x1-x0 < 5 || y1-y0 < 5) continue;
       const xy = [(x0+x1)/2, (y0+y1)/2];
-      if (!g.at(...xy)) return xy;
+      if (!g.at(...xy) && g.hits(...xy).length>1 && g.hits(...xy).some(q=>q.id===obj.id)) return xy;
     }
     return null;
   }
@@ -159,6 +159,7 @@ function play(source, files, volume, lang, guided) {
       overlaps++;
     }
     arrive();
+    require('./puzzle-route.js')(g,button);
   }
   function saveAndReload() {
     const before = JSON.parse(auto);
@@ -270,7 +271,7 @@ function play(source, files, volume, lang, guided) {
         assert(!g.U.choices);
         assert(g.S.flags[step.flag], 'Action not recorded');
         if (step.take) assert(g.S.bag.includes(step.take), 'Missing reward');
-        if (step.need) assert(!g.S.bag.includes(step.need), 'Unconsumed item');
+        if (step.need) assert.equal(g.S.bag.includes(step.need),step.keep.includes(step.need),'Wrong use of item');
         read();
         actions++;
       }
