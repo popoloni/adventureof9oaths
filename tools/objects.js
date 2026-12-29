@@ -10,10 +10,11 @@ const root = path.resolve(__dirname, '..');
 const read = p => fs.readFileSync(p, 'utf8');
 const bookOne = JSON.parse(read(path.join(root, 'books/01-house-of-tides/qa/rotta.json')));
 const json = JSON.stringify;
+const solveBoard = require('./puzzle-route.js');
 
 function test(program, lang) {
   let raw = '', pickups = 0, drops = 0, combinations = 0, reloads = 0;
-  const slots = {};
+  const slots = {}, trials = new Set();
   const g = vm.createContext({
     persist(s) {raw = s; return true;},
     writeSlot(i, s) {slots[i] = s; return true;},
@@ -80,7 +81,22 @@ function test(program, lang) {
       assert.equal(match, expected, k + ' rendered near ' + [x,y]);
     }
   }
-  function putDown(k, drag, x=835, y=922) {
+  // In the bay and on the hill paths, the old fixed point is occupied by
+  // an exit or lies off the trail. Keep the exact-coordinate assertion by
+  // finding an empty, unmasked position before sending either gesture.
+  function emptyFloor(preferred=835) {
+    g.paint();
+    for(const y of [922,847,812,889,778,933]){
+      for(const x of [preferred,690,1150,995,1270,749,859,911]){
+        const p=g.depositSite(x,y);
+        if(p.x===x && p.y===y && g.overStage(x,y) && !g.at(x,y) &&
+           !g.hits(x,y).length && g.canLeave(x,y))return [x,y];
+      }
+    }
+    assert.fail('No empty floor for '+g.S.id);
+  }
+  function putDown(k, drag, preferred) {
+    const [x,y]=emptyFloor(preferred);
     assert(!g.hits(x,y).length, 'test requires empty floor');
     button('bag');
     const r = g.itemSlot(g.S.bag.indexOf(k)+1);
@@ -144,7 +160,31 @@ function test(program, lang) {
     assert.equal(g.boot(json(invalidRewind)),false);
     check(k,'ground');
   }
+  // Einar's chest belongs to one named house room, even after returning
+  // to the pier. The same hotspot switches from pickup to quick set-down.
+  function chestRoundTrip(){
+    const before=json([g.S.flags,g.S.notes,g.S.bag]),log=g.S.log.length;
+    button('bag');
+    g.paint();
+    const item=g.targets.find(t=>t.id==='item:cassa6');
+    assert(item);assert(g.commands.some(c=>c[0]==='img'&&c[1]==='cassa6'));
+    if(lang==='it'){
+      g.event('down',1,item.x+80,item.y+65,g.T+5);
+      g.event('move',1,1090,820,g.T+32);
+      g.event('up',1,1090,820,g.T+12);
+    }else{
+      button('item:cassa6');assert.equal(g.U.selected,'cassa6');tap(1090,820);
+    }
+    arrive('place:cassa6:1090:820');done();resume();
+    assert.equal(g.chestAt6(),'porto');assert.deepEqual([...g.f('cassaPunto6')],[1090,748]);
+    check('cassa6','scene');visible('cassa6',1090,748,true);drops++;
+    tap(1090,748);arrive('cassa6');resume();
+    check('cassa6','bag');visible('cassa6',1090,748,false);
+    assert.equal(json([g.S.flags,g.S.notes,g.S.bag]),before);
+    assert.equal(g.S.log.length,log+1,'only the set-down line belongs in the log');
+  }
   function roundTrip(k) {
+    if(k==='cassa6')return chestRoundTrip();
     const prior = json([g.S.flags,g.S.notes,g.S.log]);
     if (!drops) {
       // A Beta 1 save has no 'loose' field. Reading it must be side-effect free.
@@ -153,7 +193,7 @@ function test(program, lang) {
       resume(json(legacy));
       button('bag'); button('item:'+k);
       if (g.U.panel==='bag') button('back');
-      tap(835,922);
+      tap(...emptyFloor());
       button('clear');
       assert(!g.U.walk && !g.U.reach && !g.U.selected);
       check(k,'bag');
@@ -184,13 +224,30 @@ function test(program, lang) {
         const q = g.places().find(p=>p.id===id);
         assert(q,'missing target '+id);
         const item = q.pickup || q.entry?.take;
+        // The first two readings correct distinct lines of the same report.
+        // Fionn only pockets the parchment after the third decision.
+        const reading=scene==='scrivano'&&id==='pergamena'&&!g.f('p19Metallo')?
+          (g.f('p19Sigurd')?'p19Metallo':'p19Sigurd'):null;
         if (item) {check(item,'scene'); visible(item,q.mx,q.my,true);}
         g.act(q,key);
+        if(g.U.panel==='trial6')trials.add(g.book.volume+'/'+g.U.trial6);
+        solveBoard(g,button);
+        if(scene==='sbarco'&&id==='cassa6'&&!item){
+          check('cassa6','used');assert(g.f('letto6'));assert.equal(g.chestAt6(),'ala');
+          visible('cassa6',696,652,true);
+        }
         if (choice!==null) {assert(g.U.choices); g.decision(choice);}
-        if (item) {
+        if(reading){
+          assert.equal(item,'rapporto');assert(g.f(reading));assert(!g.f('cancella'));
+          check(item,'scene');visible(item,q.mx,q.my,true);
+        }else if (item) {
           check(item,'bag');
           visible(item,q.mx,q.my,false);
-          assert(!g.places().some(p=>p.id===id), 'pickup still interactive');
+          if(item==='cassa6'){
+            const action=g.places().find(p=>p.id===id);
+            assert(action&&!action.pickup&&action.need===item);
+            assert(!g.hits(q.mx,q.my).some(p=>p.id===id),'chest still at original point');
+          }else assert(!g.places().some(p=>p.id===id), 'pickup still interactive');
           pickups++;
         }
         if (key && !g.has(key)) check(key,'used');
@@ -212,8 +269,10 @@ function test(program, lang) {
     }
   }
   assert(g.S.won && g.U.mode==='end');
-  assert.equal(pickups, g.storyData ? g.storyData.flatMap(c=>c.steps).filter(a=>a.kind==='+').length : 11);
-  console.log(g.book.volume, lang, {pickups, drops, combinations, reloads});
+  assert.equal(pickups, g.storyData ? g.storyData.flatMap(c=>c.steps).filter(a=>a.kind==='+').length : 13);
+  const expected=Object.keys(solveBoard.trials).filter(k=>k.startsWith(g.book.volume+'/'));
+  assert.deepEqual([...trials].sort(),expected.sort());
+  console.log(g.book.volume, lang, {pickups, drops, combinations, reloads, trials:trials.size});
 }
 
 const books = fs.readdirSync(path.join(root, 'books')).filter(d=>/^0[1-7]-/.test(d)).sort();
