@@ -1,0 +1,62 @@
+name: Publish Beta 5
+on:
+  push:
+    branches: [release/beta-5]
+permissions:
+  contents: write
+concurrency: adventureof9oaths-beta-5
+jobs:
+  publish:
+    if: github.repository == 'popoloni/adventureof9oaths'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 4b3d159aa377f7d8f3537e294a521b201ba689b0
+          persist-credentials: false
+      - name: Rebuild the seven games from the main merge and check every SHA-256
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "4b3d159aa377f7d8f3537e294a521b201ba689b0"
+          python3 tools/build.py all
+          python3 tools/package_beta5.py
+          test "$(wc -l < tools/beta5_sha256.txt)" -eq 7
+          cmp tools/beta5_sha256.txt dist/beta5/SHA256SUMS
+          (cd dist/beta5 && sha256sum --check ../../tools/beta5_sha256.txt)
+      - name: Publish the seven ZIPs for the verified commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          ## I nove giuramenti · Beta 5
+
+          Scegli uno dei **sette ZIP numerati** in fondo alla pagina. Ogni volume si gioca da solo, in italiano o in inglese. Trovi il progetto per iPad, il gioco HTML offline e la guida `Inizia_qui_Start_here.txt` nello stesso archivio.
+
+          - **iPadOS 17 o successivo** · Estrai lo ZIP nell’app File, apri il progetto `.swiftpm` in Swift Playground e premi ▶. Usa l’iPad in orizzontale.
+          - **Mac e PC** · Estrai lo ZIP e apri il file `.html` in un browser con JavaScript attivo.
+
+          I personaggi tengono i piedi fermi durante le attese e il passo segue la distanza percorsa. Nelle scene pilota puoi confrontare le fonti, provare percorsi alternativi e risolvere 11 tavole interattive. Nel primo volume prova a tornare al porto dal cortile del capitolo 18.
+
+          **Collaudo** · 28 percorsi completi in WebKit e JavaScriptCore, sette compilazioni ARM64 e 153 scene verificate sul simulatore iPad A16. Il controllo separato di avvio delle app senza strumenti di test è rimasto senza un Mac disponibile. La prova su iPad fisico resta da eseguire.
+
+          ## The Nine Oaths · Beta 5
+
+          Choose one of the **seven numbered ZIP files** below. Each standalone adventure includes both languages, an offline HTML game, an iPad project and a bilingual guide. Extract the ZIP in Files and open the `.swiftpm` project in Swift Playground on iPadOS 17 or later. On a computer, open the extracted `.html` file in a browser with JavaScript enabled.
+
+          Characters now stand still at rest and match their steps to the distance travelled. The pilot scenes include alternative routes, evidence to compare and 11 interactive puzzles. In Book I, try returning to the harbour from the courtyard in Chapter 18.
+
+          **Tests** · 28 full playthroughs in both WebKit and JavaScriptCore, seven ARM64 builds and 153 scenes verified on the iPad A16 simulator. The separate launch check for uninstrumented apps could not get a macOS runner. Physical iPad testing is still pending.
+
+          [Guida / Guide](https://github.com/popoloni/adventureof9oaths/blob/v1.0.0-beta.5/README.md) · [Novità e test / Release notes and checks](https://github.com/popoloni/adventureof9oaths/blob/v1.0.0-beta.5/BETA5.md) · [SHA-256](https://github.com/popoloni/adventureof9oaths/blob/v1.0.0-beta.5/tools/beta5_sha256.txt)
+          NOTES
+          gh release create v1.0.0-beta.5 dist/beta5/*.zip --repo "$GITHUB_REPOSITORY" --target 4b3d159aa377f7d8f3537e294a521b201ba689b0 --title "Beta 5" --prerelease --notes-file "$RUNNER_TEMP/notes.md"
+      - name: Download all seven public assets without credentials and check SHA-256
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/check"
+          while read -r hash file; do
+            curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 4 --max-time 120 --output "$RUNNER_TEMP/check/$file" "https://github.com/$GITHUB_REPOSITORY/releases/download/v1.0.0-beta.5/$file"
+            echo "$hash  $RUNNER_TEMP/check/$file" | sha256sum --check
+          done < tools/beta5_sha256.txt
