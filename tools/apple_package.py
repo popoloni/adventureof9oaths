@@ -8,7 +8,7 @@ import subprocess
 import tempfile
 import time
 from pathlib import Path
-from apple import ROOT, command, new_ipad, sim
+from apple import ROOT, command, launch_installed, new_ipad, sim
 
 
 def xcode(pkg, *args):
@@ -55,7 +55,7 @@ def smoke(device, app, temp, checker):
         raise RuntimeError("Missing iPad device family")
     sim("install", device, app, timeout=360)
     try:
-        launch = sim("launch", device, ident, timeout=360)
+        launch = launch_installed(device, ident)
         print(launch, flush=True)
         pid = int(launch.rsplit(":", 1)[-1].strip())
         # The Simulator app is a process on the host. Require the exact PID

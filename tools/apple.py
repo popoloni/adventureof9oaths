@@ -31,6 +31,23 @@ def sim(*args, **kwargs):
     return command("xcrun", "simctl", *args, **kwargs)
 
 
+def launch_installed(device, ident):
+    # simctl install and get_app_container can both succeed before FrontBoard
+    # sees the new app. Only retry this explicit pre-launch registration race.
+    for delay in (0, 2, 5, 10, 20):
+        if delay:
+            print("Waiting for FrontBoard to register", ident, flush=True)
+            time.sleep(delay)
+        proc = subprocess.run(["xcrun", "simctl", "launch", device, ident],
+                              capture_output=True, text=True, timeout=360)
+        if proc.returncode == 0:
+            return proc.stdout.strip()
+        print(proc.stderr, file=sys.stderr, flush=True)
+        if "unknown to FrontBoard" not in proc.stderr or "NotFound" not in proc.stderr:
+            proc.check_returncode()
+    proc.check_returncode()
+
+
 def new_ipad(*, prefer_standard=False):
     devices = json.loads(sim("list", "devices", "available", "-j"))["devices"]
     choices = []
@@ -113,8 +130,8 @@ def test_one(device, info, app, ident):
     data = Path(sim("get_app_container", device, ident, "data", timeout=360))
     report = data/"Documents"/"beta2-qa.json"
     progress = report.with_suffix(".progress")
-    print(sim("launch", device, ident, timeout=360), flush=True)
     try:
+        print(launch_installed(device, ident), flush=True)
         # A fresh simulator may need over a minute just to present the
         # first window. Give startup its own allowance and keep an absolute
         # deadline even while the scene counter is moving.
