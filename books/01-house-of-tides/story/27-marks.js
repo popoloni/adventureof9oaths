@@ -110,13 +110,8 @@ scene('reperti5',5,'archivio',562,'',[
 scene('confronto5',5,'archivio',749,'',scenes.domanda.tasks,scenes.domanda.setup);
 function casaPaint6(){
  if(S.id==='tracce0')for(var i=0;i<8;i++)oval(559+i*59,778+(i%2)*18,21,8,'#2d221cc4');
- if(S.id==='sbarco'&&!f('letto6')&&(chestAt6()==='mano'||chestAt6()===here6())){
-   var x=here6()==='ala'?705:1090;
-   box(x-81,687,162,100,12,'#703e23','#341d18',4);
-   box(x-83,690,166,35,7,'#a76432','#432417',4);
-   [x-56,x+44].forEach(function(dx){box(dx,690,12,95,1,'#362f29');});
-   box(x-11,715,22,32,5,gold,ink,3);oval(x,730,4,6,ink);
-   if(chestAt6()==='mano')badge(x,646,'Posa la cassa',308);
+ if(S.id==='sbarco'&&here6()==='ala'&&f('letto6')){
+   oval(696,723,113,14,'#170d0785');icon('cassa6',696,652,229);
  }
  if(S.id==='vela'&&!S.walk6&&f('tesa6')){
    line([127,219,403,296,530,652],'#c2a277',8);line([324,336,366,321,388,367,427,359],'#301c19',9);

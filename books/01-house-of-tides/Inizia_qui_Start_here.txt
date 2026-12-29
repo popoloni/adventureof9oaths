@@ -22,6 +22,10 @@ Gioca con un dito o con il pulsante sinistro del mouse.
   allontanarti e tornare. La marea può cambiare la strada del ritorno.
 • Nella borsa scegli un oggetto e tocca il bersaglio. Puoi trascinare
   l’oggetto sopra un altro per combinarli o a terra per posarlo.
+• Al porto parla con Runa, poi tocca la cassa di Einar. La trovi nella
+  borsa. Nell’ala ovest tocca il letto oppure trascinaci sopra la cassa.
+  Se l’hai posata altrove, cerca la stella sulla mappa o chiedi a Runa
+  di farla riportare al porto.
 • Nel taccuino scegli Confronta e seleziona due schede. Prova a mettere
   a confronto un ricordo di viaggio con il racconto di chi lo ha cantato.
   Se vuoi meno aiuti, scegli Classica. In Narrativa puoi chiedere subito
@@ -58,6 +62,10 @@ Some answers have changed.
   your route home.
 • Select an item and tap a target. Drag an item onto another to combine
   them or onto clear ground to put it down.
+• At the harbour, talk to Runa and tap Einar’s chest to put it in your
+  bag. In the west wing, tap the bed or drag the chest onto it. If you
+  left it elsewhere, look for the star on the map or ask Runa to have
+  it brought back to the pier.
 • Open the notebook, choose Compare and pick two cards. Try comparing
   a memory from the crossing with the song that tells its story.
 • In the pause menu, tap Motion to enable Less motion. Movement becomes

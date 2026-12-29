@@ -32,7 +32,6 @@ function pathsFrom6(key){
  });return list;
 }
 function touring6(){return !!S.walk6||S.id==='sbarco';}
-function chestAt6(){return f('cassa6')||'porto';}
 function visit6(k){
  var home=entrances6[S.id],old=here6(),p=S.walk6;
  if(!home||!house6[k]||!open6(k,page().ch))return;
@@ -63,14 +62,21 @@ function visit6(k){
 function houseGoals6(){
  if(S.id==='sbarco'){
   if(!f('accolto6'))return ['','Chi ci aspetta allo sbarco?','Parla con Runa sul pontile.'];
-  if(!f('letto6'))return ['','Dove dormirò stanotte?',chestAt6()==='mano'?'Dal cortile vai nell’ala ovest. Tocca il baule davanti ai letti.':caseL('Riprendi la cassa qui: ','Pick up the chest here: ')+place6(chestAt6())];
+  if(!f('letto6'))return ['','Dove dormirò stanotte?',chestAt6()==='mano'?'La cassa è nella borsa. Dal cortile entra nell’ala ovest. Tocca il letto o trascinaci sopra la cassa.':caseL('Riprendi la cassa qui: ','Pick up the chest here: ')+place6(chestAt6())];
   return ['','Il primo pasto alla Casa','Entra in sala e parla con Runa. Puoi ancora esplorare i dintorni.'];
  }
  return ['',place6(here6()),caseL('Per proseguire torna qui: ','To continue return here: ')+place6(entrances6[S.id])];
 }
-function way6(list,i){return [172+(i+.5)*1310/list.length,Math.min(293,1310/list.length-10)];}
+function way6(list,i){
+ var left=U.selected==='cassa6'?609:172,span=(1482-left)/list.length;
+ return [left+(i+.5)*span,Math.min(293,span-10)];
+}
 function houseSigns6(){
- if(!touring6()||U.talk||U.panel||U.choices||U.selected)return;
+ if(!touring6()||U.talk||U.panel||U.choices||U.selected&&U.selected!=='cassa6')return;
+ if(S.id==='sbarco'&&has('cassa6')){
+   if(here6()==='ala')badge(696,665,'Ai piedi del letto',298);
+   else badge(1248,207,'Posa la cassa',331);
+ }
  var list=pathsFrom6(here6());
  list.forEach(function(k,i){
    var pos=way6(list,i),x=pos[0],w=pos[1],home=k===entrances6[S.id];
@@ -82,24 +88,17 @@ function houseSigns6(){
 function homeData6(){
  var key=here6(),ch=page().ch,late=ch>=14,first=S.id==='sbarco',hold=chestAt6()==='mano';
  var list=pathsFrom6(key);
- if(!U.selected)list.forEach(function(k,i){
+ if(!U.selected||U.selected==='cassa6')list.forEach(function(k,i){
   var pos=way6(list,i);
-  h('vai_'+k,place6(k),pos[0],919,pos[1],88,function(){visit6(k);});
+  h('vai_'+k,place6(k),pos[0],919,pos[1],88,function(){visit6(k);},hold?'cassa6':'');
  });
- if(first&&!f('letto6')&&(hold||key===chestAt6())){
-   h('cassa6','Cassa di Einar',key==='ala'?705:1090,742,231,173,function(){
-    if(!f('accolto6'))return say('runa>Prima il tuo nome, ragazzo. Poi il bagaglio.');
-    if(hold&&key==='ala'){mark('letto6');S.flags.cassa6='ala';return say('sigurd>Quello sopra di te è il mio posto.|Russi?|sigurd>Solo quando dormo.');}
-    S.flags.cassa6=hold?key:'mano';
-    say(hold?'La lascio qui. Mi ricorderò la strada.':'Qualcuno ha riempito la mia cassa di sassi.|fionn>Ha scritto il tuo nome su tutti.');
-   });
- }
+ if(first&&!f('letto6'))chestTarget6(key,hold);
  if(key==='porto'){
   if(first)n('runa',805,753,function(){
    if(!f('accolto6')){
     mark('accolto6');return say('runa>Einar, figlio di Astrid. Prendi la cassa. Ala ovest.|Come mi hai riconosciuto?|runa>Hai guardato tutte le donne che scendevano dalla nave prima di guardare me.');
    }
-   if(!hold&&!f('letto6')&&chestAt6()!=='porto'){S.flags.cassa6='porto';return say('runa>Il facchino l’ha riportata qui. L’ultima volta te la porti tu.');}
+   if(!hold&&!f('letto6')&&chestAt6()!=='porto'){chestMove6('porto');return say('runa>Il facchino l’ha riportata qui. L’ultima volta te la porti tu.');}
    say('runa>Per il cortile prendi la salita. Se piove, passa dalla rimessa e dal magazzino.');
   });
   n('aila',315,754,function(){
@@ -120,9 +119,9 @@ function homeData6(){
  }else if(key==='ala'){
   n('sigurd',949,790,late?'sigurd>A volte mi manca addirittura il rumore che fai salendo a letto.':'sigurd>La cassa va ai piedi del letto. Attento alla trave, qui sotto è bassa.');
   h('lettoOvest','Giaciglio',630,488,424,181,function(){
-   if(first&&hold){S.flags.cassa6='ala';mark('letto6');return say('Quella notte avrei dormito con i piedi sulla serratura.');}
+   if(first&&hold)return chestSet6(null,true);
    say(f('letto6')?'La mia coperta. Finalmente qualcosa che ha l’odore di casa.':'Qui manca una cassa.');
-  });
+  },first&&hold?'cassa6':'');
  }else if(key==='deposito'){
    h('carico','Conto di carico',1230,470,285,245,function(){
     if(ch===2){mark('registro6');say('Sei sacchi sul ponte. Due sotto il banco di prua, già caricati. Altri quattro rimangono a terra.');}
@@ -176,6 +175,7 @@ function map6(){
 var originalHouse6={places:casePlaces,valid:caseValid,task:task,hud:caseHUD,panel:casePanel,click:caseClick,enter:enter,objective:objective};
 casePlaces=function(){if(!touring6())return originalHouse6.places();homeData6();return true;};
 caseValid=function(q){
+ if(!chestValid6(q))return false;
  if(!q.walk6)return originalHouse6.valid(q);
  var w=q.walk6,k=w.where,home=entrances6[q.id],bag=q.bag;
  if(!home||w.id!==q.id||!caseOwn(house6,k)||q.room!==house6[k][0]||!open6(k,scenes[q.id].ch)||!caseDict(w.stored)||!w.stored[home]||w.stored[k]||!Array.isArray(bag))return false;
@@ -183,6 +183,7 @@ caseValid=function(q){
  return Object.keys(w.stored).every(function(room){
    var p=w.stored[room];
    if(!caseOwn(house6,room)||!p||!caseInt(Math.floor(p.x),108,1401)||!caseInt(Math.floor(p.y),500,940)||![1,-1].includes(p.facing)||!Array.isArray(p.loose)||!validInventory({bag:occupied,loose:p.loose}))return false;
+   if(p.loose.some(function(a){return a.key==='cassa6';}))return false;
    p.loose.forEach(function(a){occupied.push(a.key);});return true;
  });
 };

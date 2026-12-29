@@ -1,5 +1,6 @@
 function portraitSheet(id){return id==='einar'?'einar':cast[id][0];}
 function icon(k,x,y,w){
+ if(k==='cassa6'){var h=w*371/550;return draw('img','cassa6',x-w/2,y-h/2,w,h);}
  if(k==='lume'&&(S.id==='sveglia'||S.id==='salita'))return unlitLamp(x,y,w);
  var aliases={zavorra:'sasso',fardello:'lana',esca:'lana',pezza:'lana',pietra:'sasso',calco:'cera',misura:'corda',straccio:'lana',schizzo:'cera',foglio:'lettera'};
  var q=props[aliases[k]||k],p=w/Math.max(q[3],q[4]);
@@ -69,6 +70,7 @@ function inscription(){
 function scenery(){
  scenePic(S.room);
  if(S.walk6){
+   if(S.id==='sbarco')sceneItems();
    casaPaint6();
    var guests=places().filter(function(q){return q.actor;});
    guests.push({foot:S.y});orientCast(guests);maskFurniture(guests);
