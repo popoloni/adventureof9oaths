@@ -4,6 +4,7 @@
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const assert=require('node:assert/strict');
+const solvePuzzleRoute=require('./puzzle-route.js');
 const root=path.join(__dirname,'..','dist');
 const games={};
 for(const name of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
@@ -64,6 +65,15 @@ function game(volume,scene,lang){
      assert(choice);tap('pick:'+choice[1]);
    }
    finish();
+   // The buckle has its own Echo. Verify it works both before and after
+   // acquiring Orm's account, without recording either source twice.
+   if(volume===4&&scene==='c09'&&id==='c09s0'){
+     assert.equal(g.U.panel,'trial6');
+     assert.equal(g.U.trial6,id);
+     reload();
+     assert.equal(g.U.trial6,id);
+   }
+   solvePuzzleRoute(g,tap);
  }
  g.boot('');g.S.lang=lang;g.U.mode='play';g.enter(scene);read();
  return {g,tap,drag,world,read,reload,gesture,finish,frame,raw:()=>raw};
@@ -74,6 +84,7 @@ function threads(volume,id,key,steps,answers,lang,reverse){
  const original=JSON.stringify([g.S.flags,g.S.bag]);
  const r=()=>g.caseEntry(key);
  assert(r());assert.equal(g.caseNow().key,key);
+ assert.equal(g.caseRecords().filter(row=>row.key===key).length,1);
  tap('case:latest');
  for(let i=0;i<answers.length;i++){tap('case:from:'+i);tap('case:to:0');}
  tap('case:verify');assert(!g.caseReview(r()),'blind links rewarded');
