@@ -1,0 +1,3 @@
+Beta 6 · I–VII
+I — migrate legacy gestures safely and animate the sea beyond the prow.
+IV — allow both orders for the two sources and the conversation with Yue.
