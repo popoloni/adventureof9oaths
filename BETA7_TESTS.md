@@ -2,6 +2,8 @@
 
 30 dicembre 2026 · [Sorgenti verificati](https://github.com/popoloni/adventureof9oaths/commit/d766a5a408f5591d4113eb391feeb9c7b1c816d2) · [GitHub Actions](https://github.com/popoloni/adventureof9oaths/actions/runs/52719263884)
 
+**Esito** · Tutti e quattro i job della build finale sono riusciti. I sette ZIP sono pronti per la prova su iPad.
+
 ## Avvio e compatibilità
 
 **Inizia** apre il prologo di ciascun volume. Il titolo non espone l’accesso diretto alla gola o alla Casa. Anche inviando il vecchio comando il titolo rimane al suo posto. Il controllo è stato ripetuto a salvataggio vuoto e dopo la prima riapertura, per sette giochi e due lingue. **Continua** ripristina la partita. **Capitoli** mostra le sezioni raggiunte. Una partita avviata dai punti di prova della 7.1 resta una partita valida.
@@ -18,8 +20,10 @@ Un percorso per combinazione di volume, lingua e guida, dal titolo al finale. Le
 | JavaScriptCore | 28/28 | Motore e copione dei progetti estratti, stessi percorsi e verifica del finale |
 | [WebKit 27.2](https://github.com/popoloni/adventureof9oaths/actions/runs/52719263884/job/163160616333) | 28/28 | HTML ricostruiti su GitHub Actions, guida attiva e disattiva. Verificate le sette impronte degli ZIP |
 | [iOS ARM64](https://github.com/popoloni/adventureof9oaths/actions/runs/52719263884/job/163160616908) | 7/7 | Xcode 26.6, compilazione per dispositivo senza firma. I sette progetti hanno le impronte dei progetti estratti dagli ZIP |
-| Simulatore iPad, app di prova | In verifica | Rendering, salvataggi e schermate supplementari |
-| Simulatore iPad, progetti originali | In verifica | Progetti Swift aperti con Xcode, avvio senza strumentazione, verifica dell’immagine a schermo |
+| [iPad A16 simulato, iOS 26.5](https://github.com/popoloni/adventureof9oaths/actions/runs/52719263884/job/163160616753) | 7/7 | App di prova, 227 scene e 129 schermate aggiuntive, salvataggio automatico e manuale e ripresa |
+| [iPad A16 simulato, progetti originali](https://github.com/popoloni/adventureof9oaths/actions/runs/52719263884/job/163160616924) | 7/7 | Progetti Swift compilati con Xcode, verifica delle risorse, avvio senza strumentazione e rilevamento della schermata iniziale |
+
+Il simulatore entra nelle scene alternando italiano e inglese. I percorsi dal titolo al finale con entrambe le lingue e le due impostazioni di guida sono stati eseguiti sui tre motori, per un totale di 84 percorsi completi.
 
 ### Prove mirate per volume
 
