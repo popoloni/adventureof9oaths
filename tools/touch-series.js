@@ -12,10 +12,6 @@ const assert = require('node:assert/strict');
 
 function play(source, files, volume, lang, guided) {
   const trace=[];
-  // PILOT_START=1 node tools/touch-series.js 2 3
-  const jump=process.env.PILOT_START==='1' && (volume===2 || volume===3);
-  const start=jump ? (volume===2?7:14) : 0;
-  const rewindTo=jump?15:12;
   let auto = '', now = 0, events = 0, actions = 0, questions = 0, overlaps = 0, frames = 0;
   let stage = 'cover', restored = false, dragged = false, exercise = false;
   const slots = new Map();
@@ -231,22 +227,23 @@ function play(source, files, volume, lang, guided) {
     slide(635, 243, 635, 723);
     assert.equal(g.U.page, 0);
     button('back');
-    button(jump?'pilot7':'play');
-    assert.equal(g.S.id,g.storyData[start].id);
+    assert(!g.targets.some(t=>t.id==='pilot7'));
+    button('play');
+    assert.equal(g.S.id,g.book.opening);
     assert(g.U.talk);
     const opening = g.U.talk;
     button('menu');
     if (!guided) button('speed');
     button('saves');
     button('save:1');
-    assert.equal(JSON.parse(slots.get(1)).id, g.storyData[start].id);
+    assert.equal(JSON.parse(slots.get(1)).id, g.book.opening);
     button('back');
     button('back');
     assert.equal(g.U.talk, opening, 'Pause lost the opening dialogue');
     read();
     gestures();
 
-    for (const chapter of g.storyData.slice(start)) {
+    for (const chapter of g.storyData) {
       stage = chapter.id;
       assert.equal(g.S.id, chapter.id);
       assert.equal(g.S.lang, lang);
@@ -288,25 +285,25 @@ function play(source, files, volume, lang, guided) {
     if(process.env.TRACES)fs.writeFileSync(path.join(process.env.TRACES,volume+lang+Number(guided)+'.json'),JSON.stringify(trace));
     stage = 'ending';
     assert(exercise && dragged && restored);
-    assert.equal(Object.keys(g.S.seen).length, 20-start);
-    assert.equal(Object.keys(g.S.memory).length, 20-start);
+    assert.equal(Object.keys(g.S.seen).length, 20);
+    assert.equal(Object.keys(g.S.memory).length, 20);
     assert.equal(g.U.mode, 'end');
     assert(g.S.won && JSON.parse(auto).won);
     button('chapters');
-    if(!jump)slide(350, 497, 1095, 497);
-    button('ch:'+rewindTo);
+    slide(350, 497, 1095, 497);
+    button('ch:12');
     button('rewind');
-    assert.equal(g.S.id, g.storyData[rewindTo].id);
+    assert.equal(g.S.id, g.storyData[12].id);
     assert(!g.S.won && g.U.talk);
-    assert.equal(Object.keys(g.S.memory).length, 20-start);
+    assert.equal(Object.keys(g.S.memory).length, 20);
     button('menu');
     button('saves');
     button('load:1');
     button('doLoad');
-    assert.equal(g.S.id, g.storyData[start].id);
+    assert.equal(g.S.id, g.book.opening);
     assert(g.U.talk && !g.S.won);
     assert.equal(g.S.lang, lang);
-    console.log('Book', volume, lang, guided ? 'guided' : 'free', 20-start, 'chapters,',
+    console.log('Book', volume, lang, guided ? 'guided' : 'free', 20, 'chapters,',
       actions, 'actions,', questions, 'choices,', overlaps, 'overlaps,', events, 'events,', frames, 'frames');
   } catch (e) {
     console.error('Book', volume, lang, guided ? 'guided' : 'free', stage,

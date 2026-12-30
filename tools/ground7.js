@@ -1,20 +1,22 @@
 'use strict';
 // Probe the same contact after an old save, set-down, selection and a second load.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-let floors=0,probes=0,blocked=0,shortcuts=0;
+let floors=0,probes=0,blocked=0,openings=0;
 for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  const g=vm.createContext({persist:()=>true});
  vm.runInContext(fs.readFileSync('dist/'+folder+'/Resources/gioco.js','utf8'),g);
- if([2,3].includes(g.book.volume))for(const lang of ['it','en']){
+ for(const lang of ['it','en']){
   g.boot('');g.S.lang=lang;g.frame(0);
-  const a=g.targets.find(q=>q.id==='pilot7');assert(a);
+  assert(!g.targets.some(q=>q.id==='pilot7'));
+  g.click('pilot7');assert.equal(g.U.mode,'title');assert(!g.S.started);
+  const a=g.targets.find(q=>q.id==='play');assert(a);
   for(const k of ['down','up'])g.event(k,1,a.x+a.w/2,a.y+a.h/2,k==='down'?5:35);
-  const chapter=g.book.volume===2?'c07':'c14';
+  const chapter=g.book.opening;
   assert.equal(g.S.id,chapter);assert.equal(g.S.lang,lang);
   assert(g.boot(g.save()));g.frame(0);
   assert(!g.targets.some(q=>q.id==='pilot7'));
   g.click('pilot7');assert.equal(g.U.mode,'title');
-  g.play();assert.equal(g.S.id,chapter);assert(g.S.started);shortcuts++;
+  g.play();assert.equal(g.S.id,chapter);assert(g.S.started);openings++;
  }
  const seen=new Set();
  for(const id of g.buildList){
@@ -42,5 +44,5 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
   }
  }
 }
-assert(shortcuts===4&&floors>15&&blocked>60);
-console.log('PASS', {floors,probes,blocked,shortcuts});
+assert(openings===14&&floors>15&&blocked>60);
+console.log('PASS', {floors,probes,blocked,openings});

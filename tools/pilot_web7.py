@@ -29,8 +29,9 @@ def audit(browser, options, volume, lang):
         g.lang = lang
         g.tap(lang)
         g.capture('title')
-        g.tap('pilot7')
-        start = 'c07' if volume==2 else 'c14'
+        assert 'pilot7' not in g.targets
+        g.tap('play')
+        start = 'c00'
         assert page.evaluate('adventure.snapshot().story.id') == start
         page.reload()
         g.ready()
