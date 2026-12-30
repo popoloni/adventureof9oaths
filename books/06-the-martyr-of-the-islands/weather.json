@@ -2,7 +2,7 @@
   "c00": {"room": "nave", "sea": 1, "wind": 1},
   "c01": {"room": "riva", "sea": 1, "fog": 1, "wind": -1},
   "c02": {"room": "sala", "fire": 1, "tone": "dusk"},
-  "c03": {"room": "marea", "sea": 2, "wind": 2},
+  "c03": {"room": "marea", "gulls": 1, "fog": 1},
   "c04": {"room": "stanza", "fire": 1, "dust": 1},
   "c05": {"room": "consiglio", "rain": 2, "wind": -3, "fire": 1, "tone": "blue"},
   "c06": {"room": "stanza", "fire": 1, "tone": "night"},

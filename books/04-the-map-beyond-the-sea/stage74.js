@@ -51,9 +51,11 @@ function door74(count){
   }
   zone('t6:pin',657,277,172,301);
  }else{
-  scenes7.view('luogo6c',[['yue',255,829,394,1],['einar',682,829,448,1,true],['yrsa',1197,829,424,-1,true]]);
-  draw('img','indizi74',344,265,280,132,804,689,712,333);
-  icon('lama',419,335,117);
+  // The door detail keeps the same side of the panel as at the first
+  // two knocks, leaving all three actors visible in the storehouse.
+  scenes7.view('luogo6c',[['yue',187,829,394,1],['einar',503,829,448,1,true],['yrsa',846,829,424,-1,true]]);
+  draw('img','scena6_3',650,251,254,402,741,106,253,401);
+  line([649,251,649,653],gold,2);
  }
  scenes7.caption(caseL('Ferro','Iron')+'   '+count+' / 3',747,617,264);
 }

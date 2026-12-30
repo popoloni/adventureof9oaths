@@ -8,9 +8,19 @@ function plateV74(i,x,y,w,h){
  var sceneDraw=storyDraw6,point=objectPoint,room=scenery,art=icon,notes=fieldNotes6;
  // The painted plank on the writing desk has room for two independent taps.
  objectPoint=function(a){
-   if(a.flag==='c02s0'||a.flag==='c02s1'&&f('c02s0'))return [662,431];
-   if(a.flag==='c02x0')return [815,431];
+   if(a.flag==='c02s0'||a.flag==='c02s1'&&f('c02s0'))return [695,430];
+   if(a.flag==='c02x0')return [811,430];
    return point(a);
+ };
+ var populateDesk=scenes.c02.setup;
+ scenes.c02.setup=function(){
+   populateDesk();
+   building.forEach(function(q){
+     if(q.actor==='einar'){q.mx+=102;q.x+=102;q.px+=102;}
+     if(q.entry&&['c02s0','c02s1','c02x0'].includes(q.entry.flag)){
+       q.w=112;q.x=q.mx-56;
+     }
+   });
  };
  function counter(x,y,w,notched,turn){
    draw('save');draw('move',x,y);draw('turn',turn);
@@ -35,10 +45,10 @@ function plateV74(i,x,y,w,h){
  scenery=function(){
    room();
    if(S.id!=='c02')return;
-   stack(815,431,78,8);
+   stack(811,430,78,8);
    if(f('c02s0')){
-     art('carta',680,425,98);
-     if(f('c02s1'))stack(680,427,77,17);
+     art('carta',695,425,98);
+     if(f('c02s1'))stack(695,427,77,17);
    }
  };
  // Turn only the eight that have not been delivered. The other group moves

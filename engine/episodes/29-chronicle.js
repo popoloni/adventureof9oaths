@@ -34,7 +34,11 @@ function storyDraw6(){
  showPlate6(i);
  return true;
 }
+// A plate can also be chosen dynamically by a book, outside plates6.
+// Identify this paint pass without adding anything to a save.
+var captionFrame6=null;
 function storySpeech6(){
+ captionFrame6=commands;
  var d=U.talk,ln=d.lines[d.index],id=ln[0];
  var body=wrap(tr(ln[1]),71),label=id==='n'?tr(titles[page().ch][1]):names[id];
  txt(label,68,797,29,gold,'book','left',1195);

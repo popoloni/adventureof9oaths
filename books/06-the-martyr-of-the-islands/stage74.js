@@ -39,14 +39,14 @@
    txt(main,750,343,70,'#482b21','italic','center',728);
    txt(tail,703,455,46,'#57301f','italic','center',595);
  }
- function signal(s){
-   box(47,45,1046,74,13,shade,gold,2);
-   txt(s,570,82,35,cream,'book','center',989);
+ function signal(s,lower){
+   box(lower?281:47,lower?651:45,lower?938:1046,74,13,shade,gold,2);
+   txt(s,lower?750:570,lower?688:82,35,cream,'book','center',898);
  }
  function fleet(count,which){
    still(0);
    for(var i=0;i<count;i++){
-     var near=i>=5,w=near?286:202,x=near?565+(i-5)*335:390+i*230,y=near?699:460;
+     var near=i>=5,w=near?242:185,x=near?736+(i-5)*297:532+i*208,y=near?642:445;
      draw('save');draw('clip',x-w/2,y-w*.533,w,w*.533);
      draw('img','indizi74',x-w/2,y-w*.533,w,w*.542,71,0,627,340);
      draw('restore');
@@ -94,9 +94,9 @@
        ground('luogo6b');
        paper(l('La lettera sui pascoli','The grazing letter'),l('… di chiedere …','… to request …'),l('il riesame','a review'));break;
      case 'c14s2':
-       still(9);signal(l('Wick · Una richiesta di riesame','Wick · A request for a review'));break;
+       still(9);signal(l('Wick · Una richiesta di riesame','Wick · A request for a review'),true);break;
      case 'c14s3':
-       still(10);signal(l('Kirkwall · Copia privata per Einar','Kirkwall · Private copy for Einar'));break;
+       still(10);signal(l('Kirkwall · Copia privata per Einar','Kirkwall · Private copy for Einar'),true);break;
      case 'c14s4':still(11);break;
      default:return before();
    }
@@ -108,6 +108,9 @@
  // exactly where they are painted and not underneath a witness.
  storyData[3].backdrop=function(flags){return flags.c03s1||flags.c03s2?'fonte74':flags.c03s0?'luogo6a':'marea';};
  storyData[14].backdrop=function(flags){return flags.c14s3?'sala':'luogo6b';};
+ // Use the indoor lamp and dust over the warehouse, never the harbour waves.
+ var outside=caseWeather;
+ caseWeather=function(id){return id==='c14'?'c04':outside(id);};
  var locate=objectPoint,arrange=directPlaces;
  objectPoint=function(a){
    if(a.flag==='c03s1')return [303,626];

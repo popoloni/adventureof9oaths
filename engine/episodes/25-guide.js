@@ -2,7 +2,7 @@
 function guided(){return U.mode==='play'&&page().ch===0&&S.guida!==false;}
 function learned(k){if(guided()){if(!S.gesti)S.gesti={};S.gesti[k]=true;}}
 function tutorial(){
- if(!guided()||U.walk||U.reach||currentPlate6(U.talk)>=0)return;
+ if(!guided()||U.walk||U.reach||captionFrame6===commands||currentPlate6(U.talk)>=0)return;
  var id=S.id,d=U.talk,b=U.panel,g=S.gesti||{},m=U.selected,drag=hand&&hand.moved&&!hand.held;
  var a=currentStep(),step=episode().steps.indexOf(a)+1;
  function pulse(x,y,size){

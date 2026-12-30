@@ -40,7 +40,7 @@
  scenery=function(){
    baseStage();
    if(S.id==='c03'&&f('c03s2')&&!f('c03s5')){
-     for(var i=0;i<3;i++)cloak(860+i*151,700-i%2*23,239,i);
+     for(var i=0;i<3;i++)cloak(1040+i*86,395-i%2*13,142,i);
      draw('img','indizi74',520,880,442,41,774,136,755,70);
    }
    if(S.id==='c07'&&f('c07s0'))fallenBowl(835,888);
@@ -212,10 +212,10 @@
    focusCount:4,
    draw:function(p,b){
      stage(p.focus>1?'finestra74':'luogo6c');
-     person('yrsa',p.focus>1?231:478,p.focus>1?850:808,1,p.focus===3);
+     if(p.focus<=1)draw('img','finestra74',457,208,92,164,154,101,63,113);
+     person('yrsa',p.focus>1?231:333,p.focus>1?850:808,1,p.focus===3);
      if(p.focus===1)person('svan',964,808,-1,false);
      if(p.focus>1)person('lifolf',948,850,-1,false);
-     if(p.focus<=1)draw('img','finestra74',449,244,98,178,154,101,63,113);
      draw('restore');
      btn(b,'svan',t('Chiedi a Svan','Ask Svan'),0,p.focus===1);
      btn(b,'window',t('Cerca la finestra','Find the window'),1,p.focus===0);
@@ -233,7 +233,7 @@
    ready:function(p){return p.focus===3;},
    caption:function(p){return [
      t('Le voci si allontanano dal portone.','The voices recede from the door.'),
-     t('Dalla finestra vedo il recinto.','I can see the yard through the window.'),
+     t('Una croce incisa sullo stipite. Oltre la finestra, il recinto.','A cross carved into the jamb. Beyond the window lies the yard.'),
      t('Svan • Era nel recinto. Sul fianco della chiesa.','Svan • He was in the yard. Beside the church.'),
      t('È qui con le spalle al muro.','He’s here with his back to the wall.'),
      t('Lifolf • Mi hai messo in una preghiera. Le sue parole non bastavano?','Lifolf • You put me in a prayer. Were his words not enough?')][p.focus+1];},

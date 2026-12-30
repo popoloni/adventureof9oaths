@@ -57,7 +57,7 @@ function marks74(x,y,w,h){
  };
  wall.paint=function(i,c,d){
    yard(i,c,d);
-   if((i===0||i===1)&&f('c13s1'))scenes7.chest(162,857,'IV',222);
+   if((i===0||i===1)&&f('c13s1'))scenes7.chest(i===0?447:162,883,'IV',195);
  };
  var originals={},prior=storyDraw6;
  [11,12,13,14,18,19].forEach(function(n){
@@ -82,7 +82,7 @@ function marks74(x,y,w,h){
    // Same order, distance and colours as the headland in volume VI.
    draw('img','otto74',0,0,1500,750,1,13,474,237);
    for(var i=0;i<8;i++){
-     var near=i>=5,w=near?286:202,x=near?565+(i-5)*335:390+i*230,y=near?699:460;
+     var near=i>=5,w=near?242:185,x=near?736+(i-5)*297:532+i*208,y=near?642:445;
      draw('save');draw('clip',x-w/2,y-w*.533,w,w*.533);
      draw('img','indizi74',x-w/2,y-w*.533,w,w*.542,71,0,627,340);
      draw('restore');
@@ -152,6 +152,7 @@ function marks74(x,y,w,h){
  var room=scenery,locate=objectPoint,arrange=directPlaces,direct=directAction;
  function onWall(){return S.id==='c19'&&f('c19s0');}
  objectPoint=function(a){
+   if(a.flag==='c13s1')return [447,847];
    if(a.flag==='c19s2')return [943,273];
    if(a.flag==='c19s3')return [677,634];
    if(a.flag==='c19s4')return [838,838];
@@ -180,6 +181,6 @@ function marks74(x,y,w,h){
    room();
    if(S.id==='c11'&&f('c11s1')){strip74(0,160,169,223);strip74(1,1320,169,223);}
    if(S.id==='c12'&&!f('c12s3')&&!U.talk)scenes7.caption(count(),750,222,482);
-   if(S.id==='c13'&&f('c13s1'))scenes7.chest(143,776,'IV',210);
+   if(S.id==='c13'&&f('c13s1'))scenes7.chest(447,902,'IV',187);
  };
 })();
