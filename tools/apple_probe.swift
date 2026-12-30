@@ -172,7 +172,10 @@ enum AppleProbe {
                 let step = roman ? "c08s3" : "c15s3"
                 let moves = roman ? ["out","guide","return","hold","cross"] : ["room4","room7","room5","room8","room2"]
                 for lang in ["it","en"] {
-                    _ = try resumed.evaluate("""
+                    // This context also renders subsequent checkpoints. Keep the
+                    // loop index local so it cannot replace the engine's n().
+                    let intact = try resumed.evaluate("""
+                        (function(){
                         boot('');S.lang='\(lang)';U.mode='play';enter('\(step.prefix(3))');U.talk=U.choices=null;
                         var route=book.volume===2?'p0 p1 p2 ok turn turn ok go3 go4 go5 ok':'crew0 ok';
                         var ids=route.split(' ');
@@ -187,7 +190,10 @@ enum AppleProbe {
                         if(U.choices)decision(testStep.right);
                         if(U.talk)advance(true);}
                         if(U.panel!=='trial6')throw Error('Pilot');
+                        })();
+                        typeof n==='function'
                         """)
+                    try verify(intact.toBool(), "Pilot setup damaged the actor helper")
                     var clock = 500.0
                     try resumed.drawFrame(clock, with: graphics)
                     for key in moves {

@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [feature/beta7-4-saga]
-    paths: ['tools/beta74_series_sha256.txt']
+    paths: ['tools/beta74_series_sha256.txt', 'tools/apple_probe.swift']
 permissions:
   contents: read
 concurrency:
@@ -17,7 +17,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        phase: [scenes, simulator, device]
+        # For a probe-only repair, rerun the instrumented simulator.
+        # Regular pushes and manual dispatches retain all six checks.
+        phase: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[scenes only]') && '["scenes"]' || '["scenes","simulator","device"]') }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -46,6 +48,7 @@ jobs:
           node tools/scene_samples74.js "$TRACES" dist/saga-beta7-4 "$SAGA74_SAMPLES"
           python3 tools/apple.py --sequels --only simulator
   routes:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[scenes only]')
     name: WebKit · ${{ matrix.pair }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
