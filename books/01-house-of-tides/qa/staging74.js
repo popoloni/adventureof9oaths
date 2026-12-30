@@ -26,6 +26,21 @@ for(const lang of ['it','en']){
   if(expected)assert(img(expected).length,name+' '+expected);
   if(lang==='it')frames[name]={cmd:JSON.parse(JSON.stringify(g.commands))};
  }
+ // Legacy saves on the shore or deck. Test both actor and loose item.
+ for(const id of ['v6riva','v6capo','v6ritorno','i_imbarco','v6bianco']){
+  begin(id);
+  const old=JSON.parse(g.save());old.x=714;old.y=712;
+  const key=Object.keys(g.labels).find(k=>!g.has(k)&&k!=='diario'&&k!=='cassa6');
+  old.loose=[{key,x:714,y:712}];
+  assert(g.boot(JSON.stringify(old)));g.play();
+  const floor=g.navigationMesh().areas;
+  for(const p of [g.S,g.onGround(key)])assert(floor.some(a=>g.inside(a,p.x,p.y)),id);
+ }
+ begin('ostaggio');tap('fionn');
+ const oldLetter=JSON.parse(g.save());
+ oldLetter.resume.choice.options[0][0]='Hai il plico a tre pieghe?';
+ assert(g.boot(JSON.stringify(oldLetter)));g.play();
+ assert.equal(g.U.choices.options[0][0],'Hai il plico piegato in tre?');
  begin('rientro14');tap('aila');drain();tap('sigurd');capture('01-return','actors74');
  drain();g.paint();assert.equal(img('actors74').length,0);
  for(const answer of [0,1]){

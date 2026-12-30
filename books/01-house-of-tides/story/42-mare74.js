@@ -96,6 +96,19 @@ function mare74Letters(){
  };
  settleFeet=function(spawn){
   settle(spawn);
+  // A 7.3 save may have feet or a dropped object under the new bow.
+  // Project once on resume, without replaying the entrance.
+  if(!spawn&&(deck()||S.id==='v6riva')){
+   var cells=navigationMesh().areas;
+   function project(p){
+    var q=navClosest(cells,p);
+    p.x=q.x;p.y=q.y;
+   }
+   project(S);(S.loose||[]).forEach(function(item){
+    if(deck())project(item);
+    else {var pt=depositSite(item.x,item.y);item.x=pt.x;item.y=pt.y;}
+   });
+  }
   if(spawn&&S.id==='v6riva'){S.y=539;S.facing=1;}
   if(spawn&&deck()){
    S.x=S.id==='i_imbarco'?691:573;
@@ -151,3 +164,17 @@ function mare74Letters(){
   if(S.id==='v6riva'&&S.y<600&&S.y>537)bow();
  };
 })();
+
+// Translate only the renamed 7.3 reply. Keep the engine's exact check
+// of the full question, source, answer order and all remaining labels.
+(function(previous){
+ restoreChoice=function(c){
+  if(S.id==='ostaggio'&&c&&c.source&&c.source.id==='fionn'&&
+    c.title==='Fionn nasconde il foglio sotto il pane.'&&Array.isArray(c.options)&&
+    Array.isArray(c.options[0])&&c.options[0][0]==='Hai il plico a tre pieghe?'){
+   c=JSON.parse(JSON.stringify(c));
+   c.options[0][0]='Hai il plico piegato in tre?';
+  }
+  previous(c);
+ };
+})(restoreChoice);
