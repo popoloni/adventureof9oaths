@@ -1,0 +1,79 @@
+name: I nove giuramenti · Beta 7.4 · II–VII
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/beta7-4-saga]
+    paths: ['tools/beta74_series_sha256.txt']
+permissions:
+  contents: read
+concurrency:
+  group: saga74-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  apple:
+    name: iPad · ${{ matrix.phase }} · II–VII
+    runs-on: macos-26-intel
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [scenes, simulator, device]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 tools/test_apple_launch.py
+      - name: Compare Playgrounds projects with the verified archives
+        run: |
+          python3 tools/package_beta7.py
+          cd dist/saga-beta7-4
+          shasum -a 256 -c ../../tools/beta74_series_sha256.txt
+          for file in 0[2-7]*.zip; do unzip -oq "$file"; done
+          for pkg in *.swiftpm; do diff -qr "$pkg" "../$pkg"; done
+      - name: Build original unsigned apps
+        if: matrix.phase == 'device'
+        run: python3 tools/apple_package.py --sequels --only device
+      - name: Boot and inspect the six original apps
+        if: matrix.phase == 'simulator'
+        run: python3 tools/apple_package.py --sequels --only simulator
+      - name: Restore 72 checkpoints, render all chapters and test review controls
+        if: matrix.phase == 'scenes'
+        run: |
+          export TRACES="$RUNNER_TEMP/traces"
+          export SAGA74_SAMPLES="$RUNNER_TEMP/samples"
+          mkdir -p "$TRACES"
+          node tools/touch-series.js
+          node tools/scene_samples74.js "$TRACES" dist/saga-beta7-4 "$SAGA74_SAMPLES"
+          python3 tools/apple.py --sequels --only simulator
+  routes:
+    name: WebKit · ${{ matrix.pair }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        pair: ['2 3', '4 5', '6 7']
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Reproduce archives and perform touches on the shipped engines
+        run: |
+          python3 tools/package_beta7.py
+          (cd dist/saga-beta7-4 && sha256sum --strict -c ../../tools/beta74_series_sha256.txt && for file in *.zip; do unzip -oq "$file"; done)
+          export TRACES="$RUNNER_TEMP/traces"
+          mkdir -p "$TRACES"
+          node tools/touch-series.js ${{ matrix.pair }}
+          node tools/scene_samples74.js "$TRACES" dist/saga-beta7-4 "$RUNNER_TEMP/samples" ${{ matrix.pair }}
+      - name: Install WebKit and replay both assisted and unassisted journeys
+        run: |
+          python3 -m venv "$RUNNER_TEMP/env"
+          source "$RUNNER_TEMP/env/bin/activate"
+          pip install playwright
+          playwright install --with-deps webkit
+          runs=()
+          for v in ${{ matrix.pair }}; do runs+=("${v}it0" "${v}it1" "${v}en0" "${v}en1"); done
+          python3 tools/web_routes.py "$RUNNER_TEMP/traces" --dist dist/saga-beta7-4 --runs "${runs[@]}"
+      - name: Test comments and UTF-8 downloads in WebKit
+        if: matrix.pair == '2 3'
+        run: '"$RUNNER_TEMP/env/bin/python" tools/review_web73.py --dist dist/saga-beta7-4'

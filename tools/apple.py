@@ -150,6 +150,10 @@ def test_one(device, info, app, ident, capture=None):
     sim("install", device, app, timeout=480)
     data = Path(sim("get_app_container", device, ident, "data", timeout=360))
     report = data/"Documents"/"beta2-qa.json"
+    samples = os.environ.get("SAGA74_SAMPLES")
+    if samples and info.get("series"):
+        report.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(Path(samples)/(name+".json"), report.parent/"checkpoints74.json")
     progress = report.with_suffix(".progress")
     frames = data/"Documents"/"frames"
     if capture:
@@ -177,6 +181,8 @@ def test_one(device, info, app, ident, capture=None):
             raise RuntimeError(f"No iPad Simulator report from {name} after {stage}")
         result = json.loads(report.read_bytes())
         print(name, result, flush=True)
+        if samples and info.get("series") and result.get("restored74") != 12:
+            raise RuntimeError(f"Missing bilingual scene or review checks for {name}: {result}")
         if not result["ok"] or result["storage"] != info["storage"]:
             raise RuntimeError(f"Simulator failure for {name}: {result}")
         expected = 20 if info.get("series") else 33
@@ -270,7 +276,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--only", choices=["device", "simulator"])
     parser.add_argument("--capture", type=Path, help="Export both languages at 0 and 157 ms to DIR/ipad")
-    parser.add_argument("--pilots", action="store_true", help="Run only volumes II and III")
+    subset = parser.add_mutually_exclusive_group()
+    subset.add_argument("--sequels", action="store_true", help="Run only volumes II to VII")
+    subset.add_argument("--pilots", action="store_true", help="Run only volumes II and III")
     args = parser.parse_args()
     if args.capture and (args.only == "device" or (args.capture/"ipad").exists()):
         parser.error("--capture requires the simulator and a fresh destination")
@@ -279,6 +287,8 @@ def main():
     manifests = sorted((ROOT/"books").glob("*/book.json"))
     if len(manifests) != 7:
         raise RuntimeError("Expected seven volumes")
+    if args.sequels:
+        manifests = manifests[1:]
     if args.pilots:
         manifests = manifests[1:3]
     print(command("xcodebuild", "-version"), flush=True)

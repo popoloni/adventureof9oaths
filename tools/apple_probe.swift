@@ -203,6 +203,51 @@ enum AppleProbe {
                 }
                 try progress("Pilot detour and ten restores passed")
             }
+            // Only in the simulator harness. Files arrive via the simulator's
+            // Documents folder, never in the published Playgrounds project.
+            let source = folder.appendingPathComponent("checkpoints74.json")
+            if FileManager.default.fileExists(atPath: source.path) {
+                let saves = try JSONDecoder().decode([String].self, from: Data(contentsOf: source))
+                try verify(saves.count == 12, "Expected six story cues in two languages")
+                for (i, save) in saves.enumerated() {
+                    let literal = String(decoding: try JSONEncoder().encode(save), as: UTF8.self)
+                    let lang = i < 6 ? "it" : "en"
+                    let ok = try resumed.evaluate("""
+                       (function(raw){
+                          var s=JSON.parse(raw);
+                          if(!boot(raw))return false;
+                          play();
+                          return S.id===s.id && S.lang==='\(lang)' && U.talk &&
+                             U.talk.index===s.talk.index && U.talk.step74===s.talk.step74;
+                       })(\(literal))
+                       """)
+                    try verify(ok.toBool(), "Lost dialogue cue at sample \(i)")
+                    try resumed.drawFrame(760, with: graphics)
+                }
+                // Reach review mode through a long press, open the chapter,
+                // return and leave review. No editor or share sheet is mocked.
+                _ = try resumed.evaluate("boot(''); var parked74=JSON.stringify(S)")
+                try resumed.drawFrame(0, with: graphics)
+                let emblem = CGPoint(x: 360, y: 170)
+                resumed.tocco("down", id: 1, posizione: emblem, ms: 40)
+                try resumed.drawFrame(2180, with: graphics)
+                resumed.tocco("up", id: 1, posizione: emblem, ms: 2200)
+                try resumed.drawFrame(2240, with: graphics)
+                var time = 2300.0
+                for target in ["r73-enable", "r73-ch-15", "r73-home", "r73-off"] {
+                    try resumed.tap(target, at: time)
+                    try resumed.drawFrame(time + 60, with: graphics)
+                    if target == "r73-ch-15" {
+                        let jumped = try resumed.evaluate("!!reviewSession73 && S.id==='c15' && U.mode==='play'")
+                        try verify(jumped.toBool(), "Review chapter failed")
+                    }
+                    time += 110
+                }
+                let parked = try resumed.evaluate("!reviewSession73 && U.mode==='title' && JSON.stringify(S)===parked74")
+                try verify(parked.toBool(), "Review altered the parked game")
+                report["restored74"] = saves.count
+                try progress("12 bilingual story cues and review controls passed")
+            }
             report["additional"] = extraCount
             report["scenes"] = count
             report["ok"] = true

@@ -193,6 +193,10 @@ def check_game(n, src, book):
     chapter = src / ('story/38-saga7.js' if n == 1 else 'saga7.js')
     if chapter.read_text(encoding='utf-8').encode('utf-8') not in game:
         raise ValueError(f'Outdated game script for {src.name}')
+    if n > 1:
+        stage = (src / 'stage74.js').read_text(encoding="utf-8").encode("utf-8")
+        if not stage.strip() or stage not in game:
+            raise ValueError(f'Stale 7.4 stage or missing dialogue ID in {src.name}')
     embedded = re.sub(b'</script', lambda match: b'<\\/' + match[0][2:], game, flags=re.I)
     if embedded not in (OUT / (book['html'] + '.html')).read_bytes():
         raise ValueError(f'Web and Swift versions differ for {src.name}')
