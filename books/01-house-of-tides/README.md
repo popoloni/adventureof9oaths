@@ -1,8 +1,8 @@
-# La Casa delle Maree · Beta 6
+# La Casa delle Maree · Beta 7.2
 
-**Volume I** · Italiano e inglese · [Avvio, comandi e salvataggi / Start here](Inizia_qui_Start_here.txt)
+**Volume I** · [01_La_Casa_delle_Maree_Beta7_2.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.2/01_La_Casa_delle_Maree_Beta7_2.zip) · [Avvio, comandi e salvataggi / Start here](../../README.md)
 
-Questa beta parte dal [main della Beta 5](https://github.com/popoloni/adventureof9oaths/commit/4b3d159aa377f7d8f3537e294a521b201ba689b0). Il volume I si può giocare separatamente dagli altri sei volumi della Beta 6. Il pacchetto contiene il gioco HTML offline e il progetto completo per Swift Playgrounds su iPadOS 17 o successivo.
+Il pacchetto contiene il gioco HTML offline, il progetto completo per Swift Playgrounds su iPadOS 17 o successivo e la guida bilingue. [Novità della serie](../../BETA72.md) · [Risultati delle prove](../../BETA72_TESTS.md).
 
 ## Per chi ha già giocato
 
@@ -16,75 +16,14 @@ La ferita, il canto nella sala affollata, la morte sull’isola e il cedimento d
 
 In pausa, **Movimento** attiva **Moto ridotto**. Si arriva subito a destinazione e si stabilizzano nebbia, stendardi, polvere e altri effetti. Restano le immagini decisive, gli enigmi e i dialoghi.
 
-**Partite Beta 5.** Conserva la versione precedente e salva in uno spazio manuale libero. Su 1.083 istanti del percorso precedente è stato possibile ricaricare la scena. In 15 delle 40 domande lasciate in sospeso bisogna selezionare di nuovo l’interlocutore o l’indizio. La prova copre il percorso registrato, senza garantire ogni possibile stato di una vecchia partita. Copie del progetto e browser diversi possono usare archivi separati.
+**Partite precedenti.** Conserva la versione precedente e salva in uno spazio manuale libero prima di estrarre il nuovo ZIP in una cartella separata. Il nuovo progetto potrebbe usare un archivio di salvataggi diverso.
 
 ## Costruzione e prove
 
-Dalla radice del repository, con Python 3 e Node.js recente, esegui questi comandi. Il primo ricostruisce solo il volume I. Riapre lo ZIP, controlla il CRC e confronta gli 81 file con la build. La cartella di prova deve essere nuova.
+Dalla radice del progetto esegui `python3 tools/package_beta7.py`. Il primo volume si trova in `dist/saga-beta7-2/01_La_Casa_delle_Maree_Beta7_2.zip`.
 
-```bash
-qa=books/01-house-of-tides/qa
-python3 "$qa/package6.py"
-tmp=$(mktemp -d)
-unzip -q dist/beta6/01_La_Casa_delle_Maree_Beta6.zip -d "$tmp"
-for test in percorso scelta sea6 island6 pact6 house6 chest6; do
-  node "$qa/$test.js" "$tmp/Maree.swiftpm/Resources/gioco.js" || exit 1
-done
-mkdir "$tmp/traces"
-TRACES="$tmp/traces" node "$qa/touch.js"
-```
+Consulta i [comandi di verifica](../../README.md#regression-tests) per riprodurre le prove sui sette giochi. Per il primo volume verifica anche il ripristino degli Echi, la prova delle maree e la disposizione dei personaggi allo scrittoio con `node tools/echoes1.js`, `node tools/tides7.js` e `node tools/scale72.js`.
 
-Per ripetere i gesti servono JavaScriptCore e Playwright per Python con WebKit. Il confronto grafico richiede anche Pillow. Su Linux il test aggiuntivo jscore.py usa JavaScriptCoreGTK 4.1.
+## Versioni precedenti
 
-```bash
-python3 tools/jsc_routes.py "$tmp/traces" "$tmp"
-python3 "$qa/browsers6.py" "$tmp/traces" --dist "$tmp"
-python3 "$qa/webkit.py" --html "$tmp/La_Casa_delle_Maree.html"
-python3 "$qa/websave.py" --html "$tmp/La_Casa_delle_Maree.html"
-python3 "$qa/visual6.py" "$tmp/reference"
-python3 "$qa/visual6.py" "$tmp/extracted" --dist "$tmp" --reference "$tmp/reference"
-```
-
-| Controllo | Copertura |
-| --- | --- |
-| Percorso principale | 20 sezioni, 105 scene su 107, 272 azioni, 79 scelte e 197 risposte. Le altre due scene si visitano nella variante di sea6.js. |
-| Gestione degli errori | 769 stati locali degli enigmi e 4.681 transizioni. Rotta sbagliata, approdo mancato e ricerca di una via di ritorno sull’isola. |
-| Luoghi e memoria | 21 punti di partenza e 240 viaggi di andata e ritorno per lingua, con caricamento. Quattro confronti di indizi per lingua e controllo delle informazioni accessibili a Fionn. |
-| Cassa di Einar | Per lingua, sei modalità di consegna e 24 ricariche. Controlli su raccolta, deposito, annullamento del gesto, recupero, vecchi salvataggi e riavvio del capitolo. |
-| Giuramento | Sei varianti per lingua, con salvataggi prima e dopo gli snodi, tentativi di saltare i pegni e due modi di affrontare le scuse. |
-| Riproduzione di una partita | IT ed EN, con guida e movimento normale oppure senza guida e con moto ridotto. Ripresa dopo una ricarica. |
-| Immagini | 107 scene × due lingue × due momenti. Controllo di testi, ritagli e confronto fra due serie di 428 fotogrammi. |
-
-Per ripetere la prova dei vecchi salvataggi, passa a `node books/01-house-of-tides/qa/migrate6.js` il percorso del file `Maree.swiftpm/Resources/gioco.js` estratto dalla Beta 5. Serve una copia Git che comprenda il commit di partenza.
-
-## Verifiche della versione con la cassa in inventario
-
-I quattro percorsi di `touch.js` in italiano e inglese raggiungono il finale. Con WebKit 26.5 e viewport tattile 1180 × 820, `webkit.py` verifica la raccolta sul pontile, il nome nella borsa, il trascinamento al letto e il passaggio alla cena. Il controllo prosegue fino al cambio di lingua e alla ripresa del capitolo. La prova della cassa usa anche lo script estratto dallo ZIP.
-
-## Archivio delle prove sulla prima Beta 6
-
-Le verifiche Apple e le impronte riportate di seguito si riferiscono alla prima distribuzione del solo volume I, precedente agli aggiornamenti del dormitorio e della cassa.
-
-Le quattro partite hanno raggiunto il finale in [Chrome](https://github.com/popoloni/adventureof9oaths/actions/runs/52610947361/job/162800735817), WebKit 26.5 e JavaScriptCore. Ho confrontato le 428 immagini di WebKit ottenute dopo aver estratto l’archivio con le corrispondenti immagini della build. Tutte le coppie coincidono.
-
-Sul [simulatore iPad A16 con sistema 26.5](https://github.com/popoloni/adventureof9oaths/actions/runs/52610947361/job/162800736600) Xcode 26.6 ha superato due verifiche separate.
-
-1. La copia strumentata ha iniziato la partita in inglese con input nativo, ripristinato il salvataggio automatico in un nuovo contesto, verificato un salvataggio manuale e disegnato 107 scene su 107, alternando le lingue.
-2. Il progetto originale compilato ha superato il controllo delle risorse e l’avvio sul simulatore. La verifica dello schermo ha rilevato la grafica mentre il processo era attivo.
-
-Il registro complessivo indica l’annullamento perché la terza fase, destinata al dispositivo, ha raggiunto il limite di tempo del processo condiviso. La [compilazione ARM64 senza firma](https://github.com/popoloni/adventureof9oaths/actions/runs/52616390057) è riuscita su un Mac separato. Xcode ha verificato tutte le risorse. L’impronta del progetto nei due registri coincide con quella dei file estratti dallo ZIP. Le prove non includono installazione su un iPad fisico o sessioni con giocatori.
-
-| Impronta SHA-256 | Valore |
-| --- | --- |
-| ZIP, 46.984.587 byte | `0fac0a4b35ea7545ed0d1a8e3f679b9e60f3ef22cb2b80cb338572d8d2f361e1` |
-| Contenuto del progetto Swift, calcolato con `tools/apple.py` | `bf26ad94b68a481269dc4e76bc2a67f2c41c2b718e97dcc47244d916a65629a5` |
-
-Per ripetere le verifiche Apple su macOS con Xcode e simulatore iPad installati, esegui le tre fasi dopo la build.
-
-```bash
-python3 "$qa/apple6.py" scenes
-python3 "$qa/apple6.py" simulator
-python3 "$qa/apple6.py" device
-```
-
-Il codice di gioco della prima distribuzione corrisponde al commit [c463373](https://github.com/popoloni/adventureof9oaths/commit/c463373cef500454a2e27517938c0286f2781ffc). I controlli estesi sul giuramento e gli script di confronto e confezionamento sono separati dal gioco. Per ripetere la verifica di questa beta usa i comandi qui sopra. Alcuni test storici per l’intera serie si riferiscono ancora alle 33 scene del volume I nella Beta 5.
+[Guida e verifiche storiche della Beta 6](https://github.com/popoloni/adventureof9oaths/blob/697203616ff0b4145bcc09b8ad3118f4d3ec3cf9/books/01-house-of-tides/README.md) · [Beta 7](https://github.com/popoloni/adventureof9oaths/releases/tag/v1.0.0-beta.7)

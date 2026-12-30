@@ -1,4 +1,8 @@
-# Editing the seven games · Beta 6
+# Editing the seven games · Beta 7.2
+
+## Beta 7.2
+
+The seven manifests use `beta: 7` and `revision: "7.2"`. Keep save keys stable. The room ID `passerella` still identifies the walkable area. The damaged artwork and pennant belong to the race in Book I. Later appearances use the repaired pier. See [the changes by volume](BETA72.md) and [the test report](BETA72_TESTS.md).
 
 ## Beta 6 additions
 
@@ -138,4 +142,4 @@ python3 tools/devtools/build.py
 node tools/devtools/test.js
 ```
 
-Keep these offline development copies under `dist/dev/`. They use their own saves and can export traces containing a full game state. Package the production files with `python3 tools/package_beta5.py` using Python 3.10 or later. For a release, compare `dist/beta5/SHA256SUMS` to [the published manifest](tools/beta5_sha256.txt). Changes to the bilingual text in the ZIP affect its digest even when both games are unchanged. Compare screenshots only against an approved reference for the same renderer. Check the physical iPad separately for motion, finger reach, text size and audio.
+Keep these offline development copies under `dist/dev/`. They use their own saves and can export traces containing a full game state. Package the production files with `python3 tools/package_beta7.py` using Python 3.10 or later. For a release, compare `dist/saga-beta7-2/SHA256SUMS` to [the published manifest](tools/beta72_sha256.txt). Changes to the bilingual text in the ZIP affect its digest even when both games are unchanged. Compare screenshots only against an approved reference for the same renderer. Check the physical iPad separately for motion, finger reach, text size and audio.

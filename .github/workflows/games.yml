@@ -26,8 +26,8 @@ jobs:
           python3 tools/test_volumes.py
           python3 tools/isolation.py
           python3 tools/test_logic.py
-          python3 tools/package_beta6.py --built
-          (cd dist/saga-beta6 && sha256sum -c SHA256SUMS)
+          python3 tools/package_beta7.py --built
+          (cd dist/saga-beta7-2 && cmp SHA256SUMS ../../tools/beta72_sha256.txt && sha256sum --strict -c SHA256SUMS)
           python3 reference/tools/build.py all
           node tools/legacy.js reference/dist
           python3 tools/devtools/build.py
@@ -60,6 +60,9 @@ jobs:
           node tools/navigation.js
           node tools/investigation.js
           node tools/puzzles.js
+          for name in ground7 gorge7 house7 continuity7 saga23 saga4 saga56 saga7 tides7 echoes1 tablet7 narrative72 finale72 scale72 artwork72; do
+            node "tools/$name.js"
+          done
       - name: Install browser test dependencies
         run: |
           python3 -m venv "$RUNNER_TEMP/qa"
@@ -81,9 +84,10 @@ jobs:
       - name: Replay 28 bilingual paths from the archives in both players
         run: |
           mkdir -p "$RUNNER_TEMP/extracted"
-          for file in dist/saga-beta6/*.zip; do
+          for file in dist/saga-beta7-2/*.zip; do
             unzip -oq "$file" -d "$RUNNER_TEMP/extracted"
           done
           test "$(find "$RUNNER_TEMP/traces" -name '*.json' | wc -l)" -eq 28
+          node tools/frames72.js "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted"
           python3 tools/jsc_routes.py "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted"
           python3 tools/web_routes.py "$RUNNER_TEMP/traces" --dist "$RUNNER_TEMP/extracted"
