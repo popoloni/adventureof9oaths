@@ -60,8 +60,8 @@
     "nave",
     "oggetti",
     "ospiti",
-    "passerella",
     "pietre",
+    "pontile72",
     "porto",
     "roles0",
     "roles1",
@@ -85,5 +85,6 @@
   "englishCover": [
     "THE NINTH",
     "OATH"
-  ]
+  ],
+  "revision": "7.2"
 }

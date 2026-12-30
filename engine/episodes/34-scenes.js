@@ -26,10 +26,15 @@ var scenes7=(function(){
    for(var i=1;i<4;i++)line([x+4,y+h*i/4,x+w*.58,y+h*i/4-3,x+w-5,y+h*i/4+1],'#b37641',2);
    [x+9,x+w-9].forEach(function(px){oval(px,y+h/2,4,4,'#d7c6a9','#271b10',2);});
  }
- function chest(x,y,label){
-   timber(x-61,y-72,122,72);timber(x-62,y-78,124,23);
-   [x-46,x+38].forEach(function(px){box(px,y-78,9,77,2,'#48403c','#d4b491',1);});
-   box(x-22,y-45,44,33,3,'#ebc789');txt(label,x,y-28,24,ink,'bold','center',41);
+ function chest(x,y,label,width){
+   var w=width||125,h=w*371/550;
+   oval(x,y-3,w*.42,h*.072,'#150c0b80');
+   draw('img','cofano72',x-w/2,y-h,w,h);
+   if(label){
+     // A small waxed inventory tag leaves the grain, iron bands and lock visible.
+     box(x+w*.052,y-h*.51,w*.219,h*.33,3,'#efca8f','#5b3820',1.5);
+     txt(label,x+w*.16,y-h*.34,Math.round(h*.25),'#4d2717','book','center',w*.17);
+   }
  }
  function card(x,y,w,h){
    box(x+6,y+7,w,h,11,'#08151aa8');box(x,y,w,h,10,'#e6cc98','#986c44',3);

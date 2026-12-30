@@ -37,8 +37,8 @@
     "moodroles3",
     "nave",
     "oggetti",
-    "passerella",
     "pietre",
+    "pontile72",
     "porto",
     "roles2",
     "roles3",
@@ -61,5 +61,6 @@
   "englishCover": [
     "THE MARTYR",
     "OF THE ISLANDS"
-  ]
+  ],
+  "revision": "7.2"
 }

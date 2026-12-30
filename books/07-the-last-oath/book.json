@@ -39,6 +39,7 @@
     "age7",
     "archivio",
     "camera",
+    "cofano72",
     "cortile",
     "focolare",
     "mood7",
@@ -49,7 +50,7 @@
     "muro",
     "nave",
     "oggetti",
-    "passerella",
+    "pontile72",
     "porto",
     "roles1",
     "roles2",
@@ -74,5 +75,6 @@
   "englishCover": [
     "THE LAST",
     "OATH"
-  ]
+  ],
+  "revision": "7.2"
 }

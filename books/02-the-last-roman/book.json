@@ -46,7 +46,7 @@
     "nave",
     "oggetti",
     "ovest",
-    "passerella",
+    "pontile72",
     "porto",
     "roles0",
     "sala",
@@ -66,5 +66,6 @@
   "englishCover": [
     "THE LAST",
     "ROMAN"
-  ]
+  ],
+  "revision": "7.2"
 }

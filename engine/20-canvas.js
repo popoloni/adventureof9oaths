@@ -10,7 +10,14 @@ function poly(a,c,s,l){draw('poly',a,c,s||null,l||0,true);}
 function line(a,c,l){draw('poly',a,null,c,l,false);}
 function txt(s,x,y,size,c,style,align,max){draw('txt',tr(s),x,y,size,c||ink,style||'bold',align||'center',max||1400);}
 function zone(id,x,y,w,h){targets.push({id:id,x:x,y:y,w:w,h:h});}
-function scenePic(name){draw('img',name,0,0,1500,1000);}
+// The race in book I is the only time the split board and pennant exist.
+function raceDeck72(){
+ return book.volume===1 && (S.id==='prima16'||S.id==='corsa'||(S.id==='parapetto16'&&!f('ripara')));
+}
+function scenePic(name){
+ if(name==='passerella'&&!raceDeck72())name='pontile72';
+ draw('img',name,0,0,1500,1000);
+}
 function star(x,y,r,c){
   poly([x,y-r,x+r*.23,y-r*.22,x+r*.8,y,x+r*.2,y+r*.25,x,y+r,x-r*.21,y+r*.2,x-r*.8,y,x-r*.2,y-r*.22],c);
 }

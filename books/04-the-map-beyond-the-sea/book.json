@@ -40,6 +40,7 @@
     "age4",
     "archivio",
     "camera",
+    "cofano72",
     "cortile",
     "mood4",
     "moodadulti",
@@ -48,7 +49,7 @@
     "moodroles4",
     "nave",
     "oggetti",
-    "passerella",
+    "pontile72",
     "porto",
     "roles1",
     "roles2",
@@ -70,5 +71,6 @@
   "englishCover": [
     "THE MAP",
     "BEYOND THE SEA"
-  ]
+  ],
+  "revision": "7.2"
 }

@@ -45,8 +45,8 @@
     "nave",
     "oggetti",
     "ovest",
-    "passerella",
     "pietre",
+    "pontile72",
     "porto",
     "roles2",
     "roles3",
@@ -68,5 +68,6 @@
   "englishCover": [
     "CROWNS OF",
     "THE COLD SEA"
-  ]
+  ],
+  "revision": "7.2"
 }
