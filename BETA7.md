@@ -1,114 +1,102 @@
-# I nove giuramenti · Beta 7.1 per iPad
+# I nove giuramenti · Beta 7
 
-I due volumi giocabili di questa prova sono **L’ultimo romano** e **Il nono giuramento**. Sono completi e indipendenti, in italiano e inglese. La prima fase riguarda anche la continuità negli altri libri. Le fasi 7.2–7.4 restano da realizzare.
+Il ramo `feature/beta7-saga` prosegue la Beta 6 su tutti i sette volumi. Ogni gioco è indipendente, in italiano e inglese, e funziona offline. **Inizia** apre il prologo anche nei volumi II e III. Le prove della gola e della Casa si raggiungono durante l’avventura. **Capitoli** permette di rivedere le sezioni già raggiunte nella partita.
 
-Il ramo parte dalla [Beta 6 consegnata](https://github.com/popoloni/adventureof9oaths/commit/ab498aaa7bea08c4affc875b8c3e2c8ce2dc27c9). Il [candidato di gioco](https://github.com/popoloni/adventureof9oaths/commit/3de0c489e5f3aa22da951866e2c0b9219a601b76) corrisponde a queste [impronte SHA-256](tools/beta7_sha256.txt). Le modifiche successive ai soli test e alle note di collaudo non cambiano i due giochi.
+[Verifiche della serie](BETA7_TESTS.md) · [Impronte dei sette ZIP](tools/beta7_sha256.txt) · [Beta 6](BETA6.md)
 
-## Come provarli
+## Guida rapida
 
-Estrai ogni archivio in una nuova cartella in File. Conserva la versione precedente. Apri il progetto completo in Swift Playgrounds su iPadOS 17 o successivo e premi ▶. In orizzontale la scena occupa più spazio. Su computer funziona anche il file HTML autonomo nella stessa cartella.
+1. Prima di cambiare versione, conserva il progetto che stai usando e salva la partita in uno spazio manuale libero. Estrai ogni ZIP in una cartella separata. Il file `Inizia_qui_Start_here.txt` contiene le istruzioni nelle due lingue.
+2. Su iPadOS 17 o successivo apri l’intero progetto `.swiftpm` in Swift Playgrounds, premi ▶ e ruota l’iPad in orizzontale. Su Mac o PC apri il file `.html` in un browser con JavaScript attivo. L’anteprima di File può impedire l’avvio.
+3. Scegli **IT** o **EN**. Usa **Inizia** per una partita nuova oppure **Continua** per riprendere il salvataggio automatico. In **Pausa** puoi regolare l’audio, ridurre il movimento e aprire **Salvataggi** per gestire tre spazi manuali.
 
-| Volume | Progetto | Accesso rapido a partita nuova | Per la partita completa |
-|---|---|---|---|
-| II | UltimoRomano.swiftpm | Prova la gola · 7 | Inizia dal prologo |
-| III | NonoGiuramento.swiftpm | Prova la Casa · 14 | Inizia e visita la Casa al capitolo 1 |
+| Volume | Progetto iPad | Versione browser |
+|---|---|---|
+| I · La Casa delle Maree | `Maree.swiftpm` | `La_Casa_delle_Maree.html` |
+| II · L’ultimo romano | `UltimoRomano.swiftpm` | `02_UltimoRomano.html` |
+| III · Il nono giuramento | `NonoGiuramento.swiftpm` | `03_NonoGiuramento.html` |
+| IV · La mappa oltre il mare | `MappaOltreIlMare.swiftpm` | `04_MappaOltreIlMare.html` |
+| V · Corone del mare freddo | `CoroneDelMareFreddo.swiftpm` | `05_CoroneDelMareFreddo.html` |
+| VI · Il martire delle isole | `MartireDelleIsole.swiftpm` | `06_MartireDelleIsole.html` |
+| VII · L’ultimo giuramento | `UltimoGiuramento.swiftpm` | `07_UltimoGiuramento.html` |
 
-La prova rapida avvia una partita dal capitolo indicato. Puoi proseguire fino al finale. Restano chiusi i capitoli precedenti. Se hai una partita in corso, usa Continua. Per rivedere una sequenza già raggiunta salva prima in uno spazio libero e poi scegli Capitoli. Ricomincia azzera la partita in corso. I dati del browser e quelli del progetto iPad sono separati. Un nuovo progetto può avere un archivio locale distinto.
+### Muoversi, indagare e chiedere un indizio
 
-## Cosa osservare senza leggere le soluzioni
+- Tocca il terreno per camminare, un personaggio per parlare e il dialogo per proseguire. Tieni premuto per mostrare i punti interattivi. Nella borsa scegli un oggetto e tocca la destinazione oppure trascinalo.
+- Nel **I** la cassa di Einar entra nella borsa. Se la lasci a terra, cercala sulla mappa. Nel taccuino scegli **Confronta** e affianca due schede.
+- Dal **II al VII**, quando appare **Esplora**, puoi seguire le uscite e confrontare le osservazioni. **Alla storia** torna alla scena principale. Nel taccuino, **Piste e ricordi** raccoglie obiettivi, indizi e immagini. Durante una prova usa **Indizio** per un aiuto progressivo.
+- Se un Eco suggerisce un nome, un gesto o una direzione, cerca un riscontro nel luogo o nella testimonianza di un compagno. Alcune risposte possono restare incerte.
 
-- **Gola.** Al capitolo 7 guarda cosa può vedere Fionn. Al capitolo 8 confronta il segno con la corrente. Fai tornare Sigurd verso il ferito e prova a capire cosa blocca la fila prima che parli Ketil. Salva in quel momento, chiudi e riprendi. Al 9 prova a cambiare il gesto di Yrsa.
-- **Casa.** Prova una volta con il sopralluogo del primo capitolo e una volta senza. Confronta il fumo con la via che Einar apre al 14. Prima di confermare l’ordine, osserva come cambiano le persone nei due presìdi. Conserva distinti i due rapporti nel diario.
-- **All’alba.** Dopo aver parlato con la madre di Tovi, sposta le squadre sulla tavoletta. Prova a dire che cosa sai per certo e che cosa rimane una supposizione.
+### Movimento e lettura
 
-I test automatici verificano che i percorsi si possano completare. Per valutare la difficoltà è utile annotare il primo punto in cui hai cercato un suggerimento e quale particolare della scena ti ha fatto cambiare idea.
+In tutti i volumi apri **Pausa → Movimento** per passare a **Moto ridotto**. Il personaggio raggiunge direttamente il punto scelto e gli effetti sul fondale si fermano. Il dialogo, le pose che indicano un gesto e le prove restano disponibili. Il comando **Passo veloce** regola separatamente la velocità normale di camminata. Nella gola rimangono i riferimenti per la direzione della corrente anche senza il movimento delle foglie.
 
-## Modifiche 7.0 e 7.1
+## Che cosa cambia rispetto alla Beta 6
 
-| Riferimento | Risultato osservabile |
-|---|---|
-| F01, III–A | La pianta della Casa governa anche il soccorso. Il fumo chiude la via bassa. Dispensa, cucine, scala e uscita nord conservano le stesse connessioni. Sono validi i percorsi alternativi praticabili. |
-| F02 | Nel V puoi osservare la coda prima di capirne il significato politico al capitolo 13. La lettura precede la scelta della copia. Incendio, undici giorni, Ingrid e visita a Sigurd seguono la cronologia della vicenda. |
-| F03 | Nel VI la cesta appare scoperta dopo la consegna del panno, anche alla prima visita. L’ingresso di Einar e il colpo avvengono in due momenti distinti. |
-| F04–F05 | Nel VII la strada resta accessibile. L’indagine sul ritaglio aspetta il capitolo 9. Il confronto lessicale precede la risposta di Edric e il conteggio segue. Alla fine dell’11 sono salite a bordo 60 persone e quattro attendono a terra. |
-| F06 | La selezione degli oggetti a terra rispetta i bordi della superficie praticabile. Il deposito lascia spazio ai bauli. Alla riapertura le posizioni vengono riportate sul pavimento anche nell’archivio del I. |
-| II–A | Puoi cambiare punto di osservazione o ruotare il disegno, ritirarti dal ponte, liberare la fila e vedere prima il colpo e poi l’ordine di Ketil. Yrsa può fermare le corde oppure riporre l’arpa e sistemare il coltello. Il racconto di Einar cambia con il percorso. |
-| III–B | Puoi provare lo schieramento di dodici persone prima di decidere. Il secondo rapporto arriva dopo l’ordine. Il confronto sulla tavoletta di Einar si apre dopo l’incontro con la madre. L’ipotesi alternativa lascia intatti l’ordine e l’esito storico della vicenda. |
+Le sezioni seguenti anticipano situazioni di gioco. Le lettere A, B e C seguono il piano di evoluzione. Per una prima partita senza anticipazioni puoi fermarti qui.
 
-Queste scene riusano le tavole e i personaggi esistenti, con nuovi disegni di scena e controlli sovrapposti. La grafica è provvisoria. Le sequenze hanno identificatori di capitolo invariati. Una prova già superata nella Beta 6 resta superata. Una vecchia posizione sulla scorciatoia inesistente tra dispensa e scala riparte dalla dispensa. Il vecchio Eco alla tomba conserva i dettagli già osservati.
+### I · La Casa delle Maree
 
-## Riproduzione
+- **A · L’isola.** Puoi raggiungere la nicchia da direzioni diverse e verificare la provenienza della lana con il profilo dei due edifici o ruotando il rilievo di Aila. Al ritorno Runa ricorda il percorso. Gli Echi della mano, dello stipite e della lastra mostrano come cambiano la sagoma e la luce.
+- **B · Il consiglio.** Sulla pianta della baia collochi Yrsa, Fionn e Aila e confronti le loro visuali. La pista dei contratti e quella del nome di Einar aprono due domande diverse a Haldor. Se confondi il mandato con il compenso, puoi ricontrollare le date. La confidenza del molo rimane privata.
+- **C · Il patto.** La passerella mostra il gesto di Sigurd, il sorriso dello jarl e la caduta di Halli. Puoi studiare le impronte o ascoltare Halli e decidere quando sbarrare il varco. Sul muro affidi un dubbio ad Aila o Fionn. Il compagno scelto interviene di nuovo nella camera. I pegni sulla coperta, le scuse e la promessa sulla spiaggia hanno momenti distinti.
 
-Dalla radice del progetto usa Python 3 e Node.js. La creazione dei due archivi controlla l’elenco dei file, i CRC e il contenuto estratto.
+### II · L’ultimo romano
+
+- **A · La gola.** Il punto di osservazione e l’orientamento del disegno cambiano la lettura del torrente. Puoi tornare dal ponte e liberare la fila. Il colpo precede il gesto di Ketil. Il modo in cui Yrsa affronta il commiato torna nel racconto.
+- **B · I due fuochi.** Si confrontano la successione dei ricordi, l’inventario e la commemorazione. Puoi correggere l’ordine dei fuochi conservando i documenti consultati. Einar può rifiutare un altro contatto.
+- **C · Dal cortile al pozzo.** Scegli se seguire Haldor o aiutare Runa per prima cosa. Alle stalle puoi verificare la reazione del cavallo. Alla torre contano il passo di Lucius e il tempo che Sigurd gli dedica. Solo Sigurd può rileggere l’offerta privata.
+
+### III · Il nono giuramento
+
+- **A · La Casa.** Il sopralluogo iniziale e il soccorso durante l’incendio condividono la pianta. Quando il fumo chiude la via bassa, le stanze e i punti di riferimento già visti orientano la ricerca.
+- **B · L’ordine.** Puoi provare lo schieramento sui due presìdi. Il secondo rapporto arriva dopo la decisione. La tavoletta consente di riesaminare l’alternativa dopo l’incontro con la madre di Tovi, mantenendo l’esito storico.
+- **C · Il ritorno.** La coppa e il pane scandiscono due incontri fra Yrsa e Fionn. Nel dormitorio misuri con Otryg il passaggio fra le finestre e sposti il segno del letto con Halli. Negli Echi l’acqua nei solchi e il bordo della cenere aiutano a valutare cosa sia rimasto leggibile.
+
+### IV · La mappa oltre il mare
+
+- **A · Il vicolo.** Yue deve distinguere cinghia e corda della tenda, riprendere la custodia e trovare il retro del deposito. Può riconoscere i cardini già osservati o seguire la luce. I colpi sul perno hanno un riscontro visivo e non richiedono un ritmo preciso.
+- **B · Le fonti.** Alla mensola puoi scegliere tra contatto e misura. Le tracce del seme e della cera conducono a due ricevute. Il confronto riguarda chi ha riunito le fonti e lascia aperta la questione delle intenzioni.
+- **C · La copia.** Decidi riga per riga che cosa consegnare a Shen, distinguendo misure, lacune e note private. Ogni correzione conserva le altre righe. Durante il confronto con Theodoros e Orm puoi separare la testimonianza dalla traduzione.
+
+### V · Corone del mare freddo
+
+- **A · Le dodici copie.** L’ordine delle visite fra famiglia, cantiere e rematori cambia la prima testimonianza. L’incendio e il ritrovamento del bastone di Halli sono separati da undici giorni. Einar raggiunge Ingrid prima di rispondere a Sigurd.
+- **B · Le omissioni.** Dal canto ripetuto in cortile alla bozza di Aila e alla copia del Caithness, puoi verificare dove si perde una precisazione e distinguere una proposta dalla lettura pubblica.
+- **C · Le persone esposte.** Al banco del mercante il riflesso cambia con il punto di osservazione. Nella nota di Petrus puoi provare quali dati coprire mantenendo verificabile il conto.
+
+### VI · Il martire delle isole
+
+- **A · Le deposizioni.** Puoi iniziare dai racconti o dalle distanze. Verifica separatamente i rifiuti di Vestar e Páll e la provenienza delle parole attribuite a Leif.
+- **B · Il funerale.** Yrsa riconosce le tacche della barca, osserva le reazioni della folla e cerca Lifolf oltre la soglia. Puoi seguire la scena anche senza audio. La revisione del canto distingue le parole riferite da quelle aggiunte da Yrsa.
+- **C · I testimoni.** Tre visuali sulla lancia, la cesta dopo la consegna del panno e lo stilo dello jarl mostrano i limiti delle prove. L’ingresso di Einar precede il colpo. Con Svan puoi mettere al sicuro la lama e restare accanto al cuoco.
+
+### VII · L’ultimo giuramento
+
+- **A · Il porto.** Le strisce di Aila si distinguono anche dalla forma. La via dei civili passa per i depositi. Il registro segue le persone sul pontile e quelle imbarcate mentre cambia la linea di carico.
+- **B · Il ritaglio.** La strada è accessibile prima che arrivi la notizia. Dal capitolo 9 puoi ricostruire gli accessi al banco, confrontare i testi e poi interrogare Edric. La verifica delle copie distingue il primo invio dalle successive abbreviazioni.
+- **C · L’archivio.** Le azioni al varco e all’uscita dei copisti seguono l’ordine dei soccorsi. Nei dieci legami fra manoscritti puoi correggere singole attribuzioni. Decidi come controllare le chiavi e simula la perdita di una nave dopo aver distribuito le casse.
+
+## Riprendere una partita precedente
+
+I dati restano locali. Riapri lo stesso progetto o lo stesso HTML nel medesimo browser. Un progetto estratto in un’altra cartella può non vedere i dati precedenti. I salvataggi del browser e di Swift Playgrounds sono separati. La conversione riguarda le partite che il gioco riesce a leggere. Conserva la versione precedente finché hai verificato la ripresa.
+
+- I capitoli e i passi mantengono gli identificatori esistenti. Una prova già conclusa resta acquisita. Per provare un’aggiunta precedente al tuo salvataggio, crea una copia manuale e rientra da **Capitoli**.
+- Nel **I**, una domanda della Beta 6 lasciata aperta sul disegno della baia o all’inizio del patto può chiudersi alla ripresa. Sei nella stessa stanza e puoi affrontare i nuovi passaggi. Nel **II** i vecchi Echi della fibbia e del focolare conservano i dettagli esaminati. Il gioco lascia indeterminate le scelte assenti nella partita originale.
+- Nel **III** un salvataggio sul vecchio passaggio diretto fra dispensa e scala riparte dalla dispensa. Il diario ricostruisce solo i rapporti già ascoltati. Nel **V** e nel **VI** i dialoghi precedenti già in corso conservano la loro sequenza fino alla fine.
+- Nel **VII** il registro si riallinea allo stato dell’imbarco. Una verifica lessicale iniziata nella vecchia sequenza può riprendere dal conteggio senza ripetere l’interrogatorio. Le selezioni dei vocaboli non vengono conteggiate come consegne.
+
+## Limiti della beta
+
+L’esplorazione libera riguarda aree e scene specifiche. Alcuni percorsi cambiano ciò che i personaggi apprendono o si dicono e poi riconducono allo stesso evento. Le sequenze illustrate combinano gli sfondi e i personaggi esistenti con nuovi disegni, pose e comandi di scena. Alcune ricostruzioni usano schemi e tavole interattive. Una simulazione dei tocchi o del browser non certifica l’esecuzione di Swift Playgrounds su un iPad fisico.
+
+Gli Echi del I prevedono gesti guidati. Nel prologo il secondo tocco allinea la sagoma. Al capitolo 3 scegli il lato da illuminare mentre il lampo è ancora visibile. Al 12 provi le posizioni della luce con opzioni discrete. Al 18 esprimi l’attesa di Einar selezionando una delle tre formulazioni. Il diario offre confronti mirati per gli indizi previsti dal copione. Alcune schede rimangono consultive.
+
+## Generare i pacchetti dai sorgenti
+
+Dalla radice del progetto esegui i comandi seguenti con Python 3 e Node.js disponibili. Lo script genera i giochi, confronta il codice delle versioni web e iPad, controlla il contenuto degli archivi e scrive le impronte in `dist/saga-beta7-final/SHA256SUMS`.
 
 ```sh
-python3 tools/build.py all
-python3 tools/package_beta7.py --built
-(cd dist/saga-beta7 && shasum -a 256 -c ../../tools/beta7_sha256.txt)
-node tools/ground7.js
-node tools/continuity7.js
-node tools/gorge7.js
-node tools/house7.js
-node tools/trials6.js
-node tools/explore6.js
-node tools/floors6.js
-node tools/navigation.js
-node tools/motion.js
-node tools/objects.js
-node tools/series.js
-mkdir -p traces quick
-TRACES="$PWD/traces" node tools/touch-series.js 2 3
-PILOT_START=1 TRACES="$PWD/quick" node tools/touch-series.js 2 3
+python3 tools/package_beta7.py
+(cd dist/saga-beta7-final && shasum -a 256 -c SHA256SUMS)
 ```
-
-Per verificare le partite precedenti occorre una seconda copia locale della revisione ab498aa, con tutti i giochi già compilati in dist. Passa il percorso della sua radice a `node tools/upgrade7.js`. Il test rigioca le partite in memoria, confronta le illustrazioni e controlla l’impronta delle partite salvate. Non usa dati personali.
-
-Con Playwright e il relativo browser WebKit installati, questi comandi generano anche le immagini di confronto. L’opzione `--engine chromium` dei due test visivi consente di ripeterli con Chromium. Gli script accettano anche `--dist` per controllare i file estratti.
-
-```sh
-python3 tools/web_routes.py traces
-python3 tools/web_routes.py quick
-python3 tools/expansion_web6.py --books 2 3 --engine webkit --screens frames
-python3 tools/pilot_web7.py --screens rotations
-```
-
-## Verifiche sul candidato
-
-| Verifica | Copertura |
-|---|---|
-| Migrazione | 3.840 stati della Beta 6 nei volumi II–VII, di cui 238 con una prova aperta. Ripresa, salvataggio e seconda riapertura. |
-| Gola | 80 tocchi simulati e 122 ricaricamenti nei test dedicati, in italiano e inglese. |
-| Casa | 186 tocchi simulati, 112 riprese e 24 posizioni precedenti. Con e senza sopralluogo. |
-| Pavimenti | 227 scene e 3.200 percorsi nei sette libri. 276 verifiche di ripresa e deposito e 1.087 tocchi oltre il bordo della zona libera. |
-| Enigmi | Nei volumi II–VII, 48 prove nelle due lingue, 290 riprese, 48 salvataggi manuali e 318 stati incoerenti respinti. |
-| ZIP estratti | 56 file nel II e 67 nel III. In JavaScriptCore e Chromium, otto percorsi completi e otto dagli accessi rapidi per ciascun motore. Due lingue, con e senza guida. |
-| Verifica visiva | Dieci tavole e quindici schermate di prova nei due piloti. Controllo delle zone attive, del diario e della ripresa dopo il colpo a Ketil. |
-
-[Registro di GitHub Actions](https://github.com/popoloni/adventureof9oaths/actions/runs/52702236703)
-
-### Immagini di controllo
-
-Le immagini provengono dai file HTML estratti dai due ZIP. Il test di rotazione in Chromium ha ripetuto i passaggi in entrambe le lingue su quattro dimensioni del browser con 76 tocchi e 12 ricaricamenti intermedi.
-
-**II · Il ferito e Sigurd occupano lo stesso varco.**
-
-![Il ferito incontra Sigurd sotto la radice](docs/beta7/gola.jpg)
-
-**III · La scala durante l’evacuazione.**
-
-![La squadra sulla scala e le vie chiuse nella pianta](docs/beta7/casa.jpg)
-
-### Identità delle build
-
-Il [controllo WebKit e ZIP](https://github.com/popoloni/adventureof9oaths/actions/runs/52702236703/job/163104180090) ha ricostruito i due archivi su Ubuntu e confrontato entrambe le impronte. Otto percorsi completi sono arrivati ai titoli di coda. La [compilazione per dispositivo](https://github.com/popoloni/adventureof9oaths/actions/runs/52702236703/job/163104180170) con Xcode 26.6 ha verificato i due progetti per iPad senza firma. Le impronte dei pacchetti estratti coincidono con quelle calcolate sul Mac di GitHub prima della compilazione.
-
-| Pacchetto | SHA-256 del progetto calcolata con `tools/apple.py` |
-|---|---|
-| UltimoRomano.swiftpm | `e05992586a61dc95be12d8a5eeff1f978f3f07003988972e42b8ef0a3ee5297b` |
-| NonoGiuramento.swiftpm | `b61652a3084f2b6936b364a871081a069e4efa12f2653a84cbcd8daf90c2898a` |
-
-Il [simulatore iPad A16 con sistema 26.5](https://github.com/popoloni/adventureof9oaths/actions/runs/52702236703/job/163104180245) ha verificato l’avvio, il salvataggio automatico, la riapertura, il salvataggio manuale e le venti scene di ciascun progetto. Il controllo ha disegnato altre 19 schermate nel II e 13 nel III. In entrambe le lingue il test tocca i comandi alla radice e durante l’evacuazione, ricarica dopo ogni azione e verifica il completamento.
-
-Il [controllo sui due progetti originali](https://github.com/popoloni/adventureof9oaths/actions/runs/52702236703/job/163104179703) ha compilato, installato e avviato anche le copie senza codice di prova. Il processo di ciascun gioco è rimasto attivo e la grafica era visibile alla prima acquisizione utile. In una precedente esecuzione del III il simulatore aveva restituito schermate uniformi prima di mostrare la copertina. Il ritardo non si è ripetuto nel controllo finale.
-
-**Esito al 30 dicembre 2026** · Tutti e quattro i controlli GitHub Actions sono superati. Resta da valutare su iPad fisico l’esperienza in Swift Playgrounds, inclusa la leggibilità dei dettagli e la comprensione degli indizi alla prima partita.

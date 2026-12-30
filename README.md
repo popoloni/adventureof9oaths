@@ -1,31 +1,31 @@
-# Adventure of the Nine Oaths · Beta 6
+# Adventure of the Nine Oaths · Beta 7
 
 Sette avventure punta e clicca tratte da *I nove giuramenti / The Nine Oaths* di Enrico Papalini. Puoi cominciare da qualsiasi volume. Ogni avventura comprende un prologo, 18 capitoli e un epilogo. Ogni ZIP contiene un progetto per iPad, un gioco HTML offline e la guida bilingue `Inizia_qui_Start_here.txt`.
 
 Seven standalone point-and-click games. Each book includes a prologue with an optional tutorial, 18 chapters, an epilogue and its own saves. You can play the extracted files without building the source.
 
-[Beta 6 · Novità, percorso di prova e verifiche](BETA6.md) · [SHA-256 dei sette ZIP](tools/beta6_sha256.txt) · [Guida per gli autori / Editing the games](BOOKS.md)
+[Beta 7 · Novità, percorso di prova e verifiche](BETA7.md) · [SHA-256 dei sette ZIP](tools/beta7_sha256.txt) · [Guida per gli autori / Editing the games](BOOKS.md)
 
-Ramo di sviluppo `feature/volumi-ii-vii-beta6`. La Beta 5 resta disponibile nell'[archivio delle release](https://github.com/popoloni/adventureof9oaths/releases/tag/v1.0.0-beta.5). / This branch builds the Beta 6 downloads. The previous release is still available in the archive.
+Ramo di sviluppo `feature/beta7-saga`. La Beta 5 resta disponibile nell'[archivio delle release](https://github.com/popoloni/adventureof9oaths/releases/tag/v1.0.0-beta.5). / This branch builds the Beta 7 downloads. The previous release is still available in the archive.
 
 ## Avvio / Start playing
 
-Scegli il file numerato del volume che vuoi giocare. Per generarlo dai sorgenti esegui `python3 tools/package_beta6.py`. I sette ZIP sono in `dist/saga-beta6/`. / Choose the numbered file for your game. Run the same command to produce all seven archives from source.
+Scegli il file numerato del volume che vuoi giocare. Per generarlo dai sorgenti esegui `python3 tools/package_beta7.py`. I sette ZIP sono in `dist/saga-beta7-final/`. / Choose the numbered file for your game. Run the same command to produce all seven archives from source.
 
 1. **ZIP** · Estrai l’archivio del volume scelto. Su iPad, toccalo nell’app File. / Extract the archive of your chosen volume. On iPad, tap it in Files.
 2. **iPadOS 17+** · Apri il progetto `.swiftpm` in Swift Playground e tocca ▶. Ruota l’iPad in orizzontale per ingrandire la scena. / Open the complete `.swiftpm` project in Swift Playground and tap ▶. Landscape gives you a larger play area.
 3. **Browser** · In alternativa, apri il file `.html` in un browser con JavaScript attivo. L’anteprima di un file può bloccare il gioco e i salvataggi. / Alternatively, open the `.html` file in a JavaScript-enabled browser. File previews can block scripts and saves.
 4. **IT / EN** · Scegli **IT**, lascia attivo **Prologo guidato** e tocca **Inizia**. / Select **EN**, leave **Guided prologue** on and tap **Begin**.
 
-| Book | Titolo | Title | Swift Playground | Offline browser | File Beta 6 |
+| Book | Titolo | Title | Swift Playground | Offline browser | File Beta 7 |
 | --- | --- | --- | --- | --- | --- |
-| 01 | [La Casa delle Maree](books/01-house-of-tides) | The House of Tides | `Maree.swiftpm` | `La_Casa_delle_Maree.html` | `01_La_Casa_delle_Maree_Beta6_Rev2.zip` |
-| 02 | [L’ultimo romano](books/02-the-last-roman) | The Last Roman | `UltimoRomano.swiftpm` | `02_UltimoRomano.html` | `02_L_Ultimo_Romano_Beta6.zip` |
-| 03 | [Il nono giuramento](books/03-the-ninth-oath) | The Ninth Oath | `NonoGiuramento.swiftpm` | `03_NonoGiuramento.html` | `03_Il_Nono_Giuramento_Beta6.zip` |
-| 04 | [La mappa oltre il mare](books/04-the-map-beyond-the-sea) | The Map Beyond the Sea | `MappaOltreIlMare.swiftpm` | `04_MappaOltreIlMare.html` | `04_La_Mappa_oltre_il_Mare_Beta6.zip` |
-| 05 | [Corone del mare freddo](books/05-crowns-of-the-cold-sea) | Crowns of the Cold Sea | `CoroneDelMareFreddo.swiftpm` | `05_CoroneDelMareFreddo.html` | `05_Corone_del_Mare_Freddo_Beta6.zip` |
-| 06 | [Il martire delle isole](books/06-the-martyr-of-the-islands) | The Martyr of the Islands | `MartireDelleIsole.swiftpm` | `06_MartireDelleIsole.html` | `06_Il_Martire_delle_Isole_Beta6.zip` |
-| 07 | [L’ultimo giuramento](books/07-the-last-oath) | The Last Oath | `UltimoGiuramento.swiftpm` | `07_UltimoGiuramento.html` | `07_L_Ultimo_Giuramento_Beta6.zip` |
+| 01 | [La Casa delle Maree](books/01-house-of-tides) | The House of Tides | `Maree.swiftpm` | `La_Casa_delle_Maree.html` | `01_La_Casa_delle_Maree_Beta7.zip` |
+| 02 | [L’ultimo romano](books/02-the-last-roman) | The Last Roman | `UltimoRomano.swiftpm` | `02_UltimoRomano.html` | `02_L_Ultimo_Romano_Beta7.zip` |
+| 03 | [Il nono giuramento](books/03-the-ninth-oath) | The Ninth Oath | `NonoGiuramento.swiftpm` | `03_NonoGiuramento.html` | `03_Il_Nono_Giuramento_Beta7.zip` |
+| 04 | [La mappa oltre il mare](books/04-the-map-beyond-the-sea) | The Map Beyond the Sea | `MappaOltreIlMare.swiftpm` | `04_MappaOltreIlMare.html` | `04_La_Mappa_oltre_il_Mare_Beta7.zip` |
+| 05 | [Corone del mare freddo](books/05-crowns-of-the-cold-sea) | Crowns of the Cold Sea | `CoroneDelMareFreddo.swiftpm` | `05_CoroneDelMareFreddo.html` | `05_Corone_del_Mare_Freddo_Beta7.zip` |
+| 06 | [Il martire delle isole](books/06-the-martyr-of-the-islands) | The Martyr of the Islands | `MartireDelleIsole.swiftpm` | `06_MartireDelleIsole.html` | `06_Il_Martire_delle_Isole_Beta7.zip` |
+| 07 | [L’ultimo giuramento](books/07-the-last-oath) | The Last Oath | `UltimoGiuramento.swiftpm` | `07_UltimoGiuramento.html` | `07_L_Ultimo_Giuramento_Beta7.zip` |
 
 ![The islands in Book I](books/01-house-of-tides/assets/titolo.webp)
 
@@ -48,6 +48,10 @@ Scegli il file numerato del volume che vuoi giocare. Per generarlo dai sorgenti 
 
 ## Cosa cambia / What changed
 
+**Beta 7** · Le nuove partite cominciano dal prologo in tutti e sette i volumi. In II e III puoi riprendere una partita della 7.1 o raggiungere le prove della gola e della Casa seguendo il racconto. Da **Pausa → Movimento** puoi attivare **Moto ridotto** per togliere la camminata animata e ridurre gli effetti ambientali. La velocità del passo ha un comando separato.
+
+All seven games start at the prologue. In Books II and III you can resume a 7.1 save or reach the gorge and the House during the story. Use **Pause → Motion** to switch on **Less motion**. This changes walking and environmental animation independently of walking speed.
+
 **I** · Al porto parla con Runa e tocca la cassa. Nella borsa scegli la cassa e tocca il letto dell’ala ovest, oppure trascinala sul letto. Se la posi altrove, cerca la stella sulla mappa. / Speak to Runa, pick up the chest and use it on the bed in the west wing. The map marks its location if you set it down elsewhere.
 
 **II–VII** · Quando compare **Esplora**, scegli un’uscita, cammina sul posto e cerca i dettagli. Puoi tornare tramite **Alla storia**. Nel taccuino, **Piste e ricordi** raccoglie l’intenzione del protagonista, gli indizi e le tavole già incontrate. / Use **Explore** when available to follow local paths. **Story** returns you to the current chapter. In the journal, **Trails & memories** collects your character’s goal, clues and illustrations.
@@ -56,15 +60,15 @@ La saga conta 227 scene registrate. Le 156 destinazioni dei percorsi locali sono
 
 ## Salvataggi / Saves
 
-**IT** · **Continua** riprende la copia automatica. Da **Pausa → Salvataggi → Salva** puoi creare tre copie manuali, anche durante un enigma. **Carica** riprende una copia dopo conferma. Una nuova partita conserva gli spazi manuali. Le partite Beta 2 vengono convertite se si trovano nello stesso archivio. Conserva una copia del vecchio progetto. Se il salvataggio automatico è sospeso, usa uno spazio manuale libero.
+**IT** · **Continua** riprende la copia automatica. Da **Pausa → Salvataggi → Salva** puoi creare tre copie manuali, anche durante un enigma. **Carica** riprende una copia dopo conferma. Una nuova partita conserva gli spazi manuali. Puoi riprendere le partite della Beta 6 e dei due volumi della 7.1 disponibili nello stesso archivio. Conserva una copia del vecchio progetto. Se il salvataggio automatico è sospeso, usa uno spazio manuale libero.
 
-**EN** · **Continue** resumes the autosave. Use **Pause → Saved games → Save** for a manual copy, including during a puzzle. **Load** asks for confirmation. Starting over keeps the three manual slots. The game checks and converts Beta 2 saves found in the same storage. Keep a copy of the old project. If an unreadable autosave suspends automatic saving, use a free manual slot.
+**EN** · **Continue** resumes the autosave. Use **Pause → Saved games → Save** for a manual copy, including during a puzzle. **Load** asks for confirmation. Starting over keeps the three manual slots. Beta 6 and 7.1 saves in the same storage are checked on load. Keep a copy of the old project. If an unreadable autosave suspends automatic saving, use a free manual slot.
 
 **Limiti / Limits** · I salvataggi sono locali e separati per volume. Non si sincronizzano fra iPad e browser. Mantieni lo stesso progetto o lo stesso browser e percorso del file. Eliminare l’app o cancellare i dati del browser può far perdere i progressi. / Each volume has its own local storage. iPad uses Application Support and the browser uses local storage where available. Keep the same installed project or the same browser and file location. Deleting the app or clearing browser data can remove saves. There is no cross-device sync.
 
 ## Build from source
 
-Check out `feature/volumi-ii-vii-beta6` for the current candidate. From the repository root, use Python 3.10+ and Node.js. The standard build needs no third-party packages. Open the generated files in `dist/` as described above.
+Check out `feature/beta7-saga` for the current candidate. From the repository root, use Python 3.10+ and Node.js. The standard build needs no third-party packages. Open the generated files in `dist/` as described above.
 
 ```sh
 python3 tools/build.py all
@@ -72,7 +76,7 @@ python3 tools/build.py all
 python3 tools/build.py 02-the-last-roman
 ```
 
-To package the seven titles, run `python3 tools/package_beta6.py` with Python 3.10+. The script reopens each archive, checks the file list and CRCs, compares the contained games with the build and writes `dist/saga-beta6/SHA256SUMS` alongside the seven numbered ZIPs.
+To package the seven titles, run `python3 tools/package_beta7.py` with Python 3.10+. The script reopens each archive, checks the file list and CRCs, compares the contained games with the build and writes `dist/saga-beta7-final/SHA256SUMS` alongside the seven numbered ZIPs.
 
 ## Repository layout
 
@@ -106,6 +110,9 @@ done
 node tools/floors6.js
 node tools/trials6.js
 node tools/explore6.js
+for test in ground7 continuity7 gorge7 house7 tides7 echoes1 saga23 saga4 saga56 saga7 tablet7; do
+  node "tools/$test.js"
+done
 node tools/motion.js
 node tools/web_clock.js
 node tools/navigation.js
@@ -119,6 +126,15 @@ node tools/series.js
 mkdir -p dist/traces
 TRACES=dist/traces node books/01-house-of-tides/qa/touch.js
 TRACES=dist/traces node tools/touch-series.js
+```
+
+To compare old saved games, use separate copies of the previous builds. The Beta 6 root includes the original route tests and its own `dist`. Extract the two 7.1 projects side by side in another directory.
+
+```sh
+node tools/upgrade7.js "$BETA6"
+node tools/echoes1.js dist/Maree.swiftpm/Resources/gioco.js "$BETA6/dist/Maree.swiftpm/Resources/gioco.js"
+node tools/tides7.js dist/Maree.swiftpm/Resources/gioco.js "$BETA6/dist/Maree.swiftpm/Resources/gioco.js"
+node tools/resume71.js "$PILOTS"
 ```
 
 The navigation, puzzle and investigation suites exercise selected scenes, alternate gestures, incorrect attempts and saved progress. The roadmap suite checks alternate orders, hints, manual saves and audio levels in Books IV and VI. The isolation suite rebuilds each title without the other six book directories and compares the output byte for byte. To check migration, run `node tools/legacy.js /path/to/beta2/dist` against a separate, clean Beta 2 build containing the seven original `.swiftpm` projects.
@@ -141,7 +157,7 @@ python3 tools/expansion_web6.py --dist dist
 
 Use [local playtest tools](tools/devtools/README.md) for a scene inspector, opt-in attempt logging and replay with first-difference reporting. These tools run in separate offline development copies. Their recordings and the route files above use different formats.
 
-On a Mac with Xcode and an installed iPad Simulator, run `python3 tools/apple.py` for the native engine checks and `python3 tools/apple_package.py` to build the actual manifests, verify resources and launch the unmodified apps. Each accepts `--only device` for a device build or `--only simulator` for Simulator checks. See the [main iPad workflow](.github/workflows/ipad.yml) and the [seven-game Beta 6 checks](.github/workflows/saga-beta6.yml).
+On a Mac with Xcode and an installed iPad Simulator, run `python3 tools/apple.py` for the native engine checks and `python3 tools/apple_package.py` to build the actual manifests, verify resources and launch the unmodified apps. Each accepts `--only device` for a device build or `--only simulator` for Simulator checks. See the [main iPad workflow](.github/workflows/ipad.yml) and the [seven-game Beta 7 checks](.github/workflows/saga-beta7.yml).
 
 For screenshots, use [visual.py](tools/visual.py) with a fresh destination and a reviewed reference captured on the same renderer, OS and fonts. Pixel comparison requires Pillow. WebKit and the iPad Simulator have separate references.
 
@@ -155,7 +171,7 @@ python3 tools/visual.py compare dist/reference dist/run --platform ipad
 
 **Limiti dei test** · I percorsi automatici verificano le azioni previste. Per valutare il movimento e la risposta al tocco serve una prova diretta su iPad con Swift Playground.
 
-**Test limits** · These commands describe how to reproduce checks. See [Beta 6 notes](BETA6.md) for actual results. Automated routes do not measure branch coverage or determine how the controls and motion feel in Swift Playground on a physical iPad.
+**Test limits** · See the [Beta 7 guide](BETA7.md) and [verification report](BETA7_TESTS.md). Automated routes do not measure branch coverage or determine how the controls and motion feel in Swift Playground on a physical iPad.
 
 ## Archivio / Archive
 
