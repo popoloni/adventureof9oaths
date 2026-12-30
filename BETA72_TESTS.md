@@ -1,6 +1,6 @@
 # Beta 7.2 · Risultati delle prove
 
-La [build dei sette giochi](https://github.com/popoloni/adventureof9oaths/tree/2e66bf297e3d5e989a3c46907036dc5efc943890) corrisponde alle [sette impronte SHA-256](tools/beta72_sha256.txt). I documenti e lo strumento di verifica fotogramma per fotogramma sono stati aggiunti separatamente. La [guida](BETA72.md) indica le scene da osservare e contiene anticipazioni.
+Le [impronte SHA-256](tools/beta72_sha256.txt) identificano i sette ZIP della release. Rispetto alla [prima distribuzione della Beta 7.2](https://github.com/popoloni/adventureof9oaths/tree/2e66bf297e3d5e989a3c46907036dc5efc943890) sono cambiati i volumi III, VI e VII per la ripresa da tre domande della Beta 2. Gli archivi I, II, IV e V sono identici. La [guida](BETA72.md) indica le scene da osservare e contiene anticipazioni.
 
 ## Verifiche ripetute sui giochi
 
@@ -23,9 +23,13 @@ La prima verifica del pontile ha individuato la traccia rossa ancora disegnata i
 
 ## GitHub Actions
 
-[Verifiche sulla build consegnata](https://github.com/popoloni/adventureof9oaths/actions/runs/52738764555)
+I [controlli di integrazione della release](https://github.com/popoloni/adventureof9oaths/pull/1/checks) ricompilano i sette giochi e verificano le impronte, il caricamento dei salvataggi Beta 2 e i percorsi nelle copie estratte dagli ZIP. Nel III la vecchia domanda sulle guardie ritorna alla scena del soccorso. Nel VI si riparte davanti alla deposizione di Tomas e nel VII prima della prova della linea di carico. Il gioco conserva l’inventario e gli indizi e lascia la prova da completare. Il test controlla anche il rifiuto delle domande alterate.
 
-Il [job dei percorsi](https://github.com/popoloni/adventureof9oaths/actions/runs/52738764555/job/163226396588) ha riprodotto i sette ZIP con le stesse impronte SHA-256 e ha completato 28 percorsi su 28 in WebKit 27.2. In Chromium sono state verificate anche le tre partite indipendenti del I, il ripristino durante un dialogo e la separazione fra i sei seguiti aperti sulla stessa origine.
+### Verifiche precedenti alla correzione dei salvataggi
+
+[Prima distribuzione della Beta 7.2](https://github.com/popoloni/adventureof9oaths/actions/runs/52738764555)
+
+Il [job dei percorsi](https://github.com/popoloni/adventureof9oaths/actions/runs/52738764555/job/163226396588) ha riprodotto i sette ZIP con le impronte SHA-256 di quella versione e ha completato 28 percorsi su 28 in WebKit 27.2. In Chromium sono state verificate anche le tre partite indipendenti del I, il ripristino durante un dialogo e la separazione fra i sei seguiti aperti sulla stessa origine.
 
 Per i [tre job Apple della prima build](https://github.com/popoloni/adventureof9oaths/actions/runs/52737824764), GitHub ha segnalato la mancata assegnazione di una macchina dopo più tentativi. I controlli sono stati richiesti di nuovo sulla versione finale, sia con [macOS 26](https://github.com/popoloni/adventureof9oaths/actions/runs/52738764555) sia con [macOS 15](https://github.com/popoloni/adventureof9oaths/actions/runs/52741235504).
 

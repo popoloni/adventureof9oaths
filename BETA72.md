@@ -4,9 +4,13 @@ Sette aggiornamenti indipendenti per iPad e browser. La revisione riguarda conti
 
 Seven standalone builds for iPad and desktop browsers. This revision focuses on story continuity, character scale and artwork. Every new game starts at the prologue, including Books II and III.
 
-[Avvio e comandi / Getting started](README.md) · [Risultati delle prove](BETA72_TESTS.md) · [Impronte dei sette ZIP / Checksums](tools/beta72_sha256.txt) · [GitHub Actions](https://github.com/popoloni/adventureof9oaths/actions/runs/52738764555)
+[Avvio e comandi / Getting started](README.md) · [Risultati delle prove](BETA72_TESTS.md) · [Impronte dei sette ZIP / Checksums](tools/beta72_sha256.txt) · [GitHub Actions](https://github.com/popoloni/adventureof9oaths/pull/1/checks)
 
 ## Prima di aggiornare / Before updating
+
+Se hai già scaricato la prima Beta 7.2, la release su GitHub aggiorna solo gli ZIP III, VI e VII per la ripresa delle partite Beta 2. Le tre vecchie domande sospese riportano il giocatore alla scena corrispondente senza assegnare una risposta.
+
+If you already downloaded the first Beta 7.2 build, only ZIPs III, VI and VII have changed. Three retired Beta 2 prompts now return you to the corresponding scene without selecting an answer.
 
 Conserva la cartella precedente e salva la partita in uno spazio manuale libero. Estrai il nuovo ZIP in una cartella diversa. Su iPad apri l’intero progetto `.swiftpm` in Swift Playgrounds, su computer apri l’HTML con un browser. Le chiavi di salvataggio sono invariate. Un nuovo progetto o un’altra posizione del file possono usare uno spazio di archiviazione diverso.
 
