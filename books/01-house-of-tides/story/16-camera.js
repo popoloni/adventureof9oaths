@@ -215,14 +215,14 @@ scene('occidente',19,'ovest',753,'n>Due fogli. Due rotte. Due versioni di lui.|U
  ['padre','Affida il rapporto all’uomo di Niall','Seleziona il rapporto annerito e tocca la nave rossa, con l’anello a prua.'],
  ['brigid','Affida la lettera al secondo mercante','Seleziona la lettera per Brigid e tocca la nave ocra, con le balle di lana.'],
  ['addio','Resta sul molo un ultimo istante','Tocca la cima della nave rossa, a sinistra.']],function(){
- h('rossa','Nave con l’anello',330,355,572,456,function(k){
+ h('rossa','Nave con l’anello',330,399,572,540,function(k){
    if(f('padre'))return say('Il rapporto è già nella sua sacca.');
    if(!k)return say('Riconosco il mercante. Lo pagano perché non ricordi.');
    drop(k);mark('padre');
    say('A Niall.|voce>Da parte di chi?|Di suo figlio.|'+(f('p19Esposto')?'n>Avrebbe voluto ritirare la prima riga. Vide Sigurd alzare la bandiera.':'n>Almeno la prima frase non avrebbe consegnato a Niall una debolezza di Sigurd.')+(f('p19Omette')?'|n>Un’intera riga di inchiostro. Suo padre avrebbe chiesto di quella.':'')+(f('p19Forza')?'|n>Si chiese chi avrebbe pagato per quella parola. «Teme».':''));
 
  },'rapporto');
- h('ocra','Nave della lana',1189,365,539,450,function(k){
+ h('ocra','Nave della lana',1189,403,539,546,function(k){
    if(f('brigid'))return say('Quella parola non aveva bisogno di codice.');
    if(!k)return say('Lana. Vino. Tre passeggeri che discutono già sul prezzo del viaggio.');
    if(!f('padre'))return say('Prima la nave che salpa per prima. Quella di Niall.');

@@ -44,16 +44,19 @@ function chestSet6(p,bed){
  if(!has('cassa6')||f('letto6'))return;
  var k=here6();
  if(k==='ala'){
+   // The floor is a failed attempt, including a 7.3 walk restored in flight.
+   if(!bed)return say('La tengo con me. Il mio letto è quello con la coperta rossa.');
    chestMove6(k);mark('letto6');
-   return say(bed?'Quella notte avrei dormito con i piedi sulla serratura.':'sigurd>Quello sopra di te è il mio posto.|Russi?|sigurd>Solo quando dormo.');
+   return say('Quella notte avrei dormito con i piedi sulla serratura.');
  }
  chestMove6(k,p);
  say('La lascio qui. Mi ricorderò la strada.');
 }
 function chestTarget6(k,holding){
  if(holding){
-   var bed=k==='ala',p=chestPoint6(k,1090,820);
-   h('cassa6',bed?'Ai piedi del letto':'Posa la cassa',bed?696:1248,bed?665:207,bed?270:331,bed?171:82,
+   if(k==='ala')return; // One target only, the mattress.
+   var p=chestPoint6(k,1090,820);
+   h('cassa6','Posa la cassa',1248,207,331,82,
      function(){chestSet6(p,false);},'cassa6');
    // Approach the actual floor position even when using the quick action.
    var q=building[building.length-1];
@@ -66,7 +69,7 @@ function chestTarget6(k,holding){
      chestMove6('mano');
      if(f('raccolta6'))return note(tr('Cassa ripresa. È nella borsa.'));
      mark('raccolta6');
-     say('Qualcuno ha riempito la mia cassa di sassi.|fionn>Ha scritto il tuo nome su tutti.|n>La cassa è nella borsa. Nell’ala ovest, tocca il letto o trascinaci sopra la cassa.');
+     say('Qualcuno ha riempito la mia cassa di sassi.|fionn>Ha scritto il tuo nome su tutti.|n>La cassa è nella borsa. Nell’ala ovest, selezionala e tocca il letto a sinistra. Puoi anche trascinarla sul letto.');
    });
    var pickupSpot=building[building.length-1];
    pickupSpot.pickup='cassa6';pickupSpot.iconWidth=216;
@@ -81,9 +84,10 @@ placement=function(k,x,y){
  return {id:'place:'+k+':'+p[0]+':'+foot,placing:k,need:k,mx:p[0],my:foot,
    action:function(){chestSet6(p,false);}};
 };
+var bedBounds74={x:436,y:446,w:206,h:138};
 // The western edge of the mattress lies behind the bag's empty lower row.
 // Reveal it during a drag, including the final release after hand is cleared.
 overStage=function(x,y){
  return houseStage6(x,y)||S.id==='sbarco'&&here6()==='ala'&&has('cassa6')&&U.panel==='bag'&&
-   (!hand||hand.item==='cassa6')&&x>=418&&x<=842&&y>=398&&y<=578;
+   (!hand||hand.item==='cassa6')&&inside(bedBounds74,x,y);
 };

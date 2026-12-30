@@ -1,14 +1,13 @@
 // 11 • Una rotta, un prezzo e un involto di riserva.
-scene('partenza',11,'porto',363,
+scene('partenza',11,'porto',562,
   'yrsa>Ho dormito sulle reti. Indovinate chi mi ha svegliata?|fionn>Il pescatore a cui servivano?|yrsa>Tre marinai. Parlavano di Astrid. Olaf di Papa l’ha portata sull’isola a ovest.|Quante volte?|yrsa>Loro dicono due. Olaf ne ammette una.|Una basta. Andiamo.|sigurd>Mio padre vedrà il figlio dello jarl che porta via degli ostaggi senza permesso.|Tu almeno hai ancora tuo padre davanti a te.|n>Sigurd si fece freddo. Aspettarono una notte prima di decidere.|sigurd>Se uno di noi vuole tornare, torniamo tutti.|Fionn, ci serve una barca.',
   [
     ['i_patto','Tratta per la barca','Parla con Fionn. Il pescatore ha più bisogno di braccia che di canzoni.'],
-    ['falso','Prepara il falso tesoro','Prendi lana dal cesto e un sasso dal molo. Tocca prima uno e poi l’altro nella sacca.'],
-    ['i_leif','Passa davanti alla rimessa','Leif è accanto ai portoni. Digli come pensate di tornare tutti e cinque.'],
-    ['','Salpa per l’isola','Tocca la piccola barca nella rimessa. È quella del pescatore.']
+    ['falso','Prepara il falso tesoro','Cerca la lana dietro la rimessa e un sasso sul molo. Uniscili nella sacca.'],
+    ['i_leif','Parla in privato con Leif','Dietro la rimessa, di’ a Leif come pensate di tornare tutti e cinque.'],
+    ['','Salpa per l’isola','Torna alle reti. Tocca la barca rossa ormeggiata a sinistra.']
   ],function(){
-    var daSolo=f('i_patto')&&f('falso');
-    if(!daSolo||sceneCue()==='trattaIsola')n('fionn',545,764,function(){
+    n('fionn',757,751,function(){
       if(f('i_patto'))return say('fionn>Quattro giorni a pulire reti. A testa. Spero ti piaccia il pesce.');
       ask('Come paghiamo il pescatore?',[
         ['Digli che ci manda Runa.',answer('fionn>Ho detto che Runa voleva farcela provare.|sigurd>Restituiscila. Non partiamo usando il nome di Runa per mentire.')],
@@ -16,35 +15,28 @@ scene('partenza',11,'porto',363,
         ['Quattro giorni alle reti. Tutti e cinque.',function(){mark('i_patto');say('fionn>Vuole sapere se anche il figlio dello jarl gli pulirà le reti.|sigurd>Se torniamo.|n>Il pescatore smise di ridere. Alla fine accettò quattro giorni.|fionn>Il sasso nella lana ci serve per una prova. Quanto si vede il tuo tesoro sotto la tunica bagnata?','','trattaIsola');}]
       ]);
     });
-    pickup('i_lana','pezza',74,'pezza','Cesto delle reti',1409,590,160,169,function(){
-      mark('i_lana');give('pezza');
-      say('aila>Ho preso anche una seconda striscia di lana. La prima potrebbe bagnarsi.|fionn>Se restiamo là un anno, siamo pronti.|aila>Se restiamo là un anno, siamo morti.');
-    });
-    pickup('i_sasso','pietra',65,'pietra','Sassi del molo',175,685,245,134,function(){
+    pickup('i_sasso','pietra',65,'pietra','Sassi del molo',207,749,200,112,function(){
       mark('i_sasso');give('pietra');
       say('Questo pesa quanto il frammento. Il ciottolo della baia me lo tengo.');
     });
-    if(!daSolo||sceneCue()==='trattaIsola')n('sigurd',761,774,function(){
+    n('sigurd',947,774,function(){
       ask('Prima di partire',[
         ['Scusa per quello che ho detto su tuo padre.',answer('Che almeno tuo padre è ancora qui.|sigurd>Era vero.|Non significa che dovevo usarlo.')],
         ['Perché vieni davvero?',answer('sigurd>Voglio sapere cosa mio padre non sta dicendo.|Non per me, allora.|sigurd>Anche.')]
       ]);
     });
-    if(!daSolo||sceneCue()==='trattaIsola')n('yrsa',1087,737,'yrsa>Ho dormito sulle reti. Indovinate chi mi ha svegliata?');
-    if(daSolo&&sceneCue()!=='trattaIsola')n('leif',961,768,function(){
-      if(f('i_leif'))return say('leif>Quello che ti ho chiesto resta fra noi.');
-      ask('Prima dell’alba Leif ti ferma. Sei solo.',[
-        ['Non sto facendo niente.',answer('leif>Cinque ragazzi. Tre giorni a mentire molto male. Ora proviamo con la verità.')],
-        ['Se uno vuole tornare, torniamo tutti.',earn('i_leif','leif>Se il cielo cambia prima di mezzogiorno, tornate. Se trovate uomini, non fate gli eroi.|leif>Se trovi qualcosa che sembra di Astrid, ricordati che sembrare non è essere.|Quindi ci lasci andare?|leif>Sto fallendo nel fermarvi senza svegliare mezza Casa.|leif>Einar. Portami indietro Sigurd.|Non è più importante degli altri.|leif>No. È più mio.',null,'Leif mi ha chiesto di riportargli Sigurd. Non l’ho detto agli altri.')]
-      ]);
+    n('yrsa',1324,761,'yrsa>Ho dormito sulle reti. Indovinate chi mi ha svegliata?');
+    n('aila',1137,739,function(){
+      say(f('i_lana')?'aila>Ho preso anche una seconda striscia di lana. La prima potrebbe bagnarsi.|fionn>Se restiamo là un anno, siamo pronti.|aila>Se restiamo là un anno, siamo morti.':'aila>Il cesto della lana è sul retro, dove si rammendano le reti.');
     });
     islandLinks6([['i_rimessa','Dietro la rimessa'],['i_costa','Costa']]);
-    h('barca','Barca del pescatore',1178,523,189,180,function(){
+    h('barca','Barca del pescatore',270,564,458,161,function(){
       if(!f('i_patto'))return say('Il pescatore sta ancora trattando con Fionn.');
       if(!f('falso'))return say('fionn>Prima la prova. Avvolgi il sasso del porto nel secondo panno.');
-      if(!f('i_leif'))return say('leif>Einar. Vieni qui un momento.');
+      if(!f('i_leif'))return say('Prima devo parlare con Leif. Mi aspetta dietro la rimessa.');
       say('n>Avevano rinviato due volte per il vento e la marea. Adesso la prua si staccava dal molo.|n>Einar non disse a nessuno dell’incontro con Leif.','i_imbarco');
     });
+    building[building.length-1].stance72=[581,822];
   },['fardello','sasso']);
 
 // L’Eco dà un punto di vista. Gli indizi materiali si trovano con la lampada.
@@ -183,9 +175,8 @@ scene('tempesta',13,'tempesta',763,
       if(f('i_cima'))return say('aila>Io e Fionn solleviamo la poppa. Yrsa, usa il remo come leva!');
       say(f('i_fibbia')?'Non avrei dovuto.|n>Per un istante Einar aveva pensato al morto soltanto come a un modo per avere una risposta.':'aila>La barca ha la prua legata!');
     });
-    h('cima','Cima di prua',631,546,174,139,function(){
+    if(!f('i_cima'))h('cima','Cima di prua',631,546,174,139,function(){
       if(!f('i_lancio'))return say('Se corro verso la cima, quello col coltello mi arriva addosso.');
-      if(f('i_cima'))return say('La cima è libera. Il vento ci spinge di traverso sul banco.');
       mark('i_cima');
       say('n>Einar liberò la cima dal sasso.|La barca! Adesso!|aila>Yrsa, remi. Fionn, con me.|yrsa>E Sigurd?');
     });

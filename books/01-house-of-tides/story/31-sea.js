@@ -128,12 +128,14 @@ scene('v6baia',6,'baia',713,function(){
  seaPaths6([['spiaggia','Battigia','v6riva'],['cornice','Cornice alta','v6alto'],['riparti','A bordo',bayExit6]]);
 });
 var wayBay6=[['v6Mark','Trova la pietra di Torsten','Prosegui fino alla pietra bianca. Tocca la superficie chiara.'],['','Torna alla barca','Dalla battigia o dalla cornice raggiungi l’approdo e sali a bordo.']];
-scene('v6riva',6,'baia',612,'',wayBay6,function(){
- pickup('v6Stone','sasso',88,'piatto','Ciottolo piatto',1088,703,226,147,function(){
+scene('v6riva',6,'baia',1090,'',wayBay6,function(){
+ pickup('v6Stone','sasso',88,'piatto','Ciottolo piatto',902,732,200,125,function(){
   give('sasso');mark('v6Stone','Ho preso un ciottolo piatto sulla riva della baia. Mi sta nel palmo.');
   say('Così liscio che potrei farlo saltare sull’acqua.|sigurd>Allora lancialo.|No. Questo lo tengo.');
  });
- n('sigurd',342,752,'sigurd>Se racconto la nebbia a mio padre, ridi quando rido io. D’accordo?');
+ var pebble=building.find(function(q){return q.id==='piatto';});
+ if(pebble)pebble.stance72=[753,808];
+ n('sigurd',1328,537,'sigurd>Se racconto la nebbia a mio padre, ridi quando rido io. D’accordo?');
  seaPaths6([['approdo','Approdo','v6baia'],['pietra','Pietra bianca','v6pietra']]);
 });
 scene('v6alto',6,'baia',440,function(){
@@ -144,15 +146,16 @@ scene('v6alto',6,'baia',440,function(){
  n('aila',1130,752,'aila>Al ritorno voglio vedere insieme la fenditura e il tetto della Casa. Fa’ un segno dove si incontrano.');
  seaPaths6([['approdo','Approdo','v6baia'],['pietra','Pietra bianca','v6pietra']]);
 });
-scene('v6pietra',6,'baia',372,'',wayBay6,function(){
- n('aila',1032,746,'aila>Tre segni e tre barche già lontane. Speravo che almeno una si fosse persa.');
- h('segna','Pietra di Torsten',732,567,302,220,function(){
+scene('v6pietra',6,'baia',444,'',wayBay6,function(){
+ n('aila',953,763,'aila>Tre segni e tre barche già lontane. Speravo che almeno una si fosse persa.');
+ h('segna','Pietra di Torsten',726,602,242,207,function(){
   if(f('v6Mark'))return say('Quattro segni. Il nostro è quello più basso.');
   mark('v6Mark');say('n>Einar tenne la pietra ferma. Aila lasciò il quarto segno.|aila>Tu vuoi scendere di là? Ci vediamo alla barca.');
  });
+ building[building.length-1].stance72=[533,762];
  seaPaths6([['spiaggia','Battigia','v6riva'],['cornice','Cornice alta','v6alto']]);
 });
-scene('v6ritorno',6,'ponte',703,function(){return f('v6High')?'aila>Riconosci la fenditura? La schiuma va dall’altra parte.|sigurd>La rimessa è oltre quel tetto.':'sigurd>Dov’è finita la cima spezzata?|magnus>Vista da qui pare intera. Metti la fenditura sotto il tetto della Casa.';},
+scene('v6ritorno',6,'ponte',599,function(){return f('v6High')?'aila>Riconosci la fenditura? La schiuma va dall’altra parte.|sigurd>La rimessa è oltre quel tetto.':'sigurd>Dov’è finita la cima spezzata?|magnus>Vista da qui pare intera. Metti la fenditura sotto il tetto della Casa.';},
  [['','Quando virare verso casa?','Aspetta un tratto. Quando la fenditura e il tetto coincidono, correggi a sud.']],function(){
  var phase=Number(f('v6Phase')),state=[
   'Il tetto è ancora a sinistra della fenditura. La schiuma si è invertita.',
@@ -206,17 +209,24 @@ scene('v8via',8,'salitacasa',683,function(){
  mark('v8Walk');
  return 'leif>Vieni con me alla cappella. Dopo ci aspetta una barca da rimettere insieme.|E se mi perdo?|leif>Segui le impronte di chi voleva perdersi prima di te.';
 },[['','Accompagna Leif','Scegli il sentiero dei campi o segui il muro fino alla cappella.']],function(){
- n('leif',950,731,'leif>Gli zoccoli lasciano una traccia profonda. I ragazzi che vogliono seguirmi, ancora di più.');
- seaPaths6([['campi','Per i campi','v8campi'],['muro','Lungo il muro','v8muro']]);
+ // The last step belongs to the last line. Re-entering the fork never calls him back.
+ if(U.talk&&U.talk.lines.length===3)n('leif',U.talk.index===2?1185:950,731,'leif>Gli zoccoli lasciano una traccia profonda. I ragazzi che vogliono seguirmi, ancora di più.');
+ function follow(id){return function(){
+  if(!f('v8Trail74'))S.flags.v8Trail74=id;
+  enter(id);
+ };}
+ seaPaths6([['campi','Per i campi',follow('v8campi')],['muro','Lungo il muro',follow('v8muro')]]);
 });
 var toChapel6=[['','Sul sentiero della cappella','Sali alla cappella e parla con Leif.']];
 scene('v8campi',8,'salitacasa',1060,'',toChapel6,function(){
- n('leif',701,755,earn('v8Field','leif>Ti somiglia, quella pecora.|Cos’ha fatto?|leif>Ha scavalcato tre muri per finire nello stesso campo.'));
+ if(f('v8Trail74')!=='v8muro')n('leif',701,755,earn('v8Field','leif>Ti somiglia, quella pecora.|Cos’ha fatto?|leif>Ha scavalcato tre muri per finire nello stesso campo.'));
  seaPaths6([['via','Bivio','v8via'],['cappella','Alla cappella','v8cappella']]);
 });
 scene('v8muro',8,'pietre',424,'',toChapel6,function(){
- n('leif',780,736,'leif>Guardale da questa parte. Segui i tagli fino al bordo della pietra.');
- h('tracce','Tracce nel muro',1319,510,252,268,earn('v8Reuse','Un’incisione che finisce dove comincia la malta.|leif>Allora cos’è venuto prima?|L’incisione.',null,
+ if(f('v8Trail74')!=='v8campi')n('leif',780,736,'leif>Guardale da questa parte. Segui i tagli fino al bordo della pietra.');
+ h('tracce','Tracce nel muro',1319,510,252,268,earn('v8Reuse',f('v8Trail74')==='v8campi'?
+ 'Un’incisione che finisce dove comincia la malta.|L’incisione è più antica del muro.':
+ 'Un’incisione che finisce dove comincia la malta.|leif>Allora cos’è venuto prima?|L’incisione.',null,
  'Una pietra può essere più antica del muro che la contiene.'));
  seaPaths6([['via','Bivio','v8via'],['cappella','Alla cappella','v8cappella']]);
 });
@@ -357,28 +367,15 @@ function seaBefore6(){
   if(id==='v6alto'){
    draw('move',-174,-85);draw('scale',1.19,1.19);
   }else if(id==='v6riva'){
-   draw('move',-370,-350);draw('scale',1.46,1.46);
+   mare74BayCamera();
   }else{
    draw('move',-450,-270);draw('scale',1.32,1.32);
   }
   scenePic('baia');draw('restore');
-  if(id==='v6pietra'){
-   oval(743,643,195,30,'#22161065');
-   poly([570,617,599,494,681,459,801,474,871,522,896,618,772,659,660,649],'#b1aa92','#574938',4);
-   poly([570,617,599,494,681,459,801,474,871,522,757,534,711,610],'#ede6d3');
-   poly([800,538,865,526,883,598,785,630],'#938a72');
-   for(i=0;i<(f('v6Mark')?4:3);i++)line([635+i*38,513+i*5,620+i*38,554+i*5],'#5b5249',6);
-  }
+  if(id==='v6pietra')mare74Marker();
   break;
  case 'v6ritorno':
-  // Move the far roof across the fixed notch, one five-minute step at a time.
-  var phase=Number(f('v6Phase')),roof=750+(phase-1)*222;
-  draw('save');draw('clip',0,0,1500,426,0);draw('move',roof-1730,-45);draw('scale',1.61,1.61);scenePic('porto');draw('restore');
-  for(i=0;i<9;i++)box(0,366+i*13,1500,15,0,'#b3c9ce'+['20','48','72','97','ad','96','6a','43','24'][i]);
-  line([roof,175,roof,310],'#382716',8);
-  poly([roof,176,roof-103,172,roof-80,193,roof-108,210,roof,215],'#992e20','#643725',3);
-  line([749,369,749,436],'#f4e3bf',7);
-  poly([724,355,748,376,773,355,749,423],'#394c57','#c5ced4',2);
+  mare74Return(Number(f('v6Phase')));
   break;
  case 'v8campi':
   draw('save');draw('move',-455,-255);draw('scale',1.36,1.36);scenePic('salitacasa');draw('restore');break;
@@ -391,6 +388,7 @@ function seaBefore6(){
  case 'v10dietro':
  case 'v10fuoco':
   box(0,0,1500,1000,0,'#10173566');
+  if(id==='v10fuoco')mare74Letters();
   break;
  }
 }
@@ -437,18 +435,8 @@ function seaAfter6(){
   draw('restore');
  }else if(id==='ostaggio'){
   if(seaFionn6())icon('lettera',355,603,88);
-  var x=f('p10haldor')?965:1202;
-  box(x-62,563,124,71,4,'#ecd5ac','#79553d',3);
-  for(i=0;i<3;i++)line([x-31+i*31,566,x-31+i*31,630],'#bc905c',3);
- }else if(id==='v10fuoco'){
-  icon('lettera',1112,562,143);
-  if(!f('v10Burn'))icon('rapporto',1331,614,150);
-  icon('lume',543,571,154);
-  if(f('v10Burn'))for(i=0;i<4;i++){
-   var px=506+i*24,py=524-(i%2)*22;
-   poly([px,py,px+31,py-16,px+48,py+21,px+8,py+31],'#f5cb91','#944621',2);
-   poly([px+5,py+34,px+8,py-16+Math.sin(t*4+i)*7,px+25,py+28],'#ffb643c8');
-  }
+  mare74Packet(f('p10haldor')?965:1202);
+
  }
  if(U.talk||U.choices||U.selected)return;
  places().forEach(function(q){

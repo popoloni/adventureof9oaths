@@ -64,21 +64,24 @@ for(const lang of ['it','en']){
  touch('cassa6');load();assert.equal(draw().length,1);touch('cassa6');carried();
  touch('vai_salita');touch('vai_cortile');touch('vai_ala');load();carried();
  const bedSave=g.save();
- for(const mode of ['tap','shortcut','selected','drag','drag-left','floor']){
+ assert(!g.places().some(q=>q.id==='cassa6'),'old quick set-down still active');
+ touch('lettoOvest');carried(); // Without the selected object we only inspect.
+ load(bedSave);drag(1128,820);finish();load();carried();
+ load(bedSave);button('bag');button('item:cassa6');tap(832,504);finish();carried();
+ for(const mode of ['selected','drag','drag-left']){
    load(bedSave);
-   if(mode==='tap')touch('lettoOvest');
-   if(mode==='shortcut')touch('cassa6');
    if(mode==='selected'){
      button('bag');button('item:cassa6');assert.equal(g.U.selected,'cassa6');touch('lettoOvest');
    }
-   if(mode==='drag'||mode==='drag-left'||mode==='floor'){
+   if(mode==='drag'||mode==='drag-left'){
      const bed=spot('lettoOvest');
-     if(mode==='floor')drag(1128,820);else drag(mode==='drag-left'?538:bed.mx,bed.my);
+     drag(mode==='drag-left'?472:bed.mx,bed.my);
      assert(g.U.walk&&!g.U.panel);load();finish();
    }
    assert(g.f('letto6'),mode);assert.equal(g.chestAt6(),'ala');assert(!g.has('cassa6'));
    assert(!g.places().some(q=>q.id==='cassa6'));assert.equal(draw().length,1);
    load();assert.equal(draw().length,1);assert(!g.has('cassa6'));deliveries++;
+   const image=draw()[0];assert(image[2]>=435&&image[2]+image[4]<588,'chest over the post or another chest');
  }
  const bad=JSON.parse(bedSave);bad.bag.push('cassa6');assert(!g.boot(JSON.stringify(bad)));
  g.rewind(1);finish();assert.equal(g.chestAt6(),'porto');assert(!g.has('cassa6'));

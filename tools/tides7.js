@@ -87,7 +87,8 @@ for(const lang of ['it','en'])for(const alternate of [false,true]){
   if(scene==='prima16'){
     const secret=g.caseEntry('v7Pier');assert(secret);g.caseCite(secret,'fionn');
     assert(!secret.heard.includes('fionn'));start(g,alternate?'bandiera':'haldor');
-    assert.equal(g.U.talk.lines.length,3);g.advance(false);reload();g.advance(false);g.paint();drain(g);
+    drain(g);assert.equal(g.S.id,'prima16');assert.equal(!!g.f('p16Sguardo'),!alternate);
+    start(g,'sigurd');assert.equal(g.U.talk.lines.length,3);g.advance(false);reload();g.advance(false);g.paint();drain(g);
     continue;
   }
   if(scene==='corsa'){

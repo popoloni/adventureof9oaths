@@ -51,14 +51,15 @@ function checkHouse(g){
     assert.equal(g.hits(q.mx,q.my)[0].id,name);
   }
   start(g,'prima16');
-  g.act(spot('bandiera'),'');
+  g.act(spot('bandiera'),'');g.advance(true);assert.equal(g.S.id,'prima16');
+  g.act(spot('sigurd'),'');
   for(let stage=0;stage<3;stage++){
     reload(g);assert.equal(g.U.talk.index,stage);
     const art=g.commands.slice(g.commands.findLastIndex(c=>c[0]==='img'&&c[1]==='passerella'&&c[4]===1500));
     assert(art.length>1&&art[0][1]==='passerella','missing race close-up');
     assert.equal(art.some(c=>c[0]==='img'&&c[1]==='pontile72'),stage<2,'wrong state of the board');
     const contacts=art.filter(c=>c[0]==='oval'&&c[5]==='#030d17a6');
-    assert.equal(contacts.length,stage===2?2:3,'contact shadow on a falling figure');
+    assert.equal(contacts.length,stage===2?1:2,'contact shadow on a falling figure');
     for(const c of contacts)assert(c[2]>415&&c[2]<468,'standing off the planks');
     g.advance(false);
   }

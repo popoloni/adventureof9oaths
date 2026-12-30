@@ -69,8 +69,13 @@ for(const lang of ['it','en']){
    assert.equal(g.S.room,room);g.paint();
    assert(g.commands.some(c=>c[0]==='img'&&c[1]===room),'missing illustration '+room);
  }
- function hasPaint(colour){
-   g.paint();return g.commands.some(c=>c[0]==='poly'&&c.includes(colour));
+ function lightBehindCast(colour){
+   g.paint();
+   const beam=g.commands.findIndex(c=>c[0]==='poly'&&c.includes(colour));
+   const actor=g.commands.findIndex(c=>c[0]==='img'&&(c[1]==='act1'||c[1]==='einar'));
+   assert(beam>=0&&actor>beam,'Lamp must light the slab behind the actors');
+   assert(!g.commands.slice(actor).some(c=>c[0]==='poly'&&(c.includes('#ffe29063')||c.includes(colour))),
+     'A second cone would cover the actors');
  }
  function line(who,s){return g.S.log.some(l=>l[0]===who&&l[1].includes(s));}
  function yes(...keys){for(const k of keys)assert(g.f(k),g.S.id+' missing '+k);}
@@ -98,8 +103,8 @@ for(const lang of ['it','en']){
      if(scene==='lampo3'){
        picture('ecostipite');checkpoint('jamb','before');
        step('ombra');yes('v7Ombra');no('segno6');assert(!g.caseEntry('segno6'));
-       assert(hasPaint('#05131bd4'));checkpoint('jamb','during');
-       act('torcia');yes('segno6');assert(hasPaint('#ffe59c62'));readAll();
+       g.paint();assert(g.commands.some(c=>c[0]==='img'&&c[1]==='casa74shadow'));checkpoint('jamb','during');
+       act('torcia');yes('segno6');g.paint();assert(g.commands.some(c=>c[0]==='img'&&c[1]==='casa74light'));readAll();
        assert(line('Aila','Ora vedo la tacca'));assert(g.caseEntry('segno6'));
        checkpoint('jamb','after');continue;
      }
@@ -141,10 +146,10 @@ for(const lang of ['it','en']){
      if(scene==='sotto'&&key==='giunto'&&item==='lume'){
        step('giunto',2,'lume');no('i_taglio','i_gancio');
        step('giunto',0,'lume');yes('i_alto');no('i_taglio','i_gancio');
-       assert(!g.caseEntry('i_taglio')&&g.has('lume'));assert(hasPaint('#07101196'));
+       assert(!g.caseEntry('i_taglio')&&g.has('lume'));lightBehindCast('#ffc98d50');
        act('giunto','lume');checkpoint('lamp','during');choose(1);readAll();
        yes('i_taglio');no('i_gancio');assert(g.caseEntry('i_taglio')&&!g.has('lume'));
-       assert(hasPaint('#ffe29063'));checkpoint('lamp','after');continue;
+       lightBehindCast('#fed28cbb');checkpoint('lamp','after');continue;
      }
      if(scene==='deposizioni15'){
        if(key==='ys7')checkpoint('I-B','before');
@@ -204,7 +209,7 @@ for(const lang of ['it','en']){
    assert(g.has('cassa6'));checkpoint('beta6','chest',true);
    assert.equal(g.chestAt6(),'mano');assert.equal(g.S.bag.filter(k=>k==='cassa6').length,1);
    assert(!g.S.loose.some(a=>a.key==='cassa6'));no('letto6');
-   step('vai_cortile');step('vai_ala');step('cassa6');
+   step('vai_cortile');step('vai_ala');step('lettoOvest',null,'cassa6');
    yes('letto6');assert(!g.has('cassa6'));assert.equal(g.chestAt6(),'ala');
    g=start(current,g.save());assert(!g.has('cassa6'));yes('letto6');
    assert.equal(g.commands.filter(a=>a[0]==='img'&&a[1]==='cassa6').length,1);

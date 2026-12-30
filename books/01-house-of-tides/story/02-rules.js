@@ -10,7 +10,7 @@ function combine(a,b){
   if(pair==='disco+lana'&&has('disco')&&has('lana')){
     drop(a);drop(b);give('fardello');mark('avvolto');say('n>Astrid avvolse il metallo e lo rimise nella mano di Einar.|astrid>Se qualcuno ti chiede dove l’hai trovato, menti.|Tutto qui?|astrid>No. Se qualcuno ti chiede se io te l’ho dato, menti.|Anche Haldor?|astrid>Soprattutto se sono uomini di Haldor.');
   }else if(pair==='pezza+pietra'&&has('pezza')&&has('pietra')){
-    drop(a);drop(b);give('esca');mark('falso');say('fionn>Bagnalo. Se pesa come il tuo, da dieci passi non li distingueranno.|yrsa>Da nove?|fionn>Da nove, corri.');
+    drop(a);drop(b);give('esca');mark('falso');say(S.id==='i_rimessa'?'Lo avvolgo nella lana. Pesa come il mio. Da dieci passi non li distingueranno.':'fionn>Bagnalo. Se pesa come il tuo, da dieci passi non li distingueranno.|yrsa>Da nove?|fionn>Da nove, corri.');
   }else say('Non stanno bene insieme.');save();
 }
 

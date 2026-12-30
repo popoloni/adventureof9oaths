@@ -26,16 +26,17 @@ scene('vela',2,'porto',786,'torsten>In piedi!|n>Tre uscite a remi. Tre volte int
  ['sfida','Affronta il figlio dello jarl','Tocca Sigurd per iniziare l’addestramento.']],function(){
  n('torsten',1052,732,function(){
   if(!f('schiocco'))return say('torsten>Meno occhi su di me, più attenzione alla vela.');
+  if(f('tesa6'))return say('torsten>Prima ammaina la vela. Non lasciarla così con questo vento.');
   if(f('cucitura'))return say('torsten>Armi. In coppia. Sigurd, con lui.');
   ask('Dov’è il danno?',[
     ['Sulla cucitura più scura.',answer('torsten>Vecchia riparazione.')],
-    ['Vicino al rinforzo.',earn('cucitura','torsten>Un filo aperto. Come l’hai visto?|Non l’ho visto.|torsten>Bene. Adesso armi.')],
+    ['Vicino al rinforzo.',earn('cucitura','torsten>Un filo aperto. Come l’hai visto?|La cucitura si apre quando la tela è tesa.|torsten>Bene. Adesso armi.')],
     ['Nella zona chiara.',answer('n>Torsten scosse la testa. Aila passò le dita vicino al bordo.|aila>Questa corda è consumata.|torsten>Meglio.')]]);});
  n('sigurd',1314,779,function(){
   if(!f('cucitura'))return say('sigurd>Vedi il pezzo più chiaro? Io direi quello.');
   say('n>Nel cortile, tre colpi ed Einar era a terra.|Di nuovo.|n>Al secondo assalto la spada di legno di Sigurd scivolò. Il sangue colava sopra l’occhio di Einar.|aila>Premi.|Perché tutti qui mi dicono cosa fare?|aila>Perché continui a sanguinare su cose che altri devono pulire.|sigurd>Non volevo. Ho sbagliato il colpo.|Così almeno quando diventerai un vecchio grasso potrò dire che questa me l’ha fatta il grande Sigurd Haldorsson.|n>Risero entrambi. Torsten no.|torsten>Bene. Adesso entrambi dieci giri del cortile.','candela');});
- h('vela','Vela',326,298,472,391,earn('schiocco','Una cucitura scura. Una macchia chiara. Poi si alza il vento…|Uno schiocco. Breve. Proprio dove il rinforzo tira il tessuto.'));
- h('cima','Cima bagnata',541,646,217,134,'Con l’umidità le cime diventano rigide. Torsten vuole che le controlliamo filo per filo.');
+ h('vela','Vela',337,335,272,312,earn('schiocco','Una cucitura scura. Una macchia chiara. Poi si alza il vento…|Uno schiocco. Breve. Proprio dove il rinforzo tira il tessuto.'));
+ h('cima','Cima della vela',155,364,91,277,'Con l’umidità le cime diventano rigide. Torsten vuole che le controlliamo filo per filo.');
  h('scala','Gradini',746,491,177,294,'Da lassù si deve vedere chiunque entri nella baia.');
 });
 scene('candela',3,'archivio',924,'n>La mattina dopo Runa chiuse la porta. Sul foglio, a carbone, il profilo di un disco spezzato.|runa>Adesso parliamo di tua madre.|Non l’ho mai visto.|runa>Non ho detto che l’hai visto.',[
@@ -93,7 +94,7 @@ scene('arco',4,'stanza',539,'n>Nessun tesoro. Nessun cadavere. Nessun vecchio ro
    say('n>I segni si somigliavano, ma non erano identici.|yrsa>Quindi tua madre è stata qui.|aila>Significa soltanto che lo stesso simbolo è qui.|yrsa>E sull’oggetto di Astrid.|aila>Quindi abbiamo due fatti.|n>Misurarono la stanza, poi il corridoio. Sigurd ricontò i passi.|Manca spazio. Tre passi. Forse quattro.|n>La porta si aprì. Runa vide la chiave e il simbolo. Prese il polso di Einar.|runa>Il cuore è ancora veloce. Astrid aveva la stessa faccia dopo certe… esperienze.|Lei aveva Echi.|runa>Non ho detto questo. Domattina parleremo separatamente.','domanda');
  },f('copia')?'fardello':'cera');
 });
-scene('domanda',5,'archivio',953,'n>Einar entrò per ultimo. Sul tavolo, il chiodo, il cuoio e il simbolo copiato da Aila.|runa>Dimmi che cosa hai visto quando hai toccato il muro.|Passi. Paura.|runa>Di chi?|Non lo so.|runa>Bene. Preferisco un ragazzo che sa dire «non lo so» a uno che riempie i buchi con quello che desidera.|Conoscevi gli Echi. E lo sapeva anche mia madre, prima di portarmi al tumulo.|runa>Einar. Tua madre era mia amica.|Era?|runa>È una forma grammaticale, non una notizia.|n>Runa aprì un piccolo cofano e dispose tre oggetti in fila.',[
+scene('domanda',5,'archivio',953,'n>Einar entrò per ultimo.|runa>Dimmi che cosa hai visto quando hai toccato il muro.|Passi. Paura.|runa>Di chi?|Non lo so.|n>Runa posò sul tavolo il chiodo, il cuoio e il segno copiato da Aila.|runa>Bene. Preferisco un ragazzo che sa dire «non lo so» a uno che riempie i buchi con quello che desidera.|Conoscevi gli Echi. E lo sapeva anche mia madre, prima di portarmi al tumulo.|runa>Einar. Tua madre era mia amica.|Era?|runa>È una forma grammaticale, non una notizia.|n>Runa aprì un piccolo cofano e dispose tre oggetti in fila.',[
  ['esame','Esamina i tre oggetti','Tocca il centro del tavolo e osserva cosa hanno in comune i tre oggetti.'],
  ['risposta','Rispondi a Runa','Parla con Runa. Quanto puoi dedurre dai tuoi ricordi?']],function(){
  n('runa',415,766,function(){

@@ -232,9 +232,9 @@ function test(program, lang) {
         g.act(q,key);
         if(g.U.panel==='trial6')trials.add(g.book.volume+'/'+g.U.trial6);
         solveBoard(g,button);
-        if(scene==='sbarco'&&id==='cassa6'&&!item){
+        if(scene==='sbarco'&&id==='lettoOvest'&&key==='cassa6'){
           check('cassa6','used');assert(g.f('letto6'));assert.equal(g.chestAt6(),'ala');
-          visible('cassa6',696,652,true);
+          visible('cassa6',513,641,true);
         }
         if (choice!==null) {assert(g.U.choices); g.decision(choice);}
         if(reading){

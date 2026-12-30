@@ -77,6 +77,42 @@ for (const language of ['it','en']){
   button('pair6:clear');assert.equal(g.f(id).length,0);button('back');button('back');
   load(old);pairs++;
  }
+ // Check transitions at the actual dialogue line, on save/resume and skip.
+ function illustration(name){g.paint();return g.commands.filter(c=>c[0]==='img'&&c[1]===name);}
+ function inspect74(id){g.enter(id);g.frame(time+=500);}
+ function houseStates74(){
+  g.S.guida=false;
+  inspect74('domani');assert.equal(illustration('casa74floor').length,1);
+  assert(!g.commands.some(c=>c[0]==='oval'&&c[1]===545&&c[2]===711));
+  for(const branch of [0,1]){
+   g.boot('');g.S.lang=language;g.play();
+   inspect74('stivali');assert(!illustration('casa74boots').length);
+   g.advance(false);assert(!illustration('casa74boots').length);
+   g.advance(false);load(g.save());assert.equal(illustration('casa74boots').length,1);
+   finish();act('baule');act('sigurd','straccio',branch);
+   assert(!illustration('casa74boots').length&&!g.has('straccio'));
+  }
+  inspect74('vela');finish();
+  assert(!g.hits(534,651).some(q=>q.id==='cima'));
+  assert(g.hits(155,364).some(q=>q.id==='cima'));
+  act('vela');assert(!g.f('schiocco'));
+  act('cima');assert.equal(illustration('casa74sail').length,1);
+  act('vela');load(g.save());act('torsten');assert(!g.f('cucitura'));
+  act('sigurd');assert.equal(g.S.id,'vela');act('cima');
+  assert(!illustration('casa74sail').length);act('torsten','',1);act('sigurd');
+  assert.equal(illustration('casa74actors').length,2);
+  inspect74('chiave3');assert.equal(illustration('casa74actors').length,1);
+  finish();act('fionn');act('fionn');assert.equal(g.S.bag.filter(k=>k==='chiave').length,1);
+  assert(!illustration('casa74actors').length);
+  inspect74('arco');finish();assert(!illustration('casa74props').length);
+  act('lampada');assert.equal(illustration('casa74props').length,1);
+  inspect74('domanda');assert(!illustration('casa74props').length);
+  for(let n=0;n<5;n++)g.advance(false);
+  assert(illustration('casa74props').some(c=>c[6]===625)); // nail
+  assert(!illustration('casa74props').some(c=>c[6]===53)); // coin
+  finish();load(g.save());assert(illustration('casa74props').some(c=>c[6]===53));
+ }
+ g.boot('');g.S.lang=language;g.play();houseStates74();
  g.boot('');g.S.lang=language;g.play();finish();
  for(const [scene,key,item,answer] of route){
   assert.equal(g.S.id,scene);

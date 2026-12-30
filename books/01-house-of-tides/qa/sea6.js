@@ -101,4 +101,61 @@ if (require.main === module) {
   console.log('PASS',lang,steps.length,'steps, chapters 6-10');
  }
  for(const lang of ['it','en'])for(const steps of [module.exports,other])playRoute(steps,lang);
+
+ // The visual checks also exercise the approach paths that act() omits.
+ function checkStage(lang){
+  const g=vm.createContext({persist:()=>true});
+  script.runInContext(g);
+  function scene(key,showIntro=false){
+   g.boot('');g.U.mode='play';g.S.lang=lang;g.enter(key);
+   if(!showIntro)g.advance(true);
+   g.frame(g.T+500);
+  }
+  function reload(){assert(g.boot(g.save()));g.play();g.frame(g.T+500);}
+  function spot(key){return g.places().find(p=>p.id===key);}
+  function go(key){
+   const q=spot(key);assert(q,g.S.id+'/'+key);g.go(q);
+   for(let i=0;i<240&&(g.U.walk||g.U.reach);i++)g.frame(g.T+60);
+   assert(!(g.U.walk||g.U.reach),'unreachable '+g.S.id+'/'+key);
+  }
+  function tiles(sheet,...expected){
+   g.paint();
+   const found=Array.from(g.commands.filter(c=>c[0]==='img'&&c[1]==='mare74'+sheet),c=>c[6]);
+   assert.deepEqual(found.sort(),expected.sort(),g.S.id+'/'+sheet);
+  }
+  function cuts(){
+   tiles('Pose',1040);
+   return g.commands.filter(c=>c[0]==='poly'&&c[3]==='#533c2a').length;
+  }
+  scene('prova');assert(spot('aila'));
+  for(const id of ['v6capo','v6ritorno','v6bianco','i_imbarco']){
+   scene(id);assert(g.S.y>=843);assert(g.places().filter(q=>q.actor).every(q=>q.foot>=843));
+  }
+  scene('v6riva');assert(g.S.y<560&&spot('sigurd').foot<560);
+  go('piatto');assert(g.has('sasso')&&g.S.y>762);reload();assert(!spot('piatto'));
+  g.advance(true);go('sigurd');assert(g.S.y<560&&g.U.talk);
+  scene('v6pietra');assert.equal(cuts(),3);go('segna');reload();assert.equal(cuts(),4);
+  scene('v6ritorno');
+  for(const phase of [0,1,2]){
+   g.S.flags.v6Phase=phase;g.paint();
+   const view=g.commands.find(c=>c[0]==='img'&&c[1]==='mare74Porto');
+   assert(view[2]<=0&&view[2]+view[4]>=1500);
+   assert.equal(view[2]+1068===750,phase===1);
+  }
+  scene('canto');tiles('Pose',78,596);
+  for(const path of ['campi','muro']){
+   scene('v8via',true);assert(spot('leif'));
+   g.advance(false);g.advance(false);reload();assert(spot('leif').mx>1100);
+   g.advance(true);assert(!spot('leif'));go(path);assert(spot('leif'));
+   go('via');assert(!spot('leif'));go(path==='campi'?'muro':'campi');reload();assert(!spot('leif'));
+  }
+  scene('ostaggio');tiles('Pose',1037);
+  scene('v10dietro');tiles('Pose',589);go('sedile');g.decision(1);reload();tiles('Pose',589,85);
+  g.advance(true);go('fionn');tiles('Pose',589,85);
+  scene('v10fuoco');tiles('Segni',26,515);go('bozza');reload();tiles('Segni',26,29);
+  g.advance(true);go('braci');tiles('Segni',26,29);g.advance(false);reload();tiles('Segni',26,533,1027);
+  g.advance(true);assert.equal(g.S.id,'partenza');
+  console.log('PASS',lang,'7.4 stage checks, chapters 6-10 and boarding');
+ }
+ for(const lang of ['it','en'])checkStage(lang);
 }

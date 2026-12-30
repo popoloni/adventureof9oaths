@@ -4,7 +4,8 @@ scene('prova',6,'marea',715,'torsten>Ogni quarto d’ora, una tacca sul palo.|si
  ['p6peso','Procurati la zavorra','Fruga tra le alghe ai piedi del palo. Ti serve un sasso grande come un pugno.'],
  ['p6varo','Fai stare in piano lo scafo','Metti la zavorra nello scafo dal lato opposto a Sigurd, poi salpa.'],
  ['','Raggiungi la baia della prova','Usa il remo per salpare. Prima puoi osservare la boa e i faraglioni.']],function(){
- n('torsten',480,744,function(){say(f('p6palo')?'torsten>Un sasso sul fondo, dal lato opposto a Sigurd. Sempre che Sigurd stia fermo.':'torsten>Guarda la distanza tra le tacche. Che cosa dice dell’acqua?');});
+ n('aila',406,808,'aila>Al varo terrò il remo. Tu guarda da che parte pende lo scafo.');
+ n('torsten',562,744,function(){say(f('p6palo')?'torsten>Un sasso sul fondo, dal lato opposto a Sigurd. Sempre che Sigurd stia fermo.':'torsten>Guarda la distanza tra le tacche. Che cosa dice dell’acqua?');});
  n('sigurd',948,757,'sigurd>Se comandi una barca e scegli la rotta sbagliata?|torsten>Correggi.|sigurd>E se qualcuno si fa male?|torsten>Lo curi.|sigurd>E se muore?|torsten>Lo seppellisci.|sigurd>Tutto qui?|torsten>No. Poi vivi abbastanza da capire se la tua decisione era sbagliata o soltanto costosa.');
  h('palo','Palo delle maree',290,456,132,410,function(){
   if(f('p6palo'))return say('Se avessi un palo così per il passato, sarebbe tutto più facile.');
@@ -16,7 +17,7 @@ scene('prova',6,'marea',715,'torsten>Ogni quarto d’ora, una tacca sul palo.|si
   give('zavorra');mark('p6peso');say('Questo va bene. Pesa quasi quanto il mio stomaco.');});
  h('boa','Boa con lo straccio rosso',819,345,168,139,earn('p6acqua','sigurd>La corrente è più forte al largo.|La boa è ferma. La schiuma le corre accanto verso est.'));
  h('faraglioni','Faraglioni gemelli',1059,211,200,163,earn('p6costa','Due scogli quasi uguali, una spiaggia color rame, la cima spezzata di un faraglione. La baia è a nord, dietro la scogliera bassa.'));
- h('scogli','Schiuma sugli scogli',708,513,270,131,'Qui le onde fanno un rumore secco. Lo riconoscerei a occhi chiusi.');
+ h('scogli','Schiuma sugli scogli',707,513,171,122,'Qui le onde fanno un rumore secco. Lo riconoscerei a occhi chiusi.');
  // Previous editions called the ballast sasso, now reserved for the pledge.
  var ballast=has('sasso')||onGround('sasso')?'sasso':'zavorra';
  h('scafo','Scafo',1245,626,354,135,function(k){
@@ -60,8 +61,8 @@ scene('canto',7,'sala',700,function(){return f('v7Hall')?'':(mark('v7Hall'),'yrs
   ask('«La prima volta in cui cinque ragazzi guardarono oltre il mare…»',[
    ['Eravamo in tre.',answer((f('v7Public')?'yrsa>Lasciami almeno questa bugia.|':'yrsa>Quella risata gliela lascio. Questo verso lo cambiamo insieme.|')+'yrsa>Adesso siamo in cinque.|n>Einar guardò gli altri. Per una volta non la corresse.','v8via')],
    ['Ascolta senza correggerla.',answer((f('v7Public')?'n>Yrsa si voltò verso Einar. Stavolta lui annuì.|':'n>Sigurd accennò un sorriso. Il verso della risata era rimasto intatto.|')+'n>Aggiungendo la seta, Yrsa aveva aggiunto Svan. Ora c’erano anche lei e Fionn. La storia li avrebbe tenuti insieme.','v8via')] ]);});
- n('haldor',1123,724,function(){enter('v7sguardo');});
- n('sigurd',1350,758,function(){
+ n('haldor',1112,730,function(){enter('v7sguardo');});
+ n('sigurd',1335,757,function(){
   if(!f('p7verso')){
    mark('p7verso');mark('v7Private','Ho chiesto a Sigurd prima di parlare della risata con Yrsa.');
    say('Le dico che hai riso solo quando siamo arrivati?|sigurd>Grazie per avermelo chiesto. Guarda la faccia di mio padre. Poi ne riparliamo.');return;
@@ -177,14 +178,14 @@ scene('carte',9,'archivio',422,function(){return f('p9lucius')?'':'n>Aila coprì
 });
 
 // Fra l’arrivo di Donnchad e il fuoco passano alcuni giorni.
-scene('ostaggio',10,'sala',551,'n>Donnchad portò dall’Irlanda due plichi. Uno lungo, piegato tre volte. L’altro chiuso con la cera di Niall.|yrsa>Da chi è, Fionn?|fionn>Mia madre.|n>Mentiva. Einar lo sapeva senza un Eco.',[
+scene('ostaggio',10,'sala',551,'n>Donnchad portò dall’Irlanda due plichi. Uno lungo, piegato in tre. L’altro chiuso con la cera di Niall.|yrsa>Da chi è, Fionn?|fionn>Mia madre.|n>Mentiva. Einar lo sapeva senza un Eco.',[
  ['p10fuori','Chi ha ricevuto le due lettere?','Segui il plico dello jarl fino a Runa oppure parla subito a Fionn e osserva il suo sigillo.'],
  ['','Il pane è ancora sulla tavola','Attraversa la porta a sinistra per seguire Fionn.']],function(){
  n('yrsa',1390,741,'yrsa>Quando gli scrive sua madre, Fionn legge ad alta voce le parti più divertenti. Stasera niente.');
- n('donnchad',742,735,'donnchad>Il plico più lungo viene da lontano. Per tenerlo asciutto l’ho piegato tre volte.|E quello di Niall?|donnchad>Quel sigillo? Non lo romperei neppure per uno jarl.');
+ n('donnchad',742,735,'donnchad>Il plico più lungo viene da lontano. Per tenerlo asciutto l’ho piegato in tre.|E quello di Niall?|donnchad>Quel sigillo? Non lo romperei neppure per uno jarl.');
  n('haldor',1205,743,function(){
   if(f('p10haldor'))return say('haldor>Runa, l’hai visto anche tu?');
-  mark('p10haldor');say('n>Haldor distese le tre pieghe sul ginocchio e passò il plico a Runa.');
+  mark('p10haldor');say('n>Haldor aprì il foglio sul ginocchio e passò il plico a Runa.');
  });
  n('runa',963,737,function(){
   if(!f('p10haldor'))return say('Sta aspettando che Haldor finisca di leggere.');
@@ -193,7 +194,7 @@ scene('ostaggio',10,'sala',551,'n>Donnchad portò dall’Irlanda due plichi. Uno
  });
  if(seaFionn6())n('fionn',355,743,function(){
   ask('Fionn nasconde il foglio sotto il pane.',[
-   ['Hai il plico a tre pieghe?',answer('fionn>Hai visto tre pieghe qui? Guarda il ginocchio dello jarl. O le mani di Runa.')],
+   ['Hai il plico piegato in tre?',answer('fionn>Ti sembra piegato in tre? Guarda il ginocchio dello jarl. O le mani di Runa.')],
    ['Conosco quel sigillo. Puoi tenerla.',function(){
     mark('v10Respect');mark('p10fuori');
     say(f('p10runa')?'Runa ti ha guardato.|fionn>Runa guarda tutti.|Non così.|n>Fionn uscì prima che finisse la cena. Lasciò il pane sul tavolo.':'fionn>Da quando ti fidi di me?|Da quando hai smesso di mangiare il mio pane.|n>Fionn uscì dalla sala. Lasciò sul tavolo anche il suo.');
@@ -222,9 +223,10 @@ scene('v10dietro',10,'deposito',405,function(){
  function sit(){
   ask('Dietro la rimessa Fionn si asciuga il viso.',[
    ['Che cosa ti ordina Niall?',answer('fionn>Mio padre mi ama profondamente.|Quindi non è quello.|fionn>Mi ricorda perché sono qui.')],
-   ['Siediti accanto a lui.',function(){mark('p10patto');say('fionn>Non piangevo. Era il vento.|Dentro il magazzino.|fionn>Vento molto capace.|fionn>Se mio padre rompe l’accordo con Haldor, io non torno a casa.|Ti ucciderebbero?|fionn>Forse. Forse no. Dipende da quanto vale la minaccia.|Perché scherzi sempre?|fionn>Perché se tutti ridono, per un momento nessuno decide cosa fare di te.|fionn>Se un giorno scopri una cosa su di me che non ti piace, chiedimi prima perché.|n>Fionn gli mostrò parte della lettera. Coprì l’ultima riga con la mano. Einar l’aveva già vista.');}] ]);
+   ['Siediti accanto a lui.',function(){mark('p10patto');S.x=704;S.y=775;S.facing=1;say('fionn>Non piangevo. Era il vento.|Dentro il magazzino.|fionn>Vento molto capace.|fionn>Se mio padre rompe l’accordo con Haldor, io non torno a casa.|Ti ucciderebbero?|fionn>Forse. Forse no. Dipende da quanto vale la minaccia.|Perché scherzi sempre?|fionn>Perché se tutti ridono, per un momento nessuno decide cosa fare di te.|fionn>Se un giorno scopri una cosa su di me che non ti piace, chiedimi prima perché.|n>Fionn gli mostrò parte della lettera. Coprì l’ultima riga con la mano. Einar l’aveva già vista.');}] ]);
  }
  h('sedile','Accanto a Fionn',700,682,208,156,function(){if(f('p10patto'))return say('n>Rimasero seduti, senza parlare.');sit();});
+ building.forEach(function(q){q.stance72=[704,775];});
  seaPaths6([['ala','Al dormitorio',function(){
   if(!f('p10segreto'))return say('Prima voglio sentire che cosa gli chiede suo padre.');
   enter('v10fuoco');
@@ -237,13 +239,16 @@ scene('v10fuoco',10,'ala',421,'n>Qualche sera dopo. Sul baule, il sigillo di Nia
   if(f('v10Burn'))return say('fionn>Guarda la fiamma. Così magari non guardi me.');
   say(f('v10Respect')?'fionn>Se vuoi sapere cosa gli scrivo, chiedimelo. Lo stesso vale per me, credo.':'fionn>Ho tenuto la lettera di Niall. Non ho ancora deciso se fidarmi di te.');
  });
- h('cera','Il sigillo di Niall',1112,562,148,145,'fionn>Quella la tengo. Voglio ricordare le parole precise che ha usato.');
- if(!f('v10Burn'))h('bozza','Grafia nervosa',1331,614,186,154,function(){
+ h('cera','Il sigillo di Niall',1244,664,96,116,'fionn>Quella la tengo. Voglio ricordare le parole precise che ha usato.');
+ if(!f('v10Burn'))h('bozza','Grafia nervosa',1350,670,108,119,function(){
   mark('v10Burn','Fionn ha bruciato la sua bozza. La lettera col sigillo di Niall è ancora nel baule.');
   say('n>Fionn cancellò il nome di Sigurd. Strappò la bozza in quattro e avvicinò i pezzi al lume.');
  });
- h('braci','La fiamma del lume',543,571,219,182,function(){
+ h('braci','La fiamma del lume',1140,649,109,130,function(){
   if(!f('v10Burn'))return say('Prima la bozza. La fiamma può aspettare.');
   say('n>Uno alla volta i pezzi si arricciarono e divennero cenere.|n>Fionn prese un foglio pulito. «Non so ancora che cosa teme il ragazzo.»|A tua madre?|fionn>Sì.|E la mandi così?|fionn>Forse cambio la punteggiatura.|n>Più la battuta era brillante, più Fionn aveva paura.','partenza');
  });
+ // Keep Einar beside Fionn. Standing in front of the chest would hide
+ // the action, especially the small pieces burning alongside the lamp.
+ building.forEach(function(q){q.stance72=[709,833];});
 });

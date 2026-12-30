@@ -1,9 +1,10 @@
 // Canonical low trail, comparison on Aila's map, escape via the upper trail.
 // Kept as ordinary touch actions for use in the full bilingual replay.
 module.exports = [
- ['partenza','fionn','',2],['partenza','pezza','',null],['partenza','pietra','',null],
- ['partenza','+','pezza','pietra'],['partenza','via_i_costa','',null],
+ ['partenza','fionn','',2],['partenza','via_i_costa','',null],
  ['i_costa','yrsa','',null],['i_costa','via_i_rimessa','',null],
+ ['i_rimessa','pezza','',null],['i_rimessa','via_i_reti','',null],
+ ['i_reti','pietra','',null],['i_reti','+','pezza','pietra'],['i_reti','via_i_rimessa','',null],
  ['i_rimessa','leif','',1],['i_rimessa','via_i_reti','',null],['i_reti','barca','',null],
  ['i_imbarco','prua','',null],['isola','scafo','',1],
  ['i_conca','via_i_muro','',null],['i_muro','nicchia','',null],
@@ -18,7 +19,8 @@ module.exports = [
  ['sotto','giunto','filo',null],['sotto','aila','fardello',null],['sotto','varco','',1],
  ['i_soglia','via_i_cappella','',null],['i_cappella','via_i_riparo','',null],['i_riparo','fionn','',1],
  ['i_riparo','via_i_conca','',null],['i_conca','scafo','',null],['i_mare','cala','',null],
- ['i_cala','via_i_affiora','',null],['i_affiora','guarda','',null],['i_affiora','via_i_canale','',null],
+ ['i_cala','via_i_affiora','',null],['i_affiora','guarda','',null],['i_affiora','via_i_cala','',null],
+ ['i_cala','via_i_canale','',null],
  ['i_canale','guarda','',null],['i_canale','via_i_cala','',null],['i_cala','scafo','',null],
  ['tempesta','inseguitori','',1],['tempesta','rocce','esca',null],
  ['i_lama','istante','',null],['i_silenzio','fibbia','',1],
@@ -35,8 +37,11 @@ if(require.main===module){
  const src=fs.readFileSync(process.argv[2]||path.resolve(__dirname,'../../../dist/Maree.swiftpm/Resources/gioco.js'),'utf8');
  const low=module.exports;
  const high=[
-   ['partenza','pietra','',null],['partenza','pezza','',null],['partenza','+','pietra','pezza'],
-   ['partenza','fionn','',2],['partenza','leif','',1],['partenza','barca','',null],
+   ['partenza','pietra','',null],['partenza','via_i_rimessa','',null],
+   ['i_rimessa','pezza','',null],['i_rimessa','+','pietra','pezza'],['i_rimessa','leif','',null],
+   ['i_rimessa','via_i_reti','',null],['i_reti','fionn','',2],['i_reti','barca','',null],
+   ['i_reti','via_i_rimessa','',null],['i_rimessa','leif','',1],['i_rimessa','via_i_reti','',null],
+   ['i_reti','barca','',null],
    ['i_imbarco','prua','',null],['isola','scafo','',0],['isola','scafo','',1],
    ['i_conca','via_i_riparo','',null],['i_riparo','via_i_gradoni','',null],
    ['i_gradoni','via_i_soglia','',null],['i_soglia','via_sotto','',null],
@@ -99,4 +104,47 @@ if(require.main===module){
    console.log(lang,route===low?'via bassa':'via alta',route.length,'azioni',count,'riprese');
  }
  for(const lang of ['it','en']){play(low,lang);play(high,lang);}
+ // Beta 7.4. Check the original tap positions and the order in which the
+ // paintings change. A successful play-through alone missed these issues.
+ function pictures(lang){
+   let saved;
+   const g=vm.createContext({persist(s){saved=s;}});
+   vm.runInContext(src,g);g.boot('');g.U.mode='play';g.S.lang=lang;
+   function shown(key){g.paint();return g.commands.some(c=>c[0]==='img'&&c[1]===key);}
+   function target(id){const q=g.places().find(p=>p.id===id);assert(q,id);return q;}
+   function hit(x,y,id){assert.deepEqual(Array.from(g.hits(x,y),q=>q.id),[id]);}
+   function tap(id){g.act(target(id),'');}
+   function resume(){g.save();assert(g.boot(saved));g.play();g.paint();}
+   g.enter('partenza');g.advance(true);
+   assert(shown('isola74nodo'));
+   assert(!g.places().some(q=>['leif','pezza'].includes(q.id)));
+   assert.deepEqual(Array.from(g.places().filter(q=>q.actor),q=>q.id).sort(),['aila','fionn','sigurd','yrsa']);
+   assert(!g.hits(1183,522).some(q=>q.id==='barca'));
+   tap('barca');assert(!g.U.talk.next);g.advance(true);
+   tap('via_i_rimessa');assert(shown('isola74rimessa'));target('leif');target('pezza');
+   g.enter('i_cappella');g.advance(true);g.mark('i_nicchia');
+   hit(281,277,'profilo');g.inspect(281,277);assert(g.U.choices&&shown('isola74vista'));
+   resume();assert(g.U.choices&&shown('isola74vista'));g.decision(0);assert(!g.f('i_origine'));
+   g.advance(true);tap('profilo');g.decision(1);assert(g.f('i_origine'));
+   g.advance(true);g.enter('i_muro');g.advance(true);
+   assert.equal(target('yrsa').foot,820);
+   for(const trail of [[],['scogli'],['corrente'],['corrente','scogli']]){
+     g.enter('i_cala');
+     assert(shown('isola74libera'));
+     for(const id of trail){tap(id);tap('guarda');g.advance(true);tap('via_i_cala');resume();}
+     tap('scafo');assert.equal(g.f('i_parata'),trail.length===2);
+     g.advance(true);assert(shown('isola74sbarco'));resume();assert(shown('isola74sbarco'));
+     g.advance(true);
+     for(const key of ['i_distanza','i_corrente','i_parata'])delete g.S.flags[key];
+   }
+   g.mark('i_domanda');g.give('esca');g.act(target('rocce'),'esca');
+   while(g.U.talk.index<4)g.advance(false);
+   assert(shown('isola74presa'));resume();assert(shown('isola74presa'));
+   g.advance(true);tap('istante');g.advance(true);tap('fibbia');g.decision(1);g.advance(true);
+   hit(611,553,'cima');assert(!shown('isola74libera'));tap('cima');
+   assert(shown('isola74libera'));resume();assert(shown('isola74libera'));
+   g.advance(true);assert(!g.places().some(q=>q.id==='cima'));
+   console.log(lang,'island paintings, original touches, 0/1/2 clues and restores OK');
+ }
+ ['it','en'].forEach(pictures);
 }

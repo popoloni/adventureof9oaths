@@ -52,14 +52,7 @@ function cordon72(){
 function pact6Paint(){
  if(page().ch<14||S.walk6)return;
  var id=S.id,t=U.perform||0;
- if(id==='rientro14'&&U.talk&&U.talk.p14Arm){
-  // The father's hand comes to rest before Sigurd leaves.
-   var reach=S.still6?1:cueEase(t-U.talk.p14Arm.at,0,620);
-   line([1340,514,1295,557-54*reach,1284-57*reach,622-105*reach],'#332629',37);
-   line([1340,511,1295,554-54*reach,1284-57*reach,619-105*reach],'#614636',27);
-   oval(1284-57*reach,621-105*reach,22,12,'#cf9664','#573326',3);
- }
- if(id==='cucina15')icon('filo',1012,489,76);
+ drawPactProps74();
  if((id==='pace'||id==='consiglio15')&&f('mandato')){
   // The papers rest on the table already painted beside the hearth.
   oval(602,506,46,6,'#2813059c');
@@ -116,10 +109,6 @@ function pact6Paint(){
     draw('img','giuramento',x,y,w,h,a[3],a[4],a[5],a[6]);
     draw('restore');
   });
- }
- if(id==='fratelli17'){
-  if(!f('p17Custode'))icon('fardello',764,492,77);
-  else icon('sasso',761,492,61);
  }
  if(id==='giunto'&&f('ascolto')){
   line([890,625,909,623,920,636,917,652],'#e5d4ad',4);

@@ -38,6 +38,7 @@ replace6('vela','vela',function(){
  mark('schiocco');say('La tela si apre di un dito proprio accanto al rinforzo.|aila>Allenta di nuovo la cima. Vedi come si nasconde il filo?');
 });
 replace6('vela','sigurd',function(){
+ if(f('tesa6'))return say('sigurd>Prima allenta la cima.');
  if(!f('cucitura'))return say('sigurd>Se tiri la cima terrò ferma la vela.');
  enter('cortile2');
 });

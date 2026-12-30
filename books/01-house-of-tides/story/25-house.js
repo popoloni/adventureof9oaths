@@ -49,7 +49,7 @@ function visit6(k){
     data.stored[room].loose.forEach(function(item){if(!has(item.key))S.bag.push(item.key);});
    });
  }else{data.where=k;S.walk6=data;S.room=house6[k][0];}
- S.x=loc?loc.x:490;S.y=loc?loc.y:840;S.facing=loc?loc.facing:1;S.loose=loc?loc.loose:[];
+ S.x=loc?loc.x:k==='ala'&&S.id==='sbarco'?246:490;S.y=loc?loc.y:840;S.facing=loc?loc.facing:1;S.loose=loc?loc.loose:[];
  if(S.room==='ala')settleFeet(false);
  U.walk=U.reach=U.context=null;U.until=U.reveal=U.stage=U.perform=U.distance=0;U.entered=T;U.selected='';
  if(k==='salita'&&page().ch===1&&!f('salita6')){
@@ -62,7 +62,7 @@ function visit6(k){
 function houseGoals6(){
  if(S.id==='sbarco'){
   if(!f('accolto6'))return ['','Chi ci aspetta allo sbarco?','Parla con Runa sul pontile.'];
-  if(!f('letto6'))return ['','Dove dormirò stanotte?',chestAt6()==='mano'?'La cassa è nella borsa. Dal cortile entra nell’ala ovest. Tocca il letto o trascinaci sopra la cassa.':caseL('Riprendi la cassa qui: ','Pick up the chest here: ')+place6(chestAt6())];
+  if(!f('letto6'))return ['','Dove dormirò stanotte?',chestAt6()==='mano'?'Dal cortile entra nell’ala ovest. Seleziona la cassa nella borsa e tocca il letto con la coperta rossa.':caseL('Riprendi la cassa qui: ','Pick up the chest here: ')+place6(chestAt6())];
   return ['','Il primo pasto alla Casa','Entra in sala e parla con Runa. Puoi ancora esplorare i dintorni.'];
  }
  return ['',place6(here6()),caseL('Per proseguire torna qui: ','To continue return here: ')+place6(entrances6[S.id])];
@@ -74,8 +74,7 @@ function way6(list,i){
 function houseSigns6(){
  if(!touring6()||U.talk||U.panel||U.choices||U.selected&&U.selected!=='cassa6')return;
  if(S.id==='sbarco'&&has('cassa6')){
-   if(here6()==='ala')badge(696,665,'Ai piedi del letto',298);
-   else badge(1248,207,'Posa la cassa',331);
+   if(here6()!=='ala')badge(1248,207,'Posa la cassa',331);
  }
  var list=pathsFrom6(here6());
  list.forEach(function(k,i){
@@ -118,8 +117,12 @@ function homeData6(){
   if(ch<17)n('haldor',558,724,'haldor>Chi vuole qualcosa da me sceglie sempre l’ora in cui ho il pane in mano.');
  }else if(key==='ala'){
   n('sigurd',949,790,late?'sigurd>A volte mi manca addirittura il rumore che fai salendo a letto.':'sigurd>La cassa va ai piedi del letto. Attento alla trave, qui sotto è bassa.');
-  h('lettoOvest','Giaciglio',630,488,424,181,function(){
-   if(first&&hold)return chestSet6(null,true);
+  var bed=bedBounds74;
+  h('lettoOvest','Giaciglio',bed.x+bed.w/2,bed.y+bed.h/2,bed.w,bed.h,function(k){
+   if(first&&hold){
+    if(k!=='cassa6')return say('La cassa è nella borsa. Posso trascinarla su questo letto.');
+    return chestSet6(null,true);
+   }
    say(f('letto6')?'La mia coperta. Finalmente qualcosa che ha l’odore di casa.':'Qui manca una cassa.');
   },first&&hold?'cassa6':'');
  }else if(key==='deposito'){

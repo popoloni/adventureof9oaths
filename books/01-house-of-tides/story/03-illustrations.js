@@ -25,7 +25,7 @@ function cover(){
  var title=['LA CASA','DELLE MAREE'];
  title.forEach(function(a,j){var size=j?82:104,yy=269+97*j;txt(a,x+3,yy+4,size,'#0a1c30','book','center',565);txt(a,x,yy,size,j?gold:cream,'book','center',565);});
  txt('Enrico Papalini',x,464,38,cream,'italic');
- txt('V O L .   I     /     B E T A   7 . 3',x,525,21,gold,'bold');
+ txt('V O L .   I     /     B E T A   7 . 4',x,525,21,gold,'bold');
  ribbon('play',S.won?tr('Rivedi il finale'):S.started?tr('Continua'):tr('Inizia'),x,616,402,90,true);
  if(S.started){ribbon('chapters',tr('Capitoli'),x,723,397,76);ribbon('help',tr('Comandi'),x-103,825,195,72);ribbon('reset',tr('Ricomincia'),x+103,825,195,72);}
  else ribbon('help',tr('Comandi'),x,730,331,76);
@@ -45,6 +45,7 @@ function hero(points){
  footShade72(S.x,S.y,207*k,height,true);
  draw('save');draw('move',S.x,S.y);draw('scale',dir*k,k);
  draw('img',id==='einar'?'einar':'cammino',-p[0],-p[1],512,512,(f%3)*512,Math.floor(f/3)*512,512,512);
+ if(S.id==='cortile2'&&f)walkingSword74(f,p);
  draw('restore');
 }
 function facesRight(id){
@@ -68,7 +69,8 @@ function inscription(){
  if(hand&&U.selected==='lume'&&!U.panel&&!all)oval(hand.x,hand.y,111,127,'#ffc07533');
 }
 function scenery(){
- scenePic(S.room);
+ if(!S.walk6&&page().ch>=14&&tableau74())return;
+ scenePic(casaBackdrop74(S.room));
  if(S.walk6){
    if(S.id==='sbarco')sceneItems();
    casaPaint6();
@@ -83,16 +85,15 @@ function scenery(){
  caseDirections();
  if(S.room==='camera')inscription();
  if(S.id==='riparazione'&&f('p8asse'))line([1157,555,1160,533,1170,524,1187,519],'#d2af77',4);
- if(S.id==='domani')oval(545,711,89,20,'#53432c6c','#e5b36988',2);
- if(S.id==='domanda'){
-   icon('fibbia',652,429,86);oval(763,432,26,17,'#c39652','#392819',3);oval(765,432,5,4,'#42311f');
-   poly([826,449,848,404,911,426,875,464],'#e8c994','#967254',3);}
+ // The tutorial pulse in 19-guida.js is the only marker for the loose stone.
+ if(S.id==='domanda'||S.id==='confronto5')table74();
  if(S.id==='assenza')box(0,0,1500,1000,0,'#0e273960');
  if(typeof pact6Paint==='function')pact6Paint();
  if(typeof casaPaint6==='function')casaPaint6();
  if(S.id==='reperti5'||book.closeups.indexOf(S.room)>=0){finishView6();return;}
  if(U.walk){var a=U.walk;oval(a.x,a.y,22,10,null,'#ffecbbb3',3);oval(a.x,a.y,4,3,gold);}
  var list=places().filter(function(q){return q.actor;});list.push({foot:S.y});
+ if(page().ch>=14)list=stagePact74(list);
  orientCast(list);
  maskFurniture(list);
  atmosphere(true);
@@ -100,7 +101,7 @@ function scenery(){
  if(U.talk&&U.talk.lines[U.talk.index][0]==='eco')box(0,0,1500,1000,0,'#62232755');
 }
 function finale(){
- scenePic('ovest');box(0,0,1500,1000,0,'#06162b66');
+ scenePic('sailed74');box(0,0,1500,1000,0,'#06162b66');
  box(198,575,1104,371,15,shade,gold,2);
  txt(tr('Fine del primo volume'),750,653,59,gold,'book');
  txt(tr('Una cosa vera non diventa innocua perché è vera.'),750,745,37,cream,'italic','center',1021);

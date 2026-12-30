@@ -68,8 +68,8 @@ scene('lutto',14,'stalle',351,
    say('sigurd>Sto bene.|Questa frase dovrebbe essere vietata nella Casa.|sigurd>Runa la metterebbe fra le regole.|n>Si sedettero contro il muro.|Era la prima volta che uccidevi qualcuno?|sigurd>Sì. Pensavo che sarebbe stato più difficile.|sigurd>È entrata.');
  });
  h('acqua','Secchio',447,637,127,121,'n>Acqua fredda. Poi tiepida. Poi sabbia e tela ruvida. Sigurd si era lavato le mani tre volte.|n>Il sangue non c’era più. Ne sentiva ancora l’odore.');
- if(f('grazie')){
-   n('leif',1217,733,function(){
+ if(f('grazie')&&!confiding74()){
+   n('leif',f('i_zio')?950:1217,733,function(){
      if(f('i_zio'))return say('sigurd>Tu eri bravo?|leif>Ero molto bravo.|leif>Non so se qualcuno sia adatto a uccidere.');
      mark('i_zio');
      say('n>Leif si sedette dall’altro lato e stese una coperta sopra entrambi.|sigurd>La prima volta che hai ucciso qualcuno?|leif>Avevo sedici anni.|sigurd>Ti è dispiaciuto?|leif>Sì.|sigurd>Mio padre ha detto che ho fatto ciò che dovevo.|leif>Necessario non significa buono.|leif>Penso che tu abbia salvato il tuo amico.|leif>E penso che un uomo sia morto e che tu possa essere dispiaciuto per entrambe le cose nello stesso momento.');
@@ -84,7 +84,7 @@ scene('lutto',14,'stalle',351,
  });
 });
 // 15 · Il filo e il coltello hanno testimoni diversi.
-scene('cucina15',15,'focolare',706,function(){
+scene('cucina15',15,'focolare',640,function(){
  return (f('p14Tace')?'yrsa>La strofa è fredda. Per fortuna.':'yrsa>Non racconto ieri. Se lo faccio oggi, verrà fuori quello che tutti vogliono.|sigurd>Cioè?|yrsa>Il figlio dello jarl salva il ragazzo. Ed è vero. Ma non è tutto.')+'|n>Runa stese sulla panca un mantello del medesimo colore.';
 },[
  ['','Chi portava il mantello?','Mostra il filo a Runa. Scegli quale confronto proporre.']],function(){
@@ -130,10 +130,13 @@ scene('pace',15,'sala',763,'haldor>La disobbedienza non diventa buona soltanto p
   if(f('pace'))return say('aila>I bambini hanno diritto di sapere chi era loro padre.|runa>Sì. Ma dire tutto alla famiglia potrebbe attirare vendette.|aila>Dite alla sorella almeno che Arvid non è morto come un ladro.|runa>Ne parlerò con Haldor.');
   say('aila>Vedevo Einar di spalle. Alla sua destra c’era Sigurd. La lama ha preso luce una volta soltanto.');
  });
- h('verbali','Tavolo delle testimonianze',602,482,170,135,function(){
+ h('verbali','Confronta le deposizioni',602,482,170,135,function(){
   if(!f('mandato'))return say('runa>Lasciami prima trascrivere i nomi.');
   if(f('p15Pista'))return say('runa>Guarda questi nomi. Arvid lavorava a volte per un capitano. Il capitano riceveva denaro da un mercante.|E il mercante aveva contratti con la Casa.');
-  enter('deposizioni15');
+  ask('Runa · Yrsa ha visto la lama in alto, Fionn in basso. Dove si trovava ciascuno?',[
+    ['Vai in archivio a cercare la pianta della cala.',answer('runa>Portiamo i verbali. Aila, mi mostri la cala sulla pianta?','deposizioni15')],
+    ['Resta al consiglio.',answer('runa>Lascia qui i verbali. Li riprenderemo insieme.')]
+  ]);
  });
  if(f('mandato')){
    n('leif',1110,779,function(){
@@ -210,19 +213,21 @@ scene('sigurd15',15,'cortile',427,'sigurd>Mio padre li ha mandati.',[
  n('sigurd',1011,764,sigurd15);
 });
 function sigurd15(){
- say('Non direttamente.|n>Sigurd entrò dal padre da solo. Raccontò a Einar il colloquio soltanto giorni dopo.|sigurd>L’ho ucciso. Un tuo uomo. Lo pagavi?|haldor>Attraverso altri.|haldor>Ho scelto una rete che potessi negare. Ho perso il controllo su chi sapesse cosa. È stato un errore.|sigurd>Un uomo è morto. Einar poteva morire. E tu dici errore.|haldor>Che parola vuoi?|sigurd>Che ti dispiace.|haldor>Mi dispiace.|sigurd>Non basta.|haldor>No.|sigurd>Non voglio il tuo posto.|haldor>Lo so anche questo.','prima16');
+ say('Non direttamente.|n>Sigurd entrò dal padre da solo. Raccontò a Einar il colloquio soltanto giorni dopo.|sigurd>L’ho ucciso. Un tuo uomo. Lo pagavi?|haldor>Attraverso altri.|haldor>Ho scelto una rete che potessi negare. Ho perso il controllo su chi sapesse cosa. È stato un errore.|sigurd>Un uomo è morto. Einar poteva morire. E tu dici errore.|haldor>Che parola vuoi?|sigurd>Che ti dispiace.|haldor>Mi dispiace.|sigurd>Non basta.|haldor>No.|sigurd>Non voglio il tuo posto.|haldor>Lo so anche questo.|n>Giorni dopo, nel cortile, Sigurd finì di raccontare. Einar rimase accanto a lui, senza fare domande.','prima16');
 }
 // 16 · La scorciatoia. Il sorriso del padre precede l’incidente.
-scene('prima16',16,'passerella',477,'n>La mattina della gara Haldor aiutò a portare le casse.|torsten>Il giro largo. La passerella è chiusa finché non cambiamo l’asse.|sigurd>Quanto ci metterei a fare il giro largo?',[
- ['','Chi guarda Sigurd?','Osserva la bandiera rossa o il volto dello jarl.']],function(){
- n('halli',211,761,'halli>Se fa in tempo lui ci riesco anch’io.');
- n('sigurd',735,773,'sigurd>Da qui alla bandiera ci sono solo cinque passi.');
- function sorriso(diretto){
-  if(diretto)mark('p16Sguardo');
-  say('n>Sigurd attraversò la passerella proibita e alzò la bandiera rossa.|n>Suo padre sorrise appena. Fu allora che Halli, undici anni, tentò la stessa strada.','corsa');
- }
- n('haldor',1061,763,function(){sorriso(true);});
- h('bandiera','Bandiera rossa',1282,271,260,280,function(){sorriso(false);});
+scene('prima16',16,'passerella',571,'n>La mattina della gara Haldor aiutò a portare le casse.|torsten>Il giro largo. La passerella è chiusa finché non cambiamo l’asse.|sigurd>Quanto ci metterei a fare il giro largo?',[
+ ['','Che cosa vuole dimostrare Sigurd?','Osserva chi lo guarda. Tocca Sigurd per seguirlo.']],function(){
+ n('halli',189,761,'halli>Se fa in tempo lui ci riesco anch’io.');
+ n('torsten',387,759,'torsten>Il giro largo. La passerella è chiusa finché non cambiamo l’asse.');
+ n('sigurd',761,780,function(){
+  say('n>Sigurd attraversò la passerella proibita e alzò la bandiera rossa.|n>Haldor sorrise. Halli cercò lo stesso sguardo e mise il piede sul legno bagnato.|n>La tavola cedette sotto il passo più corto.','corsa');
+  U.talk.crossingAt74=U.perform||0;
+ });
+ n('haldor',1126,773,function(){
+  mark('p16Sguardo');say('n>Haldor posò la cassa. Guardava suo figlio.');
+ });
+ h('bandiera','Bandiera rossa',1282,271,260,280,'sigurd>Da qui alla bandiera ci sono solo cinque passi.');
 });
 scene('corsa',16,'passerella',502,'n>Un’asse si mosse. Halli cadde fra reti e botti vuote. Torsten arrivò per primo.|torsten>Chi è passato per primo?|halli>Io.',[
  ['orme','Controlla le assi','Tocca le impronte a sinistra della tavola rotta.'],
@@ -240,7 +245,7 @@ scene('corsa',16,'passerella',502,'n>Un’asse si mosse. Halli cadde fra reti e 
  n('sigurd',1343,772,function(){
    if(!f('testimone'))return say('n>Sigurd lo guardò. Non supplicava. Peggio. Aspettava.');
    enter('infermeria16');});
- n('halli',1078,785,function(){
+ n('halli',792,797,function(){
    if(f('testimone'))return say('n>Halli aveva il polso immobilizzato fra due stecche. Einar sarebbe andato a trovarlo dopo aver parlato con Sigurd.');
    say('torsten>Perché?|halli>Pensavo di poterlo fare.|torsten>Avevo detto…|halli>Lo so.');});
  h('orme','Impronte',564,433,267,125,function(){
@@ -257,16 +262,16 @@ scene('corsa',16,'passerella',502,'n>Un’asse si mosse. Halli cadde fra reti e 
     ['Parla delle assi bagnate.',earn('rinuncia','Posso dire che qualcuno è passato prima di Halli. Torsten vorrà sapere chi.')]]);});
  h('bandiera','Bandiera rossa',1278,229,262,273,'Ho visto Sigurd accorgersi del sorriso di suo padre. Per lui è bastato quello.');
 });
-scene('infermeria16',16,'focolare',427,function(){
+scene('infermeria16',16,'focolare',922,function(){
  return (f('p16Pubblico')?'sigurd>Avrei dovuto dirlo io.':'sigurd>Non volevo che Halli prendesse la colpa.|Ma l’hai lasciato.|sigurd>Sì.|Perché?|sigurd>Perché mio padre era lì.')+'|n>La mano di Halli riposava fra due stecche.';
 },[
- ['p16Debito','Perché mentire per Sigurd?','Chiedilo a Halli, vicino al focolare.'],
+ ['p16Debito','Perché mentire per Sigurd?','Chiedilo a Halli, seduto sul letto.'],
  ['','Il turno di Sigurd','Parla con Sigurd. Lascialo avvicinare a Halli.']],function(){
- n('halli',768,763,function(){
+ n('halli',521,691,function(){
   mark('p16Debito');
   say('halli>Mio padre deve una nave allo jarl.|halli>Se il figlio dello jarl fa una cosa stupida e io dico che l’ha fatta, mio padre diventa l’uomo il cui figlio accusa Sigurd davanti a tutti.');
  });
- n('sigurd',f('p16Scuse')?960:1220,774,function(){
+ n('sigurd',f('p16Scuse')?727:1220,f('p16Scuse')?691:774,function(){
   if(!f('p16Debito'))return say('sigurd>Perché non ha detto la verità?');
   if(f('p16Scuse'))return enter('parapetto16');
   mark('p16Scuse');

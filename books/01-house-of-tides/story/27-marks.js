@@ -25,15 +25,15 @@ scene('stipite3',3,'corridoio',620,'',[
  h('pietra','Pietra levigata',991,438,283,567,function(){soundCue('echo');enter('lampo3');});
 });
 scene('lampo3',3,'ecostipite',600,'eco>Un passo. Un altro. Poi il silenzio.',[
- ['','Un taglio di luce','Scegli il lato della torcia o l’ombra lontana.']],function(){
+ ['','Un taglio di luce','Porta la torcia a sinistra o a destra. Da che lato si vede il taglio?']],function(){
  function flash(side){
   if(side)mark('segno6','Una torcia a destra. Nel corridoio la stessa pietra è annerita.');
   say(side?'La luce da destra. Segnala, Aila.|aila>Ti sei fermato a metà di una parola.':'Chi era?|aila>Qui ci siamo solo noi. Lascia il viso in bianco.','chiave3');
  }
- h('ombra','Ombra',469,504,745,617,function(){flash(false);});
- h('torcia','Torcia',1143,492,557,665,function(){flash(true);});
+ h('ombra',caseL('Torcia a sinistra','Torch on the left'),420,504,816,681,function(){flash(false);});
+ h('torcia',caseL('Torcia a destra','Torch on the right'),1143,492,557,665,function(){flash(true);});
 });
-scene('chiave3',3,'cortile',530,'fionn>Non l’ho rubata. L’ho convinta a cambiare custode.',
+scene('chiave3',3,'cortile',530,'La chiave?|fionn>Non l’ho rubata. L’ho convinta a cambiare custode.',
  [['furto','Il nuovo custode','Parla con Fionn.'],scenes.chiave.tasks[2]],function(){
  scenes.chiave.setup();
  var q=building.find(function(a){return a.id==='fionn';});
@@ -99,7 +99,7 @@ scene('reperti5',5,'archivio',562,'',[
     ['La cerniera è spezzata. Gira ancora.','Tre tagli e una spina. Come sul calco.','Il bordo è consumato.','Il dritto della fibbia.'],
     ['Forata dopo il conio.','Il bordo è liscio.','Un profilo. Nessun nome.','Un foro quadrato.'],
     ['Terra chiara.','Due tratti paralleli.','Lo smalto è scuro.','Odora ancora di fumo.']];
-   note(tr(descriptions[i][Number(f('giro6'+i))]));
+   note(tr(descriptions[i][(Number(f('giro6'+i))+3)%4]));
   });
  });
  h('calco6','Accosta al calco',752,729,581,158,function(){
@@ -111,12 +111,9 @@ scene('confronto5',5,'archivio',973,'',scenes.domanda.tasks,scenes.domanda.setup
 function casaPaint6(){
  if(S.id==='tracce0')for(var i=0;i<8;i++)oval(559+i*59,778+(i%2)*18,21,8,'#2d221cc4');
  if(S.id==='sbarco'&&here6()==='ala'&&f('letto6')){
-   oval(696,723,113,14,'#170d0785');icon('cassa6',696,652,229);
+   oval(513,690,77,11,'#170d0785');icon('cassa6',513,641,145);
  }
- if(S.id==='vela'&&!S.walk6&&f('tesa6')){
-   line([127,219,403,296,530,652],'#c2a277',8);line([324,336,366,321,388,367,427,359],'#301c19',9);
-   line([330,338,350,312,374,335],'#f4e3ba',4);
- }
+ if(f('luce')&&(S.id==='arco'||S.id==='risveglio4'||S.id==='misura4'))prop74('hood',1143,467,82);
  if(S.id==='reperti5'){
    box(159,205,1182,623,24,'#21160ff7',gold,3);
    finds6.forEach(function(a,i){
@@ -124,8 +121,8 @@ function casaPaint6(){
     box(x-151,279,302,341,16,'#583925',f('scelto6')===i+1?cream:'#b08b5e',3);
     draw('save');draw('move',x,431);draw('turn',Number(f('giro6'+i))*Math.PI/2);
     if(i===0){icon('fibbia',0,0,208);if(f('giro60')===2)rune6(-50,0);}
-    if(i===1){oval(0,0,89,89,'#b59768','#cfb98e',6);oval(0,-47,13,13,'#422c1e');line([-44,-31,17,6,-14,50,34,52],'#765734',7);}
-    if(i===2){poly([-92,-22,-73,-77,28,-108,78,-19,22,61,-42,90],'#ddae7a','#845837',8);line([-63,-52,36,23,-25,-57,40,-10],'#81522c',6);}
+    if(i===1)prop74('coin',0,0,197);
+    if(i===2)prop74('shard',0,0,214);
     draw('restore');txt(caseL(a[1],a[2])+'   ↻',x,572,32,cream,'book','center',246);
    });
    box(462,660,580,128,15,'#eddbb6',gold,3);rune6(525,715);txt('Accosta al calco',837,724,31,ink,'book','center',362);

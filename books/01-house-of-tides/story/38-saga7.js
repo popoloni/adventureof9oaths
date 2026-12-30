@@ -335,15 +335,6 @@
      for(var z=0;z<3;z++)line([1005+z*104,736,1029+z*104,726,1053+z*104,736,1077+z*104,726,1101+z*104,736],'#277b86',4);
      if(f('v7Outside')||f('v7Displaced'))line([1007,522,1103,522,1201,515,1291,530],'#a14420',9);
    }
-   if(S.id==='i_cappella'&&f('i_nicchia')&&!f('i_origine')){
-     // View from the second side. The two profiles do not meet.
-     box(67,205,507,176,10,sea,gold,2);
-     line([98,337,327,337,343,328],sand,11);
-     line([409,338,409,249,523,249],teal,11);
-     line([345,331,399,331],teal,2);
-     txt(L('Muro','Wall'),185,282,27,cream,'book');
-     txt(L('Soglia','Threshold'),479,293,25,cream,'book');
-   }
    if(S.id==='deposizioni15'&&f('p15Vista')){
      [506,994].forEach(function(px,j){
        box(px-212,175,424,102,13,sea,gold,2);
@@ -383,8 +374,10 @@
      draw('save');draw('scale',1.375,1.375);draw('move',-352,0);
      draw('img','passerella',0,0,1500,1000);
      if(stage<2)intactSpan72(true);
-     body('haldor',1081,437,249,-1,false);
-     body('sigurd',stage?959:903,449,225,stage?-1:1,stage===0);
+
+     var elapsed=(U.perform||0)-(d.crossingAt74||0);
+     var progress=stage||S.still6?1:cueEase(elapsed,0,1330);
+     actBody('sigurd',602+491*progress,449,225,stage?-1:1,progress*17,progress<1,false,actorSeed('sigurd'),false);
      if(stage===2){
        // The loose plank drops under him. His boots pass through the
        // opening while the front edge of the deck stays in front of them.
@@ -394,14 +387,17 @@
        draw('img',crop[0],-width/2,-183,width,183,crop[1],crop[2],crop[3],crop[4]);
        draw('restore');
        draw('img','passerella',731,477,147,51,749,488,151,52);
-     }else body('halli',stage===0?452:635,448,182,1,stage===1);
+     }else{
+       var follow=stage?(S.still6?1:cueEase(elapsed,1500,2260)):0;
+       actBody('halli',465+217*follow,448,182,1,follow*10,follow>0&&follow<1,false,actorSeed('halli'),false);
+     }
      draw('restore');
      if(stage===1){
        var smile=players.haldor&&players.haldor.warm;
        if(smile){
-         draw('save');draw('clip',78,248,203,203,102);
-         draw('img',smile[0],78,248,203,203,smile[1],smile[2],smile[3],smile[3]);
-         draw('restore');oval(179,349,102,102,null,gold,5);
+         draw('save');draw('clip',63,224,283,283,142);
+         draw('img',smile[0],63,224,283,283,smile[1],smile[2],smile[3],smile[3]);
+         draw('restore');oval(204,365,142,142,null,gold,5);
        }else cameo('haldor',179,349,202);
      }
    }
@@ -418,7 +414,7 @@
        if(empty)oval(empty[1],499,30,20,null,'#eed699ba',3);
      }
    }
-   if(S.id==='fratelli17'&&f('p17Scuse')&&!f('p17Custode'))icon('sasso',877,499,52);
+
    if(S.id==='fratelli17'&&d&&d.next==='fuori'&&f('p17Promessa')){
      scenePic('baia');
      box(0,0,1500,1000,0,'#07213c85');
@@ -433,20 +429,6 @@
      poly(palm,'#431f1a37',gold,2.4);
      draw('move',dx,0);poly(palm,'#97614c44',teal,2.4);draw('restore');
    }
-   if(S.id==='lampo3'&&(f('v7Ombra')||f('segno6'))){
-     if(f('segno6')){poly([1340,364,701,273,700,535],'#ffe59c62');line([790,318,823,349,807,386],gold,5);}
-     else poly([240,360,872,301,872,532],'#05131bd4');
-   }
-   if(S.id==='sotto'&&(f('i_alto')||f('i_taglio'))){
-     if(f('i_taglio')){poly([351,718,285,490,123,491],'#ffe29063');line([122,612,310,602],sand,6);}
-     else poly([179,322,310,602,112,611],'#07101196');
-   }
+
  };
- ['haldor','bandiera'].forEach(function(key){
-   hook('prima16',key,function(old,k){
-     old(k); if(!U.talk||U.talk.next!=='corsa')return;
-     U.talk.lines.splice(1,1,['n','Haldor sorrise. Halli cercò lo stesso sguardo e mise il piede sul legno bagnato.'],
-       ['n','La tavola cedette sotto il passo più corto.']);
-   });
- });
 })();

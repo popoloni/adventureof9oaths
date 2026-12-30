@@ -147,10 +147,10 @@ islandSite6('i_conca','conca',695,
      n('aila',169,751,'aila>Ho preso i remi. Togli i cunei!');
    }
  });
-islandSite6('i_muro','nicchia',718,'yrsa>Tra quelle pietre sottili ce n’è una quadrata. Sembra un tappo.',
+islandSite6('i_muro','nicchia',628,'yrsa>Tra quelle pietre sottili ce n’è una quadrata. Sembra un tappo.',
  function(){
    islandWool6(1097);
-   n('yrsa',178,762,function(){
+   n('yrsa',440,820,function(){
      if(!f('i_nicchia'))return say('yrsa>Tra quelle pietre sottili ce n’è una quadrata. Sembra un tappo.');
      say('Qui qualcuno stendeva la lana, riparava le reti. Qualcuno viveva qui.|Se pensiamo che tutto servisse al mistero, trasformiamo ogni ciotola in una prova.|aila>Stai davvero migliorando.|fionn>Fermatelo.');
    });
@@ -170,7 +170,7 @@ islandSite6('i_muro','nicchia',718,'yrsa>Tra quelle pietre sottili ce n’è una
 islandSite6('i_cappella','cappella',744,'yrsa>Qui! Tre linee e un cerchio spezzato sotto la croce.',
  function(){
    islandWool6(1302);
-   n('yrsa',387,760,function(){
+   n('yrsa',533,802,function(){
      say(f('v8Reuse')?'Anche la cappella sulla salita usava pietre più antiche. Leif mi ha mostrato come riconoscerle.':'yrsa>Se Aila incontrasse Thor col martello, direbbe che potrebbe essere un fabbro alto.|aila>Se non l’ho mai visto prima, sì.');
    });
    h('croce','Croce della cappella',1080,472,208,198,function(){
@@ -180,14 +180,16 @@ islandSite6('i_cappella','cappella',744,'yrsa>Qui! Tre linee e un cerchio spezza
        ['Copia soltanto ciò che si vede.',earn('i_croce','Segno parziale sotto la croce. Possibile somiglianza.|yrsa>Possibile? Chi sei e cosa hai fatto a Einar?|aila>Sto facendo del mio meglio.',null,'Alla cappella, una croce copre parte di un segno più antico.')]
      ]);
    });
-   h('profilo','Muro di profilo',156,477,264,218,function(){
+   h('profilo','Vista dalla cappella',287,278,474,216,function(){
      if(!f('i_nicchia'))return say('Il muro basso segue la costa. La bocca del tumulo guarda i gradoni.');
      if(f('i_origine'))return say('La lana viene da fuori. La soglia è più in alto.');
-     ask('Il muro segue la costa. La soglia guarda a nord.',[
+     U.anchor=[730,850];
+     ask('Da quale struttura viene la lana?',[
        ['Attribuisci la lana al tumulo.',answer('aila>Guarda lo spazio fra le pietre. Da qui ci passerebbe una barca.')],
-       ['Distingui i due edifici.',earn('i_origine','Il muro corre lungo il mare. Non fa parte del tumulo.|aila>Giusto. La lana viene da fuori.',null,'Lana nel muro norreno. Due edifici vicini, di epoche diverse.')]
+       ['Dal muro lungo il mare.',earn('i_origine','Il muro corre lungo il mare. Non fa parte del tumulo.|aila>Giusto. La lana viene da fuori.',null,'Lana nel muro norreno. Due edifici vicini, di epoche diverse.')]
      ]);
    });
+   building[building.length-1].overlay72=true;
  });
 islandSite6('i_riparo','riparo',733,'fionn>Giù la testa. Dimmi quando ricompare la barca.',
  function(){
@@ -247,7 +249,7 @@ islandSite6('i_soglia','soglia',724,'n>Fra le zolle si apriva un passaggio. All�
  });
 
 // Returning to the nets must not repeat the chapter's inventory reset.
-scene('i_reti',11,'porto',594,'',scenes.partenza.tasks,scenes.partenza.setup);
+scene('i_reti',11,'porto',562,'',scenes.partenza.tasks,scenes.partenza.setup);
 weather.i_reti=weather.partenza;
 scene('i_costa',11,'pietre',685,'',scenes.partenza.tasks,function(){
   islandLinks6([['i_reti','Reti'],['i_rimessa','Dietro la rimessa']]);
@@ -260,6 +262,10 @@ scene('i_costa',11,'pietre',685,'',scenes.partenza.tasks,function(){
 });
 scene('i_rimessa',11,'porto',733,'',scenes.partenza.tasks,function(){
   islandLinks6([['i_reti','Reti'],['i_costa','Costa']]);
+  pickup('i_lana','pezza',112,'pezza','Cesto delle reti',1269,474,208,158,function(){
+    mark('i_lana');give('pezza');
+    say('Una pezza di lana. Ci posso avvolgere un sasso della stessa misura del frammento.');
+  });
   n('leif',996,769,function(){
     if(f('i_leif'))return say('leif>Quello che ti ho chiesto resta fra noi.');
     if(!f('i_patto')||!f('falso'))return say('leif>Passa quando gli altri avranno finito coi remi. Da solo.');
@@ -310,29 +316,51 @@ scene('i_mare',13,'ponte',703,'n>Nella pioggia Einar perse il conto del tempo. V
 });
 weather.i_mare={room:'ponte',rain:3,wind:-3,sea:3,tone:'blue'};
 directionData.i_mare={stage:'crossing',mood:'alert'};
-var islandInletTasks6=[['','Da dove possiamo ripartire?','Esamina il canale e le rocce. Torna alla barca e osserva lo scafo scuro.']];
-function islandInlet6(id,spot,caption,x,look){
- scene(id,13,'tempesta',x,'',islandInletTasks6,function(){
-   islandLinks6([['i_cala','Barca rossa'],['i_affiora','Affioramento'],['i_canale','Canale']].filter(function(a){return id!==a[0];}));
-   h('guarda',caption,spot[0],spot[1],spot[2],spot[3],look);
-   n('aila',1062,745,function(){say('aila>Quando l’onda si ritira, la poppa gira intorno alla roccia.');});
-   n('sigurd',518,762,'sigurd>Quello scafo scuro. È la stessa barca.');
-   if(id==='i_cala')h('scafo','Barca degli inseguitori',1351,491,281,237,function(){
-     if(f('i_distanza')&&f('i_corrente'))mark('i_parata');
-     say(f('i_parata')?'Due passi al canale. Otto agli scogli. Se li attiro laggiù…':'Sta attraccando. Aila, resta alla barca.','tempesta');
-   });
+// One beach and two optional close-ups. The 7.3 scene keys remain valid
+// for saved games and for the scene reviewer. Either clue may come first.
+function islandDetail74(id,flag,name,prompt,look){
+ scene(id,13,'tempesta',788,'',[
+   [flag,prompt,'Tocca il dettaglio al centro della vista.'],
+   ['','Torna alla cala','Torna alla barca rossa e scruta il largo.']
+ ],function(){
+   h('guarda',name,750,488,1350,655,look);
+   building[building.length-1].overlay72=true;
+   islandLinks6([['i_cala','Torna alla cala']]);
+   if(!U.selected)building[building.length-1].overlay72=true;
  });
+}
+scene('i_cala',13,'tempesta',788,'',[
+ ['','Da dove possiamo ripartire?','Esamina gli scogli e la corrente, oppure scruta il largo per cercare gli inseguitori.']
+],function(){
+ function watch(){
+   if(f('i_distanza')&&f('i_corrente'))mark('i_parata');
+   say((f('i_parata')?'Due passi al canale. Otto agli scogli. Se li attiro laggiù…|':'')+
+     'sigurd>Quello scafo scuro. È la stessa barca.|Sta attraccando. Aila, resta alla barca.','tempesta');
+ }
+ function rock(){enter('i_affiora');}
+ function tide(){enter('i_canale');}
+ islandLinks6([['i_affiora',f('i_distanza')?'Otto passi':'Affioramento',rock],
+               ['i_canale',f('i_corrente')?'Risacca':'Canale',tide]]);
+ building.forEach(function(q){if(q.trail)q.overlay72=true;});
+ h('guarda','La nostra barca',222,539,325,186,'Il nodo trattiene la prua. Se taglio la cima adesso la barca ci sfuggirà.');
+ h('scogli','Rocce a sinistra',249,309,393,173,rock);
+ h('corrente','Canale scuro',827,468,309,190,tide);
+ n('aila',1062,745,'aila>Quando l’onda si ritira, la poppa gira intorno alla roccia.');
+ n('sigurd',518,762,'sigurd>Devo poter vedere il largo. Potrebbero averci seguiti.');
+ h('scafo','Scruta il largo',1263,272,323,131,watch);
+ building[building.length-1].trail=true;
+});
+['i_cala','i_affiora','i_canale'].forEach(function(id){
  directionData[id]={stage:'open',mood:'uneasy'};
  weather[id]=weather.tempesta;
-}
-islandInlet6('i_cala',[222,539,325,186],'La nostra barca',788,'Il nodo trattiene la prua. Se taglio la cima adesso la barca ci sfuggirà.');
-islandInlet6('i_affiora',[249,309,393,173],'Rocce a sinistra',343,function(){
-  mark('i_distanza','Le rocce sopra la nostra barca sono lontane dal canale.');
-  say('Otto passi dalle rocce all’acqua. Anche una lancia non arriva fin lì.');
 });
-islandInlet6('i_canale',[833,468,381,215],'Canale scuro',794,function(){
-  mark('i_corrente','La risacca solleva la prua e spinge la poppa di lato.');
-  say('La schiuma torna verso la roccia, poi esce di lato. Se allento la cima la prua si alzerà.');
+islandDetail74('i_affiora','i_distanza','Rocce a sinistra','Quanto distano le rocce?',function(){
+ if(!f('i_distanza'))mark('i_distanza','Le rocce sopra la nostra barca sono lontane dal canale.');
+ say('Otto passi dalle rocce all’acqua. Anche una lancia non arriva fin lì.');
+});
+islandDetail74('i_canale','i_corrente','Canale scuro','In che direzione va la schiuma?',function(){
+ if(!f('i_corrente'))mark('i_corrente','La risacca solleva la prua e spinge la poppa di lato.');
+ say('La schiuma torna verso la roccia, poi esce di lato. Se allento la cima la prua si alzerà.');
 });
 scene('i_lama',13,'duello',740,
  'n>Sigurd spinse la spada avanti. Un piccolo respiro di sorpresa.',
@@ -411,12 +439,16 @@ function islandSign6(t,x,y,w){
  txt(t,x,y,31,cream,'book','center',w-32);
 }
 function islandBefore6(){
+ islandGround74();
  // The first close-up stays on the hand and buckle. Only when Einar
  // goes back to Sigurd do we see the two friends in the same frame.
  if(S.id==='i_silenzio')draw('img','arvid',-884,-680,2488,1659);
  if(S.id==='i_conca'){
    if(!f('i_fuga')){
-     for(var i=0;i<3;i++)oval(299+36*i,693-i*4,15,9,'#e5debd','#4d4438',3);
+     [[291,706,56],[344,695,47],[390,688,38]].forEach(function(p){
+       oval(p[0],p[1]+p[2]*.28,p[2]*.54,p[2]*.13,'#0e08066e');
+       icon('sasso',p[0],p[1],p[2]);
+     });
    }else{
      poly([0,567,166,592,425,634,542,662,557,688,468,716,297,711,123,748,0,739],'#12455ba0');
      line([0,739,123,748,297,711,468,716,557,688,542,662],'#d3eef083',5);
@@ -437,7 +469,7 @@ function islandBefore6(){
      line([97,607,220,597,343,589,455,581],'#fed28cbb',4);
      icon('lume',96,672,94);
      if(f('i_gancio')){
-       line([184,596,180,617,197,641,215+7*Math.sin((U.perform||0)*.005),655],'#87cded',5);
+       wool74();
        txt('MA ·',232,528,33,'#f9d496','book');
      }
    }
@@ -450,6 +482,7 @@ function islandBefore6(){
 function islandAfter6(){
  if(page().ch<11||page().ch>13)return;
  if(S.id==='i_mappa'){islandChart6();return;}
+ islandDetailView74();
  if(S.id==='tempesta'&&sceneCue()==='spallaIsola')scenePic('arvid');
  if(U.talk||U.choices)return;
  places().forEach(function(q){
