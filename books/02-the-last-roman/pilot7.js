@@ -1,0 +1,392 @@
+// II-A · The gorge. New panels share the ordinary trial cursor, autosave,
+// slots and chapter snapshots. No cue, animation or timer advances the story.
+;(function(){
+  function t(it,en){return [it,en];}
+  var l=caseL,blue='#b9e8e4',night='#061b27ec',copper='#f3be75';
+  var gorge=expeditions6.areas.find(function(a){return a.id==='gola';});
+  function earlier(site){
+    var d=S.explore6&&S.explore6.paths&&S.explore6.paths.gola;
+    return !!d&&d.seen.includes(site);
+  }
+  function tag(x,y,w,s,c){
+    box(x-w/2,y-23,w,46,9,night,c||gold,1.5);
+    txt(s,x,y,25,c||cream,'bold','center',w-23);
+  }
+  function person(id,x,y,h,dir,reach){
+    actBody(id,x,y,h,dir,0,false,false,actorSeed(id),!!reach);
+  }
+  function landscape(room,x,y,w,h,foot,scale){
+    draw('save');draw('clip',x,y,w,h,14);
+    draw('move',x+w/2-750*scale,y+h-30-foot*scale);
+    draw('scale',scale,scale);drawRoom(room);
+  }
+  function stone(x,y){
+    poly([x-67,y,x-46,y-112,x-17,y-145,x+26,y-137,x+63,y-28,x+53,y],
+         '#555247','#322f28',5);
+    poly([x-65,y,x-44,y-112,x-17,y-145,x+26,y-137,x-14,y-117,x-30,y],'#817e6c');
+    line([x-11,y-108,x+14,y-26],'#e9dfbc',8);
+    line([x-31,y-68,x+21,y-85],'#e9dfbc',8);
+  }
+  function river(x,y,dir,arrow){
+    // Two permanent bearings and a short drift of leaves after a turn.
+    // The positions of all characters are independent of this clock.
+    draw('save');draw('move',x,y);
+    box(-93,-126,186,252,19,'#123d4df2','#94cdbf',2);
+    for(var i=0;i<4;i++){
+      var u=-70+i*22;
+      line([u,-105,u-4,-75,u+5,-20,u-3,56,u+3,105],'#6cabb9',2);
+    }
+    var drift=S.reduceMotion||S.reducedMotion||U.reduceMotion||
+      (typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)||!U.drift7?0:
+      Math.max(0,Math.min(1,(T-U.drift7)/760));
+    [-73,-17,40].forEach(function(y,j){
+      var x=-30-(j%2)*26;
+      y+=dir*35*drift;
+      poly([x-10,y-4*dir,x-6,y-16*dir,x+9,y-9*dir,x+6,y+5*dir,x,y+19*dir],
+           '#eab760','#7f5327',2);
+      line([x-2,y-6*dir,x,y+17*dir],'#97623a',2);
+    });
+    function pointer(x,d,c){
+      line([x,-57*d,x,64*d],c,5);
+      line([x-12,44*d,x,64*d,x+12,44*d],c,5);
+    }
+    pointer(0,dir,blue);
+    draw('save');draw('move',51,0);draw('turn',arrow*Math.PI/2);
+    pointer(0,1,copper);draw('restore');draw('restore');
+  }
+
+  // At the cross, an alternative to rotating the sketch is to walk up
+  // from the bend and face the other bank. Both resolve the same alignment.
+  var chart=trialsByStep6.c08s1.pages[1],drawChart=chart.draw;
+  chart.sites=2;
+  chart.title=t('Da che parte veniva?','Which way was he coming from?');
+  chart.question=t('Confronta il disegno con la corrente oppure cambia sponda all’ansa.',
+                   'Compare the sketch to the current or change banks at the bend.');
+  chart.draw=function(p,button){
+    var onFoot=!!(p.seen&1),rock=!!(p.seen&2);
+    if(!onFoot){
+      drawChart(p,button);
+      button('walk',l('Vai all’ansa','Walk to the bend'),403,636,385);
+      river(750,420,1,2+Math.max(0,p.focus));
+    }else{
+      var other=p.focus===2;
+      landscape(rock?'bosco':'luogo6b',58,249,934,332,816,.64);
+      if(other){draw('move',1500,0);draw('scale',-1,1);drawRoom('bosco');}
+      if(rock)stone(627,816);
+      person('einar',812,816,360,-1,true);
+      draw('restore');
+      tag(270,286,381,rock?l('Pietra incisa','Carved stone'):l('Ansa','Bend'));
+      river(1220,409,other?-1:1,2);
+      tag(1220,559,400,other?l('Acqua a destra','Water on the right'):l('Acqua a sinistra','Water on the left'));
+      button('chart',l('Disegno','Sketch'),303,636,326);
+      if(rock)button('reverse',l('Gira intorno','Walk around'),750,636,361);
+      button(rock?'walk':'stone',rock?l('Ansa','Bend'):l('Risali alla pietra','Up to the stone'),1197,636,429);
+    }
+  };
+  chart.tap=function(p,id){
+    if(id==='walk'){p.seen=1;p.focus=-1;}
+    else if(id==='chart'){p.seen=0;p.focus=-1;}
+    else if(id==='stone'&&p.seen===1){p.seen=3;p.focus=0;}
+    else if(id==='reverse'&&p.seen===3)p.focus=p.focus===2?0:2;
+    else if(id==='turn'&&!p.seen)p.focus=(Math.max(0,p.focus)+1)%4;
+    U.drift7=T||1;
+  };
+  chart.caption=function(p){
+    if(p.focus===2)return t('Einar • Ora combaciano. Chi ha lasciato il segno veniva dalla parte opposta.','Einar • They match. Whoever left the mark was coming the other way.');
+    if(p.seen===1)return t('L’acqua mi scorre a sinistra. Dall’ansa posso risalire fino alla croce.','Water flows to my left. From the bend I can walk up to the cross.');
+    if(p.seen===3)return t('Einar • Nell’Eco avevo l’acqua a destra. Posso guardare la pietra da un altro lato.','Einar • In the Echo, water was on my right. I can look at the stone from the other side.');
+    return earlier(3)?t('Ho disegnato questa croce ieri. La freccia d’oro segue il mio disegno, quella chiara le foglie.',
+                       'I drew this cross yesterday. Gold follows my sketch, pale blue follows the leaves.'):
+                      t('La freccia d’oro segue il disegno. Le foglie seguono la corrente, in azzurro.',
+                       'Gold follows the sketch. The leaves follow the current, in pale blue.');
+  };
+  chart.check=function(p){
+    if(p.focus!==2){
+      U.drift7=T||1;
+      return p.focus===0?t('Sigurd si ferma. Le foglie vanno contro la freccia d’oro. Guarda la croce dall’altro lato.',
+                           'Sigurd stops. The leaves drift against the gold arrow. Look from the other side.'):
+        t('Sigurd si ferma. La mia freccia taglia il torrente. Segui le foglie.',
+          'Sigurd stops. My arrow cuts across the stream. Follow the leaves.');
+    }
+  };
+  chart.hints[2]=t('Ruota due volte il disegno o risali dall’ansa e gira intorno alla pietra.',
+                    'Turn the sketch twice or walk up from the bend and around the stone.');
+
+  // A fork under fire. The bridge remains a useful dead end. Retreat, hints
+  // and a reload preserve the observation, even if the player skips the lines.
+  var edges={1:[2,3,4],2:[1],3:[1,4],4:[3,1,5],5:[4]};
+  function at(p){return p.focus<0?1:p.focus+1;}
+  function towards(i){return caseValue(gorge.sites[i][0].split('~'));}
+  function bridgeSeen(){
+    var p=S.trials6&&S.trials6.c08s2;
+    return earlier(2)||!!(p&&p.seen&1);
+  }
+  function route(p,button){
+    var i=at(p),y=[0,801,797,812,839,825][i];
+    landscape(gorge.sites[i][1],43,246,926,426,y,.67);
+    if(i===2){
+      box(0,0,1500,1000,0,'#400c1033');
+      [766,905,1139].forEach(function(x,j){
+        var y=785-j*53;
+        line([x+197,y-145,x,y],'#271c12',10);
+        line([x+194,y-145,x,y],'#f4c07c',4);
+        poly([x+180,y-134,x+197,y-161,x+215,y-150,x+192,y-129],'#a52e20');
+        poly([x-12,y+9,x+5,y-16,x+19,y-2],'#ccd3c8');
+      });
+    }
+    if(i===3)stone(547,y);
+    person('einar',i===2?461:i===3?735:694,y,384,i===3||i===2?-1:1,i===3);
+    draw('restore');
+    tag(291,288,448,towards(i));
+    if(i===1||i===4)tag(233,610,334,i===1?l('← Acqua a sinistra','← Water on the left'):l('A monte →','Upstream →'),blue);
+    if(i===2)tag(717,322,418,l('Ponte sotto tiro','Bridge under fire'),'#ffd0ab');
+    txt(l('DA QUI','FROM HERE'),1225,287,26,gold);
+    edges[i].forEach(function(k,j){
+      button('go'+k,towards(k),1225,362+117*j,424,false);
+    });
+    if(i===1)button('stable',l('Stalla','Stable'),770,617,290);
+  }
+  trialDefine6('c08s2',{
+    title:t('Trenta passi a monte','Thirty paces upstream'),label:t('Einar · La gola','Einar · The gorge'),
+    pages:[{
+      question:t('Cerca un varco al riparo dai dardi. Puoi tornare sui tuoi passi.','Find a passage out of range. You can retrace your steps.'),
+      sites:3,focusCount:5,draw:route,
+      tap:function(p,id){
+        var i=at(p),k=Number(id.slice(2));
+        if(id==='stable'&&i===1)return t('Un dardo si pianta sul tronco. La stalla è tagliata fuori.','A dart strikes the tree. We are cut off from the stable.');
+        if(id!=='go'+k||!edges[i].includes(k))return;
+        if(k===2)p.seen|=1;
+        if(k===3)p.seen|=2;
+        if(k===4)p.seen|=4;
+        p.focus=k-1;
+      },
+      caption:function(p){
+        return [
+          null,
+          p.seen&1?t('Sigurd • Non c’è riparo sul ponte. Dov’è il sentiero che hai visto?','Sigurd • There’s no cover on the bridge. Where was that path you saw?'):
+          t('Sigurd • Il ferito non reggerà a lungo. Il ponte è la via più breve.','Sigurd • The wounded man won’t last long. The bridge is the shortest way.'),
+          t('Un dardo mi sfiora. Il successivo si conficca nelle assi. Torno al bivio, al riparo.','A dart brushes past me. The next one sticks in the planks. Back to cover at the fork.'),
+          t('La croce indica il tratto in cui il sentiero gira. Dall’ansa vedrò la radice.','The cross marks the turn in the path. I’ll see the root from the bend.'),
+          p.seen&2||earlier(3)?t('La pietra sparisce dietro di noi. Ora riconosco la radice fra i massi.','The stone disappears behind us. Now I recognise the root among the rocks.'):
+          t('Dal sentiero alto vedo due rocce. Fra le due passa una grossa radice.','From the high path I can see two rocks. A thick root runs between them.'),
+          t('Einar • Tenetevi alla radice. C’è spazio per uno solo.','Einar • Hold on to the root. There’s only room for one.')
+        ][at(p)];
+      },
+      ready:function(p){return at(p)===5&&!!(p.seen&4);},
+      confirm:t('Chiama gli altri','Call the others'),
+      hints:[t('Al ponte manca il riparo.','The bridge offers no cover.'),
+             t('Risali dove cambia la corrente.','Walk upstream to where the current turns.'),
+             t('Dal bivio vai all’ansa, poi alla radice.','Go from the fork to the bend, then on to the root.')]
+    }]
+  });
+
+  function wounded(x,y,h){
+    // A bowed traveller with a linen sling and blood on the dressing.
+    peopleSprite(cast.aldred,x,y,h,1,0,false,false,0,false,'bow');
+    draw('save');draw('move',x,y);draw('scale',h/300,h/300);
+    line([-28,-229,29,-138,-53,-126,-43,-170],'#533c2a',17);
+    line([-28,-229,29,-138,-53,-126,-43,-170],'#dccaa7',12);
+    poly([-56,-155,-33,-135,27,-146,16,-117,-49,-108],'#dfd5ba','#907d66',3);
+    oval(-38,-128,12,8,'#863829');
+    draw('restore');
+  }
+  function lineUp(p,button){
+    var a=p.focus,blocked=a===2;
+    var man=a<1?475:a===4?979:686;
+    var sig=blocked?883:a<1?725:a===1?1011:1179;
+    var einar=a<0?976:1363;
+    landscape('luogo6a',37,248,1426,324,828,.96);
+    // Mark the narrow tread with a worn rope and exposed rock edges.
+    line([546,842,636,849,784,855,917,850,1022,841],'#2d241d',13);
+    line([546,839,636,846,784,852,917,847,1022,838],'#b48b55',6);
+    [549,1019].forEach(function(x){
+      line([x,847,x+3,776],'#37251c',17);
+      line([x-3,843,x,777],'#9f7753',6);
+      line([x-9,793,x+11,796,x-10,800,x+10,803],'#dacfa9',4);
+    });
+    person('ketil',116,806,241,-1,true);
+    person('yrsa',a<1?282:a===4?711:431,825,226,a===4?-1:1);
+    wounded(man,828,229);
+    person('sigurd',sig,821,240,blocked||a===1?-1:1,blocked);
+    person('einar',einar,827,237,-1,a===3||a===4);
+    if(blocked){
+      line([762,670,801,709],'#351715',17);
+      line([801,670,762,709],'#351715',17);
+      line([762,670,801,709],'#ffbc8f',8);
+      line([801,670,762,709],'#ffbc8f',8);
+    }
+    draw('restore');
+    tag(43+man*.96,276,204,l('Ferito','Wounded'),blue);
+    tag(43+sig*.96,276,166,'Sigurd',blocked?'#ffbf90':gold);
+    tag(43+einar*.96,276,151,'Einar');
+    if(a<1){
+      button('guide',l('Avanza col ferito','Guide him in'),310,630,435);
+      button('out',l('Vai all’uscita','Take the exit'),1182,630,435,a===0);
+    }else if(a!==4){
+      if(a!==3)button('return',l('Lascialo tornare','Let him go back'),272,630,411,blocked);
+      button('cross',l('Fai passare','Let the line pass'),750,630,397);
+      button('hold',l('Trattieni Sigurd','Hold Sigurd'),1228,630,411,a===3);
+    }else tag(750,632,760,l('Il ferito è al sicuro. Tocca a Yrsa.','The wounded man is safe. Yrsa is next.'),blue);
+  }
+  trialDefine6('c08s3',{
+    title:t('Uno alla volta','One at a time'),label:t('Einar · Sotto la radice','Einar · Under the root'),
+    pages:[{
+      question:t('Il ferito deve passare. Chi gli chiuderebbe la strada?','The wounded man must get through. Who could block his way?'),
+      sites:1,focusCount:5,draw:lineUp,
+      tap:function(p,id){
+        var a=p.focus;
+        if(id==='out'&&a===-1)p.focus=0;
+        if(id==='guide'&&a===-1)return t('Se lo faccio avanzare ora, nessuno gli darà la mano all’uscita.','If he moves now there’ll be no one to help him out.');
+        if(id==='guide'&&a===0)p.focus=1;
+        if(id==='return'&&(a===1||a===2)){p.focus=2;p.seen=1;}
+        if(id==='hold'&&(a===1||a===2))p.focus=3;
+        if(id==='cross'&&a===1)return t('Sigurd si volta. Il ferito si aggrappa alla radice e aspetta.','Sigurd turns. The wounded man clings to the root and waits.');
+        if(id==='cross'&&a===3)p.focus=4;
+      },
+      caption:function(p){
+        return [
+          t('Sigurd • Passo io per primo. Tu dove ti metti?','Sigurd • I’ll go first. Where will you stand?'),
+          t('Einar • Sono fuori. Portatelo verso di me, piano.','Einar • I’m clear. Bring him towards me. Slowly.'),
+          t('Sigurd • Ketil è ancora laggiù. Lasciami tornare!','Sigurd • Ketil’s still down there. Let me go back!'),
+          t('Il ferito e Sigurd sono faccia a faccia. Non possono affiancarsi. Dietro di loro anche Yrsa si ferma.','Sigurd faces the wounded man. No room to pass. Behind them Yrsa stops too.'),
+          t('Tengo Sigurd per il mantello. Davanti al ferito il sentiero è libero.','I catch Sigurd by his cloak. The path ahead of the wounded man is clear.'),
+          t('Einar • Un altro passo. Ti tengo. Yrsa, vieni!','Einar • One more step. I’ve got you. Yrsa, come!')
+        ][p.focus+1];
+      },
+      ready:function(p){return p.focus===4;},
+      confirm:t('Chiama Yrsa','Call Yrsa'),
+      hints:[t('Guarda chi si trova fra le due corde.','Look at who is between the posts.'),
+             t('Tendi una mano da fuori. Una persona in senso contrario blocca tutti.','Reach in from outside. One person going back blocks everyone.'),
+             t('Vai all’uscita, guida il ferito, trattieni Sigurd e fai passare la fila.','Take the exit, guide him in, hold Sigurd and let the line pass.')]
+    }]
+  });
+
+  // Preserve the original album index. The blade and the raised palm now
+  // occupy separate speech cursors. Loading either cursor restores its shot.
+  function translated(a,b){translations.en[a]=b;return a;}
+  var blow=translated('Una lama lo raggiunge.','A blade strikes him.');
+  var order=translated('Ketil alza la mano. Un ordine. Andate.','Ketil raises his hand. An order. Go.');
+  storyData[8].steps[4].after='ketil>Ascoltalo!|n>'+blow+'|n>'+order+'|sigurd>Muovetevi.|n>Yrsa non vedrà più suo padre vivo.';
+  plates6[2].from=2;
+  var inheritedDraw=storyDraw6;
+  storyDraw6=function(){
+    if(!U.talk||U.talk.storyKey6!=='c08s4'||U.talk.index>=2)return inheritedDraw();
+    if(U.talk.index===0){showPlate6(1);return true;}
+    if(U.talk.lines[1][1]!==blow)return inheritedDraw();
+    landscape('luogo6a',0,0,1500,750,827,1.22);
+    person('yrsa',386,821,451,1,true);
+    peopleSprite(cast.ketil,790,827,497,-1,0,false,false,0,false,'bow');
+    peopleSprite(cast.aldred,1264,822,488,-1,0,false,false,0,false,'speak');
+    poly([863,592,1075,451,1092,479],'#aabec3','#3d3632',4);
+    line([887,577,1088,469],'#dce4df',4);
+    line([1067,438,1102,494],'#c38f51',10);line([1086,466,1144,436],'#68442e',12);
+    oval(866,590,11,7,'#832f26');
+    draw('restore');
+    box(0,750,1500,250,0,'#071926');line([0,750,1500,750],gold,3);
+    return true;
+  };
+
+  function account(){
+    return bridgeSeen()?l('Einar • Ho visto i dardi sul ponte. Da quella parte non potevamo tornare.',
+                          'Einar • I saw the darts hit the bridge. We couldn’t go back that way.'):
+                        l('Einar • Se Sigurd fosse tornato, il ferito sarebbe rimasto sotto la radice.',
+                          'Einar • If Sigurd had gone back the wounded man would have been trapped under the root.');
+  }
+  function burial(p,button){
+    landscape('rovine',47,251,814,415,819,.63);
+    person('einar',464,819,403,1);
+    person('yrsa',785,819,392,1,p.choice<0);
+    for(var i=0;i<4;i++)for(var j=0;j<5-i;j++){
+      var x=930+i*40+j*80,y=834-i*37;
+      oval(x,y,53,29,['#625952','#737471','#6c6d63'][(i+j)%3],'#352e29',4);
+      line([x-38,y-10,x-19,y-18,x+23,y-13],'#a9a391',4);
+    }
+    if(p.focus===1)icon('lama',819,653,93);
+    draw('restore');
+    tag(365,292,565,l('Ieri · La tomba di Ketil','Yesterday · Ketil’s grave'));
+    box(899,252,557,313,22,night,copper,2);
+    draw('save');draw('move',1166,411);draw('scale',.83,.83);
+    // The soundboard, individual strings and Yrsa’s hand in close-up.
+    poly([-176,146,-133,-157,-98,-124,152,-85,195,146],'#241819','#bc8353',12);
+    for(i=0;i<11;i++){
+      x=-109+i*25;y=-113+i*4;
+      line([x,y,x,123],i%3===0?copper:cream,3);
+      oval(x,y,5,5,'#edd3a4');
+    }
+    poly([-177,148,-157,106,177,106,194,148],'#9a643b','#d3aa75',5);
+    if(p.choice===0){
+      poly([218,68,101,54,30,87,-13,70,-132,54,-136,37,-50,37,-145,16,-145,0,-45,6,-131,-22,-123,-38,-33,-21,-103,-54,-96,-66,41,-32,94,-13,201,-47],
+           '#d1a079','#593b2d',4);
+      line([44,-23,10,8,24,46],'#9a6447',4);
+      poly([123,-29,236,-78,239,87,105,66],'#91531e','#e7b363',6);
+    }else if(p.choice===1){
+      poly([-189,142,-133,-159,167,-92,205,147],'#4c5853','#b6ab8e',6);
+      line([-156,96,162,-61,-115,-70,179,93],'#ceb590',10);
+      icon('lama',38,2,178);
+    }
+    draw('restore');
+    if(p.focus===1)tag(1178,622,466,l('Il coltello alla cintura','The knife at my belt'),blue);
+    else if(p.choice===1)button('knife',l('Fissa il coltello','Fasten the knife'),1178,622,492);
+    else if(p.choice===0)tag(1178,622,466,l('Le corde tacciono','The strings are still'),blue);
+    else{
+      button('strings',l('Ferma le corde','Still the strings'),1019,623,285);
+      button('wrap',l('Riponi l’arpa','Stow the harp'),1322,623,278);
+    }
+  }
+  storyData[9].intro=scenes.c09.intro='n>'+translated('Il giorno dopo la sepoltura raggiungiamo il Vallo. Al focolare rivedo Yrsa accanto alla tomba.',
+    'We reach the Wall the day after the burial. At the hearth I see Yrsa beside the grave again.');
+  var hearth=trialsByStep6.c09s0;
+  hearth.choices=3;
+  hearth.pages.unshift({
+    title:t('Nessun canto','No song'),label:t('Yrsa · Il ricordo di Einar','Yrsa · Einar’s memory'),
+    question:t('Tutti aspettano che tu canti. Che cosa fai, Yrsa?','They are waiting for you to sing. What do you do, Yrsa?'),
+    draw:burial,focusCount:2,
+    tap:function(p,id){
+      if(id==='strings'&&p.choice===-1){p.choice=0;p.focus=0;}
+      if(id==='wrap'&&p.choice===-1)p.choice=1;
+      if(id==='knife'&&p.choice===1)p.focus=1;
+    },
+    reset:function(p){p.choice=-1;},
+    caption:function(p){
+      if(p.choice<0)return account();
+      if(p.choice===0)return t('Yrsa • Tengo la mano sulle corde finché anche l’ultima smette di vibrare. Oggi no, papà.',
+                              'Yrsa • I keep my hand on the strings until the last one falls still. Not today, Father.');
+      if(p.focus<0)return t('Yrsa • Chiudo l’arpa nella tela. Il coltello di papà mi scivola dalla cintura.',
+                           'Yrsa • I wrap the harp in cloth. Father’s knife slips from my belt.');
+      return t('Yrsa • Lo porto a destra, come mi dicevi. Neanche una nota.','Yrsa • On my right, just as you said. Not a single note.');
+    },
+    ready:function(p){return p.focus>=0;},
+    confirm:t('Torna al Vallo','Back to the Wall'),
+    hints:[t('Yrsa vuole il silenzio.','Yrsa wants silence.'),
+           t('Può appoggiare una mano sulle corde.','She can rest a hand on the strings.'),
+           t('Oppure riponi l’arpa e fissa il coltello alla cintura.','Or put the harp away and fasten the knife to her belt.')]
+  });
+  var notes=fieldNotes6;
+  fieldNotes6=function(){
+    var rows=notes(),d=S.trials6&&S.trials6.c09s0;
+    if(d&&d.index>0&&d.choice!==2)rows.unshift({
+      title:d.choice?l('Yrsa · Il coltello','Yrsa · The knife'):l('Yrsa · Le corde ferme','Yrsa · The silent strings'),
+      body:account()
+    });
+    return rows;
+  };
+
+  // In Beta 6 the hearth Echo was page zero. Carry over every inspected
+  // point and mark the absent funeral as unknown, including rewind copies.
+  var previous=upgradeSave;
+  upgradeSave=function(q){
+    q=previous(q);
+    if(!q||q.pilot7!==undefined)return q;
+    function move(s){
+      var p=s&&s.trials6&&s.trials6.c09s0;
+      if(!p||p.index!==0||p.choice!==-1)return false;
+      p.index=1;p.choice=2;return true;
+    }
+    move(q);
+    Object.keys(q.memory||{}).forEach(function(ch){
+      var s=JSON.parse(q.memory[ch]);
+      if(move(s))q.memory[ch]=JSON.stringify(s);
+    });
+    return q;
+  };
+})();
