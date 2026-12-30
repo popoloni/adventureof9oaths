@@ -126,6 +126,7 @@ node tools/series.js
 mkdir -p dist/traces
 TRACES=dist/traces node books/01-house-of-tides/qa/touch.js
 TRACES=dist/traces node tools/touch-series.js
+node tools/frames72.js dist/traces dist
 ```
 
 To compare old saved games, use separate copies of the previous builds. The Beta 6 root includes the original route tests and its own `dist`. Extract the two 7.1 projects side by side in another directory.

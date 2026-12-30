@@ -4,7 +4,7 @@ Sette aggiornamenti indipendenti per iPad e browser. La revisione riguarda conti
 
 Seven standalone builds for iPad and desktop browsers. This revision focuses on story continuity, character scale and artwork. Every new game starts at the prologue, including Books II and III.
 
-[Avvio e comandi / Getting started](README.md) · [Impronte dei sette ZIP / Checksums](tools/beta72_sha256.txt) · [GitHub Actions](https://github.com/popoloni/adventureof9oaths/actions/runs/52738764555)
+[Avvio e comandi / Getting started](README.md) · [Risultati delle prove](BETA72_TESTS.md) · [Impronte dei sette ZIP / Checksums](tools/beta72_sha256.txt) · [GitHub Actions](https://github.com/popoloni/adventureof9oaths/actions/runs/52738764555)
 
 ## Prima di aggiornare / Before updating
 
@@ -20,7 +20,7 @@ La tabella contiene anticipazioni. Le illustrazioni della navata e del soccorso 
 | --- | --- | --- |
 | I · La Casa delle Maree | Lo scrittoio rimane visibile tra i testimoni. Cambiano scala, appoggi e ombre. Rivisti anche il consiglio, la caduta di Halli, l’infermeria e la posizione dei pegni del patto. | Confronta la passerella durante la gara e dopo la riparazione. Salva al patto e riprendi davanti ai pegni. |
 | II · L’ultimo romano | Gola e mappa condividono i collegamenti. Presso la tomba di Ketil cambiano le corde, la mano e il telo. Le pietre sono illustrate. | Segui una deviazione in Esplora e rifalla nella gola. Riapri la scena di Yrsa prima di coprire lo strumento. |
-| III · Il nono giuramento | La cucina usa lo stesso interno nelle due viste. Due guardie e sei bambini distinti seguono Einar. Lifolf resta in cucina. | Segui il gruppo sulla scala e fino all’uscita. Il rapporto sui dispersi rimane separato dal numero dei bambini accompagnati. |
+| III · Il nono giuramento | La cucina usa lo stesso interno nelle due viste. Due guardie e sei bambini distinti seguono Einar. Lifolf chiude la fila e resta all’interno mentre i sei escono. | Segui il gruppo sulla scala e fino all’uscita. Il rapporto sui dispersi rimane separato dal numero dei bambini accompagnati. |
 | IV · La mappa oltre il mare | Il nome di Isaak emerge dall’esame della traccia. Ripuliti anche i suggerimenti che anticipavano la soluzione a Costantinopoli. | Inverti l’ordine dei primi riscontri e rileggi il diario prima della scoperta. |
 | V · Corone del mare freddo | La porta e il vicolo cambiano nel riflesso. L’identità di Astrid segue l’osservazione della borsa. Per andare da Ingrid si imbocca la strada. Il controllo passa da Aila a Fionn. | Salva mentre Einar si avvicina all’uscita. Nel capitolo seguente controlla chi parla e chi può muoversi al cambio di giorno. |
 | VI · Il martire delle isole | Allineati ingresso di Sigurd, colpo e cambio di prospettiva. Si possono raccogliere prima le testimonianze o le misure. Ridisegnati mantelli, ciotola, assi, strumento e folla di Birsay. | Osserva la finestra mentre la folla risponde a Yrsa. Nel capitolo 8 prova i due ordini di raccolta degli indizi. |
