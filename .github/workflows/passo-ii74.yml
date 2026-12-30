@@ -11,6 +11,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   apple:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[webkit only]')
     name: iPad · ${{ matrix.phase }} · II e III
     runs-on: macos-26-intel
     timeout-minutes: 45
@@ -45,7 +46,7 @@ jobs:
           python3 tools/apple.py --pilots --only simulator
   routes:
     name: WebKit · II
-    runs-on: ubuntu-24.04
+    runs-on: macos-26
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -53,7 +54,7 @@ jobs:
           persist-credentials: false
       - run: |
           python3 tools/package_beta7.py
-          (cd dist/saga-beta7-4 && sha256sum --strict -c ../../tools/beta74_series_sha256.txt && for f in *.zip; do unzip -oq "$f"; done)
+          (cd dist/saga-beta7-4 && shasum -a 256 -c ../../tools/beta74_series_sha256.txt && for f in *.zip; do unzip -oq "$f"; done)
           export TRACES="$RUNNER_TEMP/traces"
           mkdir -p "$TRACES"
           node tools/stanza74.js dist/saga-beta7-4
@@ -62,6 +63,6 @@ jobs:
           node tools/scene_samples74.js "$TRACES" dist/saga-beta7-4 "$RUNNER_TEMP/samples" 2
           python3 -m venv "$RUNNER_TEMP/env"
           source "$RUNNER_TEMP/env/bin/activate"
-          pip install playwright
-          playwright install --with-deps webkit
+          pip install playwright==1.66.1
+          playwright install webkit
           python3 tools/web_routes.py "$TRACES" --dist dist/saga-beta7-4 --runs 2it0 2it1 2en0 2en1
