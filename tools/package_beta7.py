@@ -8,15 +8,15 @@ import sys
 from package_beta6 import ROOT, OUT, package
 
 
-DEST = OUT / 'saga-beta7-mixed'
+DEST = OUT / 'saga-beta7-4'
 NAMES = [
     '01_La_Casa_delle_Maree_Beta7_4.zip',
-    '02_L_Ultimo_Romano_Beta7_3.zip',
-    '03_Il_Nono_Giuramento_Beta7_3.zip',
-    '04_La_Mappa_oltre_il_Mare_Beta7_3.zip',
-    '05_Corone_del_Mare_Freddo_Beta7_3.zip',
-    '06_Il_Martire_delle_Isole_Beta7_3.zip',
-    '07_L_Ultimo_Giuramento_Beta7_3.zip',
+    '02_L_Ultimo_Romano_Beta7_4.zip',
+    '03_Il_Nono_Giuramento_Beta7_4.zip',
+    '04_La_Mappa_oltre_il_Mare_Beta7_4.zip',
+    '05_Corone_del_Mare_Freddo_Beta7_4.zip',
+    '06_Il_Martire_delle_Isole_Beta7_4.zip',
+    '07_L_Ultimo_Giuramento_Beta7_4.zip',
 ]
 
 # Each lead points to a new scene without disclosing its solution.
@@ -180,7 +180,7 @@ def books():
         raise ValueError('Expected seven books')
     for n, (meta, name) in enumerate(zip(sources, NAMES), 1):
         book = json.loads(meta.read_bytes())
-        if book.get('revision') != ('7.4' if n == 1 else '7.3') or (book['volume'], book['beta'], book['id']) != (n, 7, meta.parent.name):
+        if book.get('revision') != '7.4' or (book['volume'], book['beta'], book['id']) != (n, 7, meta.parent.name):
             raise ValueError(f'Wrong book or edition in {meta}')
         yield n, meta.parent, name, book
 

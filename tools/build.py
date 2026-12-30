@@ -50,9 +50,12 @@ def build(volume,originals=None):
     if meta.get('series'):
         sources=sorted(engine.glob("*.js"))+sorted((engine/"episodes").glob("*.js"))
         # Pilot sequences extend the existing trial and exploration registrations.
-        sources.extend(sorted(src.glob("*.js"), key=lambda p:(p.name=="saga7.js", p.name=="pilot7.js", p.name)))
+        sources.extend(sorted((p for p in src.glob("*.js") if p.name!="stage74.js"),
+                              key=lambda p:(p.name=="saga7.js",p.name=="pilot7.js",p.name)))
         if meta["volume"] in (3,6,7):
             sources.append(engine/"compatibility"/"retired-choices72.js")
+        if (src/"stage74.js").exists():
+            sources.append(src/"stage74.js")
     else:
         story=src/"story"
         sources=[story/"00-characters.js", *sorted(engine.glob("*.js"))]
