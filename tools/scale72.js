@@ -1,0 +1,110 @@
+#!/usr/bin/env node
+// Run after tools/build.py all. Check the same game sources used by iPad.
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const assert=require('node:assert/strict');
+const root=path.join(__dirname,'..','dist'),volumes=new Set();
+let archives=0,approaches=0,rooms=0;
+function start(g,id){
+  g.boot('');g.U.mode='play';g.S.guida=false;g.enter(id);
+  g.U.talk=g.S.talk=null;g.U.entered=-2000;g.paint();
+}
+function reload(g){
+  const before=g.save();
+  assert(g.boot(before),'invalid save');
+  g.play();g.paint();
+}
+function checkDesk(g){
+  const desc=g.book.volume+'/'+g.S.id;
+  const clear=x=>assert(Math.abs(x-738)>=145,desc+' hides the drawing at '+x);
+  clear(g.S.x);
+  const height=g.actorHeight(g.heroId(),g.S.y);
+  assert(height>=400&&height<=510,desc+' wrong scale against the desk '+height);
+  for(const q of g.places()){
+    if(q.actor){
+      clear(q.mx);
+      assert(g.hits(q.mx,q.my).some(p=>p.id===q.id),desc+' actor '+q.id);
+    }
+    if(q.overlay72)continue;
+    g.go(q);
+    const step=g.U.walk;
+    assert(step&&step.obj===q,desc+' approach '+q.id);
+    clear(step.x);g.U.walk=null;approaches++;
+  }
+  archives++;
+}
+function checkHouse(g){
+  start(g,'deposizioni15');checkDesk(g);
+  const all=()=>g.places(),spot=id=>all().find(p=>p.id===id);
+  for(const id of ['runa','fionn','sigurd','aila','yrsa']){
+    const q=spot(id);
+    assert(q?.actor===id&&q.foot-q.ht>320,id+' under the witness panel');
+  }
+  assert(!spot('conto')&&!spot('nome'),'hidden card still catches taps');
+  g.go(spot('ys7'));assert(g.U.choices&&!g.U.walk);g.decision(1);
+  assert(g.f('v7ys7'));
+  reload(g);assert.equal(g.f('v7Eye'),'ys7');
+  g.U.talk=g.S.talk=null;g.mark('p15Vista');g.paint();
+  for(const name of ['conto','nome']){
+    const q=spot(name);
+    assert(q?.overlay72&&q.my+q.h/2<320);
+    assert.equal(g.hits(q.mx,q.my)[0].id,name);
+  }
+  start(g,'prima16');
+  g.act(spot('bandiera'),'');
+  for(let stage=0;stage<3;stage++){
+    reload(g);assert.equal(g.U.talk.index,stage);
+    const art=g.commands.slice(g.commands.findLastIndex(c=>c[0]==='img'&&c[1]==='passerella'&&c[4]===1500));
+    assert(art.length>1&&art[0][1]==='passerella','missing race close-up');
+    assert.equal(art.some(c=>c[0]==='img'&&c[1]==='pontile72'),stage<2,'wrong state of the board');
+    const contacts=art.filter(c=>c[0]==='oval'&&c[5]==='#030d17a6');
+    assert.equal(contacts.length,stage===2?2:3,'contact shadow on a falling figure');
+    for(const c of contacts)assert(c[2]>415&&c[2]<468,'standing off the planks');
+    g.advance(false);
+  }
+  assert.equal(g.S.id,'corsa');
+  start(g,'parapetto16');g.mark('p16Asse');g.paint();
+  assert(g.commands.some(c=>c[0]==='img'&&c[1]==='passerella'&&c[4]===1500));
+  g.act(spot('halli'),'');reload(g);
+  assert(g.f('ripara'));
+  assert(g.commands.some(c=>c[0]==='img'&&c[1]==='pontile72'&&c[4]===1500));
+  assert(!g.commands.some(c=>c[0]==='img'&&c[1]==='passerella'),'split board after repair');
+  assert(g.commands.some(c=>c[0]==='img'&&c[4]>270&&c[5]<50&&c[3]<400),'missing crossbar');
+  start(g,'patto');
+  g.S.x=747;g.S.y=809; // Resting stance used by Beta 7.
+  g.mark('v7Doubt');g.mark('regola');
+  const crops=()=>g.commands.filter(c=>c[0]==='img'&&c[1]==='giuramento'&&c.length===10);
+  for(const [i,key] of ['p17Dado','p17Spilla','p17Carbone','p17Moneta'].entries()){
+    g.mark(key);reload(g);
+    assert.equal(crops().length,i+1,'incorrect pledge count');
+    for(const c of crops())assert(Math.abs(g.S.x-(c[2]+c[4]/2))>100,'hidden pledge');
+  }
+  for(const id of ['fionn','aila','yrsa','sigurd','coperta']){
+    g.go(spot(id));assert(g.U.walk.x<540||g.U.walk.x>930,'walk over the pledges');
+    g.U.walk=null;
+  }
+}
+for(const folder of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
+  const g=vm.createContext({persist:()=>true});
+  vm.runInContext(fs.readFileSync(path.join(root,folder,'Resources','gioco.js'),'utf8'),g);
+  volumes.add(g.book.volume);
+  if(g.book.volume===1)checkHouse(g);
+  else{
+    for(const id of g.buildList){
+      start(g,id);
+      if(g.S.room==='archivio')checkDesk(g);
+    }
+    // A detour has its own background. Its geometry must be independent of
+    // the room that launched the map.
+    for(const room of ['archivio','stanza','passerella']){
+      g.S.room='cortile';
+      const projected=g.actorHeight('einar',814,room);
+      g.S.room=room;
+      assert.equal(g.actorHeight('einar',814),projected);
+      assert(projected>g.actorHeight('einar',753)&&projected<g.actorHeight('einar',940));
+      rooms++;
+    }
+  }
+}
+assert.equal(volumes.size,7);assert(archives>=24);
+console.log(volumes.size,'books,',archives,'desk scenes,',approaches,'approaches,',rooms,'detour scales. Race, barrier and pledges survive saves.');

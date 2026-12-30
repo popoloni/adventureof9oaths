@@ -227,6 +227,8 @@ def test(browser, html, screenshots):
         assert snapshot()["items"]==["fardello"]
         quiet()
         action("uscita")
+        scene("tracce0")
+        action("astrid")
         scene("domani")
         btn("bag")
         btn("item:fardello")
@@ -248,11 +250,37 @@ def test(browser, html, screenshots):
         quiet()
         assert snapshot()["story"]["flags"]["battuta"]
         action("costa")
+        scene("sbarco")
+        action("runa")
+        picture("pier-chest")
+        action("cassa6")
+        assert "cassa6" in snapshot()["items"]
+        btn("bag")
+        text("Cassa di Einar")
+        picture("chest-in-bag")
+        btn("back")
+        action("vai_salita")
+        for place in ["cortile","ala"]:
+            hotspot("vai_"+place)
+            wait(lambda s:s["story"]["walk6"]["where"]==place, place)
+        btn("bag")
+        bagged=next(q for q in snapshot()["targets"] if q["id"]=="item:cassa6")
+        drag(bagged["x"]+80,bagged["y"]+69,686,486)
+        wait(lambda s:s["story"]["flags"].get("letto6"),"cassa ai piedi del letto")
+        quiet()
+        assert "cassa6" not in snapshot()["items"]
+        picture("west-wing-chest")
+        hotspot("vai_sala")
+        wait(lambda s:s["story"]["room"]=="sala","dinner")
+        action("runa",0)
+        scene("cena6")
+        action("haldor")
+        action("sigurd")
         scene("vela")
         btn("menu")
         btn("en")
         btn("back")
-        text("Examine the sail")
+        text("How long will the sail last?")
         log("Prologo, errore recuperabile, combinazione, uso a due tocchi e trascinamento su Sigurd OK")
         # Stop the actors before the lifecycle checkpoint so the snapshots
         # describe exactly the same instant, including the saved stage clock.
@@ -265,7 +293,7 @@ def test(browser, html, screenshots):
         text("Continue")
         assert s["story"]==before
         btn("play")
-        text("Examine the sail")
+        text("How long will the sail last?")
         btn("menu")
         btn("chapters")
         btn("ch:1")

@@ -1,6 +1,7 @@
 {
   "id": "03-the-ninth-oath",
   "volume": 3,
+  "beta": 7,
   "name": "Il nono giuramento",
   "edition": "The Ninth Oath",
   "package": "NonoGiuramento",
@@ -28,7 +29,9 @@
     "ospiti",
     "roles0",
     "roles1",
+    "roles3",
     "roles4",
+    "soccorso72",
     "tools"
   ],
   "music": "maree",
@@ -47,6 +50,7 @@
     "archivio",
     "camera",
     "cortile",
+    "focolare",
     "giovani",
     "mood3",
     "moodadulti",
@@ -58,16 +62,23 @@
     "nave",
     "oggetti",
     "ospiti",
+    "pietre",
+    "pontile72",
+    "porto",
     "roles0",
     "roles1",
+    "roles3",
     "roles4",
     "sala",
+    "stalle",
     "stanza",
     "titolo3",
     "tools",
+    "world0",
     "world1",
     "world2",
-    "world3"
+    "world3",
+    "world4"
   ],
   "series": true,
   "cover": [
@@ -77,5 +88,6 @@
   "englishCover": [
     "THE NINTH",
     "OATH"
-  ]
+  ],
+  "revision": "7.2"
 }

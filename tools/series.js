@@ -339,7 +339,7 @@ function run(script, assets, lang) {
       g.checkpoint();
       resume();
       arrive();
-      assert.equal(g.S.x, x);
+      assert.equal(g.S.x, g.navClosest(g.navigationMesh().areas,{x,y:908}).x);
       assert(!g.U.talk);
       return;
     }

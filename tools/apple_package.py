@@ -123,10 +123,13 @@ def run_phase(manifests, sdk, device=None, checker=None, staging=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--only", choices=["device", "simulator"])
+    parser.add_argument("--pilots", action="store_true", help="Run only volumes II and III")
     args = parser.parse_args()
     manifests = sorted((ROOT / "books").glob("*/book.json"))
     if len(manifests) != 7:
         raise RuntimeError("Expected seven volumes")
+    if args.pilots:
+        manifests = manifests[1:3]
     print(command("xcodebuild", "-version"), flush=True)
     failed = []
     if args.only != "simulator":

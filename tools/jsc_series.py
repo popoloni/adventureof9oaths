@@ -70,6 +70,12 @@ TEST = """
                 var place=places().find(q=>q.id===target);
                 check(place,'missing target '+target);
                 act(place,item);
+                if (U.panel==='trial6') solveTrial6(globalThis,function(id){
+                    paint();
+                    var b=targets.find(function(b){return b.id===id;});
+                    check(b,'missing trial control '+id);
+                    click(id,b.x+b.w/2,b.y+b.h/2);
+                });
                 if (answer!==null) {
                     check(U.choices,'expected a choice');
                     resume();
@@ -105,7 +111,7 @@ def replay(js_file, route):
     context = new_context(None)
     error = ptr()
     attachment = '\nvar cache="", firstBookRoute=' + route + ';\nfunction persist(s){cache=s;return true;}\n'
-    code = make_string((js_file.read_text(encoding="utf-8") + attachment + TEST).encode())
+    code = make_string((js_file.read_text(encoding="utf-8") + attachment + (ROOT / "tools/puzzle-route.js").read_text() + "\n;" + TEST).encode())
     try:
         result = evaluate(context, code, None, None, 1, byref(error))
         message = as_string(context, error.value or result, None)
@@ -127,7 +133,7 @@ if __name__ == '__main__':
     manifests = sorted((ROOT/'books').glob('*/book.json'))
     if len(manifests)!=7:
         raise SystemExit('Expected seven books')
-    for src in manifests:
+    for src in manifests[1:]:  # I has its own branch-aware QA route in books/01-house-of-tides/qa
         name = json.loads(src.read_text(encoding='utf-8'))['package']
         route = src.parent/'qa'/'rotta.json'
         results = replay(ROOT/'dist'/f'{name}.swiftpm'/'Resources'/'gioco.js',

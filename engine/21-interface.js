@@ -81,6 +81,7 @@ function journal(){
  if(!U.page){
    txt(titles[page().ch][1],750,173,51,ink,'book','center',1006);
    assistPage();
+   if(book.series)fieldButton6();
  }else if(U.page<=Math.ceil(bio.length/5)){
   txt(tr('I volti della Casa'),750,166,49,ink,'book');
   bio.slice(5*U.page-5,U.page*5).forEach(function(b,j){
@@ -107,7 +108,7 @@ function menu(){
  txt(tr('In pausa'),750,126,56,cream,'book');
  var a=[['back',tr('Torna al gioco')],['saves','Salvataggi'],['book',tr('Taccuino e indizi')],['log','Dialoghi'],['help',tr('Comandi')],['chapters',tr('Capitoli')],['home',tr('Torna al titolo')]];
  a.forEach(function(row,i){ribbon(row[0],row[1],750,211+i*79,533,68,i===0);});
- ribbon('audio','Audio',937,125,145,62);
+ ribbon('audio','Audio',937,125,145,66);
  ribbon('speed',S.fast?tr('Passo veloce'):tr('Passo normale'),585,776,315,74);
  ribbon('music',S.music?tr('Musica attiva'):tr('Musica spenta'),916,776,315,74);
  if(page().ch===0){languages(542,875);guideSwitch(902,875);}else languages(750,875);
@@ -132,15 +133,17 @@ function confirmation(){
 }
 function paint(){
  commands=[];targets=[];
+ if(book.series&&expansionDraw6())return;
  if(U.mode==='title')cover();
  else if(U.mode==='end')finale();
  else{
-  scenery();worldItems();
-  if(U.talk)speech();
+  var plate=book.series&&storyDraw6();
+  if(!plate){scenery();worldItems();}
+  if(U.talk){if(plate)storySpeech6();else speech();}
   else if(U.choices)options();
   else if(activeShot())shotControls();
   else{
-   hud();caseHUD();actionControl();
+   hud();caseHUD();actionControl();if(book.series)expansionHUD6();
    if(U.reveal>T||(hand&&hand.held&&!hand.multi))marks();
    if(T<U.until&&U.notice)badge(750,174,U.notice,1140);
   }

@@ -26,8 +26,8 @@ jobs:
           python3 tools/test_volumes.py
           python3 tools/isolation.py
           python3 tools/test_logic.py
-          python3 tools/package_beta5.py
-          (cd dist/beta5 && sha256sum -c SHA256SUMS)
+          python3 tools/package_beta7.py --built
+          (cd dist/saga-beta7-2 && cmp SHA256SUMS ../../tools/beta72_sha256.txt && sha256sum --strict -c SHA256SUMS)
           python3 reference/tools/build.py all
           node tools/legacy.js reference/dist
           python3 tools/devtools/build.py
@@ -43,6 +43,12 @@ jobs:
           node books/01-house-of-tides/qa/percorso.js
           node books/01-house-of-tides/qa/scelta.js
           node books/01-house-of-tides/qa/touch.js
+          for name in sea6 island6 pact6 house6 chest6; do
+            node books/01-house-of-tides/qa/$name.js dist/Maree.swiftpm/Resources/gioco.js
+          done
+          node tools/floors6.js
+          node tools/explore6.js
+          node tools/trials6.js
           node tools/motion.js
           node tools/performance.js
           node tools/objects.js
@@ -54,29 +60,74 @@ jobs:
           node tools/navigation.js
           node tools/investigation.js
           node tools/puzzles.js
+          for name in ground7 gorge7 house7 continuity7 saga23 saga4 saga56 saga7 tides7 echoes1 tablet7 narrative72 finale72 scale72 artwork72; do
+            node "tools/$name.js"
+          done
+      - name: Parse the native simulator harness
+        run: swiftc -parse tools/apple_probe.swift
+      - name: JavaScriptCore
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libjavascriptcoregtk-4.1-0
+          python3 books/01-house-of-tides/qa/jscore.py
+          python3 tools/jsc_series.py
+      - name: Replay 28 bilingual paths from the archives in JavaScriptCore
+        run: |
+          mkdir -p "$RUNNER_TEMP/extracted"
+          for file in dist/saga-beta7-2/*.zip; do
+            unzip -oq "$file" -d "$RUNNER_TEMP/extracted"
+          done
+          test "$(find "$RUNNER_TEMP/traces" -name '*.json' | wc -l)" -eq 28
+          node tools/frames72.js "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted"
+          python3 tools/jsc_routes.py "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted"
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
       - name: Install browser test dependencies
         run: |
           python3 -m venv "$RUNNER_TEMP/qa"
           "$RUNNER_TEMP/qa/bin/pip" install playwright
           "$RUNNER_TEMP/qa/bin/playwright" install --with-deps webkit
-          sudo apt-get install -y libjavascriptcoregtk-4.1-0
           echo "$RUNNER_TEMP/qa/bin" >> "$GITHUB_PATH"
-      - name: Parse the native simulator harness
-        run: swiftc -parse tools/apple_probe.swift
-      - name: JavaScriptCore and offline WebKit
+      - name: Offline WebKit, save slots and expansions
         run: |
-          python3 books/01-house-of-tides/qa/jscore.py
-          python3 tools/jsc_series.py
+          python3 tools/build.py all
           python3 books/01-house-of-tides/qa/webkit.py
           python3 books/01-house-of-tides/qa/websave.py
           python3 tools/web_series.py
+          python3 tools/expansion_web6.py --dist dist --engine webkit
 
-      - name: Replay 28 bilingual paths from the archives in both players
+  routes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install browser test dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/qa"
+          "$RUNNER_TEMP/qa/bin/pip" install playwright
+          "$RUNNER_TEMP/qa/bin/playwright" install --with-deps webkit
+          echo "$RUNNER_TEMP/qa/bin" >> "$GITHUB_PATH"
+      - name: Rebuild bilingual archives and generate all touch traces
+        run: |
+          python3 tools/build.py all
+          python3 tools/package_beta7.py --built
+          (cd dist/saga-beta7-2 && cmp SHA256SUMS ../../tools/beta72_sha256.txt && sha256sum --strict -c SHA256SUMS)
+          export TRACES="$RUNNER_TEMP/traces"
+          mkdir -p "$TRACES"
+          node books/01-house-of-tides/qa/touch.js
+          node tools/touch-series.js
+      - name: Replay 28 bilingual paths from the archives in WebKit
         run: |
           mkdir -p "$RUNNER_TEMP/extracted"
-          for file in dist/beta5/*.zip; do
+          for file in dist/saga-beta7-2/*.zip; do
             unzip -oq "$file" -d "$RUNNER_TEMP/extracted"
           done
           test "$(find "$RUNNER_TEMP/traces" -name '*.json' | wc -l)" -eq 28
-          python3 tools/jsc_routes.py "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted"
           python3 tools/web_routes.py "$RUNNER_TEMP/traces" --dist "$RUNNER_TEMP/extracted"

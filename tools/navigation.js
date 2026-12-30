@@ -127,13 +127,24 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
   trigger('c15s3');complete();
   assert.equal(g.sceneCue(),'count');assert.equal(point('sigurd').gesture,'reach');
   function sixth(){
-   g.paint();return g.commands.find(c=>c[0]==='poly'&&c[2]==='#bd8031')[1][0];
+   g.paint();
+   const hull=g.commands.findIndex(c=>c[0]==='img'&&c[1]==='rientro72');
+   assert(hull>=0,'painted hull and mast are missing');
+   const boat=g.commands[hull],mast=boat[2]+boat[4]/2;
+   // Count full atlas figures behind the hull, excluding the later actors
+   // on shore. Test the sailor's actual displacement relative to the mast.
+   const crew=g.commands.slice(0,hull).filter(c=>c[0]==='img'&&/^roles[123]$/.test(c[1])&&c[8]===512&&c[9]===512);
+   const man=crew.find(c=>c[1]==='roles1'&&c[6]===512&&c[7]===0);
+   assert.equal(crew.length,man?6:5);
+   assert.equal(new Set(crew.map(c=>c[2]+c[4]/2)).size,crew.length,'crew stacked at the same position');
+   assert(crew.every(c=>c[2]>=boat[2]&&c[2]+c[4]<=boat[2]+boat[4]&&c[3]>=boat[3]&&c[3]+c[5]<=boat[3]+boat[5]));
+   return man?man[2]+man[4]/2-mast:null;
   }
-  assert.equal(sixth(),-13);g.advance(false);assert.equal(sixth(),-13);
+  assert.equal(sixth(),null);g.advance(false);assert.equal(sixth(),null);
   g.advance(false);for(let n=0;n<4;n++)g.tick(g.T+80);
-  const mid=sixth();assert(mid>-13&&mid<37);resume();assert.equal(sixth(),mid);
+  const mid=sixth();assert(mid>0&&mid<55);resume();assert.equal(sixth(),mid);
   for(let n=0;n<6;n++)g.tick(g.T+80);
-  assert.equal(sixth(),37);g.advance(false);
+  assert.equal(sixth(),55);g.advance(false);
   assert(g.hits(815,427).some(q=>q.id==='mast-man'));
   assert(!g.hits(765,427).some(q=>q.id==='mast-man'));
   trigger('mast-man');complete();assert(g.U.talk);

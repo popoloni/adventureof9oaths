@@ -1,9 +1,9 @@
 // Le azioni e le combinazioni specifiche del primo volume.
 function onAnswer(index){if(S.id==='visione'&&Number(index)!==1)learned('errore');}
-function directAction(){return S.id==='camera'&&U.selected==='lume';}
+function directAction(){return ['reperti5','v8scafo','v9luce'].includes(S.id)||S.id==='camera'&&U.selected==='lume';}
 function keepBagOpen(){return guided()&&S.id==='ritorno'&&!f('avvolto');}
 function onDrag(h,x,y){if(S.id==='camera'&&((!h.panel&&U.selected==='lume')||h.item==='lume'))light(x,y);}
-function unusable(k){return k==='fardello'?'Meglio non mostrare il frammento a chiunque.':k==='rapporto'||k==='lettera'?'Ho due lettere e una sola occasione per consegnarle.':'Qui non mi serve. Provo a guardare più da vicino.';}
+function unusable(k){return k==='cassa6'?'La cassa va ai piedi del letto nell’ala ovest.':k==='fardello'?'Meglio non mostrare il frammento a chiunque.':k==='rapporto'||k==='lettera'?'Ho due lettere e una sola occasione per consegnarle.':'Qui non mi serve. Provo a guardare più da vicino.';}
 function combine(a,b){
   U.selected='';panel('');S.newItems=[];
   var pair=[a,b].sort().join('+');

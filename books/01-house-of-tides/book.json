@@ -24,10 +24,36 @@
   "music": "maree",
   "closeups": [
     "giuramento",
-    "eco"
+    "eco",
+    "ferita",
+    "colpo",
+    "canto",
+    "arvid",
+    "crollo",
+    "ecostipite",
+    "ecopolsi",
+    "ecoisola",
+    "ecofine",
+    "duello",
+    "leva",
+    "sguardo",
+    "sottobanco"
   ],
   "bottomDialogue": [
-    "eco"
+    "eco",
+    "ferita",
+    "colpo",
+    "canto",
+    "arvid",
+    "crollo",
+    "ecostipite",
+    "ecopolsi",
+    "ecoisola",
+    "ecofine",
+    "duello",
+    "leva",
+    "sguardo",
+    "sottobanco"
   ],
   "volume": 1,
   "assets": [
@@ -52,10 +78,13 @@
     "ovest",
     "passerella",
     "pietre",
+    "pontile72",
     "porto",
     "sala",
     "stalle",
     "stanza",
     "vecchia"
-  ]
+  ],
+  "beta": 7,
+  "revision": "7.2"
 }

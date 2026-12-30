@@ -6,25 +6,91 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const assert=require('node:assert/strict');
 const root=process.argv[2];
 if(!root)throw Error('node tools/legacy.js /path/to/old/dist');
-const first=JSON.parse(fs.readFileSync('books/01-house-of-tides/qa/rotta.json'));
+const first=JSON.parse(fs.readFileSync('tools/route_maree_beta2.json'));
 for(const pkg of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  const read=p=>fs.readFileSync(p,'utf8');
  const file=path.join(pkg,'Resources','gioco.js');
  const old=vm.createContext({persist:()=>true}),slots={};
- let writes=0,loads=0,choices=0,ground=0;
+ let writes=0,loads=0,choices=0,ground=0,retired=0;
  const g=vm.createContext({persist:()=>{writes++;return true},readSlot:i=>slots[i]});
  vm.runInContext(read(path.join(root,file)),old);
  vm.runInContext(read(path.join('dist',file)),g);
  old.boot('');old.play();assert.equal(old.S.rev,1);
+ // Derive the expected changes from a fresh Beta 2 save, not the loaded game.
+ // The rest of the diary, conversation and chapter snapshots must match.
+ const volume=g.book.volume;
+ const retiredStep={3:'c15s3',6:'c10s3',7:'c12s1'}[volume];
+ function expectedState(raw){
+   const q=JSON.parse(raw);
+   const count='Si imbarcarono in sessantaquattro.';
+   const waiting='Sessanta persone a bordo. Quattro aspettano ancora sul pontile.';
+   const aboard='Sbarcarono due casse. Salirono gli ultimi quattro. Sessantaquattro a bordo.';
+   if(volume===3||volume===7)for(const ch in q.memory){
+     const m=JSON.parse(q.memory[ch]);
+     if(volume===3&&m.flags.c15s0){
+       m.inquiry={records:[],topics:{},boards:{}};
+       for(const key of ['c15s0','c15s2'])if(m.flags[key])
+         m.inquiry.records.push({key,scene:'c15',room:'assedio',author:'sigurd',heard:['sigurd']});
+     }
+     if(volume===7){
+       const i=m.notes.indexOf(count);
+       if(i!==-1)m.notes[i]=m.flags.c12s1?aboard:waiting;
+     }
+     q.memory[ch]=JSON.stringify(m);
+   }
+   if(volume===7){
+     const escaped='La trave raschiò il suolo. Edric si caricò il vecchio. Einar prese la ragazza. Pietra, angolo, corrente d’aria. Fuori.';
+     for(const line of [...q.log,...(q.talk?.lines||[])]){
+       if(line[1]===count)line[1]=waiting;
+       if(q.id==='c13'&&q.flags.c13s3&&!q.flags.c13s4&&line[1]===escaped)
+         line[1]=g.storyData[13].steps[3].after.split('>')[1];
+     }
+   }
+   return q;
+ }
+ function checkRetired(raw){
+   assert.equal(g.currentStep().flag,retiredStep);
+   assert(!g.f(retiredStep));
+   const replay=vm.createContext({persist:()=>true});
+   vm.runInContext(read(path.join('dist',file)),replay);
+   for(const alter of [c=>c.source.id='invalid',c=>c.title+='?',c=>c.options.reverse(),c=>c.anchor=null]){
+     const bad=JSON.parse(raw);alter(bad.resume.choice);
+     assert(!replay.boot(JSON.stringify(bad)),'unknown legacy prompt accepted');
+   }
+   assert(replay.boot(raw));replay.play();
+   const target=replay.places().find(p=>p.id===replay.currentStep().id);
+   assert(target);replay.act(target,'');
+   if(volume===6)assert.equal(replay.U.choices?.title,'Che cosa posso aggiungere alla deposizione di Tomas?');
+   else assert.equal(replay.U.trial6,retiredStep);
+   assert(!replay.f(retiredStep),'migration answered a question');
+ }
  function sample(){
    const raw=old.save(),status=old.U;
    assert(g.boot(raw),pkg+' '+old.S.id+' '+g.loadIssue);g.play();loads++;
-   for(const k of ['id','flags','bag','loose','log','memory','talk'])
-     assert.equal(JSON.stringify(g.S[k]),JSON.stringify(old.S[k]),k);
-   if(status.choices){
-     choices++;assert.equal(JSON.stringify(g.U.choices.options),JSON.stringify(status.choices.options));
+   const expected=expectedState(raw);
+   for(const k of ['id','flags','bag','log','memory','talk'])
+     assert.equal(JSON.stringify(g.S[k]),JSON.stringify(expected[k]),pkg+" "+old.S.id+" "+k);
+   // The new shore walk lanes constrain objects to y=911 instead of 917.
+   const expectedGround=JSON.parse(JSON.stringify(old.S.loose||[]));
+   if([2,7].includes(g.book.volume)&&old.S.id==='c06')
+     for(const p of expectedGround)if(p.x===808&&p.y===917)p.y=911;
+   assert.equal(JSON.stringify(g.S.loose||[]),JSON.stringify(expectedGround));
+   if(status.choices)choices++;
+   if((status.choices||status.walk||status.reach)&&!g.S.resume){
+     if(retiredStep){assert(status.choices);checkRetired(raw);}
+     else assert.equal(pkg,'Maree.swiftpm');
+     assert(!g.U.choices&&!g.U.walk&&!g.U.reach);
+     assert(g.places().length>0,'must be able to resume the scene');
+     retired++;
+   }else{
+     if(status.choices)assert.equal(JSON.stringify(g.U.choices.options),JSON.stringify(status.choices.options));
+     for(const k of ['walk','reach'])if(status[k]){
+       const m=expected.resume[k];
+       const shifted=volume===7&&expected.id==='c10'&&!expected.flags.c10s3&&
+         m.id==='edric'&&m.item===g.storyData[10].steps[3].need;
+       assert.equal(g.U[k]?.obj?.id,shifted?'c10s3':status[k].obj?.id);
+     }
    }
-   for(const k of ['walk','reach'])if(status[k])assert.equal(g.U[k]?.obj?.id,status[k].obj?.id);
    if(old.S.loose?.length)ground++;
    if(loads<=3){slots[loads]=raw;assert.equal(g.slotRead(loads).raw,raw);}
    assert.equal(writes,0,'migration wrote over an original');
@@ -50,5 +116,6 @@ for(const pkg of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  done();sample();assert(g.S.won);
  const corrupt=JSON.parse(slots[1]);corrupt.resume={scene:corrupt.id,walk:{x:405,y:881,id:'missing-reference'}};corrupt.talk=null;
  assert(!g.boot(JSON.stringify(corrupt)));assert(g.S.won);
- console.log('PASS',pkg,{loads,choices,ground});
+ assert.equal(retired,pkg==='Maree.swiftpm'?29:retiredStep?1:0);
+ console.log('PASS',pkg,{loads,choices,ground,retired});
 }

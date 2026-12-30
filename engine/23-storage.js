@@ -8,7 +8,7 @@ function slotRead(i){
     if(!raw)return null;
     var state=decodeSave(raw);
     if(!state||!state.started)return {failed:true,issue:loadIssue};
-    return {raw:raw,room:state.room,chapter:scenes[state.id].ch,when:state.savedAt,won:state.won};
+    return {raw:raw,room:state.room,chapter:scenes[state.id].ch,flags:state.flags,when:state.savedAt,won:state.won};
   }catch(e){return {failed:true};}
 }
 function slotsOpen(origin,status){
@@ -33,7 +33,7 @@ function slotAction(id){
     }catch(e){}
     slotsOpen(origin,ok?'Partita salvata.':'Salvataggio non riuscito. Controlla lo spazio disponibile.');
   }else if(id==='doLoad'){
-    var slot=slotRead(i),prefs={lang:S.lang,music:S.music,fast:S.fast,guida:S.guida,assist:S.assist,mix:S.mix};
+    var slot=slotRead(i),prefs={lang:S.lang,music:S.music,fast:S.fast,still6:S.still6,guida:S.guida,assist:S.assist,mix:S.mix};
     if(!slot||slot.failed||!boot(slot.raw)){
       slotsOpen(origin,'Impossibile leggere la partita.');return;
     }
@@ -57,7 +57,7 @@ function slotPage(){
   for(var i=1;i<=3;i++){
     var s=U.records[i],y=346+(i-1)*164;
     line([198,y-81,1301,y-81],'#874e305c',2);
-    if(s&&!s.failed)slotPicture(s.room,191,y-48);
+    if(s&&!s.failed)slotPicture(s.room,191,y-48,s.chapter,s.flags);
     var cx=s&&!s.failed?212:258,cy=s&&!s.failed?y+29:y;
     oval(cx,cy,26,26,ink);txt(String(i),cx,cy,27,cream,'book');
     var title=!s?'Spazio libero':s.failed?s.issue||'Partita non leggibile':titles[s.chapter][1];

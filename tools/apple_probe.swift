@@ -122,6 +122,88 @@ enum AppleProbe {
                 if i == count/2 { graphics.svuotaImmagini() }
                 await Task.yield()
             }
+            // Exercise the native renderer with each cutaway, local map entry and
+            // trial panel. Only the simulator probe can jump directly to these states.
+            let extras = try resumed.evaluate("""
+                (function(){
+                 if(!book.series)return [];
+                 boot('');
+                 var extra=[];
+                 for(var i=0;i<plates6.length;i++){
+                    extra.push("panel('field6');U.fieldSlide6="+i);
+                 }
+                 for(var a of expeditions6.areas){
+                    var c=storyData.findIndex(function(_,i){return a.on(i);});
+                    if(c<0)throw Error('Missing area '+a.id);
+                    extra.push("enter(buildList["+c+"]);U.talk=U.choices=null;if(!exploreOpen6())throw Error('Exploration')");
+                 }
+                 Object.keys(trialsByStep6).forEach(function(k) {
+                   // The same trial is available at Yue's table after either order of discovery.
+                   if(book.volume===4&&k==='c09s2')return;
+                   var start = "enter('"+k.slice(0,3)+"');U.talk=U.choices=null;";
+                   start += "var qaStep=episode().steps.find(function(s){return s.flag==='"+k+"'});";
+                   start += "if(!trialStart6(qaStep,qaStep.need))throw Error('Trial');";
+                   trialsByStep6[k].pages.forEach(function(_,j) {
+                     // In 'Twelve copies' the second panel depends on the courier's route.
+                     var choose = j>0 && book.volume===5 && k==='c15s4' ? 'S.trials6[U.trial6].choice=0;' : '';
+                     extra.push(start+choose+'S.trials6[U.trial6].index='+j);
+                   });
+                 });
+                 return extra;
+                })()
+                """)
+            let extraCount = Int(extras.forProperty("length").toInt32())
+            for i in 0..<extraCount {
+                try autoreleasepool {
+                    let prepare = extras.forProperty(String(i)).toString() ?? ""
+                    let start = "boot('');U.mode='play';enter(buildList[0]);U.talk=U.choices=null;"
+                    _ = try resumed.evaluate(start + prepare + ";U.entered=-500")
+                    try resumed.drawFrame(100, with: graphics)
+                    let rendered = try resumed.evaluate("!!U.panel")
+                    try verify(rendered.toBool(), "Failed to open additional screen \(i)")
+                }
+                try progress("Additional screen \(i + 1)/\(extraCount)")
+                await Task.yield()
+            }
+            // Exercise the playable detours and restore mid-action in JavaScriptCore.
+            let pilot = try resumed.evaluate("book.beta===7 && (book.volume===2 || book.volume===3)")
+            if pilot.toBool() {
+                let roman = try resumed.evaluate("book.volume===2").toBool()
+                let step = roman ? "c08s3" : "c15s3"
+                let moves = roman ? ["out","guide","return","hold","cross"] : ["room4","room7","room5","room8","room2"]
+                for lang in ["it","en"] {
+                    _ = try resumed.evaluate("""
+                        boot('');S.lang='\(lang)';U.mode='play';enter('\(step.prefix(3))');U.talk=U.choices=null;
+                        var route=book.volume===2?'p0 p1 p2 ok turn turn ok go3 go4 go5 ok':'crew0 ok';
+                        var ids=route.split(' ');
+                        for(var n=0;n<4;n++){
+                        var testStep=episode().steps[n];
+                        performStep(testStep,testStep.need||'');if(n===3)break;
+                        while(U.panel==='trial6'&&ids.length){
+                        paint();var id='t6:'+ids.shift();
+                        var target=targets.find(function(p){return p.id===id;});
+                        if(!target)throw Error(id);
+                        click(id,target.x+target.w/2,target.y+target.h/2);}
+                        if(U.choices)decision(testStep.right);
+                        if(U.talk)advance(true);}
+                        if(U.panel!=='trial6')throw Error('Pilot');
+                        """)
+                    var clock = 500.0
+                    try resumed.drawFrame(clock, with: graphics)
+                    for key in moves {
+                        try resumed.tap("t6:" + key, at: clock + 10)
+                        let valid = try resumed.evaluate("(function(){var raw=save();if(!boot(raw))return false;play();return U.panel==='trial6' && U.trial6==='\(step)';})()")
+                        try verify(valid.toBool(), "Lost pilot after " + key)
+                        clock += 300
+                        try resumed.drawFrame(clock, with: graphics)
+                    }
+                    try resumed.tap("t6:ok", at: clock + 10)
+                    let complete = try resumed.evaluate("S.trials6.\(step).done===true")
+                    try verify(complete.toBool(), "Unsolved pilot " + lang)
+                }
+                try progress("Pilot detour and ten restores passed")
+            }
+            report["additional"] = extraCount
             report["scenes"] = count
             report["ok"] = true
         } catch {

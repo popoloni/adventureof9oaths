@@ -23,7 +23,18 @@ function faceState(id){
   if(m==='grief'||m==='uneasy'||m==='dread')return a.sad;
   return a.steady;
 }
-function inPerspective(size,y){
+// A room's painted props fix the scale. Ratios are measured at two boot
+// depths (753 and 940 in the stage) against doors, tables and workbenches.
+// The same backdrop must keep its horizon when the chapter or mood changes.
+var roomPerspective72={
+  archivio:[1.245,1.46],stanza:[1.185,1.423],deposito:[1.205,1.44],
+  cina:[1.19,1.425],bottega:[1.15,1.385],focolare:[1.105,1.365],
+  corridoio:[1.135,1.39],ala:[1.087,1.36],sala:[1.04,1.327],
+  muro:[1.11,1.38],passerella:[1.065,1.335],camera:[1.049,1.326]
+};
+function inPerspective(size,y,room){
+  var survey=roomPerspective72[room||S.room];
+  if(survey)return size*(survey[0]+(survey[1]-survey[0])*clamp((y-753)/187,-.6,1));
   // A single horizon within a shot for children, adults and the player.
   // Limit extremes on very close foreground steps and steep gangways.
   var slope={open:.00235,crossing:.00216,council:.00195,near:.00178,close:.00152}[direction().stage];

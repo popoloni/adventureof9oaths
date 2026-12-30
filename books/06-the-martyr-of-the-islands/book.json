@@ -1,6 +1,7 @@
 {
   "id": "06-the-martyr-of-the-islands",
   "volume": 6,
+  "beta": 7,
   "name": "Il martire delle isole",
   "edition": "The Martyr of the Islands",
   "package": "MartireDelleIsole",
@@ -12,9 +13,11 @@
     "actroles2",
     "actroles3",
     "age6",
+    "mantelli72",
     "mood6",
     "moodroles2",
     "moodroles3",
+    "navata72",
     "oggetti",
     "roles2",
     "roles3",
@@ -29,16 +32,20 @@
     "actroles3",
     "age6",
     "archivio",
+    "cortile",
     "marea",
     "mood6",
     "moodroles2",
     "moodroles3",
     "nave",
     "oggetti",
+    "pietre",
+    "pontile72",
     "porto",
     "roles2",
     "roles3",
     "sala",
+    "stalle",
     "stanza",
     "titolo6",
     "tools",
@@ -56,5 +63,6 @@
   "englishCover": [
     "THE MARTYR",
     "OF THE ISLANDS"
-  ]
+  ],
+  "revision": "7.2"
 }

@@ -1,6 +1,7 @@
 {
   "id": "02-the-last-roman",
   "volume": 2,
+  "beta": 7,
   "name": "L’ultimo romano",
   "edition": "The Last Roman",
   "package": "UltimoRomano",
@@ -14,6 +15,7 @@
     "actroles0",
     "adulti",
     "age2",
+    "corde72",
     "giovani",
     "mood2",
     "moodadulti",
@@ -34,7 +36,9 @@
     "adulti",
     "age2",
     "archivio",
+    "camera",
     "cortile",
+    "focolare",
     "giovani",
     "mood2",
     "moodadulti",
@@ -43,13 +47,16 @@
     "nave",
     "oggetti",
     "ovest",
+    "pontile72",
     "porto",
     "roles0",
+    "sala",
     "stalle",
     "stanza",
     "titolo2",
     "tools",
     "world0",
+    "world3",
     "world4"
   ],
   "series": true,
@@ -60,5 +67,6 @@
   "englishCover": [
     "THE LAST",
     "ROMAN"
-  ]
+  ],
+  "revision": "7.2"
 }

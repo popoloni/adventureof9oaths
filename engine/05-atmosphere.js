@@ -181,7 +181,7 @@ var atmosphere = (function () {
   }
   function windblown(room,t,wind){
     // Wind ruffles the cloth in the race. Its hoist stays pinned to the pole.
-    if(room==='passerella'||room==='marea'||room==='campo'){
+    if((room==='passerella'&&raceDeck72())||room==='marea'||room==='campo'){
       var race=room==='passerella',sea=room==='marea';
       var x=race?1187:sea?823:1305,y=race?188:sea?320:130,k=race?1:sea?.19:-.56;
       var top=[],bottom=[],crease=[];

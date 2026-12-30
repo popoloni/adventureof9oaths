@@ -1,6 +1,7 @@
 {
   "id": "05-crowns-of-the-cold-sea",
   "volume": 5,
+  "beta": 7,
   "name": "Corone del mare freddo",
   "edition": "Crowns of the Cold Sea",
   "package": "CoroneDelMareFreddo",
@@ -35,22 +36,28 @@
     "age6",
     "archivio",
     "cortile",
+    "focolare",
+    "marea",
     "mood5",
     "mood6",
     "moodroles2",
     "moodroles3",
     "nave",
     "oggetti",
+    "ovest",
     "pietre",
+    "pontile72",
     "porto",
     "roles2",
     "roles3",
     "sala",
+    "stalle",
     "stanza",
     "titolo5",
     "tools",
     "world0",
     "world1",
+    "world2",
     "world3"
   ],
   "series": true,
@@ -61,5 +68,6 @@
   "englishCover": [
     "CROWNS OF",
     "THE COLD SEA"
-  ]
+  ],
+  "revision": "7.2"
 }

@@ -38,15 +38,16 @@ function decodeSave(raw){
 }
 function chapterCopy(){
   return JSON.stringify({id:S.id,flags:S.flags,notes:S.notes,bag:S.bag,
-    puzzles:S.puzzles,inquiry:S.inquiry,properties:S.properties,attempts:S.attempts});
+    puzzles:S.puzzles,inquiry:S.inquiry,properties:S.properties,attempts:S.attempts,
+    explore6:S.explore6,trials6:S.trials6,album6:S.album6});
 }
 function restoreChapterData(snap){
-  ['puzzles','inquiry','properties','attempts'].forEach(function(k){
+  ['puzzles','inquiry','properties','attempts','explore6','trials6','album6'].forEach(function(k){
     if(snap[k]===undefined)delete S[k];else S[k]=snap[k];
   });
 }
-function slotPicture(room,x,y){
+function slotPicture(room,x,y,chapter,flags){
   draw('save');draw('clip',x,y,144,96,10);draw('move',x,y);draw('scale',.096,.096);
-  if(book.series)drawRoom(room);else scenePic(room);
+  if(book.series)drawRoom(room,chapter,flags);else scenePic(room);
   draw('restore');box(x,y,144,96,10,null,'#764621',2);
 }

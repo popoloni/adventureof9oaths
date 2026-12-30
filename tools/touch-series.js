@@ -187,7 +187,7 @@ function play(source, files, volume, lang, guided) {
     assert(!g.hand && !g.U.walk && !g.U.choices && !g.U.talk);
     // Look for a free patch of walkable ground in this chapter.
     for (let x = 1190; x > 320; x -= 110) {
-      if (g.hits(x, 917).length) continue;
+      if (g.hits(x, 917).length || !g.navigationMesh().areas.some(a => g.inside(a, x, 917))) continue;
       tap(x, 917);
       arrive();
       assert.equal(g.S.x, x);
@@ -227,7 +227,9 @@ function play(source, files, volume, lang, guided) {
     slide(635, 243, 635, 723);
     assert.equal(g.U.page, 0);
     button('back');
+    assert(!g.targets.some(t=>t.id==='pilot7'));
     button('play');
+    assert.equal(g.S.id,g.book.opening);
     assert(g.U.talk);
     const opening = g.U.talk;
     button('menu');
@@ -301,7 +303,7 @@ function play(source, files, volume, lang, guided) {
     assert.equal(g.S.id, g.book.opening);
     assert(g.U.talk && !g.S.won);
     assert.equal(g.S.lang, lang);
-    console.log('Book', volume, lang, guided ? 'guided' : 'free', '20 chapters,',
+    console.log('Book', volume, lang, guided ? 'guided' : 'free', 20, 'chapters,',
       actions, 'actions,', questions, 'choices,', overlaps, 'overlaps,', events, 'events,', frames, 'frames');
   } catch (e) {
     console.error('Book', volume, lang, guided ? 'guided' : 'free', stage,

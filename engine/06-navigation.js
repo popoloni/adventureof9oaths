@@ -4,25 +4,36 @@
 function navRect(l,t,r,b){return {x:l,y:t,w:r-l,h:b-t};}
 function navigationMesh(){
   var mesh={areas:[navRect(108,floorY(),1401,940)],blocked:[],masks:[]};
-  if(!book.series&&S.room!=='archivio')return mesh;
+  if(book.series)mesh.areas=episodeFloor(S.room).areas;
+  else if(S.room==='ala'){
+    // West wing. Stay clear of the support post and both chests. The
+    // foreground lane passes in front of the large chest at the right.
+    mesh.areas=[navRect(108,811,1015,940),navRect(108,895,1401,940),
+                navRect(108,738,221,811),navRect(875,757,985,811)];
+    mesh.blocked=[navRect(1028,650,1401,884),navRect(572,557,812,796),
+                  navRect(264,560,465,780)];
+    return mesh;
+  }else if(S.room!=='archivio')return mesh;
   function mask(l,t,r,b,z){
     var a=navRect(l,t,r,b);a.depth=z;mesh.masks.push(a);
   }
   if(S.room==='cattedrale'){
-    mesh.areas=[navRect(108,666,1401,804),navRect(296,804,1401,917),navRect(108,917,1401,940)];
     mesh.blocked=[navRect(108,804,296,917)];
+    // The rear lane also passes behind the cut stone to the right of
+    // the cart. Only the near strip remains walkable in front of it.
+    mask(0,710,258,757,840);
+    mask(258,746,460,831,840);
     mask(0,757,258,903,912);
   }else if(S.room==='archivio'){
     // Short strips along the diagonal edge of the scribe's desk. The
     // foreground is cut from the background itself on both players.
-    mesh.areas=[navRect(108,floorY(),1401,755),navRect(108,755,1100,803),navRect(108,803,1401,940)];
+    if(!book.series)mesh.areas=[navRect(108,floorY(),1401,755),navRect(108,755,1100,803),navRect(108,803,1401,940)];
     mesh.blocked=[navRect(1100,755,1401,803)];
     mask(1132,505,1201,657,795);
     mask(1201,528,1270,656,795);
     mask(1270,560,1329,646,795);
     mask(1329,592,1500,770,795);
   }else if(book.volume===4&&S.id==='c02'){
-    mesh.areas=[navRect(108,735,1401,940)];
     // The guard lets people through only after the second visit.
     var threshold=navRect(1028,650,1212,735);
     if(f('c02s1'))mesh.areas.push(threshold);
@@ -31,6 +42,9 @@ function navigationMesh(){
   return mesh;
 }
 function visibleTouch(q,x,y){
+  // The pickup rectangle must not extend through the edge of a chest,
+  // cart or trail. Keep the centre available even on a narrow strip.
+  if(q.loose)return navigationMesh().areas.some(function(a){return inside(a,x,y);});
   if(!q.actor)return true;
   return !navigationMesh().masks.some(function(m){return q.foot<m.depth&&inside(m,x,y);});
 }
@@ -123,25 +137,90 @@ function walkRoute(areas,from,target){
   for(var k=1;k!==0;k=prev[k])route.unshift(points[k]);
   return route;
 }
+// Project an old save before the first painted frame, including a save
+// made in a detour or with a pending interaction. Preserve valid positions.
+function settleFeet(spawn){
+  // The previous opening stance stood directly over the four pledges.
+  // Leave custom positions and any unfinished steps intact.
+  if(!spawn&&!book.series&&S.id==='patto'&&S.x===747&&S.y===809&&!S.resume)S.x=page().x;
+  if(!book.series&&S.room!=='ala'&&S.room!=='archivio')return;
+  if(book.series&&spawn){
+    var slots=episodeFloors[S.room].slots;
+    var size=episode().npc.length;
+    if(S.room==='archivio'){
+      // The centre is the sloping desk. Leave the book or seal visible,
+      // even in a two-person interview or a chapter with no witnesses.
+      S.x=slots[size===0||size===2?2:1][0];S.y=slots[1][1];
+    }else if(size===2){
+      S.x=Math.round((slots[1][0]+slots[2][0])/2);
+      S.y=Math.max(slots[1][1],slots[2][1]);
+    }else if(size){S.x=slots[1][0];S.y=slots[1][1];}
+    S.facing=S.x>790?-1:1;
+  }
+  var p=navClosest(navigationMesh().areas,S);
+  S.x=p.x;S.y=p.y;
+  if(!spawn)(S.loose||[]).forEach(function(item){
+    var q=depositSite(item.x,item.y);
+    item.x=q.x;item.y=q.y;
+  });
+}
+// The first approach point chosen by go() may be outside a winding trail.
+// If projecting it puts the hero on another actor, evaluate both sides of
+// each actor on every reachable strip before routing to the closest free spot.
+function floorApproach(areas,w){
+  var goal=navClosest(areas,w);
+  var cast=places().filter(function(q){return q.actor;});
+  function cost(p){
+    var gap=148;
+    cast.forEach(function(q){gap=Math.min(gap,Math.abs(q.mx-p.x));});
+    // Any free place on the stage wins over standing on a second pair of boots.
+    var coversDesk=S.room==='archivio'&&p.x>579&&p.x<889;
+    return (148-gap)*1500+(coversDesk?1800:0)+navLength(p,w);
+  }
+  var best=cost(goal);
+  if(best===navLength(goal,w))return goal;
+  if(S.room==='archivio'){
+    [533,916].forEach(function(x){
+      var p=navClosest(areas,{x:x,y:w.y}),score=cost(p);
+      if(score<best){best=score;goal=p;}
+    });
+  }
+  cast.forEach(function(q){
+    [-148,148].forEach(function(d){
+      areas.forEach(function(a){
+        var p=navClosest([a],{x:q.mx+d,y:w.y}),score=cost(p);
+        if(score<best){best=score;goal=p;}
+      });
+    });
+  });
+  return goal;
+}
 function planWalk(w){
   var mesh=navigationMesh();
-  if(mesh.areas.length===1)return;
+  if(!book.series&&mesh.areas.length===1)return;
   var start=navClosest(mesh.areas,S);
   // A legacy save may stand on a cell now occupied by furniture.
   S.x=start.x;S.y=start.y;
-  var route=walkRoute(mesh.areas,start,w),goal=route.pop();
+  var target=w.obj&&(book.series||S.room==='ala')?floorApproach(mesh.areas,w):w;
+  var route=walkRoute(mesh.areas,start,target),goal=route.pop();
   w.x=goal.x;w.y=goal.y;
   if(route.length)w.via=route;
 }
 function depositSite(x,y){
   var mesh=navigationMesh();
-  if(mesh.areas.length===1)return {x:x,y:y};
+  if(!book.series&&mesh.areas.length===1)return {x:x,y:y};
   // Keep the entire footprint clear of masked furniture, including when
   // dropping from a previous save made before these areas existed.
   var areas=mesh.areas.map(function(a){
     var l=Math.max(180,a.x),t=a.y,r=a.x+a.w,b=Math.min(935,a.y+a.h);
+    // Leave clearance for the icon where the lane passes a chest.
+    if(S.room==='ala'){
+      if(r===1015)r=980;
+      if(t===738)r=208;
+      if(t===895)t=912;
+    }
     if(S.room==='archivio'&&t<803)r=Math.min(r,1080);
-    if(S.room==='cattedrale'&&t<917)l=Math.max(308,l);
+    if(S.room==='cattedrale'&&t<917)l=Math.max(t<845?480:308,l);
     return navRect(l,t,r,b);
   });
   return navClosest(areas,{x:x,y:y});

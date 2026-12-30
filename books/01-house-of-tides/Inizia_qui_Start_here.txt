@@ -1,0 +1,79 @@
+LA CASA DELLE MAREE   /   THE HOUSE OF TIDES
+Enrico Papalini · I nove giuramenti · Volume I · Beta 6
+
+ITALIANO
+
+1. Estrai lo ZIP in una nuova cartella. Conserva la versione precedente.
+2. Su iPad con iPadOS 17 o successivo apri il progetto completo
+   Maree.swiftpm in Swift Playgrounds e premi ▶. Usa l’iPad in orizzontale.
+   Su Mac o PC apri La_Casa_delle_Maree.html in un browser con JavaScript
+   attivo. L’anteprima di File può bloccare il gioco.
+3. Scegli IT e Inizia. Il gioco funziona offline.
+
+Prima di partire
+Se hai giocato alla Beta 5, conserva la partita in uno spazio manuale
+libero prima di iniziare. Per scoprire i nuovi incontri, riparti dal
+prologo. Se riprendi una vecchia partita e una domanda è sparita, tocca
+di nuovo il personaggio o l’indizio. Alcune risposte sono cambiate.
+
+Gioca con un dito o con il pulsante sinistro del mouse.
+• Tocca il terreno per muoverti. Tocca una persona per parlarle.
+  Tieni premuto per vedere i punti interattivi. Segui le uscite per
+  allontanarti e tornare. La marea può cambiare la strada del ritorno.
+• Nella borsa scegli un oggetto e tocca il bersaglio. Puoi trascinare
+  l’oggetto sopra un altro per combinarli o a terra per posarlo.
+• Al porto parla con Runa, poi tocca la cassa di Einar. La trovi nella
+  borsa. Nell’ala ovest tocca il letto oppure trascinaci sopra la cassa.
+  Se l’hai posata altrove, cerca la stella sulla mappa o chiedi a Runa
+  di farla riportare al porto.
+• Nel taccuino scegli Confronta e seleziona due schede. Prova a mettere
+  a confronto un ricordo di viaggio con il racconto di chi lo ha cantato.
+  Se vuoi meno aiuti, scegli Classica. In Narrativa puoi chiedere subito
+  la soluzione. In Avventura hai due indizi prima della soluzione.
+• In Pausa tocca Movimento per passare a Moto ridotto. Il personaggio
+  raggiunge subito la destinazione. Le immagini della storia e le
+  decisioni restano disponibili. In Audio regoli separatamente i suoni.
+• Tocca per avanzare nei dialoghi. Scorri verso il basso con due dita
+  per saltare le battute. Le decisioni spettano sempre a te.
+
+Salvataggi
+Continua riprende la partita automatica. Da Pausa apri Salvataggi per
+usare i tre spazi manuali. Riapri lo stesso progetto o lo stesso file
+nel medesimo browser. I progressi di iPad e browser sono separati.
+Se il browser segnala che non può salvare, evita la navigazione privata
+e controlla i permessi di archiviazione prima di proseguire.
+
+ENGLISH
+
+1. Extract the ZIP into a new folder. Keep your previous version.
+2. On iPadOS 17 or later, open the entire Maree.swiftpm project in
+   Swift Playgrounds, tap ▶ and turn your iPad to landscape.
+   On Mac or PC open La_Casa_delle_Maree.html in a browser with
+   JavaScript enabled. File previews may block the game.
+3. Select EN and Begin. You can play offline.
+
+If you played Beta 5, keep your progress in a free manual slot. Start at
+the prologue to experience the new encounters. If a pending question is
+gone after loading a Beta 5 save, tap the person or clue again.
+Some answers have changed.
+
+• Tap or left-click the ground to move, or a person to talk. Hold to
+  reveal hotspots. Explore the exits and come back. The tide can change
+  your route home.
+• Select an item and tap a target. Drag an item onto another to combine
+  them or onto clear ground to put it down.
+• At the harbour, talk to Runa and tap Einar’s chest to put it in your
+  bag. In the west wing, tap the bed or drag the chest onto it. If you
+  left it elsewhere, look for the star on the map or ask Runa to have
+  it brought back to the pier.
+• Open the notebook, choose Compare and pick two cards. Try comparing
+  a memory from the crossing with the song that tells its story.
+• In the pause menu, tap Motion to enable Less motion. Movement becomes
+  immediate. Key illustrations and decisions remain in place.
+• Tap to advance dialogue. Swipe down with two fingers to skip lines.
+  Choices still wait for you.
+
+Continue loads the autosave. The pause menu offers three manual slots.
+Reopen the same project or use the same file and browser. iPad and web
+saves are independent. If the browser warns that saving is unavailable,
+check storage permissions and leave private browsing before continuing.

@@ -12,8 +12,8 @@ const route = require('./rotta.json');
 const assets = path.resolve(__dirname, '../../../dist/Maree.swiftpm/Resources');
 const source = fs.readFileSync(path.join(assets, 'gioco.js'), 'utf8');
 const files = new Set(fs.readdirSync(assets));
-assert.equal(route.length, 119);
-assert.equal(new Set(route.map(row => row[0])).size, 33);
+assert(route.length > 200);
+const routeCount = new Set(route.map(row => row[0])).size;
 
 function playthrough(language, guide=true) {
   const trace=[];
@@ -153,6 +153,10 @@ function playthrough(language, guide=true) {
     const opening = g.U.talk;
     button('menu');
     assert.equal(g.U.panel, 'menu');
+    button('motion6');
+    assert(g.S.still6);
+    if(guide)button('motion6');
+    assert.equal(g.S.still6,!guide);
     button('guide');
     assert.equal(g.S.guida,false);
     button('back');
@@ -174,6 +178,7 @@ function playthrough(language, guide=true) {
 
     step = 'Gesti nel focolare';
     tap(956, 864);
+    if(!guide)assert(!g.U.walk);
     arrive();
     assert.equal(g.S.x, 956);
     assert.equal(g.S.y, 864);
@@ -213,6 +218,7 @@ function playthrough(language, guide=true) {
         trace.push(null);g.boot(saved);
         wait();
         button('play');
+        assert.equal(!!g.S.still6,!guide);
         assert.equal(g.S.id, scene, 'Ripristino della scena fallito');
         assert.equal(g.S.lang, language);
         assert.deepEqual([...g.S.bag], inventory);
@@ -259,8 +265,8 @@ function playthrough(language, guide=true) {
       read();
     }
     if(process.env.TRACES)fs.writeFileSync(path.join(process.env.TRACES,'1'+language+Number(guide)+'.json'),JSON.stringify(trace));
-    assert.equal(seen.size, 33);
-    assert.equal(Object.keys(g.S.seen).length, 33);
+    assert.equal(seen.size, routeCount);
+    assert(Object.keys(g.S.seen).length >= routeCount);
     assert.equal(Object.keys(g.S.memory).length, 20);
     assert.equal(g.U.mode, 'end');
     assert(g.S.won && JSON.parse(saved).won, 'Finale non registrato');
@@ -273,6 +279,7 @@ function playthrough(language, guide=true) {
     assert.equal(g.U.panel, 'chapters');
     button('ch:12');
     button('rewind');
+    assert.equal(!!g.S.still6,!guide);
     assert.equal(g.S.id, 'isola');
     assert.equal(g.S.lang, language);
     assert(!g.S.won && g.U.talk);
@@ -283,6 +290,7 @@ function playthrough(language, guide=true) {
     button('home');
     button('reset');
     button('fresh');
+    assert.equal(!!g.S.still6,!guide);
     assert.equal(g.S.id, 'sveglia');
     assert.equal(g.S.lang, language);
     assert.equal(Object.keys(g.S.memory).length, 1);

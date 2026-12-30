@@ -1,6 +1,7 @@
 {
   "id": "04-the-map-beyond-the-sea",
   "volume": 4,
+  "beta": 7,
   "name": "La mappa oltre il mare",
   "edition": "The Map Beyond the Sea",
   "package": "MappaOltreIlMare",
@@ -39,6 +40,7 @@
     "age4",
     "archivio",
     "camera",
+    "cofano72",
     "cortile",
     "mood4",
     "moodadulti",
@@ -47,14 +49,18 @@
     "moodroles4",
     "nave",
     "oggetti",
+    "pontile72",
     "porto",
     "roles1",
     "roles2",
     "roles4",
+    "sala",
+    "stalle",
     "stanza",
     "titolo4",
     "tools",
     "world1",
+    "world2",
     "world3"
   ],
   "series": true,
@@ -65,5 +71,6 @@
   "englishCover": [
     "THE MAP",
     "BEYOND THE SEA"
-  ]
+  ],
+  "revision": "7.2"
 }

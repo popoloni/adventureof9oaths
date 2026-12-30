@@ -1,6 +1,7 @@
 // Story and adapter regressions which do not follow the canonical story order.
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const solvePuzzleRoute=require('./puzzle-route.js');
 const run=(pkg)=>{
  const data=fs.readFileSync('dist/'+pkg+'.swiftpm/Resources/gioco.js','utf8');
  const audio=[],slots={};let auto='';
@@ -8,7 +9,12 @@ const run=(pkg)=>{
    writeSlot:(i,text)=>{slots[i]=text;return true;},readSlot:i=>slots[i]||''});
  vm.runInContext(data,g);
  const click=id=>g.click(id),spot=id=>{const target=g.places().find(p=>p.id===id);assert(target,id);return target;};
- const act=(id,item='')=>{if(item)assert(g.has(item));g.act(spot(id),item);if(g.U.talk)g.advance(true);};
+ const act=(id,item='')=>{
+   if(item)assert(g.has(item));
+   g.act(spot(id),item);
+   solvePuzzleRoute(g,click);
+   if(g.U.talk)g.advance(true);
+ };
  function start(id,lang){
    g.boot('');g.U.mode='play';g.S.lang=lang;g.S.guida=false;g.enter(id);g.advance(true);g.tick(0);g.tick(255);
  }
@@ -64,8 +70,19 @@ const run=(pkg)=>{
     assert.equal(g.task()[0],'c07s5');
     for(const early of [false,true]){
       start('c09',lang);if(early)act('c09s0');act('c09s1');act('c09s2','itemc09s1');
-      if(!early){assert.equal(g.task()[0],'c09s0');act('c09s0');}
+      if(!early){
+        assert(!g.S.trials6?.c09s2&&!g.caseEntry('c09s1'));
+        assert.equal(g.task()[0],'c09s0');act('c09s0');
+      }
+      reload();
+      assert(g.S.trials6.c09s0.done&&g.f('c09s0')&&g.f('c09s1')&&g.f('c09s2'));
       assert.equal(g.task()[0],'c09s3');
+      assert.equal(g.caseReview(g.caseEntry('c09s1')),early);
+      act('yue');reload();
+      assert(g.S.trials6[early?'c09s2':'c09s3'].done);
+      assert(!g.S.trials6[early?'c09s3':'c09s2']);
+      assert(g.caseReview(g.caseEntry('c09s1')));
+      assert.equal(g.task()[0],'c09s4');
     }
   }
  }

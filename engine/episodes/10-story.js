@@ -13,10 +13,10 @@ function stepStatus(a){
    missingItems:(a.pair||(a.need?[a.need]:[])).filter(function(key){return !has(key);})};
 }
 function heroId(){return episode().hero;}
-function actorHeight(id,y){
+function actorHeight(id,y,room){
  var size=['edwin','halli','yuebambina','ragazzo','bambina'].includes(id)?258:
    ['einar','sigurd','fionn','yrsa','aila','yue'].includes(id)?[0,300,310,333,339,348,350,352][book.volume]:352;
- return inPerspective(size+(id==='sigurd'?16:0),y);
+ return inPerspective(size+(id==='sigurd'?16:0),y,room);
 }
 function floorY(){
  // The cathedral's stonework and cart occupy the upper part of its forecourt.
@@ -56,8 +56,9 @@ function combine(a,b){
  else say('Non stanno bene insieme.');
  save();
 }
-function performStep(step,item){
- if(step.kind==='?'||step.kind==='*'){var line=caseLine(step);mark(step.flag);say(line);return;}
+function performStep(step,item,fromTrial){
+ if(!fromTrial&&(!step.need||item)&&typeof trialStart6==='function'&&trialStart6(step,item))return;
+ if(step.kind==='?'||step.kind==='*'){var line=caseLine(step);mark(step.flag);say(line,'',step.flag);return;}
  if(step.need&&!item){say('n>'+actionPrompt(step));return;}
  if(step.kind==='='){
    var replies=step.options.map(function(t,i){

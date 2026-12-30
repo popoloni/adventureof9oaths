@@ -24,7 +24,7 @@ function turnPage(dir){
 function play(){
   var talk=S.talk;U=session();U.mode=S.won?'end':'play';U.entered=T;
   if(!S.started)enter(book.opening);
-  else {restoreSession();restorePuzzle();}
+  else {restoreSession();restorePuzzle();if(book.series)expansionResume6();}
 }
 function selectItem(key){
   if(key==='diario'){panel('book','bag');return;}
@@ -37,6 +37,7 @@ function selectItem(key){
   if(U.selected&&!guided())note(tr('Tocca un bersaglio per usarlo o il terreno libero per posarlo.'),2400);
 }
 function click(id,x,y){
+  if(book.series&&expansionTap6(id,x,y))return;
   if(id==='wait')return;
   if(id==='skipShot'){skipShot();return;}
   if(id.startsWith('verb:')){performVerb(Number(id.slice(5)));return;}

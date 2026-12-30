@@ -1,0 +1,38 @@
+name: I nove giuramenti · Beta 7.2 · iPad · macOS 15
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/beta7-2]
+    paths: ['.github/workflows/saga-beta72-ipad.yml']
+concurrency:
+  group: ipad15-beta72-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  apple:
+    runs-on: macos-15
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [device, simulator, originals]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 tools/test_apple_launch.py
+      - run: python3 tools/build.py all
+      - name: Verify the seven release archives before the Apple checks
+        run: |
+          python3 tools/package_beta7.py --built
+          cd dist/saga-beta7-2
+          shasum -a 256 -c ../../tools/beta72_sha256.txt
+      - if: matrix.check == 'device'
+        run: |
+          python3 tools/apple.py --only device
+          python3 tools/apple_package.py --only device
+      - if: matrix.check == 'simulator'
+        run: python3 tools/apple.py --only simulator
+      - if: matrix.check == 'originals'
+        run: python3 tools/apple_package.py --only simulator

@@ -1,6 +1,7 @@
 {
   "id": "07-the-last-oath",
   "volume": 7,
+  "beta": 7,
   "name": "L’ultimo giuramento",
   "edition": "The Last Oath",
   "package": "UltimoGiuramento",
@@ -37,27 +38,34 @@
     "actroles4",
     "age7",
     "archivio",
+    "camera",
+    "cofano72",
+    "cortile",
+    "focolare",
     "mood7",
     "moodroles1",
     "moodroles2",
     "moodroles3",
     "moodroles4",
     "muro",
+    "nave",
     "oggetti",
-    "passerella",
+    "pontile72",
     "porto",
     "roles1",
     "roles2",
     "roles3",
     "roles4",
     "sala",
+    "stalle",
     "stanza",
     "titolo7",
     "tools",
     "world0",
     "world1",
     "world2",
-    "world3"
+    "world3",
+    "world4"
   ],
   "series": true,
   "cover": [
@@ -67,5 +75,6 @@
   "englishCover": [
     "THE LAST",
     "OATH"
-  ]
+  ],
+  "revision": "7.2"
 }

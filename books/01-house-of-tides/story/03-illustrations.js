@@ -1,7 +1,8 @@
 function portraitSheet(id){return id==='einar'?'einar':cast[id][0];}
 function icon(k,x,y,w){
+ if(k==='cassa6'){var h=w*371/550;return draw('img','cassa6',x-w/2,y-h/2,w,h);}
  if(k==='lume'&&(S.id==='sveglia'||S.id==='salita'))return unlitLamp(x,y,w);
- var aliases={fardello:'lana',esca:'lana',pezza:'lana',pietra:'sasso',calco:'cera',misura:'corda',straccio:'lana',schizzo:'cera',foglio:'lettera'};
+ var aliases={zavorra:'sasso',fardello:'lana',esca:'lana',pezza:'lana',pietra:'sasso',calco:'cera',misura:'corda',straccio:'lana',schizzo:'cera',foglio:'lettera'};
  var q=props[aliases[k]||k],p=w/Math.max(q[3],q[4]);
  draw('img',q[0],x-q[3]*p/2,y-q[4]*p/2,q[3]*p,q[4]*p,q[1],q[2],q[3],q[4]);
  if(k==='fardello'||k==='esca')icon(k==='esca'?'sasso':'disco',x+w*.15,y+w*.13,w*.53);
@@ -24,6 +25,7 @@ function cover(){
  var title=['LA CASA','DELLE MAREE'];
  title.forEach(function(a,j){var size=j?82:104,yy=269+97*j;txt(a,x+3,yy+4,size,'#0a1c30','book','center',565);txt(a,x,yy,size,j?gold:cream,'book','center',565);});
  txt('Enrico Papalini',x,464,38,cream,'italic');
+ txt('V O L .   I     /     B E T A   6',x,525,21,gold,'bold');
  ribbon('play',S.won?tr('Rivedi il finale'):S.started?tr('Continua'):tr('Inizia'),x,616,402,90,true);
  if(S.started){ribbon('chapters',tr('Capitoli'),x,723,397,76);ribbon('help',tr('Comandi'),x-103,825,195,72);ribbon('reset',tr('Ricomincia'),x+103,825,195,72);}
  else ribbon('help',tr('Comandi'),x,730,331,76);
@@ -40,7 +42,7 @@ function hero(points){
  }
  var p=id==='einar'?[[276,479],[257,475],[239,476],[271,490],[240,490],[242,493]][f]:[[275,491],[256,487],[239,489],[265,491],[240,493],[241,496]][f];
  var k=height/(id==='einar'?479:491);
- oval(S.x,S.y-3,124*k,22*k,'#03111fb3');
+ footShade72(S.x,S.y,207*k,height,true);
  draw('save');draw('move',S.x,S.y);draw('scale',dir*k,k);
  draw('img',id==='einar'?'einar':'cammino',-p[0],-p[1],512,512,(f%3)*512,Math.floor(f/3)*512,512,512);
  draw('restore');
@@ -67,6 +69,15 @@ function inscription(){
 }
 function scenery(){
  scenePic(S.room);
+ if(S.walk6){
+   if(S.id==='sbarco')sceneItems();
+   casaPaint6();
+   var guests=places().filter(function(q){return q.actor;});
+   guests.push({foot:S.y});orientCast(guests);maskFurniture(guests);
+   houseSigns6();return;
+ }
+ if(typeof islandBefore6==='function')islandBefore6();
+ if(typeof seaBefore6==='function')seaBefore6();
  atmosphere(false);
  sceneItems();
  caseDirections();
@@ -77,16 +88,15 @@ function scenery(){
    icon('fibbia',652,429,86);oval(763,432,26,17,'#c39652','#392819',3);oval(765,432,5,4,'#42311f');
    poly([826,449,848,404,911,426,875,464],'#e8c994','#967254',3);}
  if(S.id==='assenza')box(0,0,1500,1000,0,'#0e273960');
- if(S.id==='patto'){
-   box(644,480,24,24,4,cream,ink,2);oval(655,492,4,4,ink);icon('fibbia',711,489,48);
-   line([758,490,791,499],'#14171f',11);oval(855,496,21,10,'#c6c1a7','#695235',2);}
- if(S.room==='eco')return;
- if(S.room==='giuramento')return;
+ if(typeof pact6Paint==='function')pact6Paint();
+ if(typeof casaPaint6==='function')casaPaint6();
+ if(S.id==='reperti5'||book.closeups.indexOf(S.room)>=0){finishView6();return;}
  if(U.walk){var a=U.walk;oval(a.x,a.y,22,10,null,'#ffecbbb3',3);oval(a.x,a.y,4,3,gold);}
  var list=places().filter(function(q){return q.actor;});list.push({foot:S.y});
  orientCast(list);
  maskFurniture(list);
  atmosphere(true);
+ finishView6();
  if(U.talk&&U.talk.lines[U.talk.index][0]==='eco')box(0,0,1500,1000,0,'#62232755');
 }
 function finale(){
@@ -97,3 +107,9 @@ function finale(){
  ribbon('chapters',tr('Capitoli'),518,857,382,84);ribbon('home',tr('Titolo'),971,857,382,84,true);
 }
 
+
+function finishView6(){
+ if(typeof seaAfter6==='function')seaAfter6();
+ if(typeof islandAfter6==='function')islandAfter6();
+ if(typeof houseSigns6==='function')houseSigns6();
+}

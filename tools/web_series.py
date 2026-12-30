@@ -59,7 +59,7 @@ def embedded(path):
             line = line.strip()
             if line.startswith("var "):
                 key, _, value = line[4:].partition("=")
-                if key in fields:
+                if key in fields and key not in data:
                     data[key] = json.loads(value.rstrip(";"))
             elif line.startswith("const dati = {"):
                 pictures = json.loads(line[len("const dati = "):].rstrip(";"))
@@ -100,6 +100,12 @@ def check_pictures(page, data):
     assert len(data["storyData"]) == 20
     for scene in data["storyData"]:
         room = scene["room"]
+        # Starting with 7.2, the sequels keep the logical room for old
+        # walks and saves. They ship only the repaired version of the pier.
+        if room == "passerella" and data["book"].get("revision") == "7.2" and data["book"]["volume"] > 1:
+            assert room not in images, "Race-only art in a sequel"
+            room = "pontile72"
+            assert room in data["book"]["assets"] and images[room][0]
         if room in data["roomAtlas"]:
             crop(room, data["roomAtlas"][room])
         else:

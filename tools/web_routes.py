@@ -4,6 +4,7 @@ import time,sys,json
 import argparse
 parser=argparse.ArgumentParser(description='Replay recorded touch events in offline HTML games using WebKit')
 parser.add_argument('traces',type=Path)
+parser.add_argument('--chromium',action='store_true')
 parser.add_argument('--browser',type=Path)
 parser.add_argument('--dist',type=Path,default=Path('dist'))
 parser.add_argument('--runs',nargs='+')
@@ -42,7 +43,7 @@ def run(browser,vol,lang,guide):
  path=files[vol-1]
  t=time.monotonic()
  trace=json.loads((args.traces/f'{vol}{lang}{guide}.json').read_text())
- page=browser.new_page(viewport={'width':1020,'height':700},device_scale_factor=1,has_touch=True,is_mobile=True)
+ page=browser.new_page(viewport=({'width':1366,'height':1024} if guide else {'width':1024,'height':768}) if not args.chromium else ({'width':1440,'height':900} if guide else {'width':1180,'height':820}),device_scale_factor=1,has_touch=True,is_mobile=not args.chromium)
  errors=[]
  page.add_init_script(init)
  page.on('pageerror',lambda e: errors.append(str(e)))
@@ -63,7 +64,7 @@ def run(browser,vol,lang,guide):
  finally:
   page.close()
 with sync_playwright() as pw:
- browser=pw.webkit.launch(executable_path=str(args.browser.resolve()) if args.browser else None)
+ browser=(pw.chromium if args.chromium else pw.webkit).launch(executable_path=str(args.browser.resolve()) if args.browser else None)
  for arg in (args.runs or [f.stem for f in sorted(args.traces.glob("*.json"))]):
   try:
    run(browser,int(arg[0]),arg[1:3],int(arg[3]))

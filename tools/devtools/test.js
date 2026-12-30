@@ -68,6 +68,7 @@ for(const file of fs.readdirSync(path.join(root,'dev')).filter(f=>f.endsWith('.h
   const testFactory=vm.runInNewContext(source.replace('boot, event:devProbe.event',
     'boot, ids:buildList, fixture(id){boot("");U.mode="play";enter(id);U.talk=S.talk=null;paint();},wrong(){responseFor({id:"blank"},"unhandled");}, event:devProbe.event')+'\nmakeDevGame');
   const test=testFactory(()=>true,()=>true,()=>'');
+  assert.equal(new Set(test.ids).size,volume.startsWith('01-')?107:20);
   for(const id of test.ids){
     test.fixture(id);test.frame(44);
     const before=json(test.snapshot()),st=test.dev.inspect();
@@ -85,6 +86,6 @@ for(const file of fs.readdirSync(path.join(root,'dev')).filter(f=>f.endsWith('.h
   test.dev.clear();assert.equal(test.dev.attemptList().length,0);
   results.books++;
 }
-assert.equal(results.books,7);assert.equal(results.scenes,153);
+assert.equal(results.books,7);assert.equal(results.scenes,227);
 assert(results.inspections&&results.masks&&results.blocked);
 console.log(results);

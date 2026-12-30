@@ -27,6 +27,14 @@ function blockActor(q){
   q.voice=!!(U.talk&&U.talk.lines[U.talk.index][0]===q.actor);
   q.seed=seed;
 }
+// The contact lies under the soles, not the full width of a cloak or hand.
+// Three translucent bands soften the falloff on both rendering backends.
+function footShade72(x,y,w,ht,heroSheet){
+  var rx=clamp(w*.275,ht*.096,ht*.137);
+  oval(x,y+1,rx*1.52,ht*.036,'#27150921');
+  oval(x,y,rx*1.23,ht*.025,'#24161045');
+  oval(x,y-(heroSheet?3:2),rx,ht*.014,heroSheet?'#03111fb3':'#030d17a6');
+}
 function peopleSprite(region,x,y,ht,face,gait,moving,talking,seed,reach,pose){
   var w=region[3]*ht/region[4],wave=Math.sin(gait);
   // A single weight transfer per footfall. A stationary drawing has an
@@ -36,7 +44,7 @@ function peopleSprite(region,x,y,ht,face,gait,moving,talking,seed,reach,pose){
             speak:.008,insist:-.018,reach:.12,relax:-.012,stand:0}[pose]||0;
   if(/^act[1-7]$/.test(region[0])&&region[1]<512&&region[2]<512)tilt-=.089;
   var breath=pose==='reach'?.05*ht:pose==='bow'?.024*ht:0;
-  oval(x,y-2,w*.46,ht*.041,'#030d17a6');
+  footShade72(x,y,w,ht,false);
   draw('save');draw('move',x,y);draw('scale',face,1);
   var sx=region[1],sy=region[2],sw=region[3],sh=region[4];
   // The boots are separate, articulated at the leg joint. A planted foot

@@ -5,6 +5,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const assert=require('node:assert/strict');
 const routes=require('./puzzle-route.js').routes;
+const seaRoute=require('../books/01-house-of-tides/qa/sea6.js');
 const root=path.join(__dirname,'..','dist');
 const wrong={
   drift:['boat','east'],outer:['rope','k4'],inner:['rope','k7'],
@@ -16,7 +17,7 @@ const wrong={
 };
 const paired=/^(boat|rope|spoon[01]|pair|rock[0-5]|phrase[0-2]|pin|copy)$/;
 const visited=new Set(),j=JSON.stringify;
-let wins=0,moves=0,loads=0,drags=0,slots=0,panels=0,hints=0;
+let wins=0,moves=0,loads=0,drags=0,slots=0,panels=0,hints=0,crossings=0;
 function play(code,lang,dragging){
   const mem={};let auto='';
   const g=vm.createContext({
@@ -78,12 +79,63 @@ function play(code,lang,dragging){
     assert.equal(j(g.S),data);
     assert.equal(g.U.panel,'puzzle');assert.equal(g.U.puzzle,key);loads++;
   }
+  // The Beta 6 tide trial now continues on the boat. Play the departure,
+  // fog, observations, failed course and correction via the actual hotspots.
+  function crossing(){
+    assert(g.boot(''));g.S.lang=lang;g.S.guida=false;g.U.mode='play';g.enter('prova');
+    function read(){while(g.U.talk)g.advance(true);paint();}
+    const attempts=[];
+    read();assert(g.resumeSpot('salpa')&&!g.resumeSpot('remo'));
+    for(const [scene,id,item,answer] of seaRoute){
+      if(scene==='v6baia')break;
+      assert.equal(g.S.id,scene);
+      const q=g.resumeSpot(id);assert(q,scene+'/'+id);
+      const p=[q.mx,q.my];assert(!g.at(...p),id);
+      if(item){assert(g.has(item));tap('bag');}
+      if(item&&dragging){
+        touch('down',point('item:'+item));touch('move',p);g.paint();
+        assert(!g.targets.length&&g.hand.item===item);touch('up',p);
+      }else{
+        if(item)tap('item:'+item);
+        touch('down',p);touch('up',p);
+      }
+      paint();
+      if(g.U.choices?.source?.kind==='objects'){
+        const chosen=g.U.choices.options.find(o=>o[0]===q.title);assert(chosen);
+        tap('pick:'+chosen[1]);
+      }
+      for(let t=0;t<120&&(g.U.reach||g.U.walk);t++)g.tick(g.T+79);
+      paint();assert(!g.U.panel&&!g.U.walk&&!g.U.reach);
+      if(answer!==null){assert(g.U.choices);tap('pick:'+answer);}
+      read();
+      if(id==='salpa')assert.equal(g.S.room,'ponte');
+      if(scene==='v6parete'&&id==='ordini'){
+        assert(g.f('v6Fix')&&g.f('v6Drift'));attempts.push(g.f('v6Tried'));
+        assert.equal(g.S.id,g.f('v6Tried')===1?'v6parete':'v6baia');
+        const snap=g.save();assert(g.boot(snap));g.play();paint();
+        assert.equal(j(g.S),snap);loads++;
+      }
+    }
+    assert.equal(g.S.id,'v6baia');assert.deepEqual(attempts,[1,3]);
+    assert(!g.S.puzzles?.drift);crossings++;
+  }
+  if(g.book.volume===1)crossing();
   function fixture(key,b){
     assert(g.boot(''));g.S.lang=lang;g.S.music=false;g.S.guida=false;
     if(g.S.mix)g.S.mix=[0,0,0,0];
     g.U.mode='play';g.enter(b.scene);g.U.talk=g.S.talk=null;
     if(b.volume===1){
       for(const flag of {drift:['p6acqua','p6costa','p6varo'],outer:['nodi'],inner:['esterno'],stone:['spessore']}[key])g.mark(flag);
+      if(key==='drift'){
+        // New departures use salpa. The chart board is still playable from
+        // a Beta 5 save, which recreates the old remo hotspot and its cursor.
+        assert(g.resumeSpot('salpa')&&!g.resumeSpot('remo'));
+        const legacy=JSON.parse(g.save());
+        legacy.puzzles={drift:{scene:'prova',spot:'remo',item:'',data:{},open:true,done:false}};
+        assert(g.boot(j(legacy)));g.play();paint();
+        assert.equal(g.U.puzzle,key);assert(g.resumeSpot('remo')&&!g.resumeSpot('salpa'));
+        tap('back');assert(!g.U.panel);
+      }
       if(key==='outer')g.give('corda');
       if(key==='inner')g.give('misura');
     }else{
@@ -93,7 +145,7 @@ function play(code,lang,dragging){
       if(c.steps[before].need)g.give(c.steps[before].need);
     }
     const spot=g.resumeSpot(b.spot);
-    g.U.selected=spot.need||'';
+    assert(spot,b.scene+'/'+b.spot);g.U.selected=spot.need||'';
     const start=()=>{
       g.go(g.resumeSpot(b.spot));
       for(let t=0;t<120&&(g.U.reach||g.U.walk);t++)g.tick(g.T+79);
@@ -178,4 +230,5 @@ for(const pkg of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
 }
 assert.deepEqual([...visited].sort(),Object.keys(routes).sort());
 assert.equal(wins,Object.keys(routes).length*4);
-console.log({boards:visited.size,wins,moves,drags,loads,slots,panels,hints});
+assert.equal(crossings,4);
+console.log({boards:visited.size,wins,moves,drags,loads,slots,panels,hints,crossings});
