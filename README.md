@@ -1,16 +1,20 @@
-# Adventure of the Nine Oaths · Beta 7.2
+# Adventure of the Nine Oaths · Beta 7.3
 
 Sette avventure punta e clicca tratte da *I nove giuramenti / The Nine Oaths* di Enrico Papalini. Puoi cominciare da qualsiasi volume. Ogni avventura comprende un prologo, 18 capitoli e un epilogo. Ogni ZIP contiene un progetto per iPad, un gioco HTML offline e la guida bilingue `Inizia_qui_Start_here.txt`.
 
 Seven standalone point-and-click games. Each book includes a prologue with an optional tutorial, 18 chapters, an epilogue and its own saves. You can play the extracted files without building the source.
 
-[Beta 7.2 · Cambiamenti e prove / Changes and checks](BETA72.md) · [SHA-256 dei sette ZIP](tools/beta72_sha256.txt) · [Guida per gli autori / Editing the games](BOOKS.md)
+**Revisione facoltativa** · Tieni premuto per due secondi il medaglione sopra il titolo, rilascia e scegli **Attiva debug**. Seleziona un capitolo e usa **Commenta** o **Indica punto**. Da **Titolo** puoi esportare il log. La revisione è disattivata all’avvio.
+
+**Optional review** · Hold the medallion above the title for two seconds, release and choose **Enable debug**. Choose a chapter and use **Comment** or **Mark a spot**. Return to **Title** to export the log. Review is off at launch.
+
+[Beta 7.3 · Guida e verifiche / Guide and checks](BETA73.md) · [SHA-256 dei sette ZIP](tools/beta73_sha256.txt) · [Guida per gli autori / Editing the games](BOOKS.md)
 
 **[Scarica la Beta 7.2 / Download Beta 7.2](https://github.com/popoloni/adventureof9oaths/releases/tag/v1.0.0-beta.7.2)** · [Risultati dei test / Test report](BETA72_TESTS.md) · [Beta 7 originale / Original Beta 7](https://github.com/popoloni/adventureof9oaths/releases/tag/v1.0.0-beta.7)
 
 ## Avvio / Start playing
 
-Scarica lo ZIP dalla tabella qui sotto. Per generarlo dai sorgenti esegui `python3 tools/package_beta7.py`. I sette ZIP sono in `dist/saga-beta7-2/`. / Download a numbered ZIP from the table below. Run the same command to produce all seven archives from source.
+Per generare i sette ZIP della 7.3 da questo ramo esegui `python3 tools/package_beta7.py`. Li trovi in `dist/saga-beta7-3/`. La tabella rimanda alla precedente release 7.2. / Build the seven 7.3 archives from this branch with the same command. The download table links to the earlier 7.2 release.
 
 1. **ZIP** · Estrai l’archivio del volume scelto. Su iPad, toccalo nell’app File. / Extract the archive of your chosen volume. On iPad, tap it in Files.
 2. **iPadOS 17+** · Apri il progetto `.swiftpm` in Swift Playground e tocca ▶. Ruota l’iPad in orizzontale per ingrandire la scena. / Open the complete `.swiftpm` project in Swift Playground and tap ▶. Landscape gives you a larger play area.
@@ -48,7 +52,7 @@ Scarica lo ZIP dalla tabella qui sotto. Per generarlo dai sorgenti esegui `pytho
 
 ## Cosa cambia / What changed
 
-**Beta 7.2** · Le nuove partite cominciano dal prologo in tutti e sette i volumi. In II e III puoi riprendere una partita della 7.1 o raggiungere le prove della gola e della Casa seguendo il racconto. Da **Pausa → Movimento** puoi attivare **Moto ridotto** per togliere la camminata animata e ridurre gli effetti ambientali. La velocità del passo ha un comando separato.
+**Partita normale** · Le nuove partite cominciano dal prologo in tutti e sette i volumi. In II e III puoi riprendere una partita della 7.1 o raggiungere le prove della gola e della Casa seguendo il racconto. Da **Pausa → Movimento** puoi attivare **Moto ridotto** per togliere la camminata animata e ridurre gli effetti ambientali. La velocità del passo ha un comando separato.
 
 All seven games start at the prologue. In Books II and III you can resume a 7.1 save or reach the gorge and the House during the story. Use **Pause → Motion** to switch on **Less motion**. This changes walking and environmental animation independently of walking speed.
 
@@ -68,7 +72,7 @@ La saga conta 227 scene registrate. Le 156 destinazioni dei percorsi locali sono
 
 ## Build from source
 
-Check out `v1.0.0-beta.7.2` to reproduce this release. From the repository root, use Python 3.10+ and Node.js. The standard build needs no third-party packages. Open the generated files in `dist/` as described above.
+Use `feature/beta7-3-review` for the review build or check out `v1.0.0-beta.7.2` to reproduce the previous release. From the repository root, use Python 3.10+ and Node.js. The standard build needs no third-party packages. Open the generated files in `dist/` as described above.
 
 ```sh
 python3 tools/build.py all
@@ -76,7 +80,7 @@ python3 tools/build.py all
 python3 tools/build.py 02-the-last-roman
 ```
 
-To package the seven titles, run `python3 tools/package_beta7.py` with Python 3.10+. The script reopens each archive, checks the file list and CRCs, compares the contained games with the build and writes `dist/saga-beta7-2/SHA256SUMS` alongside the seven numbered ZIPs.
+To package the seven titles, run `python3 tools/package_beta7.py` with Python 3.10+. The script reopens each archive, checks the file list and CRCs, compares the contained games with the build and writes `dist/saga-beta7-3/SHA256SUMS` alongside the seven numbered ZIPs.
 
 ## Repository layout
 
@@ -173,7 +177,7 @@ python3 tools/visual.py compare dist/reference dist/run --platform ipad
 
 **Limiti dei test** · I percorsi automatici verificano le azioni previste. Per valutare il movimento e la risposta al tocco serve una prova diretta su iPad con Swift Playground.
 
-**Test limits** · See the [Beta 7.2 checks](BETA72.md). The [Beta 7 guide](BETA7.md) and [original verification report](BETA7_TESTS.md) describe the earlier build. Automated routes do not measure branch coverage or determine how the controls and motion feel in Swift Playground on a physical iPad.
+**Test limits** · See the [Beta 7.3 review checks](BETA73.md) and the [Beta 7.2 checks](BETA72.md). The [Beta 7 guide](BETA7.md) and [original verification report](BETA7_TESTS.md) describe the earlier build. Automated routes do not measure branch coverage or determine how the controls and motion feel in Swift Playground on a physical iPad.
 
 ## Archivio / Archive
 
