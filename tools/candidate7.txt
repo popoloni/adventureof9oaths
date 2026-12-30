@@ -1,0 +1,4 @@
+Beta 7.1 • II–A + III–A/B
+Source: feature/volumi-ii-vii-beta6 @ ab498aaa7bea08c4affc875b8c3e2c8ce2dc27c9
+Deliveries: tools/beta7_sha256.txt
+Canonical test fixture: tools/upgrade7.js (3,840 snapshots, 238 open trials)

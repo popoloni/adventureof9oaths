@@ -50,6 +50,10 @@ jobs:
           test "$(ls "$TRACES"/*.json | wc -l)" = 28
 
       - run: |
+          python3 tools/package_beta7.py --built
+          cd dist/saga-beta7
+          sha256sum --check ../../tools/beta7_sha256.txt
+      - run: |
           python3 -m pip install playwright
           python3 -m playwright install --with-deps webkit
           python3 tools/web_routes.py "$RUNNER_TEMP/traces" --runs 2it0 2it1 2en0 2en1 3it0 3it1 3en0 3en1

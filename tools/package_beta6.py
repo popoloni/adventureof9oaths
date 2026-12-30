@@ -108,9 +108,9 @@ If you see a warning, check storage permissions and exit private browsing.
 """.encode('utf-8')
 
 
-def package(src, number, name):
+def package(src, number, name, *, edition=6, guide_factory=guide, destination=DEST):
     book = json.loads((src / 'book.json').read_bytes())
-    if (book['volume'], book['beta']) != (number, 6):
+    if (book['volume'], book['beta']) != (number, edition):
         raise ValueError(f'Wrong book or edition in {src}')
     native = OUT / (book['package'] + '.swiftpm')
     web = OUT / (book['html'] + '.html')
@@ -130,14 +130,14 @@ def package(src, number, name):
         raise ValueError(f'{native.name} resource mismatch {actual ^ expected}')
     if (native/'Resources/book.json').read_bytes() != (src/'book.json').read_bytes():
         raise ValueError('Stale build')
-    files = {'Inizia_qui_Start_here.txt': guide(src, book, native.name, web.name)}
+    files = {'Inizia_qui_Start_here.txt': guide_factory(src, book, native.name, web.name)}
     files.update({native.name+'/'+n: (native/n).read_bytes() for n in sorted(expected)})
     files[web.name] = web.read_bytes()
-    dest = DEST / name
+    dest = destination / name
     temp = dest.with_suffix('.partial')
     with zipfile.ZipFile(temp,'w') as archive:
         for key, data in files.items():
-            entry = zipfile.ZipInfo(key, (2026,12,29,12,0,0))
+            entry = zipfile.ZipInfo(key, (2026,12,30 if edition==7 else 29,12,0,0))
             entry.create_system = 3
             entry.external_attr = 0o100644 << 16
             archive.writestr(entry, data, compress_type=zipfile.ZIP_DEFLATED, compresslevel=6)
