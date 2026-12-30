@@ -2,7 +2,7 @@ name: Test the seven games
 on:
   workflow_dispatch:
   push:
-    branches: [main, feature/roadmap-beta5]
+    branches: [main, feature/roadmap-beta5, feature/beta7-3-review]
   pull_request:
 permissions:
   contents: read
@@ -27,7 +27,7 @@ jobs:
           python3 tools/isolation.py
           python3 tools/test_logic.py
           python3 tools/package_beta7.py --built
-          (cd dist/saga-beta7-2 && cmp SHA256SUMS ../../tools/beta72_sha256.txt && sha256sum --strict -c SHA256SUMS)
+          (cd dist/saga-beta7-3 && cmp SHA256SUMS ../../tools/beta73_sha256.txt && sha256sum --strict -c SHA256SUMS)
           python3 reference/tools/build.py all
           node tools/legacy.js reference/dist
           python3 tools/devtools/build.py
@@ -74,11 +74,14 @@ jobs:
       - name: Replay 28 bilingual paths from the archives in JavaScriptCore
         run: |
           mkdir -p "$RUNNER_TEMP/extracted"
-          for file in dist/saga-beta7-2/*.zip; do
+          for file in dist/saga-beta7-3/*.zip; do
             unzip -oq "$file" -d "$RUNNER_TEMP/extracted"
           done
           test "$(find "$RUNNER_TEMP/traces" -name '*.json' | wc -l)" -eq 28
           node tools/frames72.js "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted"
+          python3 tools/review_jsc73.py "$RUNNER_TEMP/extracted"
+          node tools/review_seeds73.js "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted" --check
+          node tools/review_continuity73.js "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted" --english
           python3 tools/jsc_routes.py "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted"
   webkit:
     runs-on: ubuntu-24.04
@@ -96,6 +99,7 @@ jobs:
       - name: Offline WebKit, save slots and expansions
         run: |
           python3 tools/build.py all
+          python3 tools/review_web73.py
           python3 books/01-house-of-tides/qa/webkit.py
           python3 books/01-house-of-tides/qa/websave.py
           python3 tools/web_series.py
@@ -118,7 +122,7 @@ jobs:
         run: |
           python3 tools/build.py all
           python3 tools/package_beta7.py --built
-          (cd dist/saga-beta7-2 && cmp SHA256SUMS ../../tools/beta72_sha256.txt && sha256sum --strict -c SHA256SUMS)
+          (cd dist/saga-beta7-3 && cmp SHA256SUMS ../../tools/beta73_sha256.txt && sha256sum --strict -c SHA256SUMS)
           export TRACES="$RUNNER_TEMP/traces"
           mkdir -p "$TRACES"
           node books/01-house-of-tides/qa/touch.js
@@ -126,7 +130,7 @@ jobs:
       - name: Replay 28 bilingual paths from the archives in WebKit
         run: |
           mkdir -p "$RUNNER_TEMP/extracted"
-          for file in dist/saga-beta7-2/*.zip; do
+          for file in dist/saga-beta7-3/*.zip; do
             unzip -oq "$file" -d "$RUNNER_TEMP/extracted"
           done
           test "$(find "$RUNNER_TEMP/traces" -name '*.json' | wc -l)" -eq 28

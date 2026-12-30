@@ -2,13 +2,13 @@ name: iPad build and simulator
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, feature/beta7-3-review]
     paths: ['tools/package_beta2.py', 'platforms/ipad/**', 'tools/apple*', '.github/workflows/ipad.yml']
 permissions:
   contents: read
 jobs:
   ipad:
-    runs-on: macos-26-intel
+    runs-on: macos-15
     timeout-minutes: 50
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -21,9 +21,12 @@ jobs:
         run: python3 tools/build.py all
       - name: Compile and link for arm64 iPad hardware
         run: python3 tools/apple.py --only device
-      - name: Run 153 scenes and native save checks on iPad Simulator
+      - name: Run scene checks and native save checks on iPad Simulator
         if: ${{ !cancelled() && steps.projects.outcome == 'success' }}
         run: python3 tools/apple.py --only simulator
+      - name: Check comment storage and chapter selection on JavaScriptCore
+        if: ${{ !cancelled() && steps.projects.outcome == 'success' }}
+        run: python3 tools/review_jsc73.py
       - name: Play both languages in JavaScriptCore
         if: ${{ !cancelled() && steps.projects.outcome == 'success' }}
         run: python3 tools/jsc_series.py
