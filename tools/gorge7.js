@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Run after tools/build.py 02-the-last-roman. The tests enter chapter 8 at
-// its real boundary and solve the story with both controls and touch events.
+// Run after tools/build.py 02-the-last-roman. The tests enter chapters 7 and 8 at
+// their real boundaries and solve the story with both controls and touch events.
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const assert=require('node:assert/strict');
@@ -10,7 +10,17 @@ let loads=0,touches=0;
 for(const lang of ['it','en'])for(const detour of [false,true]){
   const g=vm.createContext({persist:()=>true,matchMedia:()=>({matches:detour})});
   script.runInContext(g);
-  g.boot('');g.S.lang=lang;g.U.mode='play';g.enter('c08');g.advance(true);
+  g.boot('');g.S.lang=lang;g.U.mode='play';
+  if(!detour){
+    // Fionn sees the bridge before the attack. He cannot have seen bolts.
+    g.enter('c07');g.advance(true);assert(g.exploreOpen6());
+    for(const n of [1,2])g.exploreTap6('x6to:'+n);
+    g.exploreTap6('x6find');g.exploreTap6('x6dismiss');g.exploreTap6('x6exit');
+    assert.equal(g.S.explore6.paths.gola.authors[2],'fionn');
+    for(const s of g.episode().steps){g.performStep(s,s.need||'');g.advance(true);}
+    assert.equal(g.S.id,'c08');
+  }else g.enter('c08');
+  g.advance(true);
   function open(i){
     const step=g.episode().steps[i];
     assert(g.available(step),step.flag);g.performStep(step,step.need||'');

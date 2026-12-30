@@ -62,12 +62,19 @@ for(const folder of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
     if(v===5){
       chapter(15);
       const s=g.storyData[15].steps;
-      translated(s[4]);g.say(s[4].after,'',s[4].flag);
+      assert.match(s[3].after,/bozza/);
+      assert.match(g.trialText6(g.trialsByStep6.c15s4.pages[0].question),/cortile|yard/);
+      assert.match(s[4].after,/Bruciò.*Undici giorni.*Ingrid/);
+      translated(s[3]);translated(s[4]);g.say(s[4].after,'',s[4].flag);
       for(const expected of [-1,-1,2,2,3,3]){
         assert.equal(g.currentPlate6(g.U.talk),expected);g.advance(false);
       }
       assert.deepEqual(Array.from(g.S.album6),[2,3]);reload();
       assert(g.caseLine(s[5]).startsWith('sigurd>'));
+      legacy(q=>{q.flags.c15s4=true;q.album6=[2];});
+      g.say(g.caseLine(s[5]),'','c15s5');
+      assert.equal(g.currentPlate6(g.U.talk),3);g.advance(true);
+      assert.deepEqual(Array.from(g.S.album6),[2,3]);
       const c=g.storyData[16].steps;
       translated(c[3]);translated(c[4]);assert.equal(g.scenes.c16.tasks[4][1],c[4].goal);
       assert.match(c[3].after,/bozza.*cortile/);assert.match(c[4].after,/Due giorni dopo/);
@@ -99,6 +106,10 @@ for(const folder of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
       tap('word2');tap('ok');assert.equal(g.U.talk.lines[0][0],'edric');
       assert(g.f('c10s3')&&!g.f('c10s4'));g.advance(true);g.performStep(s[4]);
       assert.equal(g.U.trial6,'c10s4');
+      legacy(q=>{
+        delete q.trials6.c10s3;q.trials6.c10s4.seen=1;
+      });
+      assert.equal(g.U.trial6,'c10s4');assert.equal(g.S.trials6.c10s4.seen,0);
       for(const k of [1,3])tap('copy'+k);
       const progress=()=>g.S.trials6.c10s4;
       legacy(q=>{

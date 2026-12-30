@@ -8,15 +8,20 @@
   hearing[3].after='n>'+casePhrase(
     'Sulla bozza Einar segnò tre colonne. I copisti aspettarono che fosse asciutta la correzione.',
     'Einar marked three columns on the draft. The scribes waited for the correction to dry.')+'|'+hearing[3].after;
+  // This page appears before the choice of route. By the time the
+  // post-trial dialogue runs the player has already followed one copy.
+  trialsByStep6.c15s4.pages[0].question=[
+    'Nel cortile Einar legge il testo, obiezioni comprese. Quale copia accompagni?',
+    'Einar reads the text in the yard, objections and all. Which copy will you follow?'];
   var account=publication.after.split('|'),conversation=visit.after.split('|');
   var ingrid=['n>'+casePhrase(
     'Einar bussò alla porta di Ingrid. Voleva chiederle se gli uomini avessero letto la sua copia.',
     'Einar knocked on Ingrid’s door. He wanted to ask her if the men had read his copy.'),conversation[1]];
   publication.after=[
-    'n>'+casePhrase('Nel cortile Einar lesse il testo, obiezioni comprese. Le dodici copie partirono.',
-                    'In the courtyard Einar read the text aloud, objections and all. The twelve copies went out.'),
-    'n>'+casePhrase('Una versione più breve le precedette. Nomi e denaro, senza le riserve. Bruciò un magazzino. Due uomini furono picchiati.',
-                    'A shorter version travelled faster. Names and money, without the qualifications. A storehouse burned. Two men were beaten.'),
+    'n>'+casePhrase('Una versione più breve aveva preceduto le dodici copie. Nomi e denaro, senza le riserve.',
+                    'A shorter version had travelled faster than the twelve copies. Names and money, without the qualifications.'),
+    'n>'+casePhrase('Bruciò un magazzino. Due uomini furono picchiati.',
+                    'A storehouse burned. Two men were beaten.'),
     account[1],account[2]
   ].concat(ingrid).join('|');
   visit.after=conversation.slice(2).join('|');

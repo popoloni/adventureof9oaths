@@ -95,8 +95,8 @@
     if(p.focus===2)return t('Einar • Ora combaciano. Chi ha lasciato il segno veniva dalla parte opposta.','Einar • They match. Whoever left the mark was coming the other way.');
     if(p.seen===1)return t('L’acqua mi scorre a sinistra. Dall’ansa posso risalire fino alla croce.','Water flows to my left. From the bend I can walk up to the cross.');
     if(p.seen===3)return t('Einar • Nell’Eco avevo l’acqua a destra. Posso guardare la pietra da un altro lato.','Einar • In the Echo, water was on my right. I can look at the stone from the other side.');
-    return earlier(3)?t('Ho disegnato questa croce ieri. La freccia d’oro segue il mio disegno, quella chiara le foglie.',
-                       'I drew this cross yesterday. Gold follows my sketch, pale blue follows the leaves.'):
+    return earlier(3)?t('La croce è quella del sentiero laterale. L’oro segue il disegno, l’azzurro le foglie.',
+                       'It’s the cross on the side path. Gold follows the sketch, pale blue follows the leaves.'):
                       t('La freccia d’oro segue il disegno. Le foglie seguono la corrente, in azzurro.',
                        'Gold follows the sketch. The leaves follow the current, in pale blue.');
   };
@@ -119,7 +119,8 @@
   function towards(i){return caseValue(gorge.sites[i][0].split('~'));}
   function bridgeSeen(){
     var p=S.trials6&&S.trials6.c08s2;
-    return earlier(2)||!!(p&&p.seen&1);
+    var d=S.explore6&&S.explore6.paths.gola;
+    return !!(p&&p.seen&1)||!!(earlier(2)&&d.authors&&d.authors[2]==='einar');
   }
   function route(p,button){
     var i=at(p),y=[0,801,797,812,839,825][i];
@@ -275,11 +276,12 @@
     if(U.talk.lines[1][1]!==blow)return inheritedDraw();
     landscape('luogo6a',0,0,1500,750,827,1.22);
     person('yrsa',386,821,451,1,true);
-    peopleSprite(cast.ketil,790,827,497,-1,0,false,false,0,false,'bow');
+    peopleSprite(players.ketil.still,790,827,497,-1,0,false,false,0,false,'bow');
     peopleSprite(cast.aldred,1264,822,488,-1,0,false,false,0,false,'speak');
-    poly([863,592,1075,451,1092,479],'#aabec3','#3d3632',4);
-    line([887,577,1088,469],'#dce4df',4);
-    line([1067,438,1102,494],'#c38f51',10);line([1086,466,1144,436],'#68442e',12);
+    poly([863,592,1079,495,1091,523],'#aabec3','#3d3632',4);
+    line([887,583,1088,511],'#dce4df',4);
+    line([1073,480,1099,539],'#c38f51',10);line([1086,511,1158,484],'#68442e',12);
+    for(var i=0;i<4;i++)line([1118+i*7,490-i*2,1123+i*7,507-i*2],'#be815b',6);
     oval(866,590,11,7,'#832f26');
     draw('restore');
     box(0,750,1500,250,0,'#071926');line([0,750,1500,750],gold,3);
