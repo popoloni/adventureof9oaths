@@ -8,7 +8,14 @@ function panel74(sheet,n,x,y,w,h,top){
  var word=casePhrase,L=caseL,voyage='patto74',house='promessa74';
  function plate(sheet,n,top){
    box(0,0,1500,1000,0,'#071926');
-   panel74(sheet,n,0,0,1500,750,top);box(0,750,1500,3,0,gold);return true;
+   if(sheet===house&&[0,1,2,4,5].includes(n)||sheet===voyage&&[1,3,4].includes(n)){
+     // Keep faces and hands in the same frame on both sides of the table.
+     panel74(sheet,n,0,0,1500,750,top);
+     box(0,0,1500,750,0,'#071926d9');
+     panel74(sheet,n,128,0,1244,750,Math.min(18,top));
+     box(126,0,2,750,0,gold);box(1372,0,2,750,0,gold);
+   }else panel74(sheet,n,0,0,1500,750,top);
+   box(0,750,1500,3,0,gold);return true;
  }
  function token(x,y,w,bottom){
    if(bottom)draw('img','fidchell74',x-w*.5,y-w*.458,w,w*.917,34,570,432,397);
@@ -69,7 +76,12 @@ function panel74(sheet,n,x,y,w,h,top){
      box(0,750,1500,3,0,gold);
      return true;
    }
-   if(key==='c15s2')return plate(voyage,5,85);
+   if(key==='c15s2'){
+     if(!j)return plate(voyage,5,85);
+     box(0,0,1500,1000,0,'#071926');
+     draw('img','lembo74',0,0,1500,750,0,189,1536,768);
+     box(0,750,1500,3,0,gold);return true;
+   }
    if(key==='c18s4'&&d.index>0&&S.trials6&&S.trials6.c18s4)
      return plate(house,S.trials6.c18s4.focus===0?0:1,67);
    return original();
@@ -87,6 +99,7 @@ function panel74(sheet,n,x,y,w,h,top){
  area.returned=function(i,c,d){return description(i,c)||read&&read(i,c,d);};
  area.paint=function(i,c,d){
    if(i===7&&c===14&&f('c14s4')){draw('img','porta74',0,0,1500,1000);return;}
+   if(i===4&&c===15){draw('img','lembo74',0,0,1500,1000);return;}
    if(i===7&&c===15)return panel74(voyage,5,0,0,1500,1000);
    paint(i,c,d);
  };

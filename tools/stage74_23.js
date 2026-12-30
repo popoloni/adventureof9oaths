@@ -116,6 +116,7 @@ for(const volume of [2,3])for(const lang of ['it','en'])for(const cup of [false,
     assert(house.lock('47',14,{}));hit(4);shot('lanterns','promessa74',631);
     next();shot('lantern','porta74');finish();assert(!house.lock('47',14,{}));
     start(15);before(2);hit(2);shot('smoke','patto74',631);
+    next();shot('draught','lembo74');finish();visit('casa',4);
     assert(house.lock('47',15,{}));hit(3,false);
     tap('room4 room7');assert(!g.f('c15s3'));tap('room5 room8 room2 ok');if(g.U.choices)g.decision(g.episode().steps[3].right);load();assert(g.f('c15s3'));
     start(18);before(4);const fork=g.save();

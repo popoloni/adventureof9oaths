@@ -103,7 +103,11 @@
     }else{
       draw('save');draw('clip',56,251,860,412,16);
       if(p.focus<0)draw('img',bread?'scena6_4':'scena6_0',56,243,860,430);
-      else panel74('promessa74',bread?p.focus:5,56,251,860,412,bread?67:44);
+      else{
+        panel74('promessa74',bread?p.focus:5,56,251,860,412,44);
+        box(56,251,860,412,0,'#071926d9');
+        panel74('promessa74',bread?p.focus:5,148,251,676,412,16);
+      }
       draw('restore');
     }
     button(b,bread?'share':'cup',bread?t('Accetta il pane','Take the bread'):t('Avvicinati alla coppa','Move to the cup'),0,near);
