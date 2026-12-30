@@ -50,7 +50,8 @@ var devProbe=(function(){
       // Ask the actual approach selector for its destination. Intercept
       // depart before it can create a walk or change the autosave.
       let point=null;
-      if(!book.closeups.includes(S.room)&&!directAction()){
+      // The testimony overlay handles a tap immediately, without a walk.
+      if(!q.overlay72&&!book.closeups.includes(S.room)&&!directAction()){
         const original=depart;
         try{
           depart=(x,y)=>{point=navClosest(mesh.areas,{x:clamp(x,108,1401),y:clamp(y,floorY(),940)});};
