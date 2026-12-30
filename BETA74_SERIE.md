@@ -2,7 +2,47 @@
 
 Questa candidata estende ai sei seguiti il lavoro di regia iniziato con [La Casa delle Maree](BETA74.md). Si può cominciare da qualsiasi volume. Il [piano di partenza](docs/PIANO_74_II_VII.md) rimane come riferimento storico. Le sei schede per libro hanno tutte un intervento nel gioco e una prova ripetibile. Rimane aperta la valutazione di chi gioca, in particolare la comprensibilità dei gesti senza aver letto i romanzi.
 
-[Codice dei giochi verificati](https://github.com/popoloni/adventureof9oaths/tree/564e78790b751005f2ef58973b68cfb5e7d05108) · [SHA-256 dei pacchetti](tools/beta74_series_sha256.txt) · [GitHub Actions](https://github.com/popoloni/adventureof9oaths/actions/runs/52845964779)
+[Codice della prima 7.4](https://github.com/popoloni/adventureof9oaths/tree/564e78790b751005f2ef58973b68cfb5e7d05108) · [SHA-256 degli archivi di questo ramo](tools/beta74_series_sha256.txt) · [GitHub Actions](https://github.com/popoloni/adventureof9oaths/actions/runs/52845964779)
+
+## Volume II · Revisione della camminata e del capitolo 2
+
+Nel ramo [feature/beta7-4-passo-ii](https://github.com/popoloni/adventureof9oaths/tree/feature/beta7-4-passo-ii) cambia solo il gioco del secondo volume. La copia consegnata come `02_L_Ultimo_Romano_Beta7_4_Passo.zip` è lo stesso archivio che il comando di preparazione chiama `02_L_Ultimo_Romano_Beta7_4.zip`. Le altre sei impronte restano identiche alla 7.4 precedente.
+
+[Codice della correzione](https://github.com/popoloni/adventureof9oaths/commit/ca2d899ad9117ef780ff431109e73013a2521711) · [Controlli iPad e WebKit](https://github.com/popoloni/adventureof9oaths/actions/runs/52860645468) · [Ripetizione del test delle scene della 7.4 precedente](https://github.com/popoloni/adventureof9oaths/actions/runs/52858521187)
+
+### Come orientarsi durante la prova
+
+In **Storia** si parla con i personaggi e si raccolgono e usano gli oggetti. Il pulsante **Esplora** apre una visita facoltativa per osservare dettagli e collegare indizi. Il comando **Alla storia** riporta alla scena attiva. **Borsa · Storia** rientra direttamente nell’inventario di quella scena. Le osservazioni rimangono nel taccuino. Un oggetto selezionato resta selezionato al rientro, anche dopo aver riaperto il gioco. Un’azione avviata con **Segui la pista** ha invece il proprio bersaglio.
+
+Nel capitolo 2 controlla che il panno appeso al ferro risponda lungo tutta la sagoma. La stanza del messo ha lo stesso sfondo e gli stessi oggetti principali in entrambe le viste. La posizione dei personaggi e le interazioni continuano a dipendere dalla vista. Il collegamento alla borsa aggiorna la navigazione, mentre la raccolta e l’uso restano in Storia.
+
+<details>
+<summary>Soluzione del capitolo 2 nella revisione</summary>
+
+1. Finita l’introduzione, tocca il panno accanto alla mano di Einar. Nel cortile scegli **Segui Haldor** e **Aiuta Runa**, nell’ordine che preferisci. Conferma con **Afferra la fibbia**.
+2. Osserva la redine, il fermaglio e la soglia. Tocca **Verifica alle stalle**, **Prova la redine**, **Guanto a sinistra** e **Torna da Runa**.
+3. Chiudi il racconto dell’Eco, parla con Runa e prendi l’ago nel tratto illuminato del pavimento. Sceglilo nella borsa e tocca la cucitura blu sul tavolo a destra di Aila.
+4. Parla con Aila, termina il dialogo e tocca la porta a sinistra di Runa. Alla fine del colloquio con Haldor si apre il capitolo 3.
+
+</details>
+
+### Come valutare la camminata
+
+Con il movimento normale attivo, tocca il pavimento lontano dal personaggio e poi cambia direzione. Ripeti in Esplora e con il passo veloce. Osserva il contatto fra suola e terreno, la flessione del ginocchio e il cambio di posa all’arrivo. Einar, Fionn, Sigurd, Aila, Lucio e Anna usano articolazioni animate sulle illustrazioni esistenti. I personaggi fermi mantengono la loro posa. L’opzione di movimento ridotto resta separata.
+
+### Controlli ripetibili
+
+Dalla radice del progetto si possono eseguire le prove mirate sui file prodotti per iPad.
+
+```sh
+python3 tools/build.py 02-the-last-roman
+node tools/stanza74.js
+node tools/stride74.js
+node tools/series.js 2
+node tools/touch-series.js 2
+```
+
+Le prime due prove accettano anche il percorso della cartella contenente il progetto estratto. La prima verifica i tocchi sui disegni, gli errori, la ripresa, le due modalità di uso dell’ago e il rientro dalla borsa. La seconda misura l’appoggio del piede, verifica i comandi grafici nelle due direzioni e controlla che la preferenza di accessibilità funzioni ancora. La naturalezza percepita va giudicata in movimento sul dispositivo.
 
 ## Prova su iPad
 
