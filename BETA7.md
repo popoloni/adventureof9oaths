@@ -106,3 +106,9 @@ Il [controllo WebKit e ZIP](https://github.com/popoloni/adventureof9oaths/action
 |---|---|
 | UltimoRomano.swiftpm | `e05992586a61dc95be12d8a5eeff1f978f3f07003988972e42b8ef0a3ee5297b` |
 | NonoGiuramento.swiftpm | `b61652a3084f2b6936b364a871081a069e4efa12f2653a84cbcd8daf90c2898a` |
+
+Il [simulatore iPad A16 con sistema 26.5](https://github.com/popoloni/adventureof9oaths/actions/runs/52702236703/job/163104180245) ha verificato l’avvio, il salvataggio automatico, la riapertura, il salvataggio manuale e le venti scene di ciascun progetto. Il controllo ha disegnato altre 19 schermate nel II e 13 nel III. In entrambe le lingue il test tocca i comandi alla radice e durante l’evacuazione, ricarica dopo ogni azione e verifica il completamento.
+
+Il [controllo sui due progetti originali](https://github.com/popoloni/adventureof9oaths/actions/runs/52702236703/job/163104179703) ha compilato, installato e avviato anche le copie senza codice di prova. Il processo di ciascun gioco è rimasto attivo e la grafica era visibile alla prima acquisizione utile. In una precedente esecuzione del III il simulatore aveva restituito schermate uniformi prima di mostrare la copertina. Il ritardo non si è ripetuto nel controllo finale.
+
+**Esito al 30 dicembre 2026** · Tutti e quattro i controlli GitHub Actions sono superati. Resta da valutare su iPad fisico l’esperienza in Swift Playgrounds, inclusa la leggibilità dei dettagli e la comprensione degli indizi alla prima partita.
