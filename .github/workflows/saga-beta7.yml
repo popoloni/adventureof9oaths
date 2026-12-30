@@ -41,7 +41,7 @@ jobs:
             node books/01-house-of-tides/qa/$name.js dist/Maree.swiftpm/Resources/gioco.js
           done
           node books/01-house-of-tides/qa/percorso.js
-          for name in floors6 trials6 explore6 navigation motion series ground7 gorge7 house7 continuity7 investigation saga23 saga4 saga56 saga7 tides7; do node tools/$name.js; done
+          for name in floors6 trials6 explore6 navigation motion series ground7 gorge7 house7 continuity7 investigation saga23 saga4 saga56 saga7 tides7 echoes1 tablet7; do node tools/$name.js; done
       - run: |
           export TRACES="$RUNNER_TEMP/traces"
           mkdir "$TRACES"

@@ -2,3 +2,4 @@ Beta 7 • I–VII • feature/beta7-saga
 Based on feature/beta7-piloti-ii-iii @ db9559093fcd67e680fc4d29a29d10cfecd2d516
 Normal title and prologue only. Keep unlocked chapters and resume.
 Rebuild with python3 tools/package_beta7.py and compare tools/beta7_sha256.txt.
+Validation pass 2 • shared motion control, larger menu targets, IV and VII staging.
