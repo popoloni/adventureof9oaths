@@ -1,4 +1,6 @@
-# Adventure of the Nine Oaths · Beta 7.3
+# Adventure of the Nine Oaths · I 7.4 · II–VII 7.3
+
+[Volume I · Beta 7.4 e verifica delle 41 schede](BETA74.md) · [SHA-256](tools/beta74_sha256.txt) · [Piano per i volumi II–VII](docs/PIANO_74_II_VII.md)
 
 Sette avventure punta e clicca tratte da *I nove giuramenti / The Nine Oaths* di Enrico Papalini. Puoi cominciare da qualsiasi volume. Ogni avventura comprende un prologo, 18 capitoli e un epilogo. Ogni ZIP contiene un progetto per iPad, un gioco HTML offline e la guida bilingue `Inizia_qui_Start_here.txt`.
 
@@ -8,13 +10,15 @@ Seven standalone point-and-click games. Each book includes a prologue with an op
 
 **Optional review** · Hold the medallion above the title for two seconds, release and choose **Enable debug**. Choose a chapter and use **Comment** or **Mark a spot**. Return to **Title** to export the log. Review is off at launch.
 
-[Beta 7.3 · Guida e verifiche / Guide and checks](BETA73.md) · [SHA-256 dei sette ZIP](tools/beta73_sha256.txt) · [Guida per gli autori / Editing the games](BOOKS.md)
+[Beta 7.3 · Guida e verifiche / Guide and checks](BETA73.md) · [SHA-256 storici della 7.3](tools/beta73_sha256.txt) · [Guida per gli autori / Editing the games](BOOKS.md)
 
 **[Scarica la Beta 7.2 / Download Beta 7.2](https://github.com/popoloni/adventureof9oaths/releases/tag/v1.0.0-beta.7.2)** · [Risultati dei test / Test report](BETA72_TESTS.md) · [Beta 7 originale / Original Beta 7](https://github.com/popoloni/adventureof9oaths/releases/tag/v1.0.0-beta.7)
 
 ## Avvio / Start playing
 
-Per generare i sette ZIP della 7.3 da questo ramo esegui `python3 tools/package_beta7.py`. Li trovi in `dist/saga-beta7-3/`. La tabella rimanda alla precedente release 7.2. / Build the seven 7.3 archives from this branch with the same command. The download table links to the earlier 7.2 release.
+Per il solo Volume I usa `python3 tools/package_beta7.py --maree`. Lo ZIP 7.4 viene scritto in `dist/maree-beta7-4/`. Senza `--maree` i sette ZIP finiscono in `dist/saga-beta7-mixed/`. La tabella rimanda alla precedente release 7.2.
+
+Build Book I with `python3 tools/package_beta7.py --maree`. This branch packages 7.4 for Book I and keeps 7.3 for Books II–VII. The download table below links to the earlier 7.2 release.
 
 1. **ZIP** · Estrai l’archivio del volume scelto. Su iPad, toccalo nell’app File. / Extract the archive of your chosen volume. On iPad, tap it in Files.
 2. **iPadOS 17+** · Apri il progetto `.swiftpm` in Swift Playground e tocca ▶. Ruota l’iPad in orizzontale per ingrandire la scena. / Open the complete `.swiftpm` project in Swift Playground and tap ▶. Landscape gives you a larger play area.
@@ -72,7 +76,7 @@ La saga conta 227 scene registrate. Le 156 destinazioni dei percorsi locali sono
 
 ## Build from source
 
-Use `feature/beta7-3-review` for the review build or check out `v1.0.0-beta.7.2` to reproduce the previous release. From the repository root, use Python 3.10+ and Node.js. The standard build needs no third-party packages. Open the generated files in `dist/` as described above.
+Use `feature/beta7-4-maree` for Book I 7.4, `feature/beta7-3-review` for the original 7.3 builds or check out `v1.0.0-beta.7.2` to reproduce the previous release. From the repository root, use Python 3.10+ and Node.js. The standard build needs no third-party packages. Open the generated files in `dist/` as described above.
 
 ```sh
 python3 tools/build.py all
@@ -80,7 +84,7 @@ python3 tools/build.py all
 python3 tools/build.py 02-the-last-roman
 ```
 
-To package the seven titles, run `python3 tools/package_beta7.py` with Python 3.10+. The script reopens each archive, checks the file list and CRCs, compares the contained games with the build and writes `dist/saga-beta7-3/SHA256SUMS` alongside the seven numbered ZIPs.
+To package the seven titles, run `python3 tools/package_beta7.py` with Python 3.10+. The script reopens each archive, checks the file list and CRCs, compares the contained games with the build and writes `dist/saga-beta7-mixed/SHA256SUMS` alongside the seven numbered ZIPs.
 
 ## Repository layout
 
@@ -177,7 +181,7 @@ python3 tools/visual.py compare dist/reference dist/run --platform ipad
 
 **Limiti dei test** · I percorsi automatici verificano le azioni previste. Per valutare il movimento e la risposta al tocco serve una prova diretta su iPad con Swift Playground.
 
-**Test limits** · See the [Beta 7.3 review checks](BETA73.md) and the [Beta 7.2 checks](BETA72.md). The [Beta 7 guide](BETA7.md) and [original verification report](BETA7_TESTS.md) describe the earlier build. Automated routes do not measure branch coverage or determine how the controls and motion feel in Swift Playground on a physical iPad.
+**Test limits** · See [Beta 7.4 for Book I](BETA74.md), the [Beta 7.3 review checks](BETA73.md) and the [Beta 7.2 checks](BETA72.md). The [Beta 7 guide](BETA7.md) and [original verification report](BETA7_TESTS.md) describe the earlier build. Automated routes do not measure branch coverage or determine how the controls and motion feel in Swift Playground on a physical iPad.
 
 ## Archivio / Archive
 
