@@ -78,7 +78,10 @@ for(const lang of ['it','en']){
  for(const [flags,img] of [[quayFlags,quay],[g.S.flags,'luogo6b']]){
    g.commands=[];g.slotPicture('passerella',0,0,12,flags);assert.equal(pictures()[0],img);
  }
- step(4);step(5);
+ step(4);
+ const shield=g.places().find(p=>p.actor==='sigurd');
+ assert(Math.abs(shield.mx-g.S.x)>180,'Svan is standing on Sigurd');
+ step(5);
  for(const id of ['child','shield','stay']){
    tap(id);resume();
    assert.doesNotMatch(text(),/Runa|ago\b|needle|Sono qui|I am here/);

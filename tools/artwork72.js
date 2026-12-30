@@ -87,6 +87,8 @@ for(const folder of fs.readdirSync(root).filter(f=>f.endsWith('.swiftpm'))){
      const image=state(j);
      g.S.trials6={c12s1:p};render(()=>dock.paint(7,12));
      assert.equal(state(j),image);
+     const count=g.commands.find(c=>c[0]==='txt'&&c[1].endsWith(' / 64'));
+     assert(count[3]-31>211&&count[2]+100<800,'Goal or inspection tooltip hides the count');
    }
    g.S.flags.c12s1=true;g.S.trials6={};
    render(()=>dock.paint(7,12));state(3);

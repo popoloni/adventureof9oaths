@@ -230,7 +230,7 @@
     draw('save');draw('move',-52*k,-252*k);draw('scale',k,k);
     paintLoad(f('c12s1')?{focus:3}:p||{focus:-1},true);
     draw('restore');
-    badge(224,195,aboard()+' / 64',296);
+    badge(651,275,aboard()+' / 64',296);
  };
  a.add('c12s1',t('La linea di carico','The load line'),{
   question:t('Tieni il segno rosso dello scafo sopra il pelo dell’acqua.','Keep the red mark on the hull above the water.'),
@@ -291,7 +291,7 @@
    group.forEach(function(q){
      if(q.id==='c12s4')q.px=639;
      if(q.actor!=='sigurd')return;
-     q.mx=423;q.foot=809;q.px=612;q.py=843;
+     q.mx=343;q.foot=809;q.px=612;q.py=843;
      blockActor(q);q.direction=-1;q.gesture='reach';
    });
  };
