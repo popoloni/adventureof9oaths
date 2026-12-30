@@ -80,8 +80,10 @@ for(const lang of ['it','en']){
       assert(labels().includes(count));assert(!g.f('c12s1'));
       assert.equal(heard(/Sessantaquattro a bordo/),0);
       // Count all four people, including those still on shore.
-      const people=g.commands.filter(op=>op[0]==='oval'&&op[3]===17&&op[4]===19&&op[5]==='#e1ac79');
-      assert.equal(people.length,4);assert.equal(people.filter(op=>op[1]<580).length,n-60);
+      const people=g.commands.map((op,i)=>[op,g.commands[i-2]]).filter(([op])=>
+        op[0]==='img'&&['roles2','roles4'].includes(op[1])&&op[8]===512&&op[9]===512);
+      assert.equal(new Set(people.map(([op])=>[op[1],op[6],op[7]].join())).size,4);
+      assert.equal(people.length,4);assert.equal(people.filter(([,move])=>move[0]==='move'&&move[1]<580).length,n-60);
       if(n<64)incomplete();
     }
   }

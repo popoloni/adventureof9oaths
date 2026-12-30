@@ -142,23 +142,16 @@
  });
  var step=storyData[14].steps[5],old=step.after;
  step.after=old+'|n>'+casePhrase('Yue riavvolse l’originale. Davanti a Shen rimase la copia, una lacuna e una riga vuota.','Yue rolled up the original. Shen kept the copy with a gap and a blank line.');
- function scribe(x,cloak,hair,beard){
-   var skin='#d7a076';
-   oval(x,608,103,16,'#11191fa0');
-   [-1,1].forEach(function(k){box(x+k*29-22,543,44,66,8,'#392c27');});
-   poly([x-64,430,x-28,411,x+28,411,x+64,430,x+88,563,x+46,573,x+42,584,x-50,584,x-87,553],cloak,'#38241d',3);
-   line([x-60,434,x+34,560,x+41,579],gold,6);
-   oval(x,384,49,62,skin,'#43251b',3);
-   oval(x,355,52,36,hair);box(x-50,348,99,19,7,hair);
-   [-1,1].forEach(function(k){oval(x+k*21,385,5,4,ink);line([x+k*10,376,x+k*32,372],hair,5);});
-   line([x,386,x-6,401,x+6,402],'#9c644a',3);
-   poly([x-46,398,x,424,x+45,397,x+37,434,x,beard?478:449,x-35,432],hair);
-   oval(x+43,459,10,10,gold);
+ // The two speakers use full-length figures in the existing costume sheets.
+ function speakers(focus){
+   a.view('archivio',[]);
+   peopleSprite(['roles1',615,516,280,504],275,589,303,1,0,false,false,0,false,focus===0?'speak':'stand');
+   peopleSprite(['roles4',598,1,346,510],675,589,291,-1,0,false,false,0,false,focus===1?'speak':'listen');
  }
  a.add('c17s0',t('La voce e la traduzione','The witness and the translation'),{
    question:t('Chi ricorda la festa? Chi ha scelto le parole che ho udito?','Who recalls the feast? Who chose the words I heard?'),focusCount:2,
    draw:function(p,b){
-    a.view('archivio',[]);scribe(275,'#555d6d','#dad3bd',true);scribe(675,'#6b4037','#39241e',false);
+    speakers(p.focus);
     a.caption('Theodoros',275,619,248,p.focus===0?blue:gold);a.caption('Orm',675,619,217,p.focus===1?blue:gold);
     a.list(b,[['translate',t('Chiedi a Orm','Ask Orm'),p.focus===1],['repeat',t('Fai ripetere','Ask him to repeat'),p.focus>=0]]);
    },

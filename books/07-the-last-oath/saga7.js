@@ -148,12 +148,15 @@
     for(var r=1;r<5;r++)line([112+r*9,y-94+22*r,554-r*10,y-94+22*r],'#b87745',3);
     line([134,y,510,y],'#ff5d43',10);
     box(54,568,534,89,0,'#154b5cd9');line([55,568,583,568],'#d2f3df',4);
-    a.timber(584,503,302,61);
+    // The landing stage has two levels. Cargo rests below the people.
+    a.timber(584,429,302,135);
+    var figures=[['roles2',512,512],['roles4',1024,0],['roles2',1024,0],['roles4',1024,512]];
     for(var j=0;j<2;j++)a.chest(j<removed?673+j*130:215+j*189,j<removed?500:y-95,j?'II':'I');
     for(j=0;j<4;j++){
-      var on=j<n-60,x=on?202+j*80:618+j*76,head=on?y-157:357;
-      oval(x,head,17,19,'#e1ac79','#47261c',2);
-      poly([x,head+16,x-24,head+74,x+26,head+74],j%2?'#bfa263':'#467a74','#281924',3);
+      var on=j<n-60,x=on?202+j*80:618+j*76,feet=on?y-95:429,fig=figures[j];
+      var size=[109,85,110,92][j];
+      draw('save');draw('move',x,feet);draw('scale',on?1:-1,1);
+      draw('img',fig[0],-size/2,-size,size,size,fig[1],fig[2],512,512);draw('restore');
     }
     a.caption(n+' / 64',203,294,228);a.caption((64-n)+L(' a terra',' ashore'),740,294,264);
     a.list(b,[['pair',t('Imbarca due persone','Board two people')],['unload',t('Sbarca una cassa','Unload one crate'),removed===2]]);
@@ -191,7 +194,15 @@
     a.view('luogo6b',i<3?[['einar',388,820,407,1,true],['ragazzo',i?188:600,831,268,1],['svan',802,827,442,1,i>0],['sigurd',i===2?1242:1129,838,456,-1]]:[['runa',526,829,450,1,true],['svan',875,828,431,-1]]);
     if(i<3){
      var x=i===2?791:620;
-     a.timber(698,514,188,47);oval(x,465,92,92,'#743d31','#b78845',9);line([x-77,465,x+77,465],gold,8);oval(x,465,27,27,'#67797a',gold,3);
+     a.timber(698,514,188,47);
+     oval(x,475,78,79,'#71392b','#492d1b',6);
+     for(var band=-2;band<=2;band++){
+       var h=Math.sqrt(73*73-band*band*676);
+       line([x+band*26,475-h,x+band*26,475+h],'#451e19',3);
+     }
+     oval(x,475,74,75,null,'#d7ad69',5);
+     for(var k=0;k<12;k++)oval(x+67*Math.cos(k*Math.PI/6),475+67*Math.sin(k*Math.PI/6),3,3,'#e5c688');
+     oval(x,475,26,26,'#293639','#b28f58',5);oval(x-3,472,18,18,'#758487');oval(x-9,465,6,6,'#bfd0ce');
     }else line([619,558,705,615],cream,4);
   },
   [['child',t('Affidalo a Einar','Give him to Einar')],['shield',t('Ruota lo scudo','Turn the shield'),t('Il bordo urterebbe il ragazzo.','The rim would hit the boy.')],['stay',t('Resta con Svan','Stay with Svan'),t('Sigurd è ancora bloccato.','Sigurd is still trapped.')]],

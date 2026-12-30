@@ -18,7 +18,7 @@ const wrong={
  '6/c08s3':'walk2 walk0 walk1 ok l0 r1 l1 r0 l2 r1 l3 r2 ok',
  '7/c10s3':'word0 word1 ok'
 };
-const counts={plays:0,optional:0,echoes:0,loads:0,errors:0,slots:0,corrupt:0};
+const counts={plays:0,optional:0,echoes:0,permutations:0,loads:0,errors:0,slots:0,corrupt:0};
 const tested=new Set();
 for(const name of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm'))){
  const res=path.join(dist,name,'Resources');
@@ -116,7 +116,32 @@ for(const name of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm'))){
      if(page.order)reject({focus:0,seen:0});
      if(page.tokens)reject({links:[page.to.length]});
      if(key==='5/c15s4'&&i>0)reject({choice:-1});
-     if(g.trialsByStep6[step.flag].pages[i].echo)counts.echoes++;
+     if(page.echo){
+       counts.echoes++;
+       assert.equal(page.points.length,3);
+       const echo=g.save();
+       const facts=()=>JSON.stringify([g.S.flags,g.S.bag,g.caseRecords(),g.S.notes]);
+       const before=facts();
+       for(const order of ['012','021','102','120','201','210']){
+         load(echo);
+         for(let j=0;j<3;j++){
+           const id='p'+order[j];
+           tap(id);
+           if(!j){
+             tap(id); // A second touch is not a second observation.
+             paint();assert(!g.targets.some(t=>t.id==='t6:ok'));
+             tap('back');assert(!g.f(step.flag));
+             open(step);load(raw);
+           }
+           assert.equal(g.U.trial6,step.flag);
+           assert.equal(facts(),before,key+' inspection gave a conclusion');
+         }
+         assert.equal(g.S.trials6[step.flag].seen,7);
+         paint();assert(g.targets.some(t=>t.id==='t6:ok'));
+         counts.permutations++;
+       }
+       load(echo);
+     }
      if(process.env.TRIAL_FRAMES)fs.writeFileSync(path.join(process.env.TRIAL_FRAMES,key.replace('/','-')+'-'+i+'-'+lang+'.json'),JSON.stringify(g.S));
     }
     tap(id);
@@ -146,6 +171,7 @@ for(const name of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm'))){
 }
 assert.deepEqual([...tested].sort(),Object.keys(routes).sort());
 assert.equal(counts.echoes,18);
+assert.equal(counts.permutations,108);
 assert.equal(counts.plays,130);
 assert.equal(counts.optional,4);
 assert.equal(counts.errors,18);
