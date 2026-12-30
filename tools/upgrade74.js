@@ -36,7 +36,12 @@ for(const folder of fs.readdirSync(before).filter(f=>f.endsWith('.swiftpm')).sor
     seen.add(t.id);
     for(const k of ['id','lang','won','bag','flags'])assert.equal(json(g.S[k]),json(t[k]),id+' '+key+' '+k);
     if(t.talk){assert.equal(g.U.talk?.index,t.talk.index,key);dialogues++;}
-    if(t.resume?.choice){assert(g.U.choices,id+' lost '+key);choices++;}
+    if(t.resume?.choice){
+      assert(g.U.choices,id+' lost '+key);
+      assert.equal(json(g.U.choices.options),json(t.resume.choice.options),id+' changed options');
+      assert.equal(g.U.choices.title,t.resume.choice.title,id+' changed title');
+      choices++;
+    }
     if(g.U.panel==='trial6')trials++;
     const out=g.save();assert(g.boot(out));assert.equal(g.S.id,t.id);
   }

@@ -55,6 +55,15 @@ for(const pkg of fs.readdirSync(dist).filter(f=>f.endsWith('.swiftpm')).sort()){
    assert.equal(player.U.talk.index,+index);
    const report=player.reviewDiary73.context(null,player.commands);
    assert(report.body.includes('7.4 / 0'+v+' / '+player.S.id+' / '+action+' / '+(+index+1)),report.body);
+   if(player.S.id==='c00'){
+     // In a guided prologue the bottom quarter belongs to the subtitle.
+     // Both a floating hint and the tutorial skip button would cover it.
+     player.S.guida=true;player.S.gesti={};player.paint();
+     assert(player.guided());assert.equal(player.captionFrame6,player.commands);
+     assert(!player.targets.some(t=>t.id==='skip'),id+' tutorial over a caption');
+     const prior=player.commands.length;player.tutorial();
+     assert.equal(player.commands.length,prior,id+' hidden text');
+   }
    list.push(raw);
   }
  }

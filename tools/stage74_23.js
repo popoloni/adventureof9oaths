@@ -75,12 +75,35 @@ for(const volume of [2,3])for(const lang of ['it','en'])for(const cup of [false,
     const afterMove=shot('muirenn','fidchell74').map(c=>c[2]);
     assert.deepEqual([...afterMove],[beforeMove[0],beforeMove[1]-100,beforeMove[2]]);
     start(6);before(2);
-    if(cup)visit('caithness',1);
+    const inspect=()=>{g.exploreTap6('x6find');return g.U.explore6.say;};
+    function travel(i){g.exploreTap6('x6dismiss');g.exploreTap6('x6to:'+i);}
+    function cart(paid){
+      if(paid){travel(4);travel(1);}
+      travel(0);inspect();travel(1);travel(2);inspect();travel(1);travel(4);inspect();
+      assert(g.U.explore6.question);
+      const caption=frame().filter(c=>c[0]==='txt').map(c=>c[1]).join(' ');
+      assert.match(caption,paid?/Ho pagato|I paid/:/Pago le due|Pay for two/);
+      g.exploreTap6('x6no');assert(!g.S.explore6.paths.caithness.solved);
+      inspect();g.exploreTap6('x6yes');assert(g.S.explore6.paths.caithness.solved);
+      assert.match(g.U.explore6.say,paid?/ha fasciato|bandaged/:/offrire|Offer/);
+      assert.equal(g.has('itemc06s1'),!paid);
+    }
+    if(cup){assert(g.exploreOpen6());cart(false);g.exploreTap6('x6exit');}
     hit(2);next();shot('silver','romano74',4);finish();
-    visit('caithness',5);
+    const afterPayment=g.save();
+    assert(g.exploreOpen6());load();assert.equal(g.S.explore6.paths.caithness.at,5);
+    assert.match(inspect(),/pronta|ready/);
+    if(cup)assert.match(JSON.stringify(g.fieldNotes6()),/devo reggere|need to hold/);
+    g.exploreTap6('x6exit');
+    if(!cup)load(afterPayment); // First visit after treatment.
     assert(!g.places().some(p=>p.id==='c06s4'));
     hit(3);shot('splint','romano74',631);next();shot('letter','famiglia74',4);
-    finish();assert(g.places().some(p=>p.id==='c06s4'));hit(4);
+    finish();assert(g.exploreOpen6());load();
+    assert.match(inspect(),/fissata|bound to/);
+    if(!cup)cart(true);
+    load();assert.match(JSON.stringify(g.fieldNotes6()),/ha fasciato|bandaged/);
+    g.exploreTap6('x6exit');assert(!g.has('itemc06s1'));
+    assert(g.places().some(p=>p.id==='c06s4'));hit(4);
     start(7);before(3);hit(3);shot('ash','piena74');
     const piece='itemc07s0',alias='itemc14s3';
     assert(g.has(piece)&&!g.has('itemc07s2'));

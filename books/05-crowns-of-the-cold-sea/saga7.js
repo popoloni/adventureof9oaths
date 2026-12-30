@@ -70,9 +70,10 @@
      line([914,232,1197,680],'#ffffff23',6);
      draw('restore');draw('restore');
      if(scar){
-       draw('save');draw('clip',56,251,810,408,16);draw('img','scena6_0',56,251,816,408);draw('restore');
+       draw('save');draw('clip',56,251,810,408,16);draw('img','scena6_0',56,251,810,408,273,0,540,272);draw('restore');
      }
-     banner(460,291,543,side?l('Porta   ·   vicolo','Door   ·   alley'):l('La porta copre il vicolo','Door obscuring the alley'));
+     // Keep the other hand out of frame until the embrace.
+     if(!scar)banner(460,291,543,side?l('Porta   ·   vicolo','Door   ·   alley'):l('La porta copre il vicolo','Door obscuring the alley'));
      choice(b,'front',t('Davanti al banco','Face the stall'),0,!side);
      choice(b,'side',t('Spostati di lato','Step sideways'),1,side);
      if(side)choice(b,'bag',t('Segui la borsa','Watch the bag'),2,bag);

@@ -17,7 +17,7 @@
  function shed(flags){
    tile(coast,0,0,0,1500,1000);
    if(flags.c03s1){
-     stone(1,693,441,51);
+     stone(1,779,440,54);
      stone(2,flags.c03s3?863:963,442,56);
      if(flags.c03s2)stone(1,852,715,81);
    }
@@ -141,6 +141,32 @@
  };
  var caith=expeditions6.areas.find(function(a){return a.id==='caithness';});
  caith.start=function(){return f('c06s2')?5:1;};
+ // A late inspection reconstructs the debt. Neither the map nor its
+ // journal entry can ask Aila to make the payment or repeat the treatment.
+ var readCart=caith.description7;
+ caith.description7=function(i,c,d){
+   if(f('c06s2')){
+     if(i===1)return 'La ruota ha tirato a sinistra per tutta la discesa.~The wheel pulled left all the way down.';
+     if(i===4)return 'Il carro ha portato il bambino da Muirenn. La striscia di cuoio ha tenuto.~The cart took the boy to Muirenn. The leather binding held.';
+     if(i===5&&f('c06s3'))return 'La stecca è fissata al braccio del bambino. Muirenn mi ha dato la lettera di Astrid.~The splint is bound to the boy’s arm. Muirenn has given me Astrid’s letter.';
+   }
+   if(readCart)return readCart(i,c,d);
+ };
+ var paid={
+   quest:'Che cosa tratteneva il carro?~What held up the cart?',
+   ask:'Come ho convinto l’amministratore a lasciar partire il carro?~How did I persuade the steward to let the cart go?',
+   answers:['Ho pagato le due giornate arretrate.~I paid for the two days of labour.','Ho impegnato un altro figlio della famiglia.~I pledged another child of the family.'],
+   retry:'Sul conto c’erano giornate di lavoro. Nessun nome.~The account listed days of labour. No names.',
+   result:'Ho pagato le due giornate in argento. Ora devo reggere la stecca.~I paid for the two days in silver. Now I need to hold the splint steady.'
+ };
+ Object.keys(paid).forEach(function(key){
+   var before=caith[key];
+   Object.defineProperty(caith,key,{enumerable:true,get:function(){
+     if(!S||!f('c06s2'))return before;
+     if(key==='result'&&f('c06s3'))return 'Ho pagato le due giornate in argento. Muirenn ha fasciato il braccio mentre reggevo la stecca.~I paid for the two days in silver. Muirenn bandaged the arm while I held the splint steady.';
+     return paid[key];
+   }});
+ });
  var here=exploreOpen6;
  exploreOpen6=function(){
    if(!here())return false;
