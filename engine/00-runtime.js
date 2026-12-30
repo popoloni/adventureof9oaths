@@ -245,6 +245,9 @@ function tick(t){
   if(U.panel||U.mode!=='play')return;
   if(U.walk){
     var w=U.walk,leg=w.via&&w.via.length?w.via[0]:w,dx=leg.x-S.x,dy=leg.y-S.y,r=Math.hypot(dx,dy),delta=dt*(S.fast?.72:.405);
+    // BEGIN stride
+    delta=stride74.advance(w,dt,r,dx);
+    // END stride
     if(Math.abs(dx)>3)S.facing=dx<0?-1:1;
     if(r>delta){
       S.x+=dx*delta/r; if(Math.abs(leg.x-S.x)<.001)S.x=leg.x; S.y=Math.max(floorY(S.x),S.y+dy*delta/r);if(Math.floor((U.distance+delta)/153)>Math.floor(U.distance/153))soundCue('step');

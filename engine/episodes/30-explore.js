@@ -178,6 +178,9 @@ var walkingAtlas6=(function(){
     var u=U.explore6;
     if(S.still6||!Number.isFinite(u.step))return d.x;
     var r=Math.max(0,T-u.step)*(S.fast?1.32:.78);
+    // BEGIN stride
+    r=stride74.travel(T-u.step,Math.abs(d.x-u.from));
+    // END stride
     return u.from+clamp(d.x-u.from,-r,r);
   }
   function tap(id,x,y){

@@ -213,6 +213,17 @@ final class Disegnatore {
                 ctx.rotate(by: c.numero(1))
             case "alpha":
                 ctx.setAlpha(max(0, min(1, c.numero(1, 1))))
+            // BEGIN stride
+            case "cut":
+                guard c.count > 1, let punti = c[1] as? [Any], punti.count >= 6 else { continue }
+                ctx.beginPath()
+                ctx.move(to: CGPoint(x: punti.numero(0), y: punti.numero(1)))
+                for i in stride(from: 2, to: punti.count - 1, by: 2) {
+                    ctx.addLine(to: CGPoint(x: punti.numero(i), y: punti.numero(i+1)))
+                }
+                ctx.closePath()
+                ctx.clip()
+            // END stride
             case "clip":
                 ctx.addPath(bordo(c.rettangolo(1), c.numero(5)))
                 ctx.clip()

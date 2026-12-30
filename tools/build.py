@@ -20,6 +20,13 @@ def build(volume,originals=None):
     app=ROOT/"platforms/ipad"
     meta=data(src/"book.json")
     assert meta["id"]==volume and meta["storage"]
+    # Optional articulated actors use polygon clips on both backends. Omit
+    # their hooks from older books so their published archives stay identical.
+    def runtime_source(p):
+        text = read(p)
+        if not meta.get("stride"):
+            text = re.sub(r"(?ms)^ *// BEGIN stride\n.*?^ *// END stride\n", "", text)
+        return text
     keys=[data(p)["storage"] for p in (ROOT/"books").glob("*/book.json")]
     if len(set(keys))!=len(keys):
         raise ValueError("Every volume needs a unique save namespace")
@@ -68,7 +75,7 @@ def build(volume,originals=None):
             sources.append(engine/"review"/"episode74.js")
     game="".join("var "+k+"="+json.dumps(v,ensure_ascii=False)+";\n" for k,v in payload.items())
     for p in sources:
-        text=read(p)
+        text=runtime_source(p)
         if p.parent == engine/"review":
             text=text.replace("__REVISION__",meta["revision"]).replace("__REVISION_TAG__",meta["revision"].replace(".","_"))
         game+="\n// "+str(p.relative_to(ROOT))+"\n"+text+"\n"
@@ -81,7 +88,7 @@ def build(volume,originals=None):
     res=target/"Resources"
     res.mkdir(parents=True)
     for p in app.glob("*.swift"):
-        text=read(p).replace("__PACKAGE__",meta["package"]).replace("__TITLE__",meta["name"].replace('"','\\"'))
+        text=runtime_source(p).replace("__PACKAGE__",meta["package"]).replace("__TITLE__",meta["name"].replace('"','\\"'))
         (target/p.name).write_text(text,encoding="utf-8")
     (res/"gioco.js").write_text(game,encoding="utf-8")
     subprocess.run(["node","--check",res/"gioco.js"],check=True)
@@ -111,7 +118,7 @@ def build(volume,originals=None):
     bank=sounds()
     for sound,sample in bank.items():
         (res/(sound+'.wav')).write_bytes(sample)
-    runtime=read(web/"browser.js").replace('/*STORAGE*/""',json.dumps(meta["storage"]),1)
+    runtime=runtime_source(web/"browser.js").replace('/*STORAGE*/""',json.dumps(meta["storage"]),1)
     runtime=runtime.replace("data:image/png;base64,","data:image/webp;base64,")
     runtime=runtime.replace('/*EFFECTS*/{}',json.dumps({k:'data:audio/wav;base64,'+b64encode(v).decode('ascii') for k,v in bank.items()}),1)
     runtime=runtime.replace('/*AUDIO*/""',json.dumps("data:audio/mpeg;base64,"+encode(audio) if audio.exists() else ""),1)

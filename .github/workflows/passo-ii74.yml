@@ -1,0 +1,67 @@
+name: L’ultimo romano · 7.4 · Stanza e camminata
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/beta7-4-passo-ii]
+    paths: ['tools/beta74_series_sha256.txt', '.github/workflows/passo-ii74.yml']
+permissions:
+  contents: read
+concurrency:
+  group: passo74-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  apple:
+    name: iPad · ${{ matrix.phase }} · II e III
+    runs-on: macos-26-intel
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [scenes, simulator, device]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check packages and the untouched control volume
+        run: |
+          python3 tools/package_beta7.py
+          cd dist/saga-beta7-4
+          shasum -a 256 -c ../../tools/beta74_series_sha256.txt
+          for file in 0[23]*.zip; do unzip -oq "$file"; done
+          for pkg in *.swiftpm; do diff -qr "$pkg" "../$pkg"; done
+      - name: Compile the original projects and boot iPad where applicable
+        if: matrix.phase != 'scenes'
+        run: python3 tools/apple_package.py --pilots --only ${{ matrix.phase }}
+      - name: Check 24 saved scenes and chapter starts in the simulator
+        if: matrix.phase == 'scenes'
+        run: |
+          export TRACES="$RUNNER_TEMP/traces"
+          export SAGA74_SAMPLES="$RUNNER_TEMP/samples"
+          mkdir -p "$TRACES"
+          node tools/stanza74.js dist/saga-beta7-4
+          node tools/stride74.js dist/saga-beta7-4
+          node tools/touch-series.js 2 3
+          node tools/scene_samples74.js "$TRACES" dist/saga-beta7-4 "$SAGA74_SAMPLES" 2 3
+          python3 tools/apple.py --pilots --only simulator
+  routes:
+    name: WebKit · II
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 tools/package_beta7.py
+          (cd dist/saga-beta7-4 && sha256sum --strict -c ../../tools/beta74_series_sha256.txt && for f in *.zip; do unzip -oq "$f"; done)
+          export TRACES="$RUNNER_TEMP/traces"
+          mkdir -p "$TRACES"
+          node tools/stanza74.js dist/saga-beta7-4
+          node tools/stride74.js dist/saga-beta7-4
+          node tools/touch-series.js 2
+          node tools/scene_samples74.js "$TRACES" dist/saga-beta7-4 "$RUNNER_TEMP/samples" 2
+          python3 -m venv "$RUNNER_TEMP/env"
+          source "$RUNNER_TEMP/env/bin/activate"
+          pip install playwright
+          playwright install --with-deps webkit
+          python3 tools/web_routes.py "$TRACES" --dist dist/saga-beta7-4 --runs 2it0 2it1 2en0 2en1

@@ -99,13 +99,19 @@ for(const lang of ['it','en'])for(const assist of ['adventure','classic','story'
   use(1335,500,'c02s3');
   assert.match(draw(),lang==='it'?/ago nella borsa/:/needle in my bag/);
   speak();step(3);assert(g.has(needle));
-  button('bag');
+  if(reverse)button('bag');
+  else{
+    button('explore6');if(g.S.explore6.paths.casa.map)button('x6map');
+    button('x6bag74');assert.equal(g.U.panel,'bag');assert(!g.S.explore6.active);
+  }
   if(reverse){
     const [x,y]=center('item:'+needle);
     g.event('down',1,x,y,g.T+40);g.event('move',1,1335,500,g.T+60);
     g.event('up',1,1335,500,g.T+34);touches++;
   }else{
     button('item:'+needle);assert.equal(g.U.selected,needle);
+    button('explore6');assert.equal(g.U.selected,needle);
+    reload();button('x6exit');assert.equal(g.U.selected,needle);
     tap(1335,500);
   }
   finish();assert(!g.has(needle));speak();step(4);

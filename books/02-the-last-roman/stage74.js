@@ -288,3 +288,32 @@
    return story();
  };
 })();
+
+// Older saves may be sitting on an overlap menu. Its pixel coordinates no
+// longer select both drawings. Rebind the same choices to the live objects,
+// including anything set down by the player. Do not select one on reload.
+;(function(){
+  var restore=restoreChoice;
+  restoreChoice=function(c){
+    restore(c);
+    if(U.choices||S.id!=='c02'||!c.source||c.source.kind!=='objects'||
+       c.title!=='Che cosa scegli?'||!Array.isArray(c.anchor)||c.anchor.length!==2||
+       !c.anchor.every(Number.isFinite)||!Array.isArray(c.options)||c.options.length<3)return;
+    var list=places(),pairs=[],cancel='Lascia stare';
+    for(var i=0;i<c.options.length;i++){
+      var row=c.options[i];
+      if(!Array.isArray(row)||row[1]!==String(i))return;
+      if(i===c.options.length-1){
+        if(row[0]!==cancel)return;
+        pairs.push([cancel,null]);
+      }else{
+        var matches=list.filter(function(q){return q.title===row[0];});
+        if(matches.length!==1)return;
+        var q=matches[0];
+        list.splice(list.indexOf(q),1);
+        pairs.push([q.title,go.bind(null,q)]);
+      }
+    }
+    U.anchor=c.anchor.slice();ask(c.title,pairs);U.choices.source={kind:'objects'};
+  };
+})();

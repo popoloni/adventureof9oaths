@@ -332,6 +332,17 @@
         case 'scale': ctx.scale(c[1], c[2] == null ? c[1] : c[2]); break;
         case 'turn': ctx.rotate(c[1]); break;
         case 'alpha': ctx.globalAlpha = Math.max(0, Math.min(1, c[1])); break;
+        // BEGIN stride
+        case 'cut': {
+          const points = c[1];
+          ctx.beginPath();
+          ctx.moveTo(points[0], points[1]);
+          for (let i=2; i<points.length; i+=2) ctx.lineTo(points[i], points[i+1]);
+          ctx.closePath();
+          ctx.clip();
+          break;
+        }
+        // END stride
         case 'clip': bordo(c); ctx.clip(); break;
       }
     }

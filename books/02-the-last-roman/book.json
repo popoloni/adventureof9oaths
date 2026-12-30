@@ -8,7 +8,10 @@
   "html": "02_UltimoRomano",
   "storage": "nine-oaths.02-the-last-roman.v1",
   "opening": "c00",
+  "stride": true,
   "sheets": [
+    "cammino",
+    "einar",
     "act2",
     "actadulti",
     "actgiovani",
