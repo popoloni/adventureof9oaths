@@ -1,10 +1,11 @@
 'use strict';
-// Use a frozen 7.3 build and its own touch traces. Never simulate old
+// Use a frozen 7.3 (or 7.2) build and its own touch traces. Never simulate old
 // saves by overwriting the version or injecting flags in a new game.
-// node tools/upgrade74.js <previous dist> <previous traces> <zip contents> [book...]
+// node tools/upgrade74.js <previous dist> <previous traces> <zip contents> [book...] [--from72]
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const assert=require('node:assert/strict');
-const [before,traces,after,...only]=process.argv.slice(2);
+const origin=process.argv.includes('--from72')?'7.2':'7.3';
+const [before,traces,after,...only]=process.argv.slice(2).filter(s=>s!=='--from72');
 assert(before&&traces&&after);
 const json=JSON.stringify,actual=[],expected=only.length?only.map(Number):[2,3,4,5,6,7];
 for(const folder of fs.readdirSync(before).filter(f=>f.endsWith('.swiftpm')).sort()){
@@ -12,7 +13,7 @@ for(const folder of fs.readdirSync(before).filter(f=>f.endsWith('.swiftpm')).sor
  const base=load(before),probe=vm.createContext({});base.runInContext(probe);
  const v=probe.book.volume;
  if(!expected.includes(v))continue;
- assert.equal(probe.book.revision,'7.3');
+ assert.equal(probe.book.revision,origin);
  const candidate=load(after),g=vm.createContext({persist:()=>true});
  candidate.runInContext(g);assert.equal(g.book.revision,'7.4');assert.equal(g.book.id,probe.book.id);assert.equal(g.book.storage,probe.book.storage);
  for(const lang of ['it','en'])for(const guide of [0,1]){
