@@ -27,7 +27,7 @@ jobs:
           python3 tools/isolation.py
           python3 tools/test_logic.py
           python3 tools/package_beta7.py --built
-          (cd dist/saga-beta7-3 && cmp SHA256SUMS ../../tools/beta73_sha256.txt && sha256sum --strict -c SHA256SUMS)
+          (cd dist/saga-beta7-mixed && { cat ../../tools/beta74_sha256.txt; tail -n +2 ../../tools/beta73_sha256.txt; } | cmp SHA256SUMS - && sha256sum --strict -c SHA256SUMS)
           python3 reference/tools/build.py all
           node tools/legacy.js reference/dist
           python3 tools/devtools/build.py
@@ -74,7 +74,7 @@ jobs:
       - name: Replay 28 bilingual paths from the archives in JavaScriptCore
         run: |
           mkdir -p "$RUNNER_TEMP/extracted"
-          for file in dist/saga-beta7-3/*.zip; do
+          for file in dist/saga-beta7-mixed/*.zip; do
             unzip -oq "$file" -d "$RUNNER_TEMP/extracted"
           done
           test "$(find "$RUNNER_TEMP/traces" -name '*.json' | wc -l)" -eq 28
@@ -122,7 +122,7 @@ jobs:
         run: |
           python3 tools/build.py all
           python3 tools/package_beta7.py --built
-          (cd dist/saga-beta7-3 && cmp SHA256SUMS ../../tools/beta73_sha256.txt && sha256sum --strict -c SHA256SUMS)
+          (cd dist/saga-beta7-mixed && { cat ../../tools/beta74_sha256.txt; tail -n +2 ../../tools/beta73_sha256.txt; } | cmp SHA256SUMS - && sha256sum --strict -c SHA256SUMS)
           export TRACES="$RUNNER_TEMP/traces"
           mkdir -p "$TRACES"
           node books/01-house-of-tides/qa/touch.js
@@ -130,7 +130,7 @@ jobs:
       - name: Replay 28 bilingual paths from the archives in WebKit
         run: |
           mkdir -p "$RUNNER_TEMP/extracted"
-          for file in dist/saga-beta7-3/*.zip; do
+          for file in dist/saga-beta7-mixed/*.zip; do
             unzip -oq "$file" -d "$RUNNER_TEMP/extracted"
           done
           test "$(find "$RUNNER_TEMP/traces" -name '*.json' | wc -l)" -eq 28

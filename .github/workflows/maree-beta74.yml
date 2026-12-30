@@ -1,0 +1,59 @@
+name: La Casa delle Maree · Beta 7.4
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/beta7-4-maree]
+    paths: ['books/01-house-of-tides/**', 'tools/beta74_sha256.txt', '.github/workflows/maree-beta74.yml']
+permissions:
+  contents: read
+concurrency:
+  group: maree74-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  apple:
+    name: iPad · ${{ matrix.phase }}
+    runs-on: macos-15
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [device, simulator, scenes]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 tools/test_apple_launch.py
+      - name: Build and verify exactly the project in the ZIP
+        run: |
+          python3 tools/package_beta7.py --maree
+          cd dist/maree-beta7-4
+          shasum -a 256 -c ../../tools/beta74_sha256.txt
+          unzip -q *.zip
+          diff -qr Maree.swiftpm ../Maree.swiftpm
+      - run: python3 books/01-house-of-tides/qa/apple6.py "${{ matrix.phase }}"
+  touch:
+    name: Touch and WebKit · IT and EN
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          python3 tools/package_beta7.py --maree
+          cd dist/maree-beta7-4
+          sha256sum --strict -c ../../tools/beta74_sha256.txt
+          unzip -q *.zip
+      - run: |
+          export TRACES="$RUNNER_TEMP/traces"
+          mkdir -p "$TRACES"
+          for test in touch percorso scelta house6 chest6 sea6 island6 pact6 staging74; do
+            node "books/01-house-of-tides/qa/$test.js" dist/maree-beta7-4/Maree.swiftpm/Resources/gioco.js
+          done
+          node tools/tides7.js
+          node tools/echoes1.js
+          python3 -m venv "$RUNNER_TEMP/qa"
+          source "$RUNNER_TEMP/qa/bin/activate"
+          pip install playwright
+          playwright install --with-deps webkit
+          python3 books/01-house-of-tides/qa/browsers6.py "$TRACES" --dist dist/maree-beta7-4
