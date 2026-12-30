@@ -22,14 +22,74 @@
      if(flags.c03s2)stone(1,852,715,81);
    }
  }
+ // The iron peg, the pool of lamplight, the folded hem and the door belong
+ // to the painting. Keep the same touch points at every presentation scale.
+ var messenger={
+   c02s0:[918,516,132,142],c02s2:[870,744,144,128],
+   c02s3:[1335,500,196,164],c02s5:[187,439,228,452],
+   c02x0:[574,770,118,116]
+ };
+ var steps=storyData[2].steps;
+ function instruction(i,goal,hint){
+   var a=steps[i];
+   a.goal=goal;a.hint=hint;scenes.c02.tasks[i]=[a.flag,goal,hint];
+ }
+ instruction(0,word('Sposta il panno appeso','Move the hanging cloth'),
+   word('Tocca il panno appeso al ferro sul lato destro dell’arco di pietra.','Tap the cloth on the iron peg on the right side of the stone arch.'));
+ instruction(1,steps[1].goal,word('Parla con Runa, accanto alla porta di sinistra.','Talk to Runa by the door on the left.'));
+ instruction(2,word('Raccogli l’ago del morto','Pick up the dead man’s needle'),
+   word('Tocca l’ago col filo blu sul pavimento illuminato, sotto il panno.','Tap the needle with the blue thread on the lit floor below the cloth.'));
+ instruction(3,word('Scuci la fodera del mantello','Unpick the cloak lining'),
+   word('Scegli l’ago nella borsa. Tocca la cucitura blu del mantello sul tavolo, a destra di Aila.',
+        'Select the needle in the bag. Tap the blue stitching on the cloak on the table to Aila’s right.'));
+ instruction(4,steps[4].goal,word('Parla con Aila, davanti al tavolo. Leggerà la pergamena.','Talk to Aila by the table. She can read the parchment.'));
+ instruction(5,steps[5].goal,word('La copia è pronta. Tocca la porta di legno a sinistra di Runa.','The copy is ready. Tap the wooden door to Runa’s left.'));
+ var prompt=actionPrompt,early=earlyResponse;
+ var unpick=word('Per scucire la fodera devo prima scegliere l’ago nella borsa.','I need to select the needle in my bag to unpick the lining.');
+ actionPrompt=function(a){return a===steps[3]?unpick:prompt(a);};
+ earlyResponse=function(a,label){
+   if(S.id!=='c02'||S.assist==='classic')return early(a,label);
+   return tr(label)+'  ·  '+tr(task()[1]);
+ };
+ // Leave the door and the tabletop uncovered. The other chapters using
+ // this backdrop retain their regular cast positions.
+ var slots=castPoints;
+ castPoints=function(n){return S.id==='c02'&&n===2?[[410,818],[1110,857]]:slots(n);};
+ function roomProps(flags){
+   var hem=messenger.c02s3,x=hem[0],y=hem[1],rein=messenger.c02x0;
+   oval(x,y+24,88,17,'#130d08a3');
+   draw('img','oggetti',x-84,y-63,160,98,372,16,347,347);
+   draw('save');draw('move',x+4,y-2);draw('turn',.19);
+   draw('img','oggetti',-74,-48,148,94,372,740,342,331);draw('restore');
+   if(flags.c02s3){
+     draw('save');draw('move',x+8,y+13);draw('turn',-.17);
+     draw('img','tools',-65,-13,130,26,62,107,215,56);draw('restore');
+   }
+   oval(rein[0],rein[1]+24,59,11,'#160d08a3');
+   icon('corda',rein[0],rein[1],106);
+ }
  // The map and ordinary scene use the same positions and number of stones.
  var house=expeditions6.areas.find(function(a){return a.id==='casa';});
  var previousStart=house.start,basePaint=house.paint,baseRead=house.description7;
+ // This node is also visited in other chapters. Only chapter 2 looks at
+ // the messenger’s cloak. Inspecting it never awards the needle.
+ var originalSite=house.sites[4],hemSite=[originalSite[0],'stanza','panno',originalSite[3],messenger.c02s3[0],messenger.c02s3[1]];
+ Object.defineProperty(house.sites,4,{enumerable:true,get:function(){
+   return S&&S.id==='c02'?hemSite:originalSite;
+ }});
  house.start=function(c){return c===3?3:previousStart(c);};
  house.paint=function(i,c,d){
-   if(i===3&&c===3)shed(S.flags);else if(basePaint)basePaint(i,c,d);
+   if(i===4&&c===2){
+     roomProps(S.flags);
+     if(!f('c02s2'))icon('ago',messenger.c02s2[0],messenger.c02s2[1],80);
+   }else if(i===3&&c===3)shed(S.flags);else if(basePaint)basePaint(i,c,d);
  };
  house.description7=function(i,c,d){
+   if(i===4&&c===2){
+     if(f('c02s3'))return 'La striscia di pergamena era nascosta nella fodera.~The strip of parchment was hidden in the lining.';
+     if(f('c02s2'))return 'L’orlo ha un punto nuovo. Tocca «Alla storia» per usare l’ago sulla cucitura blu.~There’s a new stitch in the hem. Tap “Story” to use the needle on the blue stitching.';
+     return 'Un punto sull’orlo è più recente. Qui puoi solo osservare. Tocca «Alla storia» per raccogliere l’ago dopo aver parlato con Runa.~One stitch in the hem is newer. You can only look here. Tap “Story” to pick up the needle after speaking to Runa.';
+   }
    if(i===3&&c===3&&f('c03s3'))return 'Svan ha spostato soltanto il porto di Muirenn. Il Vallo è rimasto per terra.~Svan only moved Muirenn’s port. The Wall stayed on the floor.';
    if(i===3&&c===3&&f('c03s2'))return 'Due sassi sul piano e il terzo a terra. Dal bordo misuro la distanza del porto.~Two stones on the table, one below. I measure the harbour from the edge.';
    if(baseRead)return baseRead(i,c,d);
@@ -37,6 +97,7 @@
  house.sites[3][4]=833;house.sites[3][5]=448;
  var objects=objectPoint;
  objectPoint=function(a){
+   if(messenger[a.flag])return messenger[a.flag].slice(0,2);
    if(a.flag==='c03s0')return [776,440];
    if(a.flag==='c03s1')return [1032,442];
    if(a.flag==='c03s2')return [852,715];
@@ -75,6 +136,14 @@
  show.keep=[token,oldToken];
  var place=placeObject;
  placeObject=function(a,live){
+   if(messenger[a.flag]){
+     var m=messenger[a.flag];
+     h(a.id,a.label,m[0],m[1],m[2],m[3],interactable(a.label,a,live||a.kind==='*'),live?a.need:'');
+     var q=building[building.length-1];q.entry=a;
+     if(a.flag==='c02s3')q.stance72=[1390,853];
+     if(a.flag==='c02s5')q.stance72=[150,813];
+     return;
+   }
    if(a.flag==='c06s4'&&!f('c06s3'))return;
    if(a===pocket&&!live){
      // The pocket exists from the start. Only reveal its contents when
@@ -135,6 +204,7 @@
    if(c===12&&id==='archivio'&&o.c11s5)return tile(family,3,0,0,1500,1000);
    if(c===13&&id==='archivio'&&o.c13s2&&!(talk&&talk.step74==='c13s2'&&talk.index<3))return room('cortile',ch,flags);
    room(id,ch,flags);
+   if(c===2&&id==='stanza')roomProps(o);
    if(c===14&&id==='cortile'&&!o.c14s3){
      icon('sacca',1262,344,158);
    }

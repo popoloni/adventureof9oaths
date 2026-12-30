@@ -22,14 +22,14 @@
   keeper.choices=3;
   keeper.pages[0].confirm=t('Verifica alle stalle','Check the stables');
   var yard=storyData[2];
-  yard.intro=scenes.c02.intro='n>'+T7('Il messaggero è morto in cortile. «Nord», «il segno», «Roma». Runa mi chiama. Haldor si china.',
-       'The messenger died in the yard. “North”, “the sign”, “Rome”. Runa calls me. Haldor bends down.');
+  yard.intro=scenes.c02.intro='n>'+T7('Il messo è morto in cortile. «Nord», «il segno», «Roma». Sotto il panno appeso al ferro intravedo la sua fibbia.',
+       'The messenger died in the yard. “North”, “the sign”, “Rome”. I catch a glimpse of his buckle under the cloth on the iron peg.');
   yard.steps[0].after='n>'+T7('Runa mi riporta nella stanza. La fibbia ha nove incisioni. Non ho visto il volto di chi la portava.',
        'Runa takes me back to the room. There are nine cuts in the buckle. I never saw the wearer’s face.');
   plates6[0].note=t('Haldor raccolse la busta. Io vidi la cucitura del mantello.','Haldor took the letter. I saw the stitching on the cloak.');
   var court={
     title:t('Il cortile del messo','The messenger’s yard'),label:t('Einar · Il primo gesto','Einar · A first move'),
-    question:t('Haldor si china. Runa ha le mani occupate. Chi seguo per primo?','Haldor bends down. Runa’s hands are full. Who do I follow first?'),
+    question:t('Rivedo il cortile. Devo seguire Haldor e aiutare Runa. Da chi comincio?','I see the yard again. I must follow Haldor and help Runa. Who comes first?'),
     sites:2,inspect:true,
     draw:function(p,b){
       box(61,251,860,414,15,deep,bronze,2);
@@ -49,11 +49,17 @@
       p.focus=i;p.seen|=1<<i;
     },
     caption:function(p){
-      if(p.focus===0)return t('Haldor raccoglie la busta. Il sigillo è ancora intero. Non so cosa ci sia scritto.',
-        'Haldor picks up the letter. The seal is intact. I cannot tell what it says.');
-      if(p.focus===1)return t('Solleviamo il mantello. Un filo chiaro corre sotto l’orlo. Il panno che copre la fibbia si muove.',
-        'We lift the cloak. A pale thread runs under the hem. The cloth covering the buckle shifts.');
-      return t('Posso ancora raggiungere l’altro prima di rientrare.','I can still catch up with the other one before we go inside.');
+      if(p.focus===0)return p.seen===3?
+        t('Haldor raccoglie la busta ancora sigillata. La fibbia scivola da sotto il panno!',
+          'Haldor picks up the sealed letter. The buckle slips out from under the cloth!'):
+        t('Haldor raccoglie la busta ancora sigillata. Ora corro ad aiutare Runa.',
+          'Haldor picks up the sealed letter. Now I hurry over to help Runa.');
+      if(p.focus===1)return p.seen===3?
+        t('Solleviamo il mantello. Sotto l’orlo corre un filo chiaro. La fibbia scivola da sotto il panno!',
+          'We lift the cloak. A pale thread runs under the hem. The buckle slips out from under the cloth!'):
+        t('Solleviamo il mantello. Sotto l’orlo corre un filo chiaro. Faccio ancora in tempo a seguire Haldor.',
+          'We lift the cloak. A pale thread runs under the hem. I still have time to follow Haldor.');
+      return t('Scelgo quale dei due raggiungere per primo. Poi raggiungo l’altro.','I can reach them both, in either order.');
     },
     ready:function(p){return p.seen===3;},
     check:function(p){p.choice=1-p.focus;},
