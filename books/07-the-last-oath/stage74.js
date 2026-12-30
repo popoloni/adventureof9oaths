@@ -59,6 +59,17 @@ function marks74(x,y,w,h){
    yard(i,c,d);
    if((i===0||i===1)&&f('c13s1'))scenes7.chest(i===0?447:162,883,'IV',195);
  };
+ // The existing painting of the south door already has a chest at
+ // Edric's feet. Label that chest also when revisiting it in the journal.
+ var showPage=showPlate6;
+ showPlate6=function(index){
+   showPage(index);
+   if(index!==2)return;
+   draw('save');draw('move',830,641);draw('turn',-.14);
+   box(-30,-25,60,50,4,'#efca8f','#5b3820',2);
+   txt('IV',0,1,35,'#4d2717','book','center',52);
+   draw('restore');
+ };
  var originals={},prior=storyDraw6;
  [11,12,13,14,18,19].forEach(function(n){
    storyData[n].steps.forEach(function(s){originals[s.after]=s.flag;});

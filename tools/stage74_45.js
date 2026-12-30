@@ -58,6 +58,27 @@ for(const [v,game] of [[4,'MappaOltreIlMare'],[5,'CoroneDelMareFreddo']]){
    open(1);reload();shot('farewell','addio74');g.advance();shot('floor','addio74');
    finish();reload();shot('plank','addio74');open(2);finish();reload();
    assert(g.has('itemc00s2'));assert(!g.places().some(p=>p.entry?.flag==='c00s2'));
+   // A knife by itself never opens a new game’s wall. Saving here must
+   // preserve the tool and both routes, irrespective of how it was picked up.
+   for(const alt of [false,true]){
+    start(7);open(3);finish();reload();
+    const wall=()=>g.places().find(p=>p.id==='c07s4');
+    assert(!g.available(wall().entry));assert.match(g.advice(3),/Yue/);
+    for(const item of ['','itemc07s3']){
+      g.act(wall(),item);assert(!g.U.talk);assert.match(g.U.notice,/Yue/);assert.match(g.U.notice,/Eco|Echo/);
+      reload();assert(!g.f('c07s4')&&g.has('itemc07s3'));
+    }
+    open(1,true);tap(alt?'other':'nail1 nail2 nail0 ok p2 p0 p1 ok');reload();
+    if(alt){shot('measuring','indizi74');assert.doesNotMatch(texts(),/«Prima»|‘First’/);}
+    finish();assert(g.available(wall().entry));
+    g.act(wall(),'itemc07s3');reload();assert(g.f('c07s4')&&g.has('itemc07s3'));finish();
+    assert.equal(g.currentStep().flag,'c07s5');
+    // A real 7.3 skip has no shelf record. Do not send that reader back
+    // or add an Echo to their personal history.
+    const previous=JSON.parse(g.save());delete previous.flags.c07s1;delete previous.trials6.c07s1;
+    assert(g.boot(JSON.stringify(previous)));g.play();assert.equal(g.currentStep().flag,'c07s5');
+    assert(!g.f('c07s1')&&!g.S.trials6.c07s1&&g.has('itemc07s3'));open(5);finish();assert.equal(g.S.id,'c08');
+   }
    for(const alt of [false,true]){
     start(7);before(1);open(1,true);tap('nail0 nail1');reload();shot('rope','indizi74');
     tap(alt?'other':'nail2 ok p0 p1 p2 ok');assert.equal(g.S.trials6.c07s1.alt,alt);
@@ -71,7 +92,16 @@ for(const [v,game] of [[4,'MappaOltreIlMare'],[5,'CoroneDelMareFreddo']]){
    }
    start(10);before(3);open(3);g.advance();reload(true);shot('roof','lin74');
    open(4);assert(!shot('court').some(c=>c[1]==='lin74'));
-   start(11);before(4);open(4);g.advance();assert(!shot('ship').some(c=>c[1]==='lin74'));
+   start(11);
+   for(let j=0;j<4;j++){
+    open(j);reload(j===1);
+    const images=shot('tablet'+j,'tools'),wax=g.props.cera;
+    assert(images.some(c=>c[1]===wax[0]&&c[6]===wax[1]&&c[7]===wax[2]));
+    assert(!images.some(c=>c[1]==='lin74'));
+    const days=g.commands.filter(c=>c[0]==='txt'&&/^(Giorno|Day) [0-9]+$/.test(c[1]));
+    assert.deepEqual(Array.from(days,c=>Number(c[1].split(' ')[1])),[1,8,17].slice(0,j+1));
+   }
+   open(4);g.advance();assert(!shot('ship').some(c=>c[1]==='lin74'));
    g.advance();reload();const map=shot('map','lin74').find(c=>c[1]==='lin74');
    finish();reload();assert.equal(g.S.id,'c12');
    assert.deepEqual(shot('archive','lin74').find(c=>c[1]==='lin74'),map);

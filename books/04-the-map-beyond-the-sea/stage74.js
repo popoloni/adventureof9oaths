@@ -61,6 +61,51 @@ function door74(count){
 }
 (function(){
  var oldScenery=scenery,sceneDraw=storyDraw6,pop=scenes.c00.setup,source=caseThreads;
+ // The knife can come first. The wall needs a location, either from the
+ // measured shelf or the Echo. A previously opened wall stays open in a
+ // 7.3 save without inventing a memory or claiming a trial was played.
+ var eligible=available,wallSetup=scenes.c07.setup,help=advice;
+ available=function(a){
+   if(a&&a.flag==='c07s1'&&f('c07s4'))return false;
+   return eligible(a);
+ };
+ var locate=casePhrase('Esamina la mensola. Misura con Yue o cerca un Eco.',
+   'Inspect the shelf. Measure with Yue or seek an Echo.');
+ scenes.c07.setup=function(){
+   wallSetup();
+   if(f('c07s1')||f('c07s4'))return;
+   building.forEach(function(q){
+     if(q.id!=='c07s4')return;
+     // Give the same response to a bare tap and a drag from the bag.
+     q.need=q.entry.need;
+     q.action=function(){note(tr(locate),4200);};
+   });
+ };
+ advice=function(level){
+   if(astridRoom()&&level===3&&!f('c07s1')&&!onGround('itemc07s3'))return tr(locate);
+   return help(level);
+ };
+ trialsByStep6.c07s1.alternative='einar>'+casePhrase(
+   'Con la corda di Yue vedo che il terzo chiodo è più in alto. Non ho bisogno di un Eco.',
+   'Yue’s cord shows me the third nail sits higher. I don’t need an Echo.');
+ // The same wax tablet is read on deck at three different points in time.
+ // Draw only the lines that have been entered at the saved dialogue cursor.
+ storyIcons.itemc11s0=storyIcons.itemc11s2='cera';
+ function tablet(rows){
+   box(0,0,1500,1000,0,'#071926');
+   draw('save');draw('clip',0,0,1500,750);draw('move',0,-105);drawRoom('nave');draw('restore');
+   box(0,0,1500,750,0,'#06131e72');
+   icon('cera',750,375,956);
+   draw('save');draw('move',750,375);draw('turn',-.082);
+   var entries=[caseL('Lettera di 46 giorni fa','Letter dated 46 days ago'),
+     caseL('Nessuna notizia','No news'),caseL('Vento contrario','Headwind')];
+   for(var i=0;i<rows;i++){
+     var y=-130+i*124;
+     txt(caseL('Giorno ','Day ')+[1,8,17][i],-316,y,40,'#ffde9a','book','left',189);
+     txt(entries[i],-94,y,36,cream,'italic','left',413);
+   }
+   draw('restore');box(0,750,1500,3,0,gold);return true;
+ }
  // Close-ups last until the gesture. After the second gesture we return to
  // the desk. A chapter reload restores the exact surface, not a second map.
  function closeup(){return S.id==='c00'&&f('c00s0')&&!f('c00s2');}
@@ -105,12 +150,18 @@ function door74(count){
   switch(k){
    case 'c00s0': if(i>0||d.lines.length===1)return fill('lin74',3,3,762,506);break;
    case 'c00s1': return fill('addio74',3,i?516:3,1018,505);
+   case 'c07s1':
+     if(!S.trials6||!S.trials6.c07s1||!S.trials6.c07s1.alt)break;
+     box(0,0,1500,1000,0,'#071926');shelf74();return true;
    case 'c07s2':
      box(0,0,1500,1000,0,'#071926');shelf74();return true;
    case 'c07s4': return i?fill('indizi74',4,689,760,332):fill('indizi74',772,3,760,333);
    case 'c09s3':
      box(0,0,1500,1000,0,'#071926');receipts74(0,false);return true;
    case 'c10s3': return fill('lin74',771,3,762,506);
+   case 'c11s0': return tablet(1);
+   case 'c11s1': return tablet(2);
+   case 'c11s2': case 'c11s3': return tablet(3);
    case 'c11s4': if(i>=2)return fill('lin74',3,515,762,506);break;
    case 'c12': if(i===0)return fill('lin74',3,515,762,506);break;
    case 'c13s4': if(i>0)return fill('indizi74',772,345,760,332);break;

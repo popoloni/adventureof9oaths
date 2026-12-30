@@ -116,7 +116,19 @@ for(const [v,game] of [[6,'MartireDelleIsole'],[7,'UltimoGiuramento']]){
     for(const [j,id,total] of [[0,'unload',60],[1,'unload',60],[2,'pair',62],[3,'pair',64]]){
       tap(id);shot('load'+j);assert.equal(dock().passengerCount(),total);
       assert(g.fieldNotes6().some(n=>n.body.includes(total+' / 64')));
-      tap('back');shot('quay'+j);assert(has('pontile72'));assert.match(words(),new RegExp(total+' / 64'));
+      tap('back');const backdrop=shot('quay'+j);
+      assert(has('pontile72')&&has('carico72'));assert.match(words(),new RegExp(total+' / 64'));
+      // On the main stage the four people must actually change sides, while
+      // the same two chest tags travel from the ship to the boarding planks.
+      const passengers=g.commands.filter(c=>c[0]==='img'&&['roles2','roles4'].includes(c[1])&&c[8]===512);
+      assert.equal(passengers.length,4);
+      const placements=passengers.map(c=>g.commands[g.commands.indexOf(c)-2]);
+      assert(placements.every(c=>c[0]==='move'));
+      assert.equal(placements.filter(c=>c[2]>420).length,64-total);
+      const chests=backdrop.filter(c=>c[1]==='cofano72');
+      assert.equal(chests.length,2);
+      assert.equal(chests.filter(c=>c[3]+c[5]>420).length,Math.min(2,j+1));
+      assert.equal(g.commands.filter(c=>c[0]==='txt'&&/^(I|II)$/.test(c[1])).length,2);
       assert(g.exploreOpen6());g.paint();assert(has('carico72'));assert.match(words(),new RegExp(total+' / 64'));
       g.exploreTap6('x6exit');step(1,true);
     }
@@ -129,7 +141,9 @@ for(const [v,game] of [[6,'MartireDelleIsole'],[7,'UltimoGiuramento']]){
       if(i<3)frame(3);else if(i===3)frame(4);else assert(has('scena6_1'));
       next();
     }
-    before(13,2);shot('chest');assert.match(words(),/IV/);step(2);step(3);step(4,true);
+    before(13,2);shot('chest');assert.match(words(),/IV/);step(2);shot('wall2');assert(has('scena6_2'));assert.match(words(),/IV/);
+    step(3);shot('wall3');assert(has('scena6_2'));assert.match(words(),/IV/);
+    step(4,true);
     tap('out bar');shot('beam');assert.match(words(),/IV/);tap('ok');shot('shen');frame(5);assert.match(words(),/IV/);
     g.advance(true);assert(!g.exploreAvailable6());shot('street');assert.match(words(),/IV/);
     chapter(14);step(0);shot('ledger');assert.match(words(),/XVII/);assert.doesNotMatch(words(),/XVIII/);

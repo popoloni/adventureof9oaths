@@ -158,7 +158,34 @@
   a.mark(dock,visited.filter(function(i){return i!==7;}).concat(7),[3,6,7]);
  });
  function total(p){return 60+2*Math.max(0,p.focus-1);}
- function aboard(){return f('c12s1')?64:S.trials6&&S.trials6.c12s1?total(S.trials6.c12s1):60;}
+ function loading(){return f('c12s1')?{focus:3}:S.trials6&&S.trials6.c12s1||{focus:-1};}
+ function aboard(){return total(loading());}
+ function ashore(p){return Math.min(2,p.focus+1);}
+ var passengers=[['roles2',512,512],['roles4',1024,0],['roles2',1024,0],['roles4',1024,512]];
+ function passenger(j,on,x,feet,size){
+   var fig=passengers[j];
+   if(!on)oval(x,feet-1,size*.18,4,'#200f0aa3');
+   draw('save');draw('move',x,feet);draw('scale',on?1:-1,1);
+   draw('img',fig[0],-size/2,-size,size,size,fig[1],fig[2],512,512);draw('restore');
+ }
+ // View from the opposite side of the repaired timber landing. It sits
+ // in front of the hull and behind the three actors on the stone quay.
+ var background12=directedBackground;
+ directedBackground=function(){
+   background12();
+   if(S.id!=='c12'||f('c12s3'))return;
+   var p=loading(),n=total(p),removed=ashore(p),top=274-removed*7+(n-60)*2;
+   draw('save');draw('clip',449,238,551,181,0);
+   draw('img','carico72',452,top,540,180);
+   for(var j=0;j<n-60;j++)
+     passenger(j,true,[581,638,791,848][j],top+141,[109,91,116,97][j]);
+   for(j=removed;j<2;j++)a.chest(j?818:611,top+133,j?'II':'I',82);
+   // Obscure the feet and the bottoms of the crates with the gunwale.
+   draw('save');draw('clip',452,top+126,540,54,0);
+   draw('img','carico72',452,top,540,180);draw('restore');draw('restore');
+   for(j=n-60;j<4;j++)passenger(j,false,918+j*55,447-(j%2)*7,[113,95,115,106][j]);
+   for(j=0;j<removed;j++)a.chest(687+j*97,456,j?'II':'I',92);
+ };
  var oldText=dock.description7;
  dock.passengerCount=aboard;
  dock.description7=function(i,c){
@@ -184,9 +211,8 @@
  function paintLoad(p,panorama){
     // The paint is on one strake of the illustration. The tide is fixed,
     // cargo changes the draught. The register and the four figures agree.
-    var n=total(p),removed=Math.min(2,p.focus+1),tide=550;
+    var n=total(p),removed=ashore(p),tide=550;
     var lift=removed*14-(n-60)*5,mark=tide-lift,top=mark-228;
-    var figures=[['roles2',512,512],['roles4',1024,0],['roles2',1024,0],['roles4',1024,512]];
     draw('save');draw('clip',52,252,853,407,panorama?0:15);
     draw('img','banchina72',52,252,853,407,0,9,1470,705);
     draw('save');draw('clip',52,252,569,tide-252,0);
@@ -205,11 +231,9 @@
     draw('restore');
     var rail=top+180;
     for(var j=0;j<4;j++){
-      var on=j<n-60,x=on?[101,156,292,350][j]:599+j*49,feet=on?rail:481-(j%2)*7,fig=figures[j];
+      var on=j<n-60,x=on?[101,156,292,350][j]:599+j*49,feet=on?rail:481-(j%2)*7;
       var size=on?[93,78,99,82][j]:[112,92,111,101][j];
-      if(!on)oval(x,feet-1,size*.18,4,'#200f0aa3');
-      draw('save');draw('move',x,feet);draw('scale',on?1:-1,1);
-      draw('img',fig[0],-size/2,-size,size,size,fig[1],fig[2],512,512);draw('restore');
+      passenger(j,on,x,feet,size);
     }
     // Hide the legs behind the gunwale; the people have actually embarked.
     draw('save');draw('clip',52,top+177,550,tide-top-201,0);
@@ -223,12 +247,11 @@
     }
  }
  dock.paintLoad72=function(){
-    var p=S.trials6&&S.trials6.c12s1;
     // Keep the walkable deck of the foreground ship. Beyond the rail
     // show the exact same jetty, crew and cargo as the close inspection.
     var k=1500/853;
     draw('save');draw('move',-52*k,-252*k);draw('scale',k,k);
-    paintLoad(f('c12s1')?{focus:3}:p||{focus:-1},true);
+    paintLoad(loading(),true);
     draw('restore');
     badge(651,275,aboard()+' / 64',296);
  };
@@ -238,7 +261,7 @@
   reset:function(){dock.tally(S);},
   draw:function(p,b){
     paintLoad(p,false);
-    var removed=Math.min(2,p.focus+1);
+    var removed=ashore(p);
     a.list(b,[['pair',t('Imbarca due persone','Board two people')],['unload',t('Sbarca una cassa','Unload one crate'),removed===2]]);
   },
   tap:function(p,id){

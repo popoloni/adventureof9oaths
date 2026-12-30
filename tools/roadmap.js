@@ -66,7 +66,9 @@ const run=(pkg)=>{
     secondary('c07s4','Qui è sordo. Un palmo più in là il suono cambia.');
     assert(audio.some(([k,v])=>k==='hollow'&&v>0));assert(!g.f('c07s4'));
     act('c07s3');testDrop('itemc07s3');act('c07s4','itemc07s3');reload();
-    assert(g.has('itemc07s3')&&!g.f('c07s0')&&!g.f('c07s1')&&!g.f('c07s2'));
+    assert(g.has('itemc07s3')&&!g.f('c07s4')&&!g.f('c07s1'));
+    act('c07s1');act('c07s4','itemc07s3');reload();
+    assert(g.has('itemc07s3')&&!g.f('c07s0')&&g.f('c07s1')&&!g.f('c07s2'));
     assert.equal(g.task()[0],'c07s5');
     for(const early of [false,true]){
       start('c09',lang);if(early)act('c09s0');act('c09s1');act('c09s2','itemc09s1');
