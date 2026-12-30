@@ -9,7 +9,7 @@ module.exports = [
  ['i_conca','via_i_muro','',null],['i_muro','nicchia','',null],
  ['i_muro','aila','filo',1],['i_muro','buche','',1],['i_muro','via_i_cappella','',null],
  ['i_cappella','croce','',1],['i_cappella','pianta','',null],
- ['i_mappa','segna_i_muro','',null],['i_mappa','torna','',null],
+ ['i_mappa','ruota7','',null],['i_mappa','segna_i_muro','',null],['i_mappa','torna','',null],
  ['i_cappella','via_i_riparo','',null],['i_riparo','fionn','',1],
  ['i_riparo','via_i_gradoni','',null],['i_gradoni','vedetta','',null],['i_gradoni','solco','',null],
  ['i_gradoni','via_i_soglia','',null],['i_soglia','fibra','',null],
