@@ -64,9 +64,17 @@ for(const folder of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
       const s=g.storyData[15].steps;
       assert.match(s[3].after,/bozza/);
       assert.match(g.trialText6(g.trialsByStep6.c15s4.pages[0].question),/cortile|yard/);
-      assert.match(s[4].after,/Bruciò.*Undici giorni.*Ingrid/);
+      assert.match(s[4].after,/Bruciò.*Undici giorni/);
+      assert.doesNotMatch(s[4].after,/Ingrid/);
+      assert.match(s[5].after,/Ingrid.*sigurd>/);
+      translated(s[5]);
       translated(s[3]);translated(s[4]);g.say(s[4].after,'',s[4].flag);
-      for(const expected of [-1,-1,2,2,3,3]){
+      for(const expected of [-1,-1,2,2]){
+        assert.equal(g.currentPlate6(g.U.talk),expected);g.advance(false);
+      }
+      assert.deepEqual(Array.from(g.S.album6),[2]);reload();
+      g.say(g.caseLine(s[5]),'','c15s5');
+      for(const expected of [3,3,-1,-1,-1]){
         assert.equal(g.currentPlate6(g.U.talk),expected);g.advance(false);
       }
       assert.deepEqual(Array.from(g.S.album6),[2,3]);reload();
@@ -103,7 +111,7 @@ for(const folder of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
       g.combine(...s[2].pair);g.advance(true);g.performStep(s[3],s[3].need);
       assert.equal(g.U.trial6,'c10s3');tap('word0');tap('ok');
       assert(!g.f('c10s3')&&!g.U.talk&&g.has(s[3].need));reload();
-      tap('word2');tap('ok');assert.equal(g.U.talk.lines[0][0],'edric');
+      tap('word2');tap('ok');for(const id of ['loc0','loc1','loc2','loc3','ok'])tap(id);assert.equal(g.U.talk.lines[0][0],'edric');
       assert(g.f('c10s3')&&!g.f('c10s4'));g.advance(true);g.performStep(s[4]);
       assert.equal(g.U.trial6,'c10s4');
       legacy(q=>{
@@ -132,7 +140,9 @@ for(const folder of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
         assert.match(g.U.explore6.say,done?/Sessantaquattro|Sixty-four/:/Restano quattro|Four from/);
       }
       total(false);close();g.performStep(g.storyData[12].steps[0]);g.advance(true);
-      g.performStep(load);g.decision(1-load.right);g.advance(true);assert(!g.f(load.flag));
+      g.performStep(load);for(const id of ['unload','unload','pair'])tap(id);reload();
+      assert.equal(g.S.trials6.c12s1.focus,2);assert(g.S.notes.some(n=>/Sessantadue a bordo/.test(n)));
+      tap('pair');tap('ok');g.decision(1-load.right);g.advance(true);assert(!g.f(load.flag));
       g.performStep(load);g.decision(load.right);g.advance(true);reload();assert(g.exploreOpen6());total(true);close();
       legacy(q=>{
         for(const [k,raw] of Object.entries(q.memory)){

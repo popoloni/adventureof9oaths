@@ -24,10 +24,14 @@
                         'Two crates came off. The last four boarded. Sixty-four aboard.');
   boarding.after=boarding.after.replace(previous,waiting);
   load.after+='|n>'+aboard;
+  var half=casePhrase('Sessantadue a bordo. Due persone aspettano ancora sul pontile.',
+                      'Sixty-two aboard. Two people are still waiting on the jetty.');
+  dock.tally=tally;
   function tally(state){
     if(!Array.isArray(state.notes)||!state.flags)return;
-    var i=state.notes.findIndex(function(line){return line===previous||line===waiting||line===aboard;});
-    if(i>=0)state.notes[i]=state.flags.c12s1?aboard:waiting;
+    var i=state.notes.findIndex(function(line){return line===previous||line===waiting||line===half||line===aboard;});
+    var p=state.trials6&&state.trials6.c12s1;
+    if(i>=0)state.notes[i]=state.flags.c12s1||(p&&p.focus===3)?aboard:(p&&p.focus===2)?half:waiting;
   }
   var previousMark=mark;
   mark=function(key,memo){
