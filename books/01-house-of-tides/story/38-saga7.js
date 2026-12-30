@@ -333,12 +333,12 @@
    }
    if(S.id==='deposizioni15'&&!f('p15Vista')){
      box(154,141,1192,210,16,sea,gold,2);
-     var x=[280,750,1220],labels=[L('Rocce','Rocks'),L('Prua','Bow'),L('Sentiero','Path')];
+     var x=[238,657,1057],labels=[L('Rocce','Rocks'),L('Prua','Bow'),L('Sentiero','Path')];
      var hot=witnesses.find(function(w){return f('v7Eye')===w[0];});
      for(var j=0;j<3;j++){
        var w=witnesses[j];
        plate(350+j*400,193,356,w[3],!!f('v7'+w[0]));
-       txt(labels[j],x[j]+66,288,25,cream,'book','left',158);
+       txt(labels[j],x[j]+62,288,25,cream,'book','left',188);
        oval(x[j],288,37,37,'#164158',teal,2);
      }
      witnesses.forEach(function(w){if(f('v7'+w[0]))cameo(w[1],x[w[2]],288,74);});
@@ -355,18 +355,43 @@
      if(f('v7Dates'))plate(750,317,988,L('Contratto    →    Morte di Arvid    →    Compenso','Contract    →    Arvid’s death    →    Compensation'),true);
    }
    if(S.id==='prima16'&&d&&d.next==='corsa'){
-     // Side view, above the subtitle area. Keep every boot on the deck line.
-     box(42,143,1416,479,14,'#0c2231ed',gold,3);
-     for(var j=0;j<14;j++)box(73+j*97,524,95,36,3,'#846047','#391f16',3);
-     line([175,522,175,303,1258,303,1258,522],'#795537',15);
-     for(var k=0;k<2;k++)line([73,573+k*14,264,562+k*14,482,577+k*14,789,566+k*14,1190,582+k*14,1426,569+k*14],teal,3);
+     // A side view using the sky and undercroft of the same gangway.
+     // Each cut follows a line of dialogue, including on a cold launch.
+     draw('img','passerella',0,0,1500,1000,328,0,606,404);
+     draw('img','passerella',0,730,1500,270,119,470,1220,220);
      var stage=Math.min(2,i);
-     if(stage===2){box(650,519,203,45,2,'#0c2231');poly([654,521,755,581,743,599,635,541],'#94643d','#563723',4);}
-     body('haldor',1278,524,306,-1,false);
-     body('sigurd',stage?998:840,524,295,1,stage===0);
-     body('halli',stage===0?238:stage===1?492:743,stage===2?578:524,241,1,stage===1);
-     if(stage===1)cameo('haldor',1205,236,126);
-     poly([1066,210,1167,237,1066,269],'#b84730');line([1066,210,1066,524],'#ac8954',7);
+     [108,491,1008,1392].forEach(function(px){
+       line([px,698,px,1000],'#452914',67);
+       line([px+21,708,px+21,1000],'#886147',11);
+       line([px,759,px+(px<750?144:-144),894],'#603b20',49);
+       line([px,698,px,414],'#694127',25);
+       line([px-6,692,px-6,415],'#b78b59',4);
+     });
+     line([0,440,108,436,273,455,491,438,716,473,1008,438,1188,459,1392,438,1500,440],'#41251a',17);
+     line([0,436,108,432,273,451,491,434,716,469,1008,434,1188,455,1392,434,1500,436],'#d2aa70',7);
+     for(var j=0;j<15;j++){
+       if(stage===2&&(j===6||j===7))continue;
+       box(j*100,697,101,57,3,j%2?'#875637':'#714225','#391f16',3);
+       line([j*100+2,703,j*100+98,703],'#d4a970',6);
+       line([j*100+16,742,j*100+56,731,j*100+88,737],'#583421',4);
+       oval(j*100+53,720,6,6,'#392415','#947453',2);
+     }
+     if(stage===2){
+       poly([596,696,754,808,722,849,567,749],'#94643d','#563723',4);
+       line([602,707,748,811],'#e1ba7d',6);
+     }
+     body('haldor',1284,697,397,-1,false);
+     body('sigurd',stage?998:823,697,359,1,stage===0);
+     body('halli',stage===0?228:stage===1?492:739,stage===2?802:697,286,1,stage===1);
+     if(stage===1){
+       var smile=players.haldor&&players.haldor.warm;
+       if(smile){
+         draw('save');draw('clip',78,248,203,203,102);
+         draw('img',smile[0],78,248,203,203,smile[1],smile[2],smile[3],smile[3]);
+         draw('restore');oval(179,349,102,102,null,gold,5);
+       }else cameo('haldor',179,349,202);
+     }
+     poly([1066,286,1184,313,1066,345],'#b84730');line([1066,286,1066,697],'#ac8954',7);
    }
    if(S.id==='corsa'&&f('testimone')){
      if(!f('v7Rope'))plate(732,214,348,'Sbarra il varco',false);
@@ -391,11 +416,20 @@
      }
    }
    if(S.id==='fratelli17'&&f('p17Scuse')&&!f('p17Custode'))icon('sasso',877,499,52);
+   if(S.id==='fratelli17'&&d&&d.next==='fuori'&&f('p17Promessa')){
+     scenePic('baia');
+     box(0,0,1500,1000,0,'#07213c85');
+     var a=i<3?536:604,b=i<3?912:830;
+     oval(a,824,113,16,'#07162982');oval(b,808,114,15,'#07162982');
+     body('einar',a,824,416,1,false);body('sigurd',b,808,458,-1,false);
+   }
    if(S.id==='visione'&&f('qui')){
+     // The outline follows the outstretched hand in eco.webp.
      var dx=U.choices||f('v7Palmo')?0:68;
-     var palm=[535,609,501,507,441,431,449,417,520,464,478,323,499,316,554,433,540,274,565,270,589,429,609,288,628,294,622,448,669,351,687,361,661,485,651,596];
-     poly(palm,'#431f1a37',gold,4);
-     draw('save');draw('move',dx,0);poly(palm,'#97614c44',teal,4);draw('restore');
+     var palm=[379,147,310,175,252,201,200,242,141,275,104,289,97,310,106,323,132,329,174,312,225,279,192,317,170,363,152,388,155,408,170,416,204,408,231,377,249,331,281,300,294,295,276,333,281,366,302,407,340,454,359,454,373,438,370,409,348,364,333,335,342,318,365,368,408,393,462,412,477,406,476,385,457,374,418,355,393,334,381,304,404,279,464,268,512,269,520,304,550,324,572,324,583,311,577,270,588,245,575,222,548,190,503,165,475,151,442,147];
+     draw('save');draw('scale',1.875,1.875);
+     poly(palm,'#431f1a37',gold,2.4);
+     draw('move',dx,0);poly(palm,'#97614c44',teal,2.4);draw('restore');
    }
    if(S.id==='lampo3'&&(f('v7Ombra')||f('segno6'))){
      if(f('segno6')){poly([1340,364,701,273,700,535],'#ffe59c62');line([790,318,823,349,807,386],gold,5);}
