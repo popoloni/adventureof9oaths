@@ -36,7 +36,7 @@
       var u=-70+i*22;
       line([u,-105,u-4,-75,u+5,-20,u-3,56,u+3,105],'#6cabb9',2);
     }
-    var drift=S.reduceMotion||S.reducedMotion||U.reduceMotion||
+    var drift=S.still6||S.reduceMotion||S.reducedMotion||U.reduceMotion||
       (typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)||!U.drift7?0:
       Math.max(0,Math.min(1,(T-U.drift7)/760));
     [-73,-17,40].forEach(function(y,j){

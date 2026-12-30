@@ -176,7 +176,7 @@ var walkingAtlas6=(function(){
   }
   function heroX(d){
     var u=U.explore6;
-    if(!Number.isFinite(u.step))return d.x;
+    if(S.still6||!Number.isFinite(u.step))return d.x;
     var r=Math.max(0,T-u.step)*(S.fast?1.32:.78);
     return u.from+clamp(d.x-u.from,-r,r);
   }

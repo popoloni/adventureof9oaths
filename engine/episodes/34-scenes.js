@@ -1,5 +1,6 @@
 // A small set of stage directions for interactive cutaways. All controls use
 // trialBench6; changing language, pausing and restoring need no separate UI.
+installMotionPreference();
 var scenes7=(function(){
  function t(it,en){return [it,en];}
  function register(flag,title,page,finish){

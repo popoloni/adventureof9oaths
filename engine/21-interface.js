@@ -108,7 +108,7 @@ function menu(){
  txt(tr('In pausa'),750,126,56,cream,'book');
  var a=[['back',tr('Torna al gioco')],['saves','Salvataggi'],['book',tr('Taccuino e indizi')],['log','Dialoghi'],['help',tr('Comandi')],['chapters',tr('Capitoli')],['home',tr('Torna al titolo')]];
  a.forEach(function(row,i){ribbon(row[0],row[1],750,211+i*79,533,68,i===0);});
- ribbon('audio','Audio',937,125,145,62);
+ ribbon('audio','Audio',937,125,145,66);
  ribbon('speed',S.fast?tr('Passo veloce'):tr('Passo normale'),585,776,315,74);
  ribbon('music',S.music?tr('Musica attiva'):tr('Musica spenta'),916,776,315,74);
  if(page().ch===0){languages(542,875);guideSwitch(902,875);}else languages(750,875);

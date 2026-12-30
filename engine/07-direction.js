@@ -14,7 +14,7 @@ function beginReach(q,item,remaining){
           shot:cue?cue[0]:'',duration:duration};
 }
 function activeShot(){return U.reach&&U.reach.shot;}
-function shotProgress(){return activeShot()?clamp(1-(U.reach.at-T)/U.reach.duration,0,1):0;}
+function shotProgress(){return activeShot()&&S.still6?1:activeShot()?clamp(1-(U.reach.at-T)/U.reach.duration,0,1):0;}
 function skipShot(){
   if(!activeShot()||U.panel)return;
   U.reach.at=T;
@@ -51,7 +51,7 @@ function cueEase(t,a,b){
   return v*v*(3-2*v);
 }
 function cueElapsed(){
-  return U.talk&&U.talk.cue?Math.max(0,(U.perform||0)-U.talk.cue.start):0;
+  return U.talk&&U.talk.cue&&S.still6?4000:U.talk&&U.talk.cue?Math.max(0,(U.perform||0)-U.talk.cue.start):0;
 }
 function directPlaces(group){
   if(!book.series)return;

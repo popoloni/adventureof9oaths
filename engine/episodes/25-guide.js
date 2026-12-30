@@ -6,7 +6,7 @@ function tutorial(){
  var id=S.id,d=U.talk,b=U.panel,g=S.gesti||{},m=U.selected,drag=hand&&hand.moved&&!hand.held;
  var a=currentStep(),step=episode().steps.indexOf(a)+1;
  function pulse(x,y,size){
-   var p=(Math.sin(T*.0045)+1)*.5,r=size+p*9;
+   var p=S.still6 ? .5 : (Math.sin(T*.0045)+1)*.5,r=size+p*9;
    oval(x,y,r+3,r+3,null,'#041222b3',5);oval(x,y,r,r,'#ffd89114','#ffda86',4);
    oval(x,y,size-6,size-6,null,'#fff6d8b8',1.8);
  }

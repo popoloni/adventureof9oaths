@@ -33,7 +33,7 @@ function slotAction(id){
     }catch(e){}
     slotsOpen(origin,ok?'Partita salvata.':'Salvataggio non riuscito. Controlla lo spazio disponibile.');
   }else if(id==='doLoad'){
-    var slot=slotRead(i),prefs={lang:S.lang,music:S.music,fast:S.fast,guida:S.guida,assist:S.assist,mix:S.mix};
+    var slot=slotRead(i),prefs={lang:S.lang,music:S.music,fast:S.fast,still6:S.still6,guida:S.guida,assist:S.assist,mix:S.mix};
     if(!slot||slot.failed||!boot(slot.raw)){
       slotsOpen(origin,'Impossibile leggere la partita.');return;
     }
