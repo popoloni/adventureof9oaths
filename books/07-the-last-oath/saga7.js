@@ -185,7 +185,7 @@
     // The paint is on one strake of the illustration. The tide is fixed,
     // cargo changes the draught. The register and the four figures agree.
     var n=total(p),removed=Math.min(2,p.focus+1),tide=550;
-    var lift=removed*17-(n-60)*6,mark=tide-lift,top=mark-228;
+    var lift=removed*14-(n-60)*5,mark=tide-lift,top=mark-228;
     var figures=[['roles2',512,512],['roles4',1024,0],['roles2',1024,0],['roles4',1024,512]];
     draw('save');draw('clip',52,252,853,407,panorama?0:15);
     draw('img','banchina72',52,252,853,407,0,9,1470,705);
@@ -199,7 +199,7 @@
     // visible underneath and do not move the stone pier with the hull.
     draw('save');draw('alpha',.34);
     for(var r=0;r<6;r++){
-      var sourceY=Math.floor((tide-top)*724/256)-12-13*r;
+      var sourceY=Math.min(724,Math.floor((tide-top)*724/256))-12-13*r;
       draw('img','carico72',-172+(r%2?7:-5),tide+r*7,768,6-r*.53,0,sourceY,2172,12);
     }
     draw('restore');

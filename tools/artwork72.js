@@ -76,7 +76,13 @@ for(const folder of fs.readdirSync(root).filter(f=>f.endsWith('.swiftpm'))){
      assert.equal(images('banchina72').length,1);
      assert.equal(images('roles2').length+images('roles4').length,4);
      const y=images('carico72')[0][3];
-     assert.equal(y,[322,305,288,300,312][j+1]);
+     assert.equal(y,[322,308,294,304,314][j+1]);
+     assert(y+256>=550,'Hull floats clear of the water');
+     const wavelets=images('carico72').filter(c=>c.length===10);
+     assert.equal(wavelets.length,6);
+     for(const c of wavelets){
+       assert(c[6]>=0&&c[7]>=0&&c[6]+c[8]<=2172&&c[7]+c[9]<=724,'Wavelet outside ship texture');
+     }
      const count=[60,60,60,62,64][j+1];
      assert(g.commands.some(c=>c[0]==='txt'&&c[1]===count+' / 64'));
      assert(!g.commands.some(c=>c.includes('#b2351c')));

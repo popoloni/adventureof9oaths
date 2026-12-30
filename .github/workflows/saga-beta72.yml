@@ -4,11 +4,14 @@ on:
   push:
     branches: [feature/beta7-2]
     paths: ['.github/workflows/saga-beta72.yml', 'tools/candidate72.txt']
+concurrency:
+  group: saga-beta72-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   apple:
-    runs-on: macos-26-intel
+    runs-on: macos-26
     timeout-minutes: 50
     strategy:
       fail-fast: false
