@@ -165,6 +165,44 @@ enum AppleProbe {
                 try progress("Additional screen \(i + 1)/\(extraCount)")
                 await Task.yield()
             }
+            // Exercise the playable detours and restore mid-action in JavaScriptCore.
+            let pilot = try resumed.evaluate("book.beta===7 && (book.volume===2 || book.volume===3)")
+            if pilot.toBool() {
+                let roman = try resumed.evaluate("book.volume===2").toBool()
+                let step = roman ? "c08s3" : "c15s3"
+                let moves = roman ? ["out","guide","return","hold","cross"] : ["room4","room7","room5","room8","room2"]
+                for lang in ["it","en"] {
+                    _ = try resumed.evaluate("""
+                        boot('');S.lang='\(lang)';U.mode='play';enter('\(step.prefix(3))');U.talk=U.choices=null;
+                        var route=book.volume===2?'p0 p1 p2 ok turn turn ok go3 go4 go5 ok':'crew0 ok';
+                        var ids=route.split(' ');
+                        for(var n=0;n<4;n++){
+                        var testStep=episode().steps[n];
+                        performStep(testStep,testStep.need||'');if(n===3)break;
+                        while(U.panel==='trial6'&&ids.length){
+                        paint();var id='t6:'+ids.shift();
+                        var target=targets.find(function(p){return p.id===id;});
+                        if(!target)throw Error(id);
+                        click(id,target.x+target.w/2,target.y+target.h/2);}
+                        if(U.choices)decision(testStep.right);
+                        if(U.talk)advance(true);}
+                        if(U.panel!=='trial6')throw Error('Pilot');
+                        """)
+                    var clock = 500.0
+                    try resumed.drawFrame(clock, with: graphics)
+                    for key in moves {
+                        try resumed.tap("t6:" + key, at: clock + 10)
+                        let valid = try resumed.evaluate("(function(){var raw=save();if(!boot(raw))return false;play();return U.panel==='trial6' && U.trial6==='\(step)';})()")
+                        try verify(valid.toBool(), "Lost pilot after " + key)
+                        clock += 300
+                        try resumed.drawFrame(clock, with: graphics)
+                    }
+                    try resumed.tap("t6:ok", at: clock + 10)
+                    let complete = try resumed.evaluate("S.trials6.\(step).done===true")
+                    try verify(complete.toBool(), "Unsolved pilot " + lang)
+                }
+                try progress("Pilot detour and ten restores passed")
+            }
             report["additional"] = extraCount
             report["scenes"] = count
             report["ok"] = true

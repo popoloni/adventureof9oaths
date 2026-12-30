@@ -270,6 +270,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--only", choices=["device", "simulator"])
     parser.add_argument("--capture", type=Path, help="Export both languages at 0 and 157 ms to DIR/ipad")
+    parser.add_argument("--pilots", action="store_true", help="Run only volumes II and III")
     args = parser.parse_args()
     if args.capture and (args.only == "device" or (args.capture/"ipad").exists()):
         parser.error("--capture requires the simulator and a fresh destination")
@@ -278,6 +279,8 @@ def main():
     manifests = sorted((ROOT/"books").glob("*/book.json"))
     if len(manifests) != 7:
         raise RuntimeError("Expected seven volumes")
+    if args.pilots:
+        manifests = manifests[1:3]
     print(command("xcodebuild", "-version"), flush=True)
     failed = []
     if args.only != "simulator":
