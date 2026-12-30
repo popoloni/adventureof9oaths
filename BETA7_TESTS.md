@@ -16,8 +16,8 @@ Un percorso per combinazione di volume, lingua e guida, dal titolo al finale. Le
 |---|---|---|
 | Chromium 151.0.7922.34 | 28/28 | HTML estratti, eventi registrati, ripresa e finale in entrambe le lingue |
 | JavaScriptCore | 28/28 | Motore e copione dei progetti estratti, stessi percorsi e verifica del finale |
-| WebKit | In verifica | HTML ricostruiti su GitHub Actions, guida attiva e disattiva |
-| iOS ARM64 | In verifica | Compilazione per dispositivo senza firma di distribuzione |
+| [WebKit 27.2](https://github.com/popoloni/adventureof9oaths/actions/runs/52719263884/job/163160616333) | 28/28 | HTML ricostruiti su GitHub Actions, guida attiva e disattiva. Verificate le sette impronte degli ZIP |
+| [iOS ARM64](https://github.com/popoloni/adventureof9oaths/actions/runs/52719263884/job/163160616908) | 7/7 | Xcode 26.6, compilazione per dispositivo senza firma. I sette progetti hanno le impronte dei progetti estratti dagli ZIP |
 | Simulatore iPad, app di prova | In verifica | Rendering, salvataggi e schermate supplementari |
 | Simulatore iPad, progetti originali | In verifica | Progetti Swift aperti con Xcode, avvio senza strumentazione, verifica dell’immagine a schermo |
 
