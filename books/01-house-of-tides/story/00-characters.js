@@ -17,7 +17,10 @@ var bio=[
 ];
 function heroId(){return page().ch===19?'fionn':'einar';}
 function floorY(){return {stanza:772,vecchia:749,tempesta:665,camera:779,archivio:752,sotto:730,passerella:755}[S.room]||722;}
-function actorHeight(id,y){return inPerspective(id==='halli'?250:(['einar','sigurd','yrsa','aila','fionn'].indexOf(id)>-1?304:357),y);}
+function actorHeight(id,y){
+ var youth=['einar','sigurd','yrsa','aila','fionn'].includes(id);
+ return inPerspective(id==='halli'?252:youth?(id==='sigurd'?324:316):357,y);
+}
 function biography(b){return b[0]==='fionn'&&page().ch<10?'Viene dall’Irlanda. Ha sempre una battuta pronta, soprattutto quando ha paura.':b[1];}
 
 // A supporting role can share the same costume and portraits in both players.

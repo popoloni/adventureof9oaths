@@ -53,9 +53,9 @@ scene('polsi4',4,'ecopolsi',495,'eco>Uscire. Prima che finisca la luce.|sigurd>G
  h('polsi','Polsi',754,735,1398,404,function(){anchor('Mi stringi troppo.|sigurd>Finalmente.');});
  h('occhi','Occhi',717,298,799,389,function(){anchor('Sigurd. Hai paura anche tu.');});
 });
-scene('risveglio4',4,'stanza',609,'',scenes.arco.tasks,function(){
- scenes.arco.setup();n('sigurd',505,787,'sigurd>Posso contare i passi nel corridoio. Scegli tu i due estremi.');
- n('fionn',1152,799,'fionn>La pietra sotto il chiodo si muove.');
+scene('risveglio4',4,'stanza',682,'',scenes.arco.tasks,function(){
+ scenes.arco.setup();n('sigurd',489,787,'sigurd>Posso contare i passi nel corridoio. Scegli tu i due estremi.');
+ n('fionn',958,805,'fionn>La pietra sotto il chiodo si muove.');
  var q=building.find(function(a){return a.id==='segno';}),action=q.action;
  q.action=function(k){
    if(f('copia')&&k==='fardello'){
@@ -107,7 +107,7 @@ scene('reperti5',5,'archivio',562,'',[
   mark('esame');say('La fibbia ha un segno simile.|runa>Adesso prova a dirmi a chi apparteneva.','confronto5');
  });
 });
-scene('confronto5',5,'archivio',749,'',scenes.domanda.tasks,scenes.domanda.setup);
+scene('confronto5',5,'archivio',973,'',scenes.domanda.tasks,scenes.domanda.setup);
 function casaPaint6(){
  if(S.id==='tracce0')for(var i=0;i<8;i++)oval(559+i*59,778+(i%2)*18,21,8,'#2d221cc4');
  if(S.id==='sbarco'&&here6()==='ala'&&f('letto6')){

@@ -118,36 +118,21 @@ function performDirectedNPC(q){
 function arrivingBoat(){
   var shifted=f('c15s3')?1:0;
   if(sceneCue()==='count')shifted=U.talk.index===2?cueEase(cueElapsed(),0,680):0;
-  var x=765,y=462;
-  draw('save');draw('move',x,y);
-  line([-195,-54,0,-227,197,-35],'#483d32',2);
-  poly([-196,-53,-145,-69,-11,-173,0,-204,-11,-80,-136,-36],'#914c3a','#59392d',2);
-  line([-190,-56,-120,-65,-63,-83,-11,-118],'#d49c68',4);
-  line([-130,-56,143,-111],'#3e2e26',6);
-  line([-136,-67,-122,-48,-109,-45,-52,-68,-14,-89],'#d2a27d',2);
-  line([-91,-99,-70,-61,-58,-56],'#552f28',2);
-  line([-29,-153,-18,-138,-10,-134],'#56332b',2);
-  line([-6,-216,3,-211,3,-111],'#987049',3);
-  function sailor(dx,cloak){
-    oval(dx,-43,9,10,'#b38969','#30292a',2);
-    oval(dx,-47,10,6,'#392b2c');
-    line([dx+4,-45,dx+8,-42,dx+5,-36],'#d1a578',2);
-    poly([dx-13,-8,dx-10,-33,dx-6,-37,dx+8,-35,dx+13,-9],cloak,'#382e2b',2);
-  }
-  var crew=[[-151,'#845849'],[-98,'#a58145'],[-47,'#5d686f'],[101,'#596473'],[151,'#7c3d2c']];
-  crew.forEach(function(v){sailor(v[0],v[1]);});
-  sailor(50*shifted,'#bd8031');
-  poly([-15,-2,-6,-230,6,-230,15,-2],'#513a2b','#322728',2);
-  for(var i=0;i<4;i++)line([-14,-70+i*5,14,-70+i*5],'#aa814b',3);
-  poly([-222,-59,-185,-26,-95,-17,95,-17,187,-27,220,-55,195,-4,168,12,-169,12,-195,-3],
-       '#583523','#2d2726',3);
-  line([-213,-47,-181,-24,-90,-14,90,-14,182,-24,213,-45],'#e1ad72',4);
-  line([-196,-24,-162,-9,-90,-4,88,-4,165,-10,194,-24],'#9c6742',3);
-  line([-192,-9,-162,4,0,9,161,4,193,-10],'#2d2726',3);
-  for(i=-5;i<=5;i++)oval(31*i,-9-Math.abs(i)*1.1,2.4,2.4,'#c89e73');
-  line([-214,7,-158,11,-89,10,-10,15,34,11,166,12,216,3],'#eeefe4b0',3);
-  line([-182,18,-136,14,-109,20,-28,19,30,22,153,16,197,6],'#332e3159',6);
-  line([-148,23,-122,22,-86,26,-67,22,-32,23],'#eeefe4a4',2);
+  // The sixth sailor is fully occluded until he steps out. The original
+  // hotspot and cue timer still coincide with the new painted mast.
+  var x=765,y=464;
+  draw('save');draw('clip',489,115,550,363,0);
+  var crew=[['roles2',512,0,-169],['roles3',1024,0,-103],['roles1',0,0,-50],
+            ['roles2',512,512,107],['roles2',1024,512,163],['roles1',512,0,55*shifted]];
+  crew.forEach(function(a,i){
+    if(i===5&&shifted<=0)return;
+    var ht=i===5?116:108;
+    draw('img',a[0],x+a[3]-ht/2,y-126,ht,ht,a[1],a[2],512,512);
+  });
+  draw('img','rientro72',x-263,y-307,526,351);
+  draw('restore');
+  draw('save');draw('alpha',.25);
+  for(var r=0;r<5;r++)draw('img','rientro72',x-263+(r%2?5:0),478+r*5,526,4,0,918-r*12,1536,10);
   draw('restore');
 }
 function directedBackground(){

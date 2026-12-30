@@ -85,7 +85,7 @@ for(const folder of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
       assert.deepEqual(Array.from(g.S.album6),[2,3]);
       const c=g.storyData[16].steps;
       translated(c[3]);translated(c[4]);assert.equal(g.scenes.c16.tasks[4][1],c[4].goal);
-      assert.match(c[3].after,/bozza.*cortile/);assert.match(c[4].after,/Due giorni dopo/);
+      assert.match(c[3].after,/bozza.*cortile.*Due giorni dopo Fionn/);assert.match(c[4].after,/^fionn>.*seconda riga/);
     }
     if(v===6){
       chapter(3);g.mark('c03s2');assert(g.exploreOpen6());
@@ -111,7 +111,7 @@ for(const folder of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
       g.combine(...s[2].pair);g.advance(true);g.performStep(s[3],s[3].need);
       assert.equal(g.U.trial6,'c10s3');tap('word0');tap('ok');
       assert(!g.f('c10s3')&&!g.U.talk&&g.has(s[3].need));reload();
-      tap('word2');tap('ok');for(const id of ['loc0','loc1','loc2','loc3','ok'])tap(id);assert.equal(g.U.talk.lines[0][0],'edric');
+      tap('word2');tap('ok');for(const id of ['loc0','loc1','loc2','loc3','loc3','ok'])tap(id);assert.equal(g.U.talk.lines[0][0],'edric');
       assert(g.f('c10s3')&&!g.f('c10s4'));g.advance(true);g.performStep(s[4]);
       assert.equal(g.U.trial6,'c10s4');
       legacy(q=>{

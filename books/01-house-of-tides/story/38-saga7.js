@@ -20,6 +20,7 @@
   "Tenevo ferma la barca. Da lì il ferro spuntava sopra la spalla di Einar.": "I held the boat steady. From there the blade rose above Einar’s shoulder.",
   "La cima finiva a prua. Non potevo lasciarla.": "The rope ended at the bow. I could not let go of it.",
   "Fionn · gli spruzzi": "Fionn · spray",
+  "Ho visto un movimento. Non posso dirti a che altezza fosse la lama.": "I saw movement. I can’t tell you how high the blade was.",
   "Fionn era steso al riparo. Dove?": "Fionn was lying under cover. Where?",
   "Ero sotto le rocce, col mento a terra. Vedevo il pugno basso, contro il cielo.": "I was under the rocks, chin on the ground. I saw his fist low against the sky.",
   "La schiuma passava sopra il masso che mi copriva.": "The spray came over the boulder sheltering me.",
@@ -46,8 +47,8 @@
   "Ho fatto i suoi stessi passi. Quando suo padre ha sorriso ho pensato che si potesse.": "I walked in his footsteps. When his father smiled I thought it was allowed.",
   "Sbarra il varco": "Bar the gap",
   "Tieni la cima finché la lego. Ora puoi cercare Sigurd.": "Hold this end while I tie it. Now go and find Sigurd.",
-  "Ti ho visto tendere la cima. Io ho cercato Halli dappertutto.": "I saw you tie off the gap. I looked everywhere for Halli.",
-  "Vieni con me a cercare Halli. Torsten sta chiudendo il passaggio.": "Come and help me find Halli. Torsten is closing the walkway.",
+  "Ti ho visto tendere la cima. Io non ho mosso un dito.": "I saw you stretch the rope across. I never lifted a finger.",
+  "Torsten sta chiudendo il passaggio. Vieni con me a parlare a Halli.": "Torsten is closing the walkway. Come and talk to Halli with me.",
   "La riga di Fionn": "Fionn’s line",
   "Quanto ho visto del fuoco?": "How much of the fire did I see?",
   "Tocca la riga di Fionn. Correggi l’appunto o confida il dubbio ad Aila.": "Tap Fionn’s line. Correct his note or share your doubt with Aila.",
@@ -86,6 +87,7 @@
  }
  function extra(id,label,x,y,w,action){
    h(id,label,x,y,w,85,action);
+   if(id!=='cordone7')building[building.length-1].overlay72=true;
  }
  function body(id,x,y,h,dir,moving){
    actBody(id,x,y,h,dir,moving?1:0,!!moving,false,actorSeed(id),false);
@@ -179,9 +181,15 @@
    'Tocca i tre nomi e sposta le pedine nella baia. La cima arriva alla barca. Il masso ripara dagli spruzzi.']);
  amend('deposizioni15',function(){return f('p15Vista')?'':'runa>'+'Su questo disegno ognuno rimetta i piedi dove li aveva. Poi cambiamo posto.';});
  more6('deposizioni15',function(){
+   // The two groups face the lectern. Reaching for the drawing or listening
+   // to the witnesses must leave the page in view.
+   building.forEach(function(q){
+     if(q.id==='nome'||q.id==='conto')q.overlay72=true;
+     else q.stance72=[q.mx<526?501:548,q.mx<526?824:797];
+   });
    if(f('p15Vista'))return;
    witnesses.forEach(function(w,j){
-     extra(w[0],w[3],350+j*400,193,356,function(){
+     extra(w[0],w[3],350+j*400,186,356,function(){
        if(f('v7'+w[0])){S.flags.v7Eye=w[0];return say(w[1]+'>'+w[5]);}
        ask(w[4],spots.map(function(name,i){return [name,function(){
          S.flags.v7Eye=w[0];
@@ -208,6 +216,8 @@
   ['La famiglia riceve il doppio solo dopo il consiglio.','Only after the council does the family receive double payment.'],['runa','leif']);
  ['pace','consiglio15'].forEach(function(id){
    more6(id,function(){
+     // Keep the witness statements on the actual table, clear of the fire.
+     building.forEach(function(q){q.stance72=[756,821];});
      if(!f('costo')||f('pace'))return;
      extra('date7','Le tre date',745,222,336,function(){
        mark('v7Dates');
@@ -256,8 +266,8 @@
  });
  hook('corsa','sigurd',function(old,k){if(f('testimone')&&!f('v7Rope'))mark('v7SigurdFirst');old(k);});
  amend('infermeria16',function(){
-   return f('v7Rope')?'sigurd>'+'Ti ho visto tendere la cima. Io ho cercato Halli dappertutto.':
-    'sigurd>'+'Vieni con me a cercare Halli. Torsten sta chiudendo il passaggio.';
+   return f('v7Rope')?'sigurd>'+'Ti ho visto tendere la cima. Io non ho mosso un dito.':
+    'sigurd>'+'Torsten sta chiudendo il passaggio. Vieni con me a parlare a Halli.';
  });
  witness('v7Aila',['Il dubbio di Einar','Einar’s doubt'],['Aila · Muro','Aila · Wall'],
    ['Calore a sinistra.','Heat on the left.'],['Ho parlato ad Aila delle fiamme che mi aspettavo.','I told Aila about the flames I expected.'],
@@ -284,6 +294,9 @@
    ]);
  }
  more6('patto',function(){
+   building.forEach(function(q){
+     if(q.actor||q.id==='coperta')q.stance72=q.mx>960?[961,839]:[492,817];
+   });
    if(!f('regola')&&!f('v7Doubt'))extra('nota7',doubt,747,219,479,correct);
  });
  ['aila','fionn','yrsa','sigurd'].forEach(function(person){
@@ -331,23 +344,31 @@
      txt(L('Muro','Wall'),185,282,27,cream,'book');
      txt(L('Soglia','Threshold'),479,293,25,cream,'book');
    }
+   if(S.id==='deposizioni15'&&f('p15Vista')){
+     [506,994].forEach(function(px,j){
+       box(px-212,175,424,102,13,sea,gold,2);
+       icon(j?'lettera':'rapporto',px-145,226,88);
+       txt(j?'Pergamena bagnata':'Conti',px+41,226,27,cream,'book','center',296);
+     });
+   }
    if(S.id==='deposizioni15'&&!f('p15Vista')){
-     box(154,141,1192,210,16,sea,gold,2);
+     box(154,139,1192,180,16,sea,gold,2);
      var x=[238,657,1057],labels=[L('Rocce','Rocks'),L('Prua','Bow'),L('Sentiero','Path')];
      var hot=witnesses.find(function(w){return f('v7Eye')===w[0];});
      for(var j=0;j<3;j++){
        var w=witnesses[j];
-       plate(350+j*400,193,356,w[3],!!f('v7'+w[0]));
-       txt(labels[j],x[j]+62,288,25,cream,'book','left',188);
-       oval(x[j],288,37,37,'#164158',teal,2);
+       plate(350+j*400,186,356,w[3],!!f('v7'+w[0]));
+       txt(labels[j],x[j]+62,270,25,cream,'book','left',188);
+       oval(x[j],270,35,35,'#164158',teal,2);
      }
-     witnesses.forEach(function(w){if(f('v7'+w[0]))cameo(w[1],x[w[2]],288,74);});
+     witnesses.forEach(function(w){if(f('v7'+w[0]))cameo(w[1],x[w[2]],270,70);});
      if(hot){
        var misplaced=!f('v7'+hot[0])&&f('v7Misplaced');
        var bx=x[misplaced?misplaced-1:hot[2]];
-       line([bx,327,729,424],misplaced?'#fc8870':sand,4);
-       if(misplaced)line([bx-21,265,bx+21,309,bx,287,bx-21,309,bx+21,265],'#ef7252',8);
-       else oval(730,425,42,38,null,sand,4);
+       var point=inletPoints72[misplaced?misplaced-1:hot[2]];
+       line([bx,309,point[0],351,point[0],point[1]-14],misplaced?'#fc8870':sand,3);
+       if(misplaced)line([bx-21,249,bx+21,291,bx,270,bx-21,291,bx+21,249],'#ef7252',8);
+       else oval(point[0],point[1],14,12,null,'#81371c',3);
      }
    }
    if((S.id==='pace'||S.id==='consiglio15')&&f('costo')&&!f('pace')){
@@ -355,34 +376,26 @@
      if(f('v7Dates'))plate(750,317,988,L('Contratto    →    Morte di Arvid    →    Compenso','Contract    →    Arvid’s death    →    Compensation'),true);
    }
    if(S.id==='prima16'&&d&&d.next==='corsa'){
-     // A side view using the sky and undercroft of the same gangway.
-     // Each cut follows a line of dialogue, including on a cold launch.
-     draw('img','passerella',0,0,1500,1000,328,0,606,404);
-     draw('img','passerella',0,730,1500,270,119,470,1220,220);
+     // Freeze the same deck on the three lines. The feet are on the
+     // painted planks, scale taken from the shed door at the same depth.
+     // Use the unbroken wood until Halli reaches the weak board.
      var stage=Math.min(2,i);
-     [108,491,1008,1392].forEach(function(px){
-       line([px,698,px,1000],'#452914',67);
-       line([px+21,708,px+21,1000],'#886147',11);
-       line([px,759,px+(px<750?144:-144),894],'#603b20',49);
-       line([px,698,px,414],'#694127',25);
-       line([px-6,692,px-6,415],'#b78b59',4);
-     });
-     line([0,440,108,436,273,455,491,438,716,473,1008,438,1188,459,1392,438,1500,440],'#41251a',17);
-     line([0,436,108,432,273,451,491,434,716,469,1008,434,1188,455,1392,434,1500,436],'#d2aa70',7);
-     for(var j=0;j<15;j++){
-       if(stage===2&&(j===6||j===7))continue;
-       box(j*100,697,101,57,3,j%2?'#875637':'#714225','#391f16',3);
-       line([j*100+2,703,j*100+98,703],'#d4a970',6);
-       line([j*100+16,742,j*100+56,731,j*100+88,737],'#583421',4);
-       oval(j*100+53,720,6,6,'#392415','#947453',2);
-     }
+     draw('save');draw('scale',1.375,1.375);draw('move',-352,0);
+     draw('img','passerella',0,0,1500,1000);
+     if(stage<2)intactSpan72(true);
+     body('haldor',1081,437,249,-1,false);
+     body('sigurd',stage?959:903,449,225,stage?-1:1,stage===0);
      if(stage===2){
-       poly([596,696,754,808,722,849,567,749],'#94643d','#563723',4);
-       line([602,707,748,811],'#e1ba7d',6);
-     }
-     body('haldor',1284,697,397,-1,false);
-     body('sigurd',stage?998:823,697,359,1,stage===0);
-     body('halli',stage===0?228:stage===1?492:739,stage===2?802:697,286,1,stage===1);
+       // The loose plank drops under him. His boots pass through the
+       // opening while the front edge of the deck stays in front of them.
+       draw('save');draw('move',799,517);draw('turn',.36);
+       var child=bodyFor('halli','step'),crop=child.image,width=183*crop[3]/crop[4];
+       draw('scale',-child.sign,1);
+       draw('img',crop[0],-width/2,-183,width,183,crop[1],crop[2],crop[3],crop[4]);
+       draw('restore');
+       draw('img','passerella',731,477,147,51,749,488,151,52);
+     }else body('halli',stage===0?452:635,448,182,1,stage===1);
+     draw('restore');
      if(stage===1){
        var smile=players.haldor&&players.haldor.warm;
        if(smile){
@@ -391,28 +404,18 @@
          draw('restore');oval(179,349,102,102,null,gold,5);
        }else cameo('haldor',179,349,202);
      }
-     poly([1066,286,1184,313,1066,345],'#b84730');line([1066,286,1066,697],'#ac8954',7);
    }
    if(S.id==='corsa'&&f('testimone')){
      if(!f('v7Rope'))plate(732,214,348,'Sbarra il varco',false);
-     else{line([680,419,680,316,934,316,934,419],'#5b402c',20);line([679,322,811,348,935,320],sand,9);}
+     else cordon72();
    }
    if(S.id==='patto'){
      if(!f('regola')&&!f('v7Doubt'))plate(747,219,479,doubt,false);
      if(f('v7Doubt'))plate(747,221,645,L('Calore    ·    incendio ?','Heat    ·    fire ?'),true);
-     var positions=[['p17Dado',595],['p17Spilla',680],['p17Carbone',759],['p17Moneta',855],['pegno',916]];
+     var positions=[['p17Dado',620],['p17Spilla',693],['p17Carbone',769],['p17Moneta',841],['pegno',908]];
      if(f('regola')){
        var empty=positions.find(function(a){return !f(a[0]);});
-       if(empty)oval(empty[1],500,34,23,null,'#eed699aa',3);
-       if(d){
-         var index=positions.findIndex(function(a){return !f(a[0]);})-1;
-         if(index>=0&&i===0){
-           var pos=positions[index][1];
-           line([pos-42,404,pos-13,453],'#6c4a31',36);
-           oval(pos-5,461,18,21,'#c38d63','#482e21',2);
-           for(var h=0;h<4;h++)line([pos-13+h*7,470,pos-7+h*7,488],'#d09a6e',5);
-         }
-       }
+       if(empty)oval(empty[1],499,30,20,null,'#eed699ba',3);
      }
    }
    if(S.id==='fratelli17'&&f('p17Scuse')&&!f('p17Custode'))icon('sasso',877,499,52);
@@ -420,7 +423,6 @@
      scenePic('baia');
      box(0,0,1500,1000,0,'#07213c85');
      var a=i<3?536:604,b=i<3?912:830;
-     oval(a,824,113,16,'#07162982');oval(b,808,114,15,'#07162982');
      body('einar',a,824,416,1,false);body('sigurd',b,808,458,-1,false);
    }
    if(S.id==='visione'&&f('qui')){

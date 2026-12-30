@@ -194,7 +194,9 @@ function depart(x,y,obj,item){
   planWalk(U.walk);U.lastStepSave=T;save();
 }
 function go(obj){
-  if(book.closeups.indexOf(S.room)>=0||directAction()){if(!puzzleStart(obj,U.selected))act(obj,U.selected);return;}
+  if(obj.overlay72||book.closeups.indexOf(S.room)>=0||directAction()){if(!puzzleStart(obj,U.selected))act(obj,U.selected);return;}
+  // An authored stance keeps the actor beside the object being examined.
+  if(obj.stance72){depart(obj.stance72[0],obj.stance72[1],obj,U.selected);return;}
   var x=obj.px,pts=places().filter(function(k){return k.actor;});
   // Evita di sovrapporre i personaggi nei dialoghi.
   var best=1e6,target=x;

@@ -283,7 +283,7 @@ var walkingAtlas6=(function(){
     zone('x6ground',0,0,1500,1000);
     paintRoom(n.key);
     if(a.paint)a.paint(j,page().ch,d);
-    var walkNow=Math.abs(d.x-x)>1,ht=actorHeight(heroId(),n.floor[2])*.93;
+    var walkNow=Math.abs(d.x-x)>1,ht=actorHeight(heroId(),n.floor[2],n.key);
     var reconstruction=a.reconstruction&&a.reconstruction(page().ch);
     if(reconstruction){
       box(0,0,1500,1000,0,'#805e392d');

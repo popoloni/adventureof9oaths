@@ -140,11 +140,18 @@ function walkRoute(areas,from,target){
 // Project an old save before the first painted frame, including a save
 // made in a detour or with a pending interaction. Preserve valid positions.
 function settleFeet(spawn){
+  // The previous opening stance stood directly over the four pledges.
+  // Leave custom positions and any unfinished steps intact.
+  if(!spawn&&!book.series&&S.id==='patto'&&S.x===747&&S.y===809&&!S.resume)S.x=page().x;
   if(!book.series&&S.room!=='ala'&&S.room!=='archivio')return;
   if(book.series&&spawn){
     var slots=episodeFloors[S.room].slots;
     var size=episode().npc.length;
-    if(size===2){
+    if(S.room==='archivio'){
+      // The centre is the sloping desk. Leave the book or seal visible,
+      // even in a two-person interview or a chapter with no witnesses.
+      S.x=slots[size===0||size===2?2:1][0];S.y=slots[1][1];
+    }else if(size===2){
       S.x=Math.round((slots[1][0]+slots[2][0])/2);
       S.y=Math.max(slots[1][1],slots[2][1]);
     }else if(size){S.x=slots[1][0];S.y=slots[1][1];}
@@ -167,10 +174,17 @@ function floorApproach(areas,w){
     var gap=148;
     cast.forEach(function(q){gap=Math.min(gap,Math.abs(q.mx-p.x));});
     // Any free place on the stage wins over standing on a second pair of boots.
-    return (148-gap)*1500+navLength(p,w);
+    var coversDesk=S.room==='archivio'&&p.x>579&&p.x<889;
+    return (148-gap)*1500+(coversDesk?1800:0)+navLength(p,w);
   }
   var best=cost(goal);
   if(best===navLength(goal,w))return goal;
+  if(S.room==='archivio'){
+    [533,916].forEach(function(x){
+      var p=navClosest(areas,{x:x,y:w.y}),score=cost(p);
+      if(score<best){best=score;goal=p;}
+    });
+  }
   cast.forEach(function(q){
     [-148,148].forEach(function(d){
       areas.forEach(function(a){

@@ -46,8 +46,8 @@ function restoreChapterData(snap){
     if(snap[k]===undefined)delete S[k];else S[k]=snap[k];
   });
 }
-function slotPicture(room,x,y){
+function slotPicture(room,x,y,chapter,flags){
   draw('save');draw('clip',x,y,144,96,10);draw('move',x,y);draw('scale',.096,.096);
-  if(book.series)drawRoom(room);else scenePic(room);
+  if(book.series)drawRoom(room,chapter,flags);else scenePic(room);
   draw('restore');box(x,y,144,96,10,null,'#764621',2);
 }

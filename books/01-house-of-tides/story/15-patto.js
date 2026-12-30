@@ -37,7 +37,7 @@ scene('cortile14',14,'cortile',530,'voce>Yrsa! Cantaci del figlio dello jarl!|n>
  h('stalle','Stalle',206,459,287,374,answer('n>Seguì una traccia d’acqua.','lutto'));
  h('muro','Muro sul mare',1264,426,350,291,answer('n>Il mare si sentiva fin qui.','muro14'));
 });
-scene('muro14',14,'muro',697,'n>Una coperta umida. La sua. E nessuno al muro.',[
+scene('muro14',14,'muro',478,'n>Una coperta umida. La sua. E nessuno al muro.',[
  ['','Una traccia sul muro','Segui la traccia a sinistra, verso le stalle.']],function(){
  h('coperta','Coperta',746,543,462,165,'Sabbia e paglia. Ha cercato un po’ di acqua pulita.');
  h('ritorno','Cortile',1250,547,385,264,function(){enter('cortile14');});
@@ -105,15 +105,15 @@ scene('cucina15',15,'focolare',706,function(){
    ['Possiamo confrontare le cuciture?',function(){cloth(false);}] ]);
  },'filo');
 });
-scene('pace',15,'sala',689,'haldor>La disobbedienza non diventa buona soltanto perché qualcuno sopravvive.|haldor>E il coraggio non diventa meno coraggio perché nasce da un errore.|n>Il morto aveva un nome. Arvid.',[
+scene('pace',15,'sala',763,'haldor>La disobbedienza non diventa buona soltanto perché qualcuno sopravvive.|haldor>E il coraggio non diventa meno coraggio perché nasce da un errore.|n>Il morto aveva un nome. Arvid.',[
  ['i_confronto','Mostra il filo azzurro a Runa','Nella borsa scegli il filo trovato fuori dal tumulo e tocca Runa.'],
  ['mandato','Ricostruisci l’incarico di Arvid','Parla con Runa. Quanto è lunga la catena fra Arvid e la Casa?'],
  ['p15Pista','Chi ha dato l’ordine?','Esamina il tavolo. Distingui la paga di Arvid dai contratti del mercante oppure segui la pista del tuo nome.'],
  ['costo','Ascolta il consiglio','Tocca Leif. Si sta discutendo di chi è rimasto a casa ad aspettare Arvid.'],
  ['pace','Fin dove arriva Haldor?','Chiedi allo jarl cosa sapesse l’intermediario, senza attribuirgli un ordine di uccidere.'],
  ['','Raggiungi Sigurd','Tocca Sigurd accanto alla porta. Vuole sapere se suo padre ha mandato gli uomini.']],function(){
- n('svan',502,753,'svan>Se paghi, ammetti un rapporto.');
- n('runa',350,754,function(k){
+ n('svan',437,762,'svan>Se paghi, ammetti un rapporto.');
+ n('runa',242,781,function(k){
   if(!f('i_confronto')){
    if(!k)return say('Ho ancora il filo azzurro nella sacca. Runa ha visto il mantello di mia madre.');
    mark('i_confronto','Astrid aveva un mantello con quel bordo. Runa mi ha restituito la lana.');
@@ -126,24 +126,24 @@ scene('pace',15,'sala',689,'haldor>La disobbedienza non diventa buona soltanto p
   if(f('p15Nome'))return say('Perché Arvid sapeva di me? E chi gliel’ha detto?|runa>Non lo so.');
   say('runa>Vedi i tre nomi cancellati? Sapevano che Astrid aveva lasciato più di un deposito.|Dove sono?|runa>Uno morto. Uno in Norvegia. Uno scomparso.|Come Astrid.|runa>Sì.');
  },'filo');
- n('aila',819,753,function(){
+ n('aila',929,764,function(){
   if(f('pace'))return say('aila>I bambini hanno diritto di sapere chi era loro padre.|runa>Sì. Ma dire tutto alla famiglia potrebbe attirare vendette.|aila>Dite alla sorella almeno che Arvid non è morto come un ladro.|runa>Ne parlerò con Haldor.');
   say('aila>Vedevo Einar di spalle. Alla sua destra c’era Sigurd. La lama ha preso luce una volta soltanto.');
  });
- h('verbali','Tavolo delle testimonianze',680,501,170,135,function(){
+ h('verbali','Tavolo delle testimonianze',602,482,170,135,function(){
   if(!f('mandato'))return say('runa>Lasciami prima trascrivere i nomi.');
   if(f('p15Pista'))return say('runa>Guarda questi nomi. Arvid lavorava a volte per un capitano. Il capitano riceveva denaro da un mercante.|E il mercante aveva contratti con la Casa.');
   enter('deposizioni15');
  });
  if(f('mandato')){
-   n('leif',f('costo')?991:963,731,function(){
+   n('leif',1110,779,function(){
      if(f('costo'))return say('leif>Continui a creare cerchi di persone che devono sapere cose diverse.|haldor>È come si governa.|leif>È come governi tu.');
      mark('costo','Haldor ha ordinato doppia compensazione tramite Eirik. Arvid lascia due bambini.');
      say('n>Einar portò acqua e tavolette al consiglio. Uscì. La porta rimase aperta.|haldor>La famiglia?|runa>Una sorella nelle isole settentrionali. Due bambini. Nessuna moglie riconosciuta.|leif>Riceveranno compensazione?|svan>Se paghi, ammetti un rapporto.|haldor>Si paga attraverso chi lo ha ingaggiato.|leif>Quindi la famiglia riceve denaro senza sapere perché il padre è morto.|haldor>Doppia compensazione.|runa>La compensazione passa attraverso Eirik.');
    });
  }
  // Haldor remains in place throughout both halves of the audience.
- n('haldor',1245,769,function(){
+ n('haldor',1316,790,function(){
   if(f('pace'))return say('haldor>La compensazione non riporterà a casa il padre dei due bambini.');
   if(!f('p15Pista'))return say('haldor>Cosa dicono i documenti? Scegli con cura la domanda.');
   if(!f('costo'))return say('Leif ha chiesto della famiglia di Arvid. Voglio sentire cosa decidono.');
@@ -154,15 +154,21 @@ scene('pace',15,'sala',689,'haldor>La disobbedienza non diventa buona soltanto p
     say((f('p15Nome')?'haldor>A nessuno. Avrebbe dovuto cercare un oggetto.':'haldor>Ho ordinato a un intermediario di controllare alcuni luoghi.')+'|Volevi poter dire che non erano tuoi.|haldor>Volevo evitare che una disputa privata diventasse un atto del jarl.|runa>Arvid sapeva dell’oggetto. Sapeva del ragazzo. Non doveva.|haldor>Troverò chi ha parlato.|haldor>Vieni con me, Einar. Al porto.','udienza15');
    }] ]);
  });
- if(f('pace'))n('sigurd',143,758,sigurd15);
+ if(f('pace'))n('sigurd',110,831,sigurd15);
 });
-scene('deposizioni15',15,'archivio',488,function(){
+scene('deposizioni15',15,'archivio',526,function(){
  return f('p15Vista')?'runa>Segui i pagamenti, se vuoi. Oppure chiedi perché ti conoscevano.':'n>Yrsa ricordava il coltello alto. Fionn basso. Aila vide un riflesso. Sigurd un movimento.|Io ricordo il viso dell’uomo. Quasi niente della mano.|runa>Questo non significa che non possiamo sapere nulla. Significa che sapere richiede lavoro.';
 },[
  ['p15Vista','Dove si trovava Aila?','Interroga Aila. Sul disegno della baia segna ciò che poteva vedere dietro Einar.'],
  ['','Quale pista regge?','Scegli il conto a sinistra o la pergamena bagnata a destra.']],function(){
- n('aila',1050,828,'aila>Einar mi dava le spalle. Gli vedevo la nuca e una spalla di Arvid.');
- n('yrsa',1277,871,'yrsa>Il riflesso che ha visto lei conferma quello che ho visto io. Vero?');
+ n('runa',142,817,function(){
+   say(f('p15Vista')?'runa>Segui i pagamenti, se vuoi. Oppure chiedi perché ti conoscevano.':
+       'runa>Su questo disegno ognuno rimetta i piedi dove li aveva. Poi cambiamo posto.');
+ });
+ n('fionn',334,790,'fionn>Ero sotto le rocce, col mento a terra. Vedevo il pugno basso, contro il cielo.');
+ n('sigurd',945,784,'sigurd>Ho visto un movimento. Non posso dirti a che altezza fosse la lama.');
+ n('aila',1144,824,'aila>Einar mi dava le spalle. Gli vedevo la nuca e una spalla di Arvid.');
+ n('yrsa',1346,851,'yrsa>Il riflesso che ha visto lei conferma quello che ho visto io. Vero?');
  h('disegno','Disegno dell’insenatura',738,435,238,173,function(){
   if(f('p15Vista'))return say('yrsa>Scrivi «credo». Lascialo dove sta.');
   ask('Che cosa vide Aila?',[
@@ -175,14 +181,15 @@ scene('deposizioni15',15,'archivio',488,function(){
   if(name)mark('p15Nome');
   mark('p15Pista');say(name?'runa>Il tuo nome manca sulla pergamena. Eppure qualcuno lo ha detto. Chiedi allo jarl.':'runa>Ora abbiamo tre rapporti distinti. Possiamo chiedere cosa riguardava il primo.','consiglio15');
  }
- h('conto','Conti',485,395,228,195,function(){
+ if(!f('p15Vista'))return;
+ h('conto','Conti',506,226,424,102,function(){
   if(!f('p15Vista'))return pista(false);
   ask('Che cosa lega la Casa ad Arvid?',[
    ['Un ordine firmato da Haldor.',answer('La pergamena non dice questo. Non c’è neppure il sigillo di Haldor.')],
    ['Casa, capitano, mercante, Arvid.',answer('runa>Il capitano riceve denaro dal mercante. Prova a seguire la direzione opposta.')],
    ['Casa, mercante, capitano, Arvid.',function(){pista(false);}] ]);
  });
- h('nome','Pergamena bagnata',1374,471,186,123,function(){
+ h('nome','Pergamena bagnata',994,226,424,102,function(){
   if(!f('p15Vista'))return pista(true);
   ask('Quale informazione manca?',[
    ['Chi conosceva il mio nome?',function(){pista(true);}],
@@ -190,7 +197,7 @@ scene('deposizioni15',15,'archivio',488,function(){
  });
 });
 // Reuse the meeting without replaying the entrance, even on a resumed game.
-scene('consiglio15',15,'sala',683,'runa>Leif ha chiesto di parlare.',scenes.pace.tasks,scenes.pace.setup);
+scene('consiglio15',15,'sala',763,'runa>Leif ha chiesto di parlare.',scenes.pace.tasks,scenes.pace.setup);
 scene('udienza15',15,'pontile',572,'n>Due uomini lasciarono le casse e raggiunsero l’altra nave. Era bastato un cenno di Haldor.',[
  ['','Haldor ed Einar, da soli','Avvicinati allo jarl sul molo.']],function(){
  n('haldor',1021,761,function(){
@@ -217,20 +224,20 @@ scene('prima16',16,'passerella',477,'n>La mattina della gara Haldor aiutò a por
  n('haldor',1061,763,function(){sorriso(true);});
  h('bandiera','Bandiera rossa',1282,271,260,280,function(){sorriso(false);});
 });
-scene('corsa',16,'passerella',538,'n>Un’asse si mosse. Halli cadde fra reti e botti vuote. Torsten arrivò per primo.|torsten>Chi è passato per primo?|halli>Io.',[
+scene('corsa',16,'passerella',502,'n>Un’asse si mosse. Halli cadde fra reti e botti vuote. Torsten arrivò per primo.|torsten>Chi è passato per primo?|halli>Io.',[
  ['orme','Controlla le assi','Tocca le impronte a sinistra della tavola rotta.'],
  ['rinuncia','Decidi quanto dire','Tocca l’asse rotta al centro della passerella. Pensa a chi si è preso la colpa.'],
  ['testimone','Rispondi a Torsten','Parla con Torsten. Puoi provare che qualcuno ha preceduto Halli.'],
  ['ripara','Parla a quattr’occhi con Sigurd','Tocca Sigurd per chiedergli perché ha lasciato che Halli si prendesse la colpa.']],function(){
- n('haldor',131,714,'haldor>Fate largo a Torsten.');
- n('torsten',294,766,function(){
+ n('haldor',131,758,'haldor>Fate largo a Torsten.');
+ n('torsten',334,788,function(){
    if(!f('rinuncia'))return say('torsten>Chi è passato per primo?');
    if(f('testimone'))return say('haldor>Un divieto che può essere ignorato non è una barriera.');
    ask('Che cosa dici a Torsten?',[
     ['La passerella era già stata attraversata.',function(){mark('testimone','Ho visto Sigurd passare per primo. Ho scelto di tacere il suo nome.');say('torsten>Da chi?|Non ho visto.|n>Era una menzogna. Una menzogna scelta.|Ma le assi erano bagnate sul lato interno prima che Halli salisse. Qualcuno era passato.|haldor>La gara finisce.|torsten>Halli…|haldor>Viene curato. E la passerella viene chiusa fisicamente.');}],
     ['La passerella va chiusa. Sigurd l’ha attraversata.',function(){mark('p16Pubblico');mark('testimone','Ho detto a Torsten e Haldor che Sigurd era passato prima di Halli.');say('sigurd>Perché davanti a tutti?|Ti ho visto. Ha visto anche tuo padre.|haldor>Sì. E non l’ho fermato.');}],
    ['Chiedilo a Halli.',answer('n>Halli aveva già risposto. Con Haldor a pochi passi, non guardava nemmeno Sigurd. La parola toccava a Einar.')]]);});
- n('sigurd',1343,726,function(){
+ n('sigurd',1343,772,function(){
    if(!f('testimone'))return say('n>Sigurd lo guardò. Non supplicava. Peggio. Aspettava.');
    enter('infermeria16');});
  n('halli',1078,785,function(){
@@ -273,7 +280,7 @@ scene('infermeria16',16,'focolare',427,function(){
 scene('parapetto16',16,'passerella',557,'n>Tre giorni dopo Halli teneva i chiodi nella mano buona. Sigurd reggeva l’asse.|halli>Se la posi dov’era qualcuno proverà di nuovo.',[
  ['p16Asse','Una barriera vera','Tocca il varco. Scegli come posare l’asse.'],
  ['','Chiudere la passerella','Parla con Halli per fissare l’asse.']],function(){
- n('sigurd',1079,753,function(){
+ n('sigurd',1079,760,function(){
   say(f('p16Sguardo')?'sigurd>Mi ha visto. E mi ha sorriso.|Lo so. Guardavo lui anch’io.':'sigurd>Questa volta vorrei fare bene anche se mio padre non guarda.');
  });
  h('varco','Varco',808,465,279,171,function(){
@@ -305,7 +312,7 @@ scene('notte17',17,'ala',684,'sigurd>Einar. Svegliati.|n>Sul davanzale c’era u
   enter('patto');
  });
 },['sasso','fardello']);
-scene('patto',17,'muro',747,'n>Fionn aveva portato pane. Yrsa una coperta. Aila una lampada schermata.|sigurd>Aila, se lo trovava mio padre, chi avrebbe risposto?|aila>Tu. E non te l’ho chiesto.|sigurd>Già.|aila>Allora cominciamo da questo.',[
+scene('patto',17,'muro',508,'n>Fionn aveva portato pane. Yrsa una coperta. Aila una lampada schermata.|sigurd>Aila, se lo trovava mio padre, chi avrebbe risposto?|aila>Tu. E non te l’ho chiesto.|sigurd>Già.|aila>Allora cominciamo da questo.',[
  ['regola','Quando vale la pena rischiare?','Parla con uno dei quattro. Il modo in cui cominci cambia la discussione.'],
  ['p17Dado','Che cosa merita una promessa?','Guarda il dado che Fionn tiene in mano. Parlagli.'],
  ['p17Spilla','Una storia da conservare','Avvicinati a Yrsa.'],
@@ -327,13 +334,13 @@ scene('patto',17,'muro',747,'n>Fionn aveva portato pane. Yrsa una coperta. Aila 
    ['Prima ditemi cosa avete visto voi.',function(){accordo('p17Canto');}],
    ['Ho sentito calore. Scriviamo incendio.',function(){accordo('p17Fuoco');}] ]);
  }
- n('fionn',200,772,function(){
+ n('fionn',136,769,function(){
   if(!f('regola'))return regole('fionn');
   if(f('p17Dado'))return say('fionn>Vero che posso riprenderlo, dopo?');
   mark('p17Dado');
   say((f('v10Respect')?'n>Fionn mi porse il dado per lasciarmelo controllare.':'n>Fionn coprì la faccia superiore col pollice.')+'|n>Fionn mise al centro della coperta un piccolo dado d’osso.|fionn>Questo sono io.|aila>Perché?|fionn>Perché dipendo dalla fortuna.|sigurd>Tu imbrogli.|fionn>Appunto.');
  });
- n('yrsa',1087,754,function(){
+ n('yrsa',1120,782,function(){
   if(!f('regola'))return regole('yrsa');
   if(!f('p17Dado'))return say('yrsa>Il giuramento l’ha proposto Fionn.');
   if(f('p17Spilla'))return say('yrsa>Sulla barca di Magnus eravate tre. Nella mia canzone siamo sempre stati cinque.');
@@ -341,14 +348,14 @@ scene('patto',17,'muro',747,'n>Fionn aveva portato pane. Yrsa una coperta. Aila 
    ['«Quella che portavi alla festa?»',function(){mark('p17Spilla');say('yrsa>Sì.|n>Yrsa posò una piccola spilla.|yrsa>Questa era di mia madre.|n>Il tono fece smettere tutti di scherzare.');}],
    ['Aspetta in silenzio.',function(){mark('p17Spilla');mark('p17Silenzio');say('n>Yrsa posò una piccola spilla.|yrsa>Questa era di mia madre.|n>Si sentì il mare fra i sassi.');}] ]);
  });
- n('aila',422,765,function(){
+ n('aila',318,832,function(){
   if(!f('regola'))return regole('aila');
   if(!f('p17Spilla'))return say('aila>Yrsa ha qualcosa in mano.');
   if(f('p17Carbone'))return say('Perché il carbone?|aila>Serve a scrivere. E si cancella.|yrsa>Molto Aila.');
   mark('p17Carbone');
   say((f('v9Gap')?'n>Aila tracciò due righe. Lasciò spazio fra le due.':'n>Aila cancellò «incendio» e lo riscrisse sul margine, con un punto interrogativo.')+'|Perché il carbone?|aila>Serve a scrivere. E si cancella.|yrsa>Molto Aila.');
  });
- n('sigurd',1305,796,function(){
+ n('sigurd',1352,821,function(){
   if(!f('regola'))return regole('sigurd');
   if(!f('p17Carbone'))return say('sigurd>Aila deve ancora finire di scrivere.');
   if(f('p17Moneta'))return say('sigurd>Il tuo turno.');
@@ -363,7 +370,7 @@ scene('patto',17,'muro',747,'n>Fionn aveva portato pane. Yrsa una coperta. Aila 
   mark('pegno');drop(k);enter('cinque');
  },'sasso');
  h('involto','Involto',862,353,201,97,'Quello non è mio abbastanza.','fardello');
- h('pane','Pane',340,420,130,91,'Fionn ha portato il pane. Lifolf non vorrebbe sapere da dove.');
+ h('pane','Pane',393,422,132,88,'Fionn ha portato il pane. Lifolf non vorrebbe sapere da dove.');
 },['sasso','fardello']);
 scene('cinque',17,'giuramento',700,'n>Einar posò la pietra piatta raccolta durante la prova nella nebbia.|sigurd>Quella cos’è?|La baia.|sigurd>È una pietra.|Lo so.|fionn>Manca il frammento.|Quello non è mio abbastanza.',[
  ['insieme','Ascolta il giuramento','Tocca i cinque pegni sulla coperta.']],function(){

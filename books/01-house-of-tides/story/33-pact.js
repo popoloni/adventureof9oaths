@@ -12,6 +12,43 @@ Object.assign(directionData,{
  uscita18:{stage:'near',mood:'intent',after:{p18Pallore:'dread'}},
  conti18:{stage:'close',mood:'uneasy'}
 });
+// On the first two lines only Sigurd has crossed. Before the start there
+// are no wet tracks. Keep the rope in place through all three close-ups.
+// Use older timber from the next segment, not the new boards seen later.
+function intactSpan72(crossed){
+ if(!crossed)draw('img','pontile72',490,419,167,47,502,431,171,47);
+ draw('img','pontile72',728,484,150,40,746,501,154,41);
+ draw('img','passerella',734,419,162,76,1013,429,166,78);
+}
+// Rocks, bow, trail. The same three points are used by the paper and
+// the line from the selected witness, so the drawings match the evidence.
+var inletPoints72=[[680,440],[720,407],[790,439]];
+function deckPosts72(){
+ [663,907].forEach(function(px){
+   oval(px,449,21,6,'#25160e99');
+   draw('img','pontile72',px-10,307,22,143,307,227,21,142);
+   line([px-11,450,px-11,307,px+12,307,px+12,450],'#372112',2);
+ });
+}
+function cordon72(){
+ deckPosts72();
+ function height(x){return 328+21*(1-Math.pow((x-785)/122,2));}
+ var curve=[];
+ for(var x=663;x<907;x+=4)curve.push(x,height(x));
+ curve.push(907,328);
+ line(curve,'#321b12',13);line(curve,'#8e653c',10);
+ for(var x=663;x<907;x+=5){
+   var y=height(x);
+   line([x-2,y+2,x+2,y-3],'#dec086',3);
+ }
+ [663,907].forEach(function(px){
+   for(var j=-1;j<2;j++){
+    var y=328+j*6;
+    line([px-13,y-2,px+13,y+1],'#492b1c',7);
+    line([px-13,y-3,px+13,y],'#d3a66d',3);
+   }
+ });
+}
 function pact6Paint(){
  if(page().ch<14||S.walk6)return;
  var id=S.id,t=U.perform||0;
@@ -24,70 +61,61 @@ function pact6Paint(){
  }
  if(id==='cucina15')icon('filo',1012,489,76);
  if((id==='pace'||id==='consiglio15')&&f('mandato')){
-  // The deposition table sits in the gap between Svan and Aila.
-  box(622,536,17,159,3,'#402418','#291916',3);
-  box(734,536,17,159,3,'#402418','#291916',3);
-  poly([587,528,609,465,754,465,780,528,780,542,587,542],'#9c6336','#352319',4);
-  line([587,530,779,530],'#563420',5);
-  line([601,514,774,514],'#6c432b',2);
-  icon('rapporto',683,489,96);
+  // The papers rest on the table already painted beside the hearth.
+  oval(602,506,46,6,'#2813059c');
+  icon('rapporto',602,475,88);
  }
  if(id==='deposizioni15'){
-  icon('rapporto',485,392,115);icon('lettera',1364,478,116);
-  poly([648,385,812,393,827,455,634,461],'#e9c182','#634022',3);
-  line([651,453,671,437,673,423,708,400,731,400,764,421,808,425],'#467687',5);
+  // The unmarked section of the letter supplies the parchment grain.
+  poly([648,385,812,393,827,455,634,461],'#af7840','#634022',3);
+  for(var j=0;j<10;j++)draw('img','oggetti',649-j*1.35,390+j*6.6,161+j*2.7,7.3,1190,451+j*4,160,4.35);
+  line([651,453,664,445,670,434,680,431,681,422,697,418,711,400,733,401,755,417,767,416,780,425,807,421],'#385e66',3);
+  line([710,408,718,414,727,410,730,404],'#583a24',2);
+  line([771,438,781,443,790,438,807,441],'#805336',2);
   [[720,416],[707,438],[738,427],[755,440]].forEach(function(v,i){
-   oval(v[0],v[1],5,5,i===2?'#923924':'#34455c');
+   oval(v[0],v[1],4,4,i===2?'#923924':'#34455c');
   });
   if(f('p15Vista'))line([709,439,720,416,745,428],'#6b3328',3);
  }
- if(id==='prima16'||id==='parapetto16'){
-  // Cover the break until Halli steps onto it, then use a cross-board.
-  var x=724,y=431;
-  poly([x,y,x+161,y-8,x+168,y+14,x,y+21],'#734722','#302519',3);
-  line([x+3,y+3,x+159,y-5],'#dfb16e',4);
-  if(f('p16Asse')){
-   [x-61,x+185].forEach(function(u){line([u,y+20,u,y-118],'#36241e',24);line([u-3,y+20,u-3,y-118],'#9c7248',14);});
-   box(x-81,y-103,284,42,2,'#986637','#412716',3);
-   line([x-77,y-100,x+198,y-100],'#efc985',4);
-   line([x-64,y-76,x+70,y-83,x+177,y-78],'#74441e',3);
-   if(f('ripara'))[x-62,x+186].forEach(function(u){oval(u,y-81,6,6,'#392b28','#d0b38b',1.8);});
-  }
+ if(id==='prima16')intactSpan72(false);
+ if(id==='parapetto16'&&f('p16Asse')){
+  // The posts belong to the repaired deck. Sample the wood itself rather
+  // than drawing another horizontal floor over the replacement boards.
+  deckPosts72();
+  box(637,336,297,44,2,'#302015');
+  draw('img','archivio',637,333,297,42,686,397,183,38);
+  line([637,335,934,335],'#f6d29d',2);
+  if(f('ripara'))[663,907].forEach(function(px){
+   oval(px,354,7,7,'#322727','#cfb392',1.5);
+   oval(px-2,352,2,2,'#ebd3a9');
+  });
  }
  if(id==='corsa'){
-  // Two wet soles overlap. The shorter one interrupts the heel beneath.
-  function sole(x,y,k,tilt,fill){
-   draw('save');draw('move',x,y);draw('turn',tilt);draw('scale',k,k);
-   oval(13,0,31,16,fill,'#d2d3b2cc',2.4);oval(-29,0,13,13,fill,'#d2d3b2cc',2.4);
-   draw('restore');
-  }
-  sole(540,436,1.3,-.13,'#192e33');
-  sole(517,424,.92,.6,'#4e737e');
-  sole(610,443,.92,-.2,'#4e737e');
+  // The older tracks are painted into the wood. Lay the smaller wet
+  // print across the first heel, using a close crop of the same imprint.
+  draw('save');draw('move',526,450);draw('turn',.63);
+  draw('clip',-15,-7,30,14,7);
+  draw('img','passerella',-15,-7,30,14,529,451,45,19);
+  draw('restore');
  }
  if(id==='notte17')icon('fardello',1092,385,78);
  if(id==='patto'){
-  if(f('p17Dado')){
-   oval(595,508,28,8,'#3b1516a0');
-   box(572,469,39,39,6,'#e7c181','#3e2315',3);
-   poly([573,474,585,462,618,464,610,475],'#fff4c9','#51301b',2);
-   poly([611,475,618,464,620,496,610,506],'#ba8951','#51301b',2);
-   [[581,482],[592,490],[601,498],[594,468]].forEach(function(p){oval(p[0],p[1],3,3,'#39241c');});
-  }
-  if(f('p17Spilla')){
-   oval(680,499,29,17,'#50251c','#472618',6);
-   oval(680,497,27,15,null,'#efbf5e',6);
-   line([644,515,707,480],'#6e391c',7);line([644,513,707,478],'#f4cc84',4);
-  }
-  if(f('p17Carbone')){
-   line([728,487,779,506],'#371617',16);line([728,484,779,503],'#16151a',14);line([730,480,778,498],'#625351',4);
-  }
-  if(f('p17Moneta')){
-   oval(855,498,25,14,'#968c74','#432b1d',3);
-   oval(855,494,25,14,'#c7c5b7','#ece6c5',3);oval(855,494,18,8,null,'#827664',2);
-   line([849,496,855,490,861,496],'#817363',3);
-  }
-  if(f('pegno'))icon('sasso',916,498,51);
+  // Reuse the four actual tokens from the oath illustration. The next
+  // frame shows these very same details as Einar places the fifth token.
+  var pledges=[
+    ['p17Dado',620,499,661,820,38,38,42],
+    ['p17Spilla',693,499,687,855,76,55,61],
+    ['p17Carbone',769,499,870,841,64,43,59],
+    ['p17Moneta',841,499,817,865,60,37,48]
+  ];
+  pledges.forEach(function(a){
+    if(!f(a[0]))return;
+    var w=a[7],h=w*a[6]/a[5],x=a[1]-w/2,y=a[2]-h/2;
+    oval(a[1],a[2]+h*.32,w*.55,h*.29,'#34120f77');
+    draw('save');draw('clip',x,y,w,h,Math.min(w,h)*.42);
+    draw('img','giuramento',x,y,w,h,a[3],a[4],a[5],a[6]);
+    draw('restore');
+  });
  }
  if(id==='fratelli17'){
   if(!f('p17Custode'))icon('fardello',764,492,77);

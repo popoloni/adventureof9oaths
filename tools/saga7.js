@@ -120,6 +120,7 @@ for(const lang of ['it','en']){
   assert(!g.f('c10s3')&&!g.U.talk);before(3);const proof=openStep(3);
   reject('word1 word3 ok');assert(g.has(proof.need));tap('word3 word1 word2 word0 ok');
   tap('loc3 loc2 loc1');incomplete();assert(!g.f(proof.flag)&&!g.U.talk);
+  tap('loc0');incomplete();assert.equal(progress().focus,-1);
   reject('loc0 ok');assert(g.has(proof.need));tap('loc3 ok');
   assert.equal(g.U.talk.lines[0][0],'edric');assert(!g.has(proof.need));
   assert(!g.f('c10s4'));openStep(4);

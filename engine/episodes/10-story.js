@@ -13,10 +13,10 @@ function stepStatus(a){
    missingItems:(a.pair||(a.need?[a.need]:[])).filter(function(key){return !has(key);})};
 }
 function heroId(){return episode().hero;}
-function actorHeight(id,y){
+function actorHeight(id,y,room){
  var size=['edwin','halli','yuebambina','ragazzo','bambina'].includes(id)?258:
    ['einar','sigurd','fionn','yrsa','aila','yue'].includes(id)?[0,300,310,333,339,348,350,352][book.volume]:352;
- return inPerspective(size+(id==='sigurd'?16:0),y);
+ return inPerspective(size+(id==='sigurd'?16:0),y,room);
 }
 function floorY(){
  // The cathedral's stonework and cart occupy the upper part of its forecourt.

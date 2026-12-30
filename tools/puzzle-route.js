@@ -68,7 +68,7 @@ var trialRoutes6={
  '6/c10s1':'p1 p0 p2 ok',
  '6/c10s2':'south west ok',
  '7/c09s1':'p2 p1 p0 ok',
- '7/c10s3':'word0 word2 ok loc0 loc1 loc2 loc3 ok',
+ '7/c10s3':'word0 word2 ok loc0 loc1 loc2 loc3 loc3 ok',
  '7/c10s4':'copy1 copy3 copy0 copy4 copy2 ok',
  '7/c10s5':'send ok',
  '7/c11s1':'tip care tail kin ok',

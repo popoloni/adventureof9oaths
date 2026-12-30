@@ -22,7 +22,14 @@ function icon(k,x,y,w){
  var p=w/Math.max(a[3],a[4]);
  draw('img',a[0],x-a[3]*p*.5,y-a[4]*p*.5,a[3]*p,a[4]*p,a[1],a[2],a[3],a[4]);
 }
-function drawRoom(room){
+// An episode can change the painting without changing its floor, saved
+// room ID or travel links. A slot preview uses the saved chapter, including
+// when several chapters share the same room.
+function drawRoom(room,chapter,flags){
+ var live=chapter===undefined,c=live?S&&page()&&episode():storyData[chapter];
+ if(c&&c.room===room&&c.backdrop){
+   room=typeof c.backdrop==='function'?c.backdrop(live?S.flags:flags||{}):c.backdrop;
+ }
  var src=roomAtlas[room];
  if(src)draw('img',src[0],0,0,1500,1000,src[1],src[2],src[3],src[4]);
  else scenePic(room);

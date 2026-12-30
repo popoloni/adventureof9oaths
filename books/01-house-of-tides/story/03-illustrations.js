@@ -42,7 +42,7 @@ function hero(points){
  }
  var p=id==='einar'?[[276,479],[257,475],[239,476],[271,490],[240,490],[242,493]][f]:[[275,491],[256,487],[239,489],[265,491],[240,493],[241,496]][f];
  var k=height/(id==='einar'?479:491);
- oval(S.x,S.y-3,124*k,22*k,'#03111fb3');
+ footShade72(S.x,S.y,207*k,height,true);
  draw('save');draw('move',S.x,S.y);draw('scale',dir*k,k);
  draw('img',id==='einar'?'einar':'cammino',-p[0],-p[1],512,512,(f%3)*512,Math.floor(f/3)*512,512,512);
  draw('restore');
