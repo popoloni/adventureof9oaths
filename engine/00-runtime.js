@@ -2,6 +2,9 @@
 // Non si serializzano funzioni. L'archivio conserva anche la battuta in corso.
 var S,U,T=0,hand=null,commands=[],targets=[],scenes={},building,buildList=[];
 var autoFailed=false, restoringChoice=false;
+// Only the optional reviewer sets this. The original state is parked in
+// memory and no review session can reach the normal persistence adapters.
+var reviewSession73=null;
 var items={};Object.keys(labels).forEach(function(k){items[k]=[k,labels[k]];});
 function defaults(){return {rev:saveRevision,content:contentRevision,volumeId:book.id,assist:'adventure',mix:[65,45,75,90],lang:"it",guida:true,gesti:{},started:false,won:false,x:440,y:810,facing:1,music:true,fast:false,room:scenes[book.opening].room,id:book.opening,flags:{},bag:[],loose:[],newItems:[],log:[],seen:{},memory:{},notes:[],talk:null};}
 function session(){return {mode:'title',selected:'',walk:null,reach:null,choices:null,talk:null,previous:-1,panel:'',back:'',reveal:0,page:0,logPage:0,distance:0,entered:-10000,until:0,hint:false,notice:'',anchor:[500,500],shot:'',light:0};}
@@ -59,7 +62,7 @@ function save(){
       else S.resume=r;
     }
     raw=JSON.stringify(S);
-    autoFailed=protectedSave||persist(raw)===false;
+    autoFailed=reviewSession73?false:protectedSave||persist(raw)===false;
   }catch(e){autoFailed=true;}
   return raw;
 }

@@ -3,8 +3,8 @@
 function checkpoint(){if(S&&U&&S.started&&U.mode!=='title')save();}
 function slotRead(i){
   try{
-    if(typeof readSlot!=='function')return {failed:true};
-    var raw=readSlot(i);
+    if(!reviewSession73&&typeof readSlot!=='function')return {failed:true};
+    var raw=reviewSession73?reviewSession73.slots[i]:readSlot(i);
     if(!raw)return null;
     var state=decodeSave(raw);
     if(!state||!state.started)return {failed:true,issue:loadIssue};
@@ -29,7 +29,8 @@ function slotAction(id){
     var ok=false;
     try{
       var copy=JSON.parse(save());copy.savedAt=Date.now();
-      ok=writeSlot(i,JSON.stringify(copy))===true;
+      if(reviewSession73){reviewSession73.slots[i]=JSON.stringify(copy);ok=true;}
+      else ok=writeSlot(i,JSON.stringify(copy))===true;
     }catch(e){}
     slotsOpen(origin,ok?'Partita salvata.':'Salvataggio non riuscito. Controlla lo spazio disponibile.');
   }else if(id==='doLoad'){
@@ -67,6 +68,7 @@ function slotPage(){
     if(s&&!s.failed)ribbon('load:'+i,'Carica',1171,y,215,76,true);
   }
   if(U.status)txt(U.status,750,817,31,U.status==='Partita salvata.'?'#215745':'#8c201e','book','center',1030);
+  else if(reviewSession73)txt(caseL('Debug · Queste copie si cancellano uscendo dalla revisione.','Debug · These slots disappear when you leave review.'),750,817,29,'#673b22','italic','center',1048);
   else txt('Le copie manuali restano anche se ricominci.',750,817,29,'#673b22','italic','center',1048);
 }
 function slotQuestion(){

@@ -1,4 +1,4 @@
-"""Build the seven bilingual Beta 7.2 releases and verify every ZIP member."""
+"""Build the seven bilingual Beta 7.3 releases and verify every ZIP member."""
 import argparse
 import json
 import re
@@ -8,15 +8,15 @@ import sys
 from package_beta6 import ROOT, OUT, package
 
 
-DEST = OUT / 'saga-beta7-2'
+DEST = OUT / 'saga-beta7-3'
 NAMES = [
-    '01_La_Casa_delle_Maree_Beta7_2.zip',
-    '02_L_Ultimo_Romano_Beta7_2.zip',
-    '03_Il_Nono_Giuramento_Beta7_2.zip',
-    '04_La_Mappa_oltre_il_Mare_Beta7_2.zip',
-    '05_Corone_del_Mare_Freddo_Beta7_2.zip',
-    '06_Il_Martire_delle_Isole_Beta7_2.zip',
-    '07_L_Ultimo_Giuramento_Beta7_2.zip',
+    '01_La_Casa_delle_Maree_Beta7_3.zip',
+    '02_L_Ultimo_Romano_Beta7_3.zip',
+    '03_Il_Nono_Giuramento_Beta7_3.zip',
+    '04_La_Mappa_oltre_il_Mare_Beta7_3.zip',
+    '05_Corone_del_Mare_Freddo_Beta7_3.zip',
+    '06_Il_Martire_delle_Isole_Beta7_3.zip',
+    '07_L_Ultimo_Giuramento_Beta7_3.zip',
 ]
 
 # Each lead points to a new scene without disclosing its solution.
@@ -86,7 +86,7 @@ Tap Story to return to the scene. In the journal, open Trails &
 memories to review goals, clues and illustrations. If you get stuck
 on a puzzle, tap Hint."""
     return f"""{book['name']}   /   {book['edition']}
-Enrico Papalini · I nove giuramenti · Volume {n} · Beta 7.2
+Enrico Papalini · I nove giuramenti · Volume {n} · Beta 7.3
 
 ITALIANO
 
@@ -97,6 +97,23 @@ ITALIANO
    Su Mac o PC apri {page} in un browser con JavaScript
    attivo. L’anteprima di File può bloccare il gioco.
 3. Per una nuova partita scegli IT e Inizia. Puoi giocare offline.
+
+REVISIONE DELLE SCENE   ·   DEBUG DISATTIVATO ALL’AVVIO
+
+Nella schermata iniziale tieni premuto per 2 secondi il medaglione
+rotondo sopra il titolo, poi rilascia e scegli Attiva debug.
+Tocca il capitolo desiderato, dal prologo all’epilogo.
+{("Nel volume I puoi poi scegliere la singola scena." if n==1 else "Da qui puoi giocare il capitolo e le sue deviazioni.")}
+
+• Commenta apre una nota sulla scena. Indica punto permette prima
+  di toccare un dettaglio. Salva il commento per aggiungerlo al log.
+• Titolo riapre l’indice. Riprendi torna alla prova in corso.
+• Esporta log prepara un file TXT con tutti i commenti del volume.
+  Su iPad usa Salva su File. Nel browser controlla i download.
+• Disattiva ripristina la partita normale. Le partite di prova sono
+  temporanee. I commenti restano in questo progetto o browser.
+  Per ritrovarli riattiva il debug. Prima di eliminare o sostituire
+  il gioco esporta il log. Nessun dato viene inviato automaticamente.
 
 {it}
 
@@ -124,6 +141,22 @@ ENGLISH
    enabled. File previews may block the game.
 3. For a new game, select EN and Begin. You can play offline.
 
+SCENE REVIEW   ·   DEBUG IS OFF AT LAUNCH
+
+Hold the round medallion above the title for two seconds. Release it
+and tap Enable debug. Choose any chapter from prologue to epilogue.
+{("In Book I, choose an individual scene next." if n==1 else "Play the chapter and explore its side paths.")}
+
+• Comment pauses the scene. To flag a detail, tap Mark a spot and
+  touch the detail. Save your comment to append it to the log.
+• Title returns to the index. Resume continues your test game.
+• Export log creates a TXT with all comments for this volume. Use
+  Save to Files on iPad or check your browser downloads.
+• Disable restores your ordinary game. Test games are temporary.
+  Comments are local to this project or browser. Re-enable debug to
+  export them again. Export before replacing or removing the game.
+  The game never sends your comments anywhere automatically.
+
 {en}
 
 Tap the ground to move and people to talk. Hold to reveal hotspots.
@@ -147,7 +180,7 @@ def books():
         raise ValueError('Expected seven books')
     for n, (meta, name) in enumerate(zip(sources, NAMES), 1):
         book = json.loads(meta.read_bytes())
-        if book.get('revision') != '7.2' or (book['volume'], book['beta'], book['id']) != (n, 7, meta.parent.name):
+        if book.get('revision') != '7.3' or (book['volume'], book['beta'], book['id']) != (n, 7, meta.parent.name):
             raise ValueError(f'Wrong book or edition in {meta}')
         yield n, meta.parent, name, book
 
@@ -155,6 +188,8 @@ def books():
 def check_game(n, src, book):
     # The beta number alone cannot distinguish an early build from a final one.
     game = (OUT / (book['package'] + '.swiftpm') / 'Resources/gioco.js').read_bytes()
+    if b'function reviewSubmit73(' not in game or (src/'review73.json').stat().st_size==0:
+        raise ValueError(f'Missing scene reviewer in {src.name}')
     chapter = src / ('story/38-saga7.js' if n == 1 else 'saga7.js')
     if chapter.read_text(encoding='utf-8').encode('utf-8') not in game:
         raise ValueError(f'Outdated game script for {src.name}')
