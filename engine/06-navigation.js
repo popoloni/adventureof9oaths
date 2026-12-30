@@ -42,6 +42,9 @@ function navigationMesh(){
   return mesh;
 }
 function visibleTouch(q,x,y){
+  // The pickup rectangle must not extend through the edge of a chest,
+  // cart or trail. Keep the centre available even on a narrow strip.
+  if(q.loose)return navigationMesh().areas.some(function(a){return inside(a,x,y);});
   if(!q.actor)return true;
   return !navigationMesh().masks.some(function(m){return q.foot<m.depth&&inside(m,x,y);});
 }
@@ -137,7 +140,7 @@ function walkRoute(areas,from,target){
 // Project an old save before the first painted frame, including a save
 // made in a detour or with a pending interaction. Preserve valid positions.
 function settleFeet(spawn){
-  if(!book.series&&S.room!=='ala')return;
+  if(!book.series&&S.room!=='ala'&&S.room!=='archivio')return;
   if(book.series&&spawn){
     var slots=episodeFloors[S.room].slots;
     var size=episode().npc.length;
@@ -196,6 +199,12 @@ function depositSite(x,y){
   // dropping from a previous save made before these areas existed.
   var areas=mesh.areas.map(function(a){
     var l=Math.max(180,a.x),t=a.y,r=a.x+a.w,b=Math.min(935,a.y+a.h);
+    // Leave clearance for the icon where the lane passes a chest.
+    if(S.room==='ala'){
+      if(r===1015)r=980;
+      if(t===738)r=208;
+      if(t===895)t=912;
+    }
     if(S.room==='archivio'&&t<803)r=Math.min(r,1080);
     if(S.room==='cattedrale'&&t<917)l=Math.max(t<845?480:308,l);
     return navRect(l,t,r,b);
