@@ -47,7 +47,7 @@
   },
   hints:[t('Il luogo è tanto stretto che sfioro le pareti.','The place is so narrow I brush the walls.'),t('Conta i tratti brevi.','Count the short strokes.'),t('Nove colpi. La linea lunga è un fischio.','Nine blows. The long line is a whistle.')],confirm:t('Ritrova il foglio','Find the sheet')
  }]});
- trialDefine6('c09s2',{title:t('Una mano fra due storie','One hand between two stories'),label:t('La tavola di Yue','Yue’s table'),
+ trialDefine6('c09s2',{title:t('Due storie da verificare','Two stories to check'),label:t('La tavola di Yue','Yue’s table'),
   pages:[
    {question:t('Scegli dove è attestato ogni dettaglio. Apri le schede in qualsiasi ordine.','Find where each detail is attested. Open the cards in either order.'),
     tokens:[
@@ -55,12 +55,12 @@
      ['carta',t('Nove colpi alla strettoia','Nine blows at the crossing'),t('Orm traduce «nove colpi». Rivedo nove tracce brevi nel metallo.','Orm translates “nine blows”. I see nine short marks in the metal.'),1]],
     to:[t('Solo nel contatto','In the Echo alone'),t('In entrambi','In both'),t('Solo nel racconto','In the account alone')],
     hints:[t('Quale suono non figura nel foglio?','Which sound is missing on the page?'),t('Orm traduce il numero di colpi.','Orm translates the number of blows.'),t('Il fischio è soltanto nell’Eco. I colpi sono in entrambi.','Only the Echo has a whistle. The blows appear in both.')]},
-   {question:t('Segui seme e cera fino alla prima mano che li ha avuti entrambi.','Follow seed and wax to the first hand that held both.'),
+   {question:t('Dove cerchi il nome di chi ha consegnato la fibbia? E quello di chi ha portato il foglio?','Where would you look for the name of the person who delivered the buckle? And the sheet?'),
     tokens:[
-     ['moneta',t('Il seme di Yue · Metallo','Yue’s seed · Metal'),t('La ricevuta di Yue porta il nome di Isaak. Orm ha tradotto soltanto il racconto.','Yue’s receipt bears Isaak’s name. Orm translated only the account.'),1],
-     ['cera',t('La cera di Orm · Racconto','Orm’s wax · Account'),t('Orm affidò la traduzione a Isaak, che la consegnò a Einar.','Orm entrusted his translation to Isaak, who passed it on to Einar.'),1]],
+     ['moneta',t('Il seme di Yue · Metallo','Yue’s seed · Metal'),t('Yue ricevette il bronzo. Conservò la striscia di carta che lo accompagnava.','Yue received the bronze. She kept the strip of paper that came with it.'),1],
+     ['cera',t('La cera di Orm · Racconto','Orm’s wax · Account'),t('Orm ha scritto la traduzione. Resta il sigillo sul documento di consegna.','Orm wrote the translation. A seal remains on the delivery slip.'),1]],
     to:caseFiles.c09s1.board.targets,
-    hints:[t('Chi mise insieme i due materiali?','Who brought both pieces together?'),t('Orm ha tradotto. Chi ha ricevuto il foglio?','Orm translated. Who received the page?'),t('Sia il bronzo che il racconto passano per Isaak.','Both the bronze and the account passed through Isaak.')]}
+    hints:[t('Chi riceve e chi consegna fanno cose diverse.','Receiving and delivering are different acts.'),t('Cerco un documento firmato.','I need a signed record.'),t('Collega ciascun oggetto alla sua ricevuta.','Link each item to its receipt.')]}
   ],finish:function(p){
     var r=caseEntry('c09s1');
     if(r)caseData().boards[r.key]={links:p.links.slice(),checked:true};

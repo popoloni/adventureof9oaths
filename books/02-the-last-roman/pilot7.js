@@ -114,7 +114,14 @@
 
   // A fork under fire. The bridge remains a useful dead end. Retreat, hints
   // and a reload preserve the observation, even if the player skips the lines.
-  var edges={1:[2,3,4],2:[1],3:[1,4],4:[3,1,5],5:[4]};
+  function waysFrom(i){
+    // Use the same footpaths and closures as Explore. The party leaves
+    // the fork after the cross is aligned, even without the optional quiz.
+    var d=S.explore6&&S.explore6.paths.gola||{solved:false};
+    return gorge.edges.split(' ').filter(function(e){
+      return e.includes(String(i))&&!gorge.lock(e,8,d);
+    }).map(function(e){return Number(e.replace(String(i),''));});
+  }
   function at(p){return p.focus<0?1:p.focus+1;}
   function towards(i){return caseValue(gorge.sites[i][0].split('~'));}
   function bridgeSeen(){
@@ -142,7 +149,7 @@
     if(i===1||i===4)tag(233,610,334,i===1?l('← Acqua a sinistra','← Water on the left'):l('A monte →','Upstream →'),blue);
     if(i===2)tag(717,322,418,l('Ponte sotto tiro','Bridge under fire'),'#ffd0ab');
     txt(l('DA QUI','FROM HERE'),1225,287,26,gold);
-    edges[i].forEach(function(k,j){
+    waysFrom(i).forEach(function(k,j){
       button('go'+k,towards(k),1225,362+117*j,424,false);
     });
     if(i===1)button('stable',l('Stalla','Stable'),770,617,290);
@@ -155,7 +162,7 @@
       tap:function(p,id){
         var i=at(p),k=Number(id.slice(2));
         if(id==='stable'&&i===1)return t('Un dardo si pianta sul tronco. La stalla è tagliata fuori.','A dart strikes the tree. We are cut off from the stable.');
-        if(id!=='go'+k||!edges[i].includes(k))return;
+        if(id!=='go'+k||!waysFrom(i).includes(k))return;
         if(k===2)p.seen|=1;
         if(k===3)p.seen|=2;
         if(k===4)p.seen|=4;
@@ -306,27 +313,11 @@
     if(p.focus===1)icon('lama',819,653,93);
     draw('restore');
     tag(365,292,565,l('Ieri · La tomba di Ketil','Yesterday · Ketil’s grave'));
-    box(899,252,557,313,22,night,copper,2);
-    draw('save');draw('move',1166,411);draw('scale',.83,.83);
-    // The soundboard, individual strings and Yrsa’s hand in close-up.
-    poly([-176,146,-133,-157,-98,-124,152,-85,195,146],'#241819','#bc8353',12);
-    for(i=0;i<11;i++){
-      x=-109+i*25;y=-113+i*4;
-      line([x,y,x,123],i%3===0?copper:cream,3);
-      oval(x,y,5,5,'#edd3a4');
-    }
-    poly([-177,148,-157,106,177,106,194,148],'#9a643b','#d3aa75',5);
-    if(p.choice===0){
-      poly([218,68,101,54,30,87,-13,70,-132,54,-136,37,-50,37,-145,16,-145,0,-45,6,-131,-22,-123,-38,-33,-21,-103,-54,-96,-66,41,-32,94,-13,201,-47],
-           '#d1a079','#593b2d',4);
-      line([44,-23,10,8,24,46],'#9a6447',4);
-      poly([123,-29,236,-78,239,87,105,66],'#91531e','#e7b363',6);
-    }else if(p.choice===1){
-      poly([-189,142,-133,-159,167,-92,205,147],'#4c5853','#b6ab8e',6);
-      line([-156,96,162,-61,-115,-70,179,93],'#ceb590',10);
-      icon('lama',38,2,178);
-    }
-    draw('restore');
+    // Index the same carved lyre before the hand, at silence, and wrapped.
+    var frame=p.choice===0?1:p.choice===1?2:0;
+    draw('save');draw('clip',899,252,557,313,20);
+    draw('img','corde72',899,252,557,313,62,frame*512+4,896,504);
+    draw('restore');box(899,252,557,313,20,null,copper,2);
     if(p.focus===1)tag(1178,622,466,l('Il coltello alla cintura','The knife at my belt'),blue);
     else if(p.choice===1)button('knife',l('Fissa il coltello','Fasten the knife'),1178,622,492);
     else if(p.choice===0)tag(1178,622,466,l('Le corde tacciono','The strings are still'),blue);

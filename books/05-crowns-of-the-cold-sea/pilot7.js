@@ -50,7 +50,51 @@
   copy.goal=casePhrase('Confronta la copia con le tre righe di Aila','Compare the copy with Aila’s three lines');
   copy.hint=casePhrase('Cerca la copia del Caithness. È arrivata due giorni dopo la lettura.',
                        'Find the Caithness copy. It arrived two days after the reading.');
-  copy.after='n>'+casePhrase('Due giorni dopo Fionn trovò una copia arrivata nel Caithness.',
-                            'Two days later Fionn found a copy that had reached Caithness.')+'|'+copy.after.split('|')[1];
+  var handoff=casePhrase('Due giorni dopo Fionn trovò una copia arrivata nel Caithness.',
+                         'Two days later Fionn found a copy that had reached Caithness.');
+  notice[3].after+='|n>'+handoff;
+  copy.after='fionn>'+casePhrase('La seconda riga è sparita. È proprio quella che difendeva Einar.',
+                                 'The second line is gone. The very one that protected Einar.');
+
+  // Derive the cast from story progress, including when restoring a trial.
+  // Never leave an invisible clickable witness or a duplicate playable Fionn.
+  var baseEpisode=episode,baseIntention=intention6,baseSetup=scenes.c15.setup;
+  function hisTurn(){
+    if(S.id!=='c16'||!f('c16s3'))return false;
+    var d=U.talk;
+    return !d||d.storyKey6!=='c16s3'||d.lines[d.index][1]===handoff;
+  }
+  episode=function(){
+    var c=baseEpisode();
+    if(c.id==='c09'&&!f('c09s1'))return Object.assign({},c,{npc:[]});
+    if(hisTurn())return Object.assign({},c,{hero:'fionn',npc:[]});
+    return c;
+  };
+  // Let the atlas and the story follow the same change of perspective.
+  routes.wants={
+    get fionn(){
+      return S&&S.id==='c16'?'Che cosa rimane della lettura di Aila?~What is left of Aila’s reading?':expeditions6.people.fionn;
+    }
+  };
+  intention6=function(){
+    if(hisTurn())return exploreGoal6();
+    if(S.id==='c15'&&f('c15s4'))return caseL('Prima del consiglio voglio ascoltare Ingrid.','Before the council I want to hear Ingrid.');
+    return baseIntention();
+  };
+  // The road is an exit of its own. It opens only after the eleven-day cut.
+  var basePoint=objectPoint;
+  objectPoint=function(step){
+    return step===visit?[172,497]:basePoint(step);
+  };
+  scenes.c15.setup=function(){
+    baseSetup();
+    if(!f('c15s4'))building=building.filter(function(q){return q.entry!==visit;});
+  };
+  // The Caithness copy has not arrived while Aila is drafting the notice.
+  var draftSetup=scenes.c16.setup;
+  scenes.c16.setup=function(){
+    draftSetup();
+    building=building.filter(function(q){return hisTurn()?q.entry===copy:q.entry!==copy;});
+  };
   scenes.c16.tasks[4]=[copy.flag,copy.goal,copy.hint];
 })();

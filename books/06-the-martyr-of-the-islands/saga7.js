@@ -15,32 +15,15 @@
  function person(id,x,y,dir,reach){actBody(id,x,y,445,dir,0,false,false,actorSeed(id),!!reach);}
  function btn(b,id,v,i,active){b(id,v,1170,310+106*i,529,active);}
  function remember(flag){return S.trials6&&S.trials6[flag]&&S.trials6[flag].done;}
- function cloak(x,y,h,color,back){
-   draw('save');draw('move',x,y);draw('scale',h/300,h/300);
-   oval(0,0,66,14,'#140c0a80');
-   line([-23,-51,-25,0,-41,0],'#372925',21);
-   line([22,-51,22,0,38,0],'#372925',21);
-   poly([-61,-208,-18,-239,32,-231,56,-198,82,-34,-76,-39],color,'#2e302c',6);
-   poly([-52,-193,-8,-224,-21,-48,-74,-40],'#0c182b55');
-   oval(0,-255,46,49,'#43372d','#2e302c',5);
-   if(!back){
-     oval(8,-251,34,36,'#d7a47b');line([-12,-259,-1,-259],'#3e2e22',4);
-     line([15,-259,26,-259],'#3e2e22',4);line([-5,-236,21,-236],'#754b31',4);
-   }
-   oval(12,-210,11,11,gold,'#594333',3);
-   draw('restore');
+ storyData[6].backdrop='soglia72';
+ function cloak(x,y,h,index){
+   oval(x,y,h*.18,h*.027,'#140c0a73');
+   draw('img','mantelli72',x-h*.51,y-h,h*1.02,h,512*(index%3),512*Math.floor(index/3),512,502);
  }
- function harp(x,y,stopped){
-   box(x-90,y-7,196,18,8,'#87512b','#e6bc76',4);
-   line([x-85,y,x-55,y-205,x+80,y-156,x+97,y],'#b87944',14);
-   line([x-49,y-196,x+72,y-151],gold,3);
-   for(var i=0;i<8;i++){
-     var dx=x-48+i*17;
-     line([dx,y-191+i*6,dx+(stopped?0:i%2?7:-7),y-92,dx,y-9],cream,2.4);
-   }
-   if(stopped)line([x-50,y-88,x+88,y-86],'#e1ac75',19);
+ function harp(x,y){
+   oval(x,y,62,11,'#1c130d91');
+   draw('img','mantelli72',x-78,y-232,159,232,1140,572,282,407);
  }
-
  // Place three green cloaks, not three names. Keep the two lines of sight
  // separate even after Hrafn is gone and the spring basket has been emptied.
  board('c03s3',t('Tre mantelli verdi','Three green cloaks'),eid,{
@@ -57,7 +40,7 @@
  scenery=function(){
    baseStage();
    if(S.id==='c03'&&f('c03s2')&&!f('c03s5')){
-     for(var i=0;i<3;i++)cloak(898+i*132,690-i%2*37,183,'#496344',i===2);
+     for(var i=0;i<3;i++)cloak(860+i*151,700-i%2*23,239,i);
      line([853,707,1238,676],'#5b402c',7);
      poly([1233,664,1289,672,1236,687],'#bfc4bf','#4c5050',3);
    }
@@ -87,11 +70,9 @@
    focusCount:2,
    draw:function(p,b){
      stage('stanza');
-     box(579,289,290,452,6,'#110f14','#83583b',14);
-     line([589,736,862,736],'#edc586',9);
-     person('harek',1235,855,-1,false);
-     cloak(p.focus<0?545:286,836,336,'#76534a',true);
-     cloak(p.focus<1?901:1030,840,336,'#45566d',true);
+     person('harek',1264,841,-1,false);
+     cloak(p.focus<0?531:270,792,415,3);
+     cloak(p.focus<1?838:1002,799,422,4);
      draw('restore');
      label(446,310,384,l('Soglia vuota','Empty threshold'));
      label(p.focus<0?350:210,636,171,'Vestar');
@@ -187,7 +168,7 @@
      stage('luogo6c');person('yrsa',414,808,1,true);plank();
      box(1175,530,205,286,4,'#855838','#4f3026',8);
      line([1225,548,1281,612,1320,542],'#dbbc88',7);
-     harp(p.focus===0?724:p.focus===1?1112:532,809,true);
+     harp(p.focus===0?737:p.focus===1?1105:558,819);
      draw('restore');
      btn(b,'far',t('Accanto alla V','Beside the V'),1,p.focus===1);
      btn(b,'board',t('Due tacche','Two notches'),2,p.focus===0);
@@ -202,20 +183,15 @@
    question:t('Chi resta in silenzio quando la folla riprende il nome di Leif?','Who stays silent when the crowd takes up Leif’s name?'),
    focusCount:3,
    draw:function(p,b){
-     stage('luogo6c');
-     box(1055,256,309,340,12,'#273b47','#a57952',17);
-     actBody('lifolf',1212,759,468,-1,0,false,false,actorSeed('lifolf'),false);
-     box(1023,531,363,282,5,'#4e372a','#bd8550',7);
-     line([1199,261,1199,541],'#684f40',15);
-     person('yrsa',302,804,1,true);
-     harp(447,790,p.focus===2);
-     for(var i=0;i<6;i++){
-       var x=619+i*146,y=780+i%2*73;
-       cloak(x,y,288+i%2*43,['#794b36','#5c5952','#335966'][i%3],p.focus!==1||i%2===0);
-       if(p.focus===1&&i%2===1)line([x-42,y-357,x+2,y-399,x+52,y-362],gold,6);
-     }
-     draw('restore');
-     label(431,298,657,[l('Due tacche sulla tavola','Two marks on the plank'),l('Otto vele. La zuppa.','Eight sails. Soup.'),l('«Leif!»','“Leif!”'),l('Un uomo alla finestra tace.','One man at the window is silent.')][p.focus+1]);
+     // First a detail, then laughter, the nave calling out and finally
+     // the hand damping the strings. The window stays at screen right.
+     draw('save');draw('clip',56,251,810,408,16);
+     if(p.focus<0)draw('img','scena6_4',56,251,810,408,0,151,717,361);
+     else if(p.focus===0)draw('img','navata72',56,251,810,408,145,3,872,438);
+     else if(p.focus===1)draw('img','scena6_4',56,251,810,408);
+     else draw('img','navata72',56,251,810,408,505,446,891,438);
+     draw('restore');box(56,251,810,408,16,null,gold,2);
+     label(461,622,688,[l('Due tacche sulla tavola','Two marks on the plank'),l('Otto vele. La zuppa.','Eight sails. Soup.'),l('«Leif!»','“Leif!”'),l('Un uomo alla finestra tace.','One man at the window is silent.')][p.focus+1]);
      btn(b,'song',t('Pizzica le corde','Pluck the strings'),0,p.focus===0);
      btn(b,'laugh',t('Osserva la navata','Watch the nave'),1,p.focus===1);
      btn(b,'hush',t('Ferma le corde','Still the strings'),2,p.focus===2);

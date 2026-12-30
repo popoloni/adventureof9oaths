@@ -166,47 +166,51 @@
       zone('t6:room'+j,x-99,y-38,198,76);
     });
   }
-  // Body coordinates are relative to the soles. The six small cloaks climb
-  // separate treads, with the two round shields framing the party.
-  function cloak(x,y,size,color,guard,turn){
-    draw('save');draw('move',x,y);draw('scale',turn*size,size);
-    oval(0,0,55,9,'#06162366');
-    line([-23,-55,-25,-7,-13,-7],'#2a211e',15);
-    line([18,-55,23,-7,34,-7],'#2a211e',15);
-    poly([-32,-140,-59,-38,46,-42,27,-135,6,-151],color,'#1a2831',5);
-    line([-28,-129,26,-100,36,-103],'#cdb689',5);
-    line([3,-94,3,-49],'#071a2c70',7);
-    dot(0,-166,33,color,'#23313a');
-    oval(11,-163,21,24,'#d7a47d');
-    dot(23,-166,3,navy);
-    if(guard){
-      box(-36,-181,73,11,3,'#9b9480',navy,3);
-      dot(-35,-92,39,'#703e31','#cfb88e');
-      dot(-35,-92,12,'#ba9e72',navy);
-      line([-64,-92,-48,-92],'#e9bd7a',6);
-      line([-22,-92,-6,-92],'#e9bd7a',6);
-    }
+  // The ten people do not share a generic silhouette. Bounds are the visible
+  // boots and hoods in the 1536 x 1024 atlas, not its nominal grid cells.
+  var runners72=[[12,10,348,484],[390,10,343,485],[775,10,332,480],[1149,9,359,486],
+    [6,530,350,482],[365,529,337,484],[705,513,399,503],[1104,509,429,509]];
+  function runner72(index,x,y,h,dir){
+    var a=runners72[index],w=h*a[2]/a[3];
+    draw('save');draw('move',x,y);draw('scale',dir,1);
+    oval(w*.05,0,w*.35,h*.032,'#190d0c66');
+    draw('img','soccorso72',-w*.51,-h,w,h,a[0],a[1],a[2],a[3]);
     draw('restore');
   }
   function cutaway(p){
     var i=here(p),d=routeData(),room=house.room(i,15,d)||house.sites[i][1];
     var lane=expeditions6.views[room]||walkingAtlas6.floors[room],feet=lane[2];
-    var turned=U.trialMsg6===guardsBack;
-    var left=lane[0]+50,right=lane[1]-45,spread=right-left;
+    var turned=U.trialMsg6===guardsBack,group=carrying(p),up=group&&i===stairs;
     draw('save');draw('clip',45,357,661,312,15);
     draw('move',45,277);draw('scale',.44,.44);
     walkingAtlas6.paintRoom(room);
     house.paint(i,15,d);
     if(turned)mist(334,702,890);
-    cloak(left,feet,1.42,'#30505e',true,turned?-1:1);
-    cloak(right,feet,1.42,'#3f5041',true,turned?1:-1);
-    actBody('einar',left+spread*.21,feet,351,turned?-1:1,0,false,false,actorSeed('einar'),false);
-    if(carrying(p)){
-      var palette=['#963e31','#4a6b60','#aa743c','#374e6b','#577657','#853c32'];
+    if(i===kitchen){
+      // Lifolf stays by the fire when the group leaves.
+      oval(720,721,54,9,'#17101169');
+      draw('img','roles3',635,374,163,348,1170,517,236,502);
+    }
+    if(!group){
+      var x=turned?565:790;
+      runner72(6,x-283,feet,367,turned?-1:1);
+      runner72(7,x+283,feet-12,374,turned?-1:1);
+      actBody('einar',x,feet+8,394,turned?-1:1,0,false,false,actorSeed('einar'),true);
+    }else if(up){
+      // The treads and risers are part of the painted stair. Only three of
+      // the children have started to climb. Keep the others on the landing.
+      runner72(7,1035,500,258,-1);
+      runner72(5,964,568,157,1);runner72(4,1078,644,177,-1);
+      runner72(3,948,731,195,1);
+      runner72(6,152,818,376,1);
+      actBody('einar',354,836,385,1,0,false,false,actorSeed('einar'),true);
+      runner72(0,512,838,223,1);runner72(1,667,825,236,1);runner72(2,819,835,210,1);
+    }else{
+      runner72(6,157,feet+4,364,1);
+      actBody('einar',361,feet+8,395,1,0,false,false,actorSeed('einar'),true);
+      runner72(7,1332,feet-10,352,outside(p)?-1:1);
       for(var j=0;j<6;j++){
-        var x=left+spread*(.36+j*.102),y=feet-(i===stairs?j*39:0);
-        if(i===stairs)box(x-spread*.051,y,spread*.103,feet-y+12,1,'#563c2b','#dfba83',4);
-        cloak(x,y,.88+.09*(j%3),palette[j],false,1);
+        runner72(j,493+144*j,feet+22-32*(j%2),[219,206,222,215,223,219][j],1);
       }
     }
     draw('restore');

@@ -155,5 +155,5 @@ for(const pkg of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
   }
 }
 assert.equal(counts.books,6);assert(counts.follow>0);
-counts.newViews=newLocations.size;assert.equal(counts.newViews,24,[...newLocations].join(' '));
+counts.newViews=newLocations.size;assert.equal(counts.newViews,25,[...newLocations].join(' '));
 console.log('PASS exploration IT + EN',counts);

@@ -1,6 +1,7 @@
 var expeditions6={
   // Walkable floor interval, depth, then the feature to inspect.
   views:{
+    cucine72:[143,1302,798,1043,535],
     luogo6a:[204,1184,820,1035,579],
     luogo6b:[224,1212,841,884,559],
     luogo6c:[215,1091,823,996,537],
@@ -25,7 +26,7 @@ var expeditions6={
       ['Cancello nord~North gate','passerella','legno','Dietro il cancello una passerella permette di aggirare le mura.~There is a walkway around the wall behind the gate.'],
       ['Sala~Hall','sala','carta','Il passaggio per il consiglio è sotto lo scudo. A destra si arriva alla dispensa.~The council sits through the door under the shield. The pantry is to the right.'],
       ['Dispensa~Pantry','luogo6a','panno','Un lembo di stoffa si tende anche con l’uscio chiuso. L’aria arriva dalle cucine.~A rag flutters even with the door closed. Air comes from the kitchens.'],
-      ['Cucine~Kitchens','focolare','legno','Dietro la parete echeggiano passi. Sembrano salire verso il cancello.~Footsteps echo behind the wall, climbing towards the gate.'],
+      ['Cucine~Kitchens','cucine72','legno','Dietro la parete echeggiano passi. Sembrano salire verso il cancello.~Footsteps echo behind the wall, climbing towards the gate.'],
       ['Archivio~Archive','archivio','libro','Il registro ha due mani. Le correzioni usano un inchiostro più chiaro.~Two hands wrote this ledger. Corrections use paler ink.'],
       ['Porta bassa~Low door','caveau','bastone','Il pavimento ha una scanalatura larga quanto una leva.~There is a groove in the floor the width of a lever.'],
       ['Scala~Stairs','luogo6b','corda','Sul corrimano i segni delle dita sono tutti molto in basso.~The finger marks on the rail are low down.']

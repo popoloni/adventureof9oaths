@@ -1,4 +1,8 @@
 {
+  "c08": {
+    "c08s1": {"requires": []},
+    "c08s2": {"requires": ["c08s0","c08s1"]}
+  },
   "c04": {
     "c04s1": {"requires": []},
     "c04s2": {"requires": ["c04s0","c04s1"], "keep": ["itemc04s0"]}

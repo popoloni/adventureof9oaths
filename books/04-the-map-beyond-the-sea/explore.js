@@ -56,7 +56,7 @@ var expeditions6=(function(){
       proof:[6,8],here:3,quest:'Come distinguo una strada mancante da un vicolo cieco?~How do I tell a missing street from a dead end?',
       ask:'Il vicolo si chiude. Come verifico se esiste un’altra uscita?~The alley is blocked. Where could another exit be?',
       answers:['Cerco dietro il carro la porta che lascia filtrare luce.~Look behind the cart for the door that leaks light.','Seguo il carro lungo il vicolo.~Follow the cart along the lane.'],right:true,
-      result:'La luce rivela la porta. Il perno si libera dal lato dei cardini col martelletto.~Light reveals the door. Tap out the pin from the hinge side with the hammer.',
+      result:'La striscia di luce scompare quando qualcuno passa dietro la porta. Posso farmi sentire.~The strip of light disappears when someone passes behind the door. I can make myself heard.',
       retry:'Un carro occupa tutta la strada. Dietro la porta c’è già luce.~A cart fills this street. There is light behind the door.',
       paint:function(i,c){
         if(i===8)line([96,681,319,651],'#ffeec393',9);

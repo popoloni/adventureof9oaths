@@ -48,17 +48,17 @@
     ],
     "board": {
       "prompt": [
-        "Seme per il bronzo, cera per il testo. Segui entrambi fino al primo nodo comune. Una stessa persona può ricevere due fili.",
-        "Seed for bronze, wax for text. Trace both to the first shared link. Two threads can meet the same person."
+        "Seme per il bronzo, cera per il testo. Dove cerchi la firma di chi li ha consegnati?",
+        "A seed for bronze, wax for text. Where would you find the signatures of those who delivered them?"
       ],
       "tokens": [
         [
-          "Seme · Isaak → Yue",
-          "Seed · Isaak → Yue"
+          "Seme · Bronzo per Yue",
+          "Seed · Bronze for Yue"
         ],
         [
-          "Cera · Orm → Isaak → Einar",
-          "Wax · Orm → Isaak → Einar"
+          "Cera · Testo per Einar",
+          "Wax · Text for Einar"
         ]
       ],
       "targets": [
@@ -67,8 +67,8 @@
           "Orm"
         ],
         [
-          "Isaak",
-          "Isaak"
+          "Ricevuta",
+          "Receipt"
         ],
         [
           "Yue",
@@ -84,12 +84,12 @@
         1
       ],
       "hint": [
-        "Orm traduce il racconto. Chi ha avuto fra le mani anche la fibbia?",
-        "Orm translates the account. Who also handled the buckle?"
+        "Orm ha tradotto il racconto. C’è un documento che attesta la consegna?",
+        "Orm translated the account. Is there a record of the delivery?"
       ],
       "conclusion": [
-        "Entrambi passano da Isaak. L’indipendenza resta da verificare. Non è una prova di falsità.",
-        "Both passed through Isaak. Independence is unproved. This does not make either source false."
+        "Due ricevute, una per la fibbia e una per il racconto. Le firme permettono di risalire a chi ha consegnato i due pezzi.",
+        "Two receipts, one for the buckle and one for the account. The signatures identify the people behind the deliveries."
       ],
       "styles": [
         "knot",
@@ -98,5 +98,29 @@
         "gap"
       ]
     }
+  },
+  "c09s4": {
+    "title": [
+      "Le due firme",
+      "The two signatures"
+    ],
+    "source": [
+      "Yue · Due ricevute",
+      "Yue · Two receipts"
+    ],
+    "columns": [
+      [
+        "Isaak ha firmato entrambe le ricevute.",
+        "Isaak signed both receipts."
+      ],
+      [
+        "Orm ha tradotto il foglio. Yue ha confrontato le firme.",
+        "Orm translated the sheet. Yue compared the signatures."
+      ],
+      [
+        "Un solo tramite. Non so perché abbia riunito i due materiali.",
+        "One intermediary. I do not know why he brought both pieces together."
+      ]
+    ]
   }
 }

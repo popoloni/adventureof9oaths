@@ -57,7 +57,7 @@ var expeditions6={
     actions:['c06s0','c06s1','c06s3']
   },{
     id:'gola',name:'Il sentiero della croce~The path of the cross',on:function(c){return c===7||c===8&&!f('c08s3');},
-    start:function(c){return c===7?0:1;},edges:'01 12 03 14 25 34 45',
+    start:function(c){return c===7?0:1;},edges:'01 12 03 13 14 25 34 45',
     sites:[
       ['Stalla~Stable','stalle','fuoco','Le braci sul retro non si vedono dalla strada.~You cannot see the embers behind the stable from the road.'],
       ['Bivio~Fork','strada','mappa','Da qui si vede l’acqua sulla sinistra. Il ponte è sotto tiro.~The water lies to the left. The bridge is exposed.'],
@@ -74,7 +74,7 @@ var expeditions6={
     lock:function(e,c,d){
       if(c===8&&['01','03'].includes(e))return 'I dardi tagliano la via della stalla.~Darts cut off the stable.';
       if(e==='25')return 'Troppo esposto agli occhi di chi è sull’altra riva.~The opposite bank has a clear view.';
-      if(e==='45'&&!d.solved)return 'Devo orientare la croce rispetto all’acqua.~I must align the cross with the water.';
+      if(e==='45'&&!d.solved&&!f('c08s1'))return 'Devo orientare la croce rispetto all’acqua.~I must align the cross with the water.';
     },
     paint:function(i,c){if(i===3){line([381,521,420,581],'#ece0ca97',6);line([379,561,421,534],'#ece0ca97',5);}if(c===8&&i===2)box(0,0,1500,1000,0,'#460a1026');},
     actions:['c07s0','c08s0','c08s1','c08s2','c08s3']

@@ -59,7 +59,7 @@
      draw('move',side?0:280,0);
      box(340,252,297,459,0,'#383031','#d0b38b',17);
      poly([672,700,932,318,1012,318,1133,700],'#bd9b79');
-     if(side)actBody('astrid',748,659,374,-1,0,false,false,actorSeed('astrid'),false);
+     if(bag)actBody('astrid',748,659,374,-1,0,false,false,actorSeed('astrid'),false);
      icon('sacca',585,bag?606:484,174);
      draw('restore');
      poly([240,268,495,238,791,676,616,676],'#dcf7ff24');
@@ -83,7 +83,7 @@
    ready:function(p){return p.focus===3;},
    caption:function(p){return [
      t('Il vetro riflette soltanto la porta.','The glass reflects only the doorway.'),
-     t('Gli occhi vanno dalla porta al vicolo. Li conosco.','Those eyes flick from door to alley. I know them.'),
+     t('La porta e il vicolo sono allineati. La borsa si muove.','The door and the alley line up. The bag moves.'),
      t('La borsa scivola. Lei alza la mano al mio sopracciglio.','Her bag slips. She reaches for my eyebrow.'),
      t('Qui Sigurd mi colpì con la spada di legno. Astrid lo ricorda.','Sigurd struck me here with a wooden sword. Astrid remembers.')][Math.max(0,p.focus)];},
    hints:[t('Non toccare il vetro.','Leave the glass alone.'),t('Cambia angolo.','Change your angle.'),t('Di lato osserva prima la borsa, poi la mano.','From the side watch the bag and then the hand.')]
@@ -164,7 +164,8 @@
  var history=caseLine,plate=currentPlate6,steps=storyData[15].steps;
  var first=steps[4].after.split('|'),beforeVisit=steps[5].after;
  steps[4].after=first.slice(0,4).join('|');
- steps[5].after=first.slice(4).join('|')+'|'+beforeVisit;
+ steps[5].after='n>'+casePhrase('Ingrid trattenne Einar ancora un momento sulla soglia.',
+   'Ingrid stopped Einar for one last moment at the door.')+'|'+first[5]+'|'+beforeVisit;
  plates6[3].at=['c15s5'];plates6[3].from=0;plates6[3].to=1;
  currentPlate6=function(d){
    if(d&&d.storyKey6==='c15s4'&&d.lines.length===6&&d.index>=4)return 3;
@@ -199,7 +200,7 @@
      if(id==='listen'&&p.focus>0)p.focus=3;
    },
    ready:function(p){return p.focus===3;},
-   confirm:t('Vai da Sigurd','Go to Sigurd'),
+   confirm:t('Saluta Ingrid','Say goodbye'),
    caption:function(p){return [
      t('Asmund è fuggito. Nella polvere è rimasto il bastone di Halli.','Asmund fled. Halli’s staff lies in the dust.'),
      t('La casa è in fondo alla strada. Ho con me entrambe le versioni.','The house is at the end of the road. I have both versions.'),
@@ -214,7 +215,7 @@
    t('È libero di lavorare.','He is free to work.'),
    t('Il legame di parentela resta immutato.','Family ties are unchanged.')];
  board('c16s3',t('La bozza di Aila','Aila’s draft'),t('Aila · Il consiglio','Aila · The council'),{
-   question:t('Sigurd propone di certificare la parentela. Quale riga lascio sulla bozza?','Sigurd proposes certifying their kinship. Which line stays on the draft?'),
+   question:t('Sigurd propone di certificare la parentela. Quale riga escludo dalla lettura?','Sigurd proposes certifying their kinship. Which line should I leave out of the reading?'),
    focusCount:4,
    draw:function(p,b){
      cameo('aila',231,400,223);cameo('sigurd',427,527,200);
@@ -230,8 +231,9 @@
    confirm:t('Leggi le altre tre','Read the other three'),
    hints:[t('Chi può parlare a nome della Casa?','Who can speak for the House?'),t('Il legame di sangue non dipende dal consiglio.','Kinship is not a matter for the council.'),t('Escludi la quarta riga.','Leave out the fourth line.')]
  });
+ trialsByStep6.c16s4.label=t('Fionn · La copia','Fionn · The copy');
  var compare=trialsByStep6.c16s4.pages[0];
- compare.question=t('Sovrapponi la copia del Caithness alla lettura. Quale riga ha perso Fionn?','Overlay the Caithness copy on the reading. Which line did Fionn lose?');
+ compare.question=t('Confronto la copia del Caithness con la lettura. Quale riga è andata persa?','I compare the Caithness copy to the reading. Which line was lost?');
  compare.focusCount=4;
  compare.draw=function(p,b){
    box(65,250,697,421,14,'#f0e2c2','#a87237',4);

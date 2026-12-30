@@ -80,6 +80,8 @@
   hints:[t('Non devi spostare il carro.','You need not move the cart.'),t('Cerca la luce a terra.','Look for light on the ground.'),t('Vai sul retro e batti tre volte sul perno.','Go to the back and strike the pin three times.')]
  },function(){a.mark(rear,[3,6,8,7],[6,8,7]);});
  // Physical tracing of the two sources works whichever was discovered first.
+ caseWords.echo=casePhrase('Le firme contano più dei supporti. Bisogna confrontarle.',
+                       'The signatures matter more than the materials. We must compare them.');
  var receipt={
   question:t('Il foglio e la fibbia sono passati per mani diverse?','Did the sheet and the buckle come through separate hands?'),
   sites:3,focusCount:2,
