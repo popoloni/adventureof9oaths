@@ -49,7 +49,8 @@ def build(volume,originals=None):
         if missing:raise ValueError(f"{code}: incomplete dialogue catalogue")
     if meta.get('series'):
         sources=sorted(engine.glob("*.js"))+sorted((engine/"episodes").glob("*.js"))
-        sources.extend(sorted(src.glob("*.js")))
+        # Pilot sequences extend the existing trial and exploration registrations.
+        sources.extend(sorted(src.glob("*.js"), key=lambda p:(p.name=="pilot7.js", p.name)))
     else:
         story=src/"story"
         sources=[story/"00-characters.js", *sorted(engine.glob("*.js"))]
@@ -76,7 +77,10 @@ def build(volume,originals=None):
     if meta.get('assets'):
         pool={p.stem:p for p in (ROOT/'art').glob('*/*.webp')}
         images.extend(pool[key] for key in meta['assets'])
-        images.sort()
+        if meta.get("beta")==7:
+            images.sort(key=lambda p:p.name)
+        else:
+            images.sort()
     if len({p.stem for p in images}) != len(images):
         raise ValueError(f"{volume}: duplicate image names")
     if not images:
