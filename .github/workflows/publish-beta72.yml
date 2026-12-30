@@ -1,0 +1,109 @@
+name: Publish the seven verified Beta 7.2 downloads
+on:
+  push:
+    branches: [release/beta7-2-publish]
+    paths: ['.github/workflows/publish-beta72.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency: publish-the-nine-oaths-beta-7-2
+jobs:
+  publish:
+    if: github.repository == 'popoloni/adventureof9oaths'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      TARGET: e68fe1c87573129f89cbf5ed7e0c0bc7117de519
+      TAG: v1.0.0-beta.7.2
+      GH_REPO: popoloni/adventureof9oaths
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.TARGET }}
+          persist-credentials: false
+      - name: Confirm tested commit and rebuild the seven games
+        run: |
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          python3 tools/package_beta7.py
+          cd dist/saga-beta7-2
+          sha256sum --strict -c ../../tools/beta72_sha256.txt
+          cmp SHA256SUMS ../../tools/beta72_sha256.txt
+      - name: Stage and publish only matching assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: dist/saga-beta7-2
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, urllib.request, time
+          repo, sha, tag = (os.environ[k] for k in ('GH_REPO','TARGET','TAG'))
+          def api(path, method='GET', **body):
+              args = ['gh', 'api', 'repos/'+repo+'/'+path, '-X', method]
+              data = None
+              if body:
+                  args += ['--input', '-']
+                  data = json.dumps(body).encode()
+              return json.loads(subprocess.check_output(args, input=data))
+          assert api('git/ref/heads/main')['object']['sha'] == sha, 'main has moved'
+          qa = api('actions/runs/52749198597')
+          assert qa['event']=='pull_request' and qa['conclusion']=='success'
+          assert qa['head_sha']=='1a6ae5ad76270c6641bab9fd4739154524100d58'
+          assert api('git/commits/'+sha)['tree']['sha']==api('git/commits/'+qa['head_sha'])['tree']['sha']
+          assert hashlib.sha256(pathlib.Path('SHA256SUMS').read_bytes()).hexdigest()=='4f422d26efa89db8468648fd46a7362b488147397c07a600e615ad1073ddfa8a'
+          assert not any(t['ref']=='refs/tags/'+tag for t in api('git/matching-refs/tags/'+tag))
+          assert not any(r['tag_name']==tag for r in api('releases?per_page=100'))
+          files = {f: h for h,f in (s.split() for s in pathlib.Path('SHA256SUMS').read_text().splitlines())}
+          assert len(files)==7 and sorted(files)==sorted(p.name for p in pathlib.Path('.').glob('*.zip'))
+          url = 'https://github.com/'+repo
+          notes = """Sette giochi autonomi in italiano e inglese. Sotto **Assets** scegli lo ZIP numerato del volume che vuoi giocare. Ogni archivio include il progetto iPad, il gioco HTML offline e le istruzioni bilingui.
+
+          **Novità della Beta 7.2**
+
+          - Lo scrittoio lascia spazio ai testimoni. La passerella resta riparata e la bandiera della gara scompare dopo la prova.
+          - Nuove illustrazioni per la tomba di Ketil, il soccorso nella Casa, il vetro del mercante e la folla di Birsay.
+          - Al porto il carico modifica il pescaggio. Lo scafo, le persone e le casse corrispondono al registro anche in Esplora.
+          - Rivisti l’ordine delle scoperte e le presenze dei personaggi nei sette volumi. Tutte le nuove partite cominciano dal prologo.
+
+          **Per chi ha già la prima Beta 7.2** · Sono cambiati solo i volumi III, VI e VII. Tre vecchie domande della Beta 2 ora riportano alla scena corrispondente e lasciano la prova da completare.
+
+          **Installazione** · Conserva la versione precedente e salva la partita prima di aggiornare. Estrai lo ZIP in una nuova cartella. Su iPadOS 17 o successivo apri l’intero progetto `.swiftpm` in Swift Playgrounds e premi ▶. Su computer apri il file `.html` in un browser.
+
+          **Verifiche** · 28/28 percorsi completi in ciascuno dei tre ambienti Chromium, WebKit e JavaScriptCore. Verificati i sette ZIP con SHA-256. La compilazione nativa e il simulatore iPad restano da verificare. GitHub ha annullato i job macOS prima dell’avvio.
+
+          ---
+
+          **English** · Download a numbered ZIP under **Assets**. Each game is bilingual and standalone. This release updates character scale, artwork, story continuity and the ship’s load line across the seven books. Only books III, VI and VII have changed since the first Beta 7.2 build, to restore older Beta 2 saves at the relevant scene. Keep the previous project and save your game before extracting to a separate folder. Open the complete `.swiftpm` in Swift Playgrounds on iPadOS 17+ or the offline `.html` in a desktop browser. All 28 routes passed in each of Chromium, WebKit and JavaScriptCore. Native iPad builds and Simulator checks remain unverified because the macOS jobs were cancelled before starting.
+
+          [Guida / Guide]({0}/blob/{1}/BETA72.md) · [SHA-256]({0}/blob/{1}/tools/beta72_sha256.txt) · [Verbale / Test report]({0}/blob/{1}/BETA72_TESTS.md) · [GitHub Actions]({0}/actions/runs/52749198597)""".format(url,sha)
+          draft = api('releases','POST',tag_name=tag,target_commitish=sha,draft=True,prerelease=True,
+                       name='I nove giuramenti / The Nine Oaths · Beta 7.2 · I–VII',body=notes,make_latest='false')
+          ident = 'releases/'+str(draft['id'])
+          print('Created draft',ident,flush=True)
+          upload = draft['upload_url'].split('{')[0]
+          assert upload.startswith('https://uploads.github.com/repos/'+repo+'/')
+          for name,digest in sorted(files.items()):
+              data = pathlib.Path(name).read_bytes()
+              assert hashlib.sha256(data).hexdigest()==digest
+              req = urllib.request.Request(upload+'?name='+name, data=data,
+                headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Content-Type':'application/zip','User-Agent':'nine-oaths-release'})
+              with urllib.request.urlopen(req,timeout=150) as resp:
+                  a=json.load(resp)
+              assert a['state']=='uploaded' and a['size']==len(data) and a['digest']=='sha256:'+digest
+              print('Verified',name,a['size'],a['digest'],flush=True)
+          def verify(r):
+              assert r['prerelease'] and r['tag_name']==tag
+              assert len(r['assets'])==7
+              assert {a['name']:a['digest'][7:] for a in r['assets'] if a['state']=='uploaded'}==files
+          verify(api(ident))
+          rel = api(ident,'PATCH',draft=False,prerelease=True,make_latest='false')
+          assert not rel['draft']
+          verify(rel)
+          print(rel['html_url'],flush=True)
+          assert api('git/ref/tags/'+tag)['object']['sha']==sha
+          verify(api('releases/tags/'+tag))
+          for a in sorted(rel['assets'],key=lambda x:x['name']):
+              path=a['browser_download_url']
+              assert path==url+'/releases/download/'+tag+'/'+a['name']
+              subprocess.run(['curl','-fsSL','--retry','4','--retry-all-errors','-o','check.zip',path],check=True)
+              assert hashlib.sha256(pathlib.Path('check.zip').read_bytes()).hexdigest()==files[a['name']]
+              print('Public download verified',path,flush=True)
+          PY
