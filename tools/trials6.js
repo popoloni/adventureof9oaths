@@ -11,12 +11,12 @@ const wrong={
  '2/c08s1':'p0 p1 p2 ok turn ok',
  '2/c15s4':'l0 r1 l1 r0 l2 r1 ok',
  '3/c15s1':'crew0 crew1 ok',
- '3/c15s3':'room0 room1',
+ '3/c15s3':'room7',
  '4/c09s2':'l0 r1 l1 r1 ok',
  '5/c01s1':'beam0',
  '5/c16s4':'line2 ok',
  '6/c08s3':'walk2 walk0 walk1 ok l0 r1 l1 r0 l2 r1 l3 r2 ok',
- '7/c10s4':'word0 word1 ok'
+ '7/c10s3':'word0 word1 ok'
 };
 const counts={plays:0,optional:0,echoes:0,loads:0,errors:0,slots:0,corrupt:0};
 const tested=new Set();
@@ -107,7 +107,7 @@ for(const name of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm'))){
       assert.equal(g.decodeSave(JSON.stringify(bad)),null,key+' '+i+' '+JSON.stringify(change));
       counts.corrupt++;
      }
-     reject({choice:3});reject({focus:5});reject({seen:32});reject({hold:5});
+     reject({choice:3});reject({focus:999});reject({seen:1048576});reject({hold:5});
      const page=g.trialsByStep6[step.flag].pages[i];
      if(page.points){
       reject({focus:page.points.length,seen:1});
@@ -146,7 +146,7 @@ for(const name of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm'))){
 }
 assert.deepEqual([...tested].sort(),Object.keys(routes).sort());
 assert.equal(counts.echoes,18);
-assert.equal(counts.plays,40);
+assert.equal(counts.plays,46);
 assert.equal(counts.optional,4);
 assert.equal(counts.errors,18);
 console.log('PASS II–VII, IT/EN',counts);

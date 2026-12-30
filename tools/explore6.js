@@ -6,7 +6,7 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const assert=require('node:assert/strict');
 const out=path.resolve(__dirname,'../dist');
-const routeChapters={2:[2,6,7,16],3:[2,10,13],4:[3,12,19],5:[2,4,18,19],6:[2,4,10,17],7:[9,11,13,14]};
+const routeChapters={2:[2,6,7,16],3:[2,10,13],4:[3,12,19],5:[13,4,18,19],6:[2,4,10,17],7:[9,11,13,14]};
 const counts={books:0,areas:0,sites:0,visits:0,taps:0,maps:0,restores:0,wrong:0,solved:0,follow:0,locks:0,shortcuts:0,feet:0};
 const newLocations=new Set();
 for(const pkg of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
