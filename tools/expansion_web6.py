@@ -390,7 +390,7 @@ def run(browser, options, engine):
         finally:
             page.close()
     if sorted(options.books) == list(range(2, 8)):
-        assert total == 32, total
+        assert total == 77, total
     print(f"PASS {engine} {browser.version} · {len(options.books)*5} scene e {total} schermate di prova in entrambe le lingue")
 
 

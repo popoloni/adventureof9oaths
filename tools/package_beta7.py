@@ -1,96 +1,183 @@
-"""Rebuild the two offline Beta 7.1 pilots and verify their complete ZIPs."""
-from package_beta6 import ROOT, OUT, package
+"""Build the seven bilingual Beta 7 releases and verify every ZIP member."""
 import argparse
+import json
+import re
 import subprocess
 import sys
 
-DEST = OUT / 'saga-beta7'
-BOOKS = [
-    (2, '02-the-last-roman', '02_L_Ultimo_Romano_Beta7_1.zip'),
-    (3, '03-the-ninth-oath', '03_Il_Nono_Giuramento_Beta7_1.zip'),
+from package_beta6 import ROOT, OUT, package
+
+
+DEST = OUT / 'saga-beta7-final'
+NAMES = [
+    '01_La_Casa_delle_Maree_Beta7.zip',
+    '02_L_Ultimo_Romano_Beta7.zip',
+    '03_Il_Nono_Giuramento_Beta7.zip',
+    '04_La_Mappa_oltre_il_Mare_Beta7.zip',
+    '05_Corone_del_Mare_Freddo_Beta7.zip',
+    '06_Il_Martire_delle_Isole_Beta7.zip',
+    '07_L_Ultimo_Giuramento_Beta7.zip',
 ]
+
+# Each lead points to a new scene without disclosing its solution.
+LEADS = {
+    1: (
+        'Sull’isola osserva la baia da più punti. Dove si trovava ciascuno\n'
+        'dei ragazzi? Prova a ricostruire cosa poteva vedere da lì.',
+        'On the island, study the bay from different angles. Where was each\n'
+        'of your friends standing? Work out what they could see from there.',
+    ),
+    2: (
+        'Nel cortile scegli chi seguire per primo. Quando la fibbia ti lascia\n'
+        'un ricordo, cerca alle stalle un modo per verificarlo.',
+        'In the yard, choose whom to follow first. When the buckle brings back\n'
+        'a memory, look for a way to test it in the stables.',
+    ),
+    3: (
+        'Nella Casa prendi nota dei percorsi tra le stanze. Quando si alza il\n'
+        'fumo, quali punti di riferimento riesci ancora a distinguere?',
+        'In the House, note how the rooms connect. Which landmarks can you\n'
+        'still recognise once the smoke rises?',
+    ),
+    4: (
+        'A Costantinopoli osserva la tenda e le porte del deposito. Confronta\n'
+        'ciò che vedi con i vicoli tracciati sulla carta.',
+        'In Constantinople, study the awning and the storehouse doors. Compare\n'
+        'what you see with the alleys drawn on the map.',
+    ),
+    5: (
+        'Segui il viaggio delle dodici copie. Undici giorni dopo, chi può\n'
+        'aiutare Einar a capire che cosa è successo sulla strada?',
+        'Follow the twelve copies as they travel. Eleven days later, who can\n'
+        'help Einar understand what happened on the road?',
+    ),
+    6: (
+        'A Birsay accompagna Yrsa oltre la soglia. Che cosa cambia se ascolti\n'
+        'dall’altro lato del muro? Considera la fonte di ogni verso.',
+        'In Birsay, follow Yrsa across the threshold. What changes if you\n'
+        'listen from the other side of the wall? Trace the source of each line.',
+    ),
+    7: (
+        'Ricostruisci il viaggio del foglio a Kirkwall. Chi poteva averlo\n'
+        'in mano a mezzogiorno? Al porto osserva la linea sull’acqua.',
+        'Trace the sheet’s journey through Kirkwall. Who could have held it\n'
+        'at noon? At the harbour, watch the waterline.',
+    ),
+}
 
 
 def guide(src, book, app, page):
-    if book['volume'] == 2:
-        it = """«Prova la gola · 7» apre il capitolo 7. Se preferisci, usa Inizia dal prologo.
-Nei capitoli 7–9 prova a cambiare strada, ascolta Sigurd e osserva la fila.
-Riapri la partita quando il ferito è al varco. Alla sepoltura guida Yrsa."""
-        en = """“Try the gorge · 7” opens chapter 7. Begin starts at the prologue.
-In chapters 7–9 change course, listen to Sigurd and watch the column.
-Resume at the bottleneck. Guide Yrsa at the burial."""
+    n = book['volume']
+    it, en = LEADS[n]
+    if n == 1:
+        journal_it = """Al porto parla con Runa e tocca la cassa di Einar per metterla nella
+borsa. Se la posi, cercala sulla mappa. Nel taccuino scegli Confronta
+e seleziona due schede per verificare se gli indizi concordano."""
+        journal_en = """At the harbour, talk to Runa and tap Einar’s chest to put it in your
+bag. If you put it down, find it on the map. In the notebook, choose
+Compare and select two cards to see if the clues agree."""
     else:
-        it = """«Prova la Casa · 14» apre il capitolo 14. Con Inizia puoi anche esplorare
-la Casa al capitolo 1. Nei capitoli 14–15 confronta le vie prima e dopo il fumo,
-valuta due schieramenti e torna al diario dopo aver incontrato la madre."""
-        en = """“Try the House · 14” opens chapter 14. Begin also lets you explore the House
-in chapter 1. In chapters 14–15 compare routes before and after the smoke,
-weigh two deployments and return to the journal after meeting the mother."""
+        journal_it = """Quando compare Esplora, segui le uscite e confronta le osservazioni.
+Tocca Alla storia per tornare alla scena. Nel taccuino apri Piste e
+ricordi per rivedere obiettivi, indizi e immagini. Se ti blocchi
+durante una prova, tocca Indizio."""
+        journal_en = """When Explore appears, follow the exits and compare observations.
+Tap Story to return to the scene. In the journal, open Trails &
+memories to review goals, clues and illustrations. If you get stuck
+on a puzzle, tap Hint."""
     return f"""{book['name']}   /   {book['edition']}
-Enrico Papalini · I nove giuramenti · Volume {book['volume']} · Beta 7.1
+Enrico Papalini · I nove giuramenti · Volume {n} · Beta 7
 
 ITALIANO
 
-1. Conserva il progetto Beta 6. Prima di aggiornare salva la partita anche in uno
-   spazio manuale. Estrai questo ZIP in una nuova cartella nell’app File.
+1. Prima di aggiornare, salva i progressi in uno spazio manuale libero
+   e conserva il vecchio progetto. Estrai lo ZIP in una nuova cartella.
 2. Su iPadOS 17 o successivo apri il progetto completo {app}
-   in Swift Playgrounds e premi ▶. Ti consiglio l’orientamento orizzontale.
-   Su Mac o PC apri {page} in un browser con JavaScript attivo.
-   Entrambe le versioni funzionano offline.
-3. Scegli IT. L’accesso rapido compare solo senza una partita in corso.
+   in Swift Playgrounds e premi ▶. Usa l’iPad in orizzontale.
+   Su Mac o PC apri {page} in un browser con JavaScript
+   attivo. L’anteprima di File può bloccare il gioco.
+3. Per una nuova partita scegli IT e Inizia. Puoi giocare offline.
 
 {it}
 
-Con Continua riprendi il salvataggio automatico. Se hai già raggiunto il
-capitolo desiderato, salva in uno spazio libero prima di usare Capitoli.
-L’accesso rapido inizia una partita dal capitolo indicato e lascia chiusi i
-capitoli saltati. Ricomincia azzera la partita corrente. Usa sempre lo stesso
-progetto per riprendere. Un progetto separato può non vedere i dati della
-Beta 6. I salvataggi nel browser e quelli su iPad sono indipendenti.
+Tocca il terreno per muoverti e le persone per parlare. Tieni premuto
+per vedere i punti interattivi. Nella borsa scegli un oggetto e tocca
+il bersaglio, oppure trascinalo. Tocca per avanzare nei dialoghi.
 
-Tocca il terreno per spostarti e i personaggi per parlare. Una pressione
-prolungata mostra le zone attive. Nella borsa scegli un oggetto, poi tocca
-la destinazione, oppure trascinalo. Dal diario rivedi le piste e i ricordi.
-Pausa permette di salvare, regolare il volume e ridurre il movimento.
+{journal_it}
+
+Continua riprende la partita salvata automaticamente. Da Pausa puoi
+regolare l’audio, ridurre il movimento e aprire Salvataggi per usare
+i tre spazi manuali. Riapri lo stesso progetto o lo stesso HTML nel
+medesimo browser. Un nuovo progetto potrebbe non vedere i vecchi dati.
+I salvataggi su iPad e nel browser sono separati. In caso di problemi
+controlla la memoria disponibile e i permessi di archiviazione del
+browser ed esci dalla navigazione privata.
 
 ENGLISH
 
-1. Keep the Beta 6 project and save your game in a manual slot before
-   updating. Extract this ZIP into a new folder in Files.
+1. Before updating, save your progress in a free manual slot and keep
+   the previous project. Extract the ZIP into a new folder.
 2. On iPadOS 17 or later open the entire {app} project in
-   Swift Playgrounds and tap ▶. Landscape is recommended.
-   On Mac or PC open {page} in a browser with JavaScript enabled.
-   Both versions work offline.
-3. Select EN. Quick start appears only when no game is in progress.
+   Swift Playgrounds and tap ▶. Turn the iPad to landscape.
+   On Mac or PC open {page} in a browser with JavaScript
+   enabled. File previews may block the game.
+3. For a new game, select EN and Begin. You can play offline.
 
 {en}
 
-Continue restores your autosave. Save to a free slot before revisiting an
-unlocked chapter. Quick start begins a new game at the named chapter and
-leaves earlier chapters locked. Restart clears your current progress.
-Reopen the same project to resume. A separate project may not have access
-to your Beta 6 data. Browser and iPad saves are independent.
+Tap the ground to move and people to talk. Hold to reveal hotspots.
+In the bag, select an item and tap a target or drag the item to it.
+Tap to advance dialogue.
 
-Tap the ground to move and people to talk. Hold to reveal hotspots. Select
-an item in the bag, then tap a target or drag the item. Review clues and
-memories in the journal. Pause to save, adjust volume or reduce motion.
+{journal_en}
+
+Continue restores your autosave. Pause to adjust the sound, reduce
+motion or open Saved games for three manual slots. Reopen the same
+project or the same HTML file in the same browser. A new project
+may not have access to earlier saves. Browser and iPad saves are
+separate. If saving fails, check available space and browser storage
+permissions and leave private browsing.
 """.encode('utf-8')
+
+
+def books():
+    sources = sorted((ROOT / 'books').glob('*/book.json'))
+    if len(sources) != len(NAMES):
+        raise ValueError('Expected seven books')
+    for n, (meta, name) in enumerate(zip(sources, NAMES), 1):
+        book = json.loads(meta.read_bytes())
+        if (book['volume'], book['beta'], book['id']) != (n, 7, meta.parent.name):
+            raise ValueError(f'Wrong book or edition in {meta}')
+        yield n, meta.parent, name, book
+
+
+def check_game(n, src, book):
+    # The beta number alone cannot distinguish an early build from a final one.
+    game = (OUT / (book['package'] + '.swiftpm') / 'Resources/gioco.js').read_bytes()
+    chapter = src / ('story/38-saga7.js' if n == 1 else 'saga7.js')
+    if chapter.read_text(encoding='utf-8').encode('utf-8') not in game:
+        raise ValueError(f'Outdated game script for {src.name}')
+    embedded = re.sub(b'</script', lambda match: b'<\\/' + match[0][2:], game, flags=re.I)
+    if embedded not in (OUT / (book['html'] + '.html')).read_bytes():
+        raise ValueError(f'Web and Swift versions differ for {src.name}')
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--built', action='store_true', help='Use a just completed build')
-    opts = parser.parse_args()
+    parser.add_argument('--built', action='store_true', help='Use a just completed tools/build.py all')
+    args = parser.parse_args()
+    if not args.built:
+        subprocess.run([sys.executable, 'tools/build.py', 'all'], cwd=ROOT, check=True)
+    releases = list(books())
+    for n, src, name, book in releases:
+        check_game(n, src, book)
     DEST.mkdir(parents=True, exist_ok=True)
-    hashes = []
-    for n, folder, name in BOOKS:
-        if not opts.built:
-            subprocess.run([sys.executable,'tools/build.py',folder], cwd=ROOT, check=True)
-        hashes.append(package(ROOT/'books'/folder, n, name, edition=7,
-                              guide_factory=guide, destination=DEST))
-    if {p.name for p in DEST.glob('*.zip')} != {b[2] for b in BOOKS}:
-        raise ValueError('Unexpected ZIPs in dist/saga-beta7')
-    (DEST/'SHA256SUMS').write_text('\n'.join(hashes)+'\n', encoding='ascii')
+    hashes = [package(src, n, name, edition=7, guide_factory=guide, destination=DEST)
+              for n, src, name, book in releases]
+    if sorted(p.name for p in DEST.glob('*.zip')) != NAMES:
+        raise ValueError(f'Unexpected ZIPs in {DEST}')
+    (DEST / 'SHA256SUMS').write_text('\n'.join(hashes) + '\n', encoding='ascii')
 
 
 if __name__ == '__main__':

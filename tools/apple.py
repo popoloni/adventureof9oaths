@@ -180,7 +180,7 @@ def test_one(device, info, app, ident, capture=None):
         if not result["ok"] or result["storage"] != info["storage"]:
             raise RuntimeError(f"Simulator failure for {name}: {result}")
         expected = 20 if info.get("series") else 33
-        if info.get("volume") == 1 and info.get("beta") == 6:
+        if info.get("volume") == 1 and info.get("beta") in (6, 7):
             # Count the actual scene registrations independently of Swift.
             script = ROOT / "dist" / (name + ".swiftpm") / "Resources" / "gioco.js"
             count = "const g={};require('vm').runInNewContext(require('fs').readFileSync(process.argv[1],'utf8'),g);console.log(new Set(g.buildList).size)"

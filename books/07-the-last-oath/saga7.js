@@ -4,7 +4,7 @@
  var dock=expeditions6.areas.find(function(s){return s.id==='evacuazione';});
  var s10=storyData[10].steps,early=earlyResponse;
  earlyResponse=function(step,label){
-   if(step===s10[3]&&!f('c10s3'))return L('«Sei di turno?»   Edric indica il registro sul banco.','“On duty today?”   Edric points at the duty register.');
+   if(S.id==='c10'&&label===names.edric&&!f('c10s3'))return L('«Sei di turno?»   Edric indica il registro sul banco.','“On duty today?”   Edric points at the duty register.');
    return early(step,label);
  };
  s10[2].after='fionn>'+casePhrase('Ecco il verbo. Ma quanti hanno visto quel foglio?','There’s the verb. How many people saw that page?');
@@ -139,6 +139,7 @@
  a.add('c12s1',t('La linea di carico','The load line'),{
   question:t('Quattro persone a terra. Non superare la linea rossa.','Four people ashore. Keep the red line above water.'),
   focusCount:4,valid7:function(p){return !p.done||p.focus===3;},
+  reset:function(){dock.tally(S);},
   draw:function(p,b){
     var n=total(p),removed=Math.min(2,p.focus+1),y=566-removed*28+(n-60)*12;
     a.view('porto',[]);
