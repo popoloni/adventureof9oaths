@@ -26,7 +26,7 @@ var reviewDiary73=(function(){
   function download(){
     var d=read(),now=new Date().toISOString();
     if(!d||!d.notes.length)return false;
-    var name='Giuramenti_'+('0'+book.volume).slice(-2)+'_Beta7_3_'+now.slice(0,19).replace(/[-:]/g,'').replace('T','_')+'.txt';
+    var name='Giuramenti_'+('0'+book.volume).slice(-2)+'_Beta__REVISION_TAG___'+now.slice(0,19).replace(/[-:]/g,'').replace('T','_')+'.txt';
     var rows=['I NOVE GIURAMENTI   /   THE NINE OATHS     ·     Beta '+book.revision,
       'Volume '+book.volume+'   ·   '+book.name+'   /   '+book.edition,book.id,
       'Commenti / Comments   '+d.notes.length+'     ·     '+now,

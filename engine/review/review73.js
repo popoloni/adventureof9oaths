@@ -87,7 +87,7 @@ var reviewControls73=(function(){
     box(0,0,1500,1000,0,'#051924bd');
     box(430,24,1046,952,19,'#081d2df5','#ad8a55',2);
     emblem(218,136,157);
-    txt('DEBUG   ·   BETA 7.3',218,262,25,gold,'bold');
+    txt('DEBUG   ·   BETA __REVISION__',218,262,25,gold,'bold');
     txt(L('Revisione','Review'),218,333,58,cream,'book');
     txt(S.lang==='en'?book.edition:book.name,218,402,30,cream,'italic','center',380);
     line([74,466,362,466],'#c6a066',2);

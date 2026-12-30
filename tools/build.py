@@ -57,13 +57,16 @@ def build(volume,originals=None):
         story=src/"story"
         sources=[story/"00-characters.js", *sorted(engine.glob("*.js"))]
         sources.extend(p for p in sorted(story.glob("*.js")) if p.name!="00-characters.js")
-    if meta.get("revision")=="7.3":
+    if meta.get("revision") in ("7.3","7.4"):
         payload["reviewSeeds73"]=data(src/"review73.json")
         sources.extend([engine/"compatibility"/"review-seeds73.js",
                         engine/"review"/"diary73.js",engine/"review"/"review73.js"])
     game="".join("var "+k+"="+json.dumps(v,ensure_ascii=False)+";\n" for k,v in payload.items())
     for p in sources:
-        game+="\n// "+str(p.relative_to(ROOT))+"\n"+read(p)+"\n"
+        text=read(p)
+        if p.parent == engine/"review":
+            text=text.replace("__REVISION__",meta["revision"]).replace("__REVISION_TAG__",meta["revision"].replace(".","_"))
+        game+="\n// "+str(p.relative_to(ROOT))+"\n"+text+"\n"
     if not all(re.fullmatch(r"[a-zA-Z0-9_-]+",meta[k]) for k in ("package","html")):
         raise ValueError("Invalid output file name")
     out=ROOT/"dist"

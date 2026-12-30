@@ -1,4 +1,4 @@
-"""Build the seven bilingual Beta 7.3 releases and verify every ZIP member."""
+"""Build the bilingual Beta 7 releases and verify every ZIP member."""
 import argparse
 import json
 import re
@@ -8,9 +8,9 @@ import sys
 from package_beta6 import ROOT, OUT, package
 
 
-DEST = OUT / 'saga-beta7-3'
+DEST = OUT / 'saga-beta7-mixed'
 NAMES = [
-    '01_La_Casa_delle_Maree_Beta7_3.zip',
+    '01_La_Casa_delle_Maree_Beta7_4.zip',
     '02_L_Ultimo_Romano_Beta7_3.zip',
     '03_Il_Nono_Giuramento_Beta7_3.zip',
     '04_La_Mappa_oltre_il_Mare_Beta7_3.zip',
@@ -86,7 +86,7 @@ Tap Story to return to the scene. In the journal, open Trails &
 memories to review goals, clues and illustrations. If you get stuck
 on a puzzle, tap Hint."""
     return f"""{book['name']}   /   {book['edition']}
-Enrico Papalini · I nove giuramenti · Volume {n} · Beta 7.3
+Enrico Papalini · I nove giuramenti · Volume {n} · Beta {book['revision']}
 
 ITALIANO
 
@@ -180,7 +180,7 @@ def books():
         raise ValueError('Expected seven books')
     for n, (meta, name) in enumerate(zip(sources, NAMES), 1):
         book = json.loads(meta.read_bytes())
-        if book.get('revision') != '7.3' or (book['volume'], book['beta'], book['id']) != (n, 7, meta.parent.name):
+        if book.get('revision') != ('7.4' if n == 1 else '7.3') or (book['volume'], book['beta'], book['id']) != (n, 7, meta.parent.name):
             raise ValueError(f'Wrong book or edition in {meta}')
         yield n, meta.parent, name, book
 
@@ -201,18 +201,20 @@ def check_game(n, src, book):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--built', action='store_true', help='Use a just completed tools/build.py all')
+    parser.add_argument('--maree', action='store_true', help='Build and package only the Volume I 7.4 candidate')
     args = parser.parse_args()
     if not args.built:
-        subprocess.run([sys.executable, 'tools/build.py', 'all'], cwd=ROOT, check=True)
-    releases = list(books())
+        subprocess.run([sys.executable, 'tools/build.py', '01-house-of-tides' if args.maree else 'all'], cwd=ROOT, check=True)
+    releases = list(books())[:1] if args.maree else list(books())
+    dest = OUT / 'maree-beta7-4' if args.maree else DEST
     for n, src, name, book in releases:
         check_game(n, src, book)
-    DEST.mkdir(parents=True, exist_ok=True)
-    hashes = [package(src, n, name, edition=7, guide_factory=guide, destination=DEST)
+    dest.mkdir(parents=True, exist_ok=True)
+    hashes = [package(src, n, name, edition=7, guide_factory=guide, destination=dest)
               for n, src, name, book in releases]
-    if sorted(p.name for p in DEST.glob('*.zip')) != NAMES:
+    if sorted(p.name for p in dest.glob('*.zip')) != [release[2] for release in releases]:
         raise ValueError(f'Unexpected ZIPs in {DEST}')
-    (DEST / 'SHA256SUMS').write_text('\n'.join(hashes) + '\n', encoding='ascii')
+    (dest / 'SHA256SUMS').write_text('\n'.join(hashes) + '\n', encoding='ascii')
 
 
 if __name__ == '__main__':
