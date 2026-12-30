@@ -60,9 +60,7 @@ var expeditions6=(function(){
         if(i===6)line([207,658,774,700,1408,589],'#ba8856',10);
         if(i===7&&c===12){
           var dock=expeditions6.areas.find(function(a){return a.id==='evacuazione';});
-          var passengers=dock.passengerCount?dock.passengerCount():(f('c12s1')?64:60);
-          line([302,569,1272,569],'#b2351c',9);
-          badge(726,418,passengers+' / 64',298);
+          dock.paintLoad72();
         }
         if(c===12&&i===8)box(0,0,1500,1000,0,'#370e1139');
       },

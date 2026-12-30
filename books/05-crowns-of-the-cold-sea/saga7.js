@@ -52,19 +52,23 @@
    focusCount:4,
    draw:function(p,b){
      var side=p.focus>0,bag=p.focus>1,scar=p.focus===3;
-     stage('mercato');
-     for(var i=0;i<5;i++)box(73+256*i,692,249,210,8,['#92453a','#6c8686','#a57443','#6a4859','#c9ab7f'][i],'#e1bd78',5);
-     box(226,228,1048,454,16,'#304d54','#c79356',23);
-     draw('save');draw('clip',235,237,1030,436,8);
-     draw('move',side?0:280,0);
-     box(340,252,297,459,0,'#383031','#d0b38b',17);
-     poly([672,700,932,318,1012,318,1133,700],'#bd9b79');
-     if(bag)actBody('astrid',748,659,374,-1,0,false,false,actorSeed('astrid'),false);
-     icon('sacca',585,bag?606:484,174);
-     draw('restore');
-     poly([240,268,495,238,791,676,616,676],'#dcf7ff24');
-     line([914,260,1138,616],'#ffffff48',14);
-     draw('restore');
+     stage('luogo6a');
+     // A change in the viewing angle reveals the alley in the polished
+     // glass. Retain the same door jamb as the reference for both shots.
+     box(184,210,1132,530,16,'#391e10c2','#371807',6);
+     box(198,203,1104,509,12,'#825033','#d6ab67',7);
+     box(215,218,1070,477,6,'#281e15','#52311e',7);
+     draw('save');draw('clip',229,232,1042,448,5);
+     draw('img','luogo6b',229,232,1042,448,side?240:58,113,515,222);
+     if(bag){
+       oval(893,650,72,14,'#170e0a93');
+       actBody('astrid',893,650,359,-1,0,false,false,actorSeed('astrid'),false);
+     }
+     icon('sacca',side?774:1139,bag?537:490,136);
+     box(229,232,1042,448,3,'#26738a29');
+     poly([240,232,495,232,791,680,616,680],'#dcf7ff1a');
+     line([914,232,1197,680],'#ffffff23',6);
+     draw('restore');draw('restore');
      if(scar){
        draw('save');draw('clip',56,251,810,408,16);draw('img','scena6_0',56,251,816,408);draw('restore');
      }

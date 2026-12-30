@@ -305,10 +305,12 @@
     landscape('rovine',47,251,814,415,819,.63);
     person('einar',464,819,403,1);
     person('yrsa',785,819,392,1,p.choice<0);
+    oval(1082,832,217,27,'#19121587');
     for(var i=0;i<4;i++)for(var j=0;j<5-i;j++){
-      var x=930+i*40+j*80,y=834-i*37;
-      oval(x,y,53,29,['#625952','#737471','#6c6d63'][(i+j)%3],'#352e29',4);
-      line([x-38,y-10,x-19,y-18,x+23,y-13],'#a9a391',4);
+      var x=925+i*40+j*80,y=812-i*32+(j%2?4:-2);
+      draw('save');draw('move',x,y);draw('scale',(i+j)%2?1:-1,.86);
+      icon('sasso',0,0,139-9*i+((j*7)%13));
+      draw('restore');
     }
     if(p.focus===1)icon('lama',819,653,93);
     draw('restore');

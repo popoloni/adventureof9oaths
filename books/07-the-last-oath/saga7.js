@@ -2,16 +2,48 @@
 ;(function(){
  var a=scenes7,t=a.t,L=caseL,v=caseValue,teal='#abebdb',red='#ffb887';
  var dock=expeditions6.areas.find(function(s){return s.id==='evacuazione';});
- var s10=storyData[10].steps,early=earlyResponse;
+ var early=earlyResponse;
  earlyResponse=function(step,label){
    if(S.id==='c10'&&label===names.edric&&!f('c10s3'))return L('«Sei di turno?»   Edric indica il registro sul banco.','“On duty today?”   Edric points at the duty register.');
    return early(step,label);
  };
- s10[2].after='fionn>'+casePhrase('Ecco il verbo. Ma quanti hanno visto quel foglio?','There’s the verb. How many people saw that page?');
+ // Only repair a pending hand-off. A completed investigation or an older
+ // completed rescue must never be played twice when its slot is loaded.
+ var upgrade=upgradeSave;
+ upgradeSave=function(q){
+   q=upgrade(q);
+   if(!q||!q.flags)return q;
+   if(q.id==='c10'&&q.resume&&!q.flags.c10s3){
+    var m=q.resume.walk||q.resume.reach;
+    if(m&&m.id==='edric'&&m.item===storyData[10].steps[3].need)m.id='c10s3';
+   }
+   if(q.id==='c13'&&q.flags.c13s3&&!q.flags.c13s4){
+    var old='La trave raschiò il suolo. Edric si caricò il vecchio. Einar prese la ragazza. Pietra, angolo, corrente d’aria. Fuori.';
+    var pending=storyData[13].steps[3].after.split('>')[1];
+    function restoreLine(line){if(Array.isArray(line)&&line[1]===old)line[1]=pending;}
+    if(q.talk&&Array.isArray(q.talk.lines))q.talk.lines.forEach(restoreLine);
+    if(Array.isArray(q.log))q.log.forEach(restoreLine);
+    if(Array.isArray(q.notes))q.notes=q.notes.map(function(n){return n===old?pending:n;});
+   }
+   return q;
+ };
+ // The combined text belongs on the lectern. Handing it straight to the
+ // suspect used to give away his name before the investigation began.
+ var objectAt=objectPoint,background=directedBackground;
+ objectPoint=function(step){
+   if(step.flag==='c12s4'&&f('c12s3'))return [1076,472];
+   return step.flag==='c10s3'?[747,423]:objectAt(step);
+ };
+ directedBackground=function(){
+   background();
+   if(S.id==='c10'&&!f('c10s3'))icon('libro',747,423,110);
+ };
  var access={
   question:t('Il foglio era a Kirkwall a mezzogiorno. A chi chiedo conto della spedizione?',
              'The sheet was in Kirkwall at noon. Who could have sent it?'),
-  sites:4,focusCount:4,
+  // 0..3 inspect, 4..7 nominate. Older saves can have four checks and
+  // a focus in 0..3. Resume from that evidence without guessing a name.
+  sites:4,focusCount:8,
   draw:function(p,b){
    var names=['Tomas','Aila','Einar','Edric'];
    var places=[L('A Birsay','In Birsay'),L('Con Sigurd','With Sigurd'),L('Al mercato con Fionn','At market with Fionn'),L('Turno delle copie','Copying duty')];
@@ -20,22 +52,35 @@
     var y=318+90*i;
     line([106,y+37,860,y+37],'#98764d',1);
     txt(n,126,y,30,ink,'book','left',200);
-    txt(places[i],338,y,27,ink,'normal','left',368);
+    if(p.seen&(1<<i))txt(places[i],338,y,27,ink,'normal','left',368);
     txt(p.seen&(1<<i)?L('riscontro','checked'):'?',779,y,24,'#7c301c','bold','center',153);
-    b('loc'+i,n,1184,y,454,p.focus===i);
+    b('loc'+i,p.seen===15?L('Indica ','Choose ')+n:n,1184,y,454,p.focus===(p.seen===15?4+i:i));
    });
   },
-  tap:function(p,id){if(/^loc[0-3]$/.test(id)){p.focus=Number(id[3]);p.seen|=1<<p.focus;}},
-  caption:function(p){return [
-    t('Posso chiedere a tutti dove fossero. Riscontro le quattro posizioni, poi indico chi sentire.','I can ask each person where they were. Check four accounts, then choose who to question.'),
+  tap:function(p,id){
+   if(!/^loc[0-3]$/.test(id))return;
+   var i=Number(id[3]);
+   if(p.seen===15){p.focus=4+i;return;}
+   p.seen|=1<<i;
+   // Inspecting the fourth row is not a decision, regardless of its order.
+   p.focus=p.seen===15?-1:i;
+  },
+  caption:function(p){
+   if(p.seen===15&&p.focus<4)return t('Ora conosco i quattro spostamenti. Chi era al banco a mezzogiorno?','All four accounts are in. Who was at the desk at noon?');
+   return [
+    t('Controllo sul registro dove si trovava ciascuno dei quattro.','I check the duty register for the whereabouts of all four.'),
     t('La sua firma è sul registro di Birsay, lontano dal banco.','His signature is in the Birsay register, far from the desk.'),
     t('Sigurd conferma che Aila era con lui. Il verbo è suo, ma è partita una copia.','Sigurd confirms Aila was with him. The verb is hers, but a copy travelled.'),
     t('Ricordo il mercato. Fionn può confermarlo.','I remember the market. Fionn can confirm it.'),
-    t('Edric aveva una chiave e un turno al banco. Posso chiedere che cosa ha mandato.','Edric had a key and a turn at the desk. I can ask what he sent.')][p.focus+1];},
-  ready:function(p){return p.seen===15;},
-  check:function(p){if(p.focus!==3)return t('Quel testimone era lontano dal banco. Chi vi lavorava?','That witness was away from the desk. Who was working there?');},
-  valid7:function(p){return (p.focus===-1?p.seen===0:!!(p.seen&(1<<p.focus)))&&(!p.done||p.focus===3&&p.seen===15);},
-  hints:[t('Leggi i luoghi nella seconda colonna.','Read the places in the second column.'),t('Un turno non è una confessione.','A work shift is not a confession.'),t('Dopo i quattro riscontri seleziona Edric.','After four checks select Edric.')],
+    t('Edric aveva una chiave e un turno al banco. Posso chiedere che cosa ha mandato.','Edric had a key and a turn at the desk. I can ask what he sent.')][p.focus%4+1];},
+  ready:function(p){return p.seen===15&&p.focus>=4;},
+  check:function(p){if(p.focus!==7)return t('Quel testimone era lontano dal banco. Chi vi lavorava?','That witness was away from the desk. Who was working there?');},
+  valid7:function(p){
+   if(p.done)return p.seen===15&&(p.focus===3||p.focus===7);
+   if(p.seen===15)return true;
+   return p.focus<0?p.seen===0:p.focus<4&&!!(p.seen&(1<<p.focus));
+  },
+  hints:[t('Tocca ogni nome per leggerne il turno.','Tap each name to check the shift.'),t('Un turno non è una confessione.','A work shift is not a confession.'),t('Dopo i quattro riscontri seleziona Edric.','After four checks select Edric.')],
   confirm:t('Interroga','Question')
  };
  trialsByStep6.c10s3.pages[0].confirm=t('Verifica gli accessi','Check access');
@@ -136,29 +181,64 @@
  load.question=casePhrase('Che cosa annoti nel registro di carico?','What do you enter in the loading log?');
  load.options[load.right]=casePhrase('Due casse a terra. Tutti a bordo.','Two crates ashore. Everyone aboard.');
  load.options[1-load.right]=casePhrase('Tutti a bordo con il carico iniziale.','All aboard with the original cargo.');
- a.add('c12s1',t('La linea di carico','The load line'),{
-  question:t('Quattro persone a terra. Non superare la linea rossa.','Four people ashore. Keep the red line above water.'),
-  focusCount:4,valid7:function(p){return !p.done||p.focus===3;},
-  reset:function(){dock.tally(S);},
-  draw:function(p,b){
-    var n=total(p),removed=Math.min(2,p.focus+1),y=566-removed*28+(n-60)*12;
-    a.view('porto',[]);
-    box(52,564,852,95,0,'#1d535fff');
-    poly([92,y-96,565,y-96,503,y+40,158,y+40],'#633319','#361e0f',4);
-    for(var r=1;r<5;r++)line([112+r*9,y-94+22*r,554-r*10,y-94+22*r],'#b87745',3);
-    line([134,y,510,y],'#ff5d43',10);
-    box(54,568,534,89,0,'#154b5cd9');line([55,568,583,568],'#d2f3df',4);
-    // The landing stage has two levels. Cargo rests below the people.
-    a.timber(584,429,302,135);
+ function paintLoad(p,panorama){
+    // The paint is on one strake of the illustration. The tide is fixed,
+    // cargo changes the draught. The register and the four figures agree.
+    var n=total(p),removed=Math.min(2,p.focus+1),tide=550;
+    var lift=removed*17-(n-60)*6,mark=tide-lift,top=mark-228;
     var figures=[['roles2',512,512],['roles4',1024,0],['roles2',1024,0],['roles4',1024,512]];
-    for(var j=0;j<2;j++)a.chest(j<removed?673+j*130:215+j*189,j<removed?500:y-95,j?'II':'I');
-    for(j=0;j<4;j++){
-      var on=j<n-60,x=on?202+j*80:618+j*76,feet=on?y-95:429,fig=figures[j];
-      var size=[109,85,110,92][j];
+    draw('save');draw('clip',52,252,853,407,panorama?0:15);
+    draw('img','banchina72',52,252,853,407,0,9,1470,705);
+    draw('save');draw('clip',52,252,569,tide-252,0);
+    draw('img','carico72',-172,top,768,256);
+    // Sun catches the ochre already rubbed into the clinker joint.
+    line([54,mark-5,119,mark-3,216,mark-2,315,mark-3,398,mark-7,461,mark-12,509,mark-18],'#d6482cc7',4);
+    line([112,mark-4,181,mark-4,235,mark-3,296,mark-4],'#fdac7269',1.8);
+    draw('restore');
+    // Reflected hull broken up by the wavelets. Keep the wave painting
+    // visible underneath and do not move the stone pier with the hull.
+    draw('save');draw('alpha',.34);
+    for(var r=0;r<6;r++){
+      var sourceY=Math.floor((tide-top)*724/256)-12-13*r;
+      draw('img','carico72',-172+(r%2?7:-5),tide+r*7,768,6-r*.53,0,sourceY,2172,12);
+    }
+    draw('restore');
+    var rail=top+180;
+    for(var j=0;j<4;j++){
+      var on=j<n-60,x=on?[101,156,292,350][j]:599+j*49,feet=on?rail:481-(j%2)*7,fig=figures[j];
+      var size=on?[93,78,99,82][j]:[112,92,111,101][j];
+      if(!on)oval(x,feet-1,size*.18,4,'#200f0aa3');
       draw('save');draw('move',x,feet);draw('scale',on?1:-1,1);
       draw('img',fig[0],-size/2,-size,size,size,fig[1],fig[2],512,512);draw('restore');
     }
-    a.caption(n+' / 64',203,294,228);a.caption((64-n)+L(' a terra',' ashore'),740,294,264);
+    // Hide the legs behind the gunwale; the people have actually embarked.
+    draw('save');draw('clip',52,top+177,550,tide-top-201,0);
+    draw('img','carico72',-172,top,768,256);draw('restore');
+    for(j=0;j<2;j++)a.chest(j<removed?768+j*89:113+j*228,j<removed?493:rail-3,j?'II':'I',j<removed?87:91);
+    draw('restore');
+    if(!panorama){
+      a.caption(n+' / 64',163,290,177);
+      a.caption((64-n)+L(' a terra',' ashore'),771,290,220);
+      box(52,252,853,407,15,null,gold,2);
+    }
+ }
+ dock.paintLoad72=function(){
+    var p=S.trials6&&S.trials6.c12s1;
+    // Keep the walkable deck of the foreground ship. Beyond the rail
+    // show the exact same jetty, crew and cargo as the close inspection.
+    var k=1500/853;
+    draw('save');draw('move',-52*k,-252*k);draw('scale',k,k);
+    paintLoad(f('c12s1')?{focus:3}:p||{focus:-1},true);
+    draw('restore');
+    badge(224,195,aboard()+' / 64',296);
+ };
+ a.add('c12s1',t('La linea di carico','The load line'),{
+  question:t('Tieni il segno rosso dello scafo sopra il pelo dell’acqua.','Keep the red mark on the hull above the water.'),
+  focusCount:4,valid7:function(p){return !p.done||p.focus===3;},
+  reset:function(){dock.tally(S);},
+  draw:function(p,b){
+    paintLoad(p,false);
+    var removed=Math.min(2,p.focus+1);
     a.list(b,[['pair',t('Imbarca due persone','Board two people')],['unload',t('Sbarca una cassa','Unload one crate'),removed===2]]);
   },
   tap:function(p,id){
@@ -174,62 +254,141 @@
   hints:[t('Guarda la linea rispetto all’acqua.','Compare the mark with the water.'),t('Due casse fanno spazio per quattro.','Two crates make space for four.'),t('Sbarca due casse, poi imbarca le due coppie.','Unload both crates, then board the two pairs.')]
  });
  // A player can stand still for as long as needed at any of these moments.
- function action(flag,title,question,states,paint,choices,tip){
+ function action(flag,room,title,question,states,paint,choices,tip,order){
   var count=states.length-1;
   a.add(flag,title,{
-   question:question,focusCount:count,valid7:function(p){return !p.done||p.focus===count-1;},
-   draw:function(p,b){var i=p.focus+1;paint(i);a.list(b,choices.map(function(c,j){return [c[0],c[1],j<i];}).sort(function(x,y){return x[0]<y[0]?-1:1;}));},
+   room:room,question:question,focusCount:count,valid7:function(p){return !p.done||p.focus===count-1;},
+   draw:function(p,b){
+    var i=p.focus+1;
+    paint(i);
+    a.list(b,order.map(function(j){return [choices[j][0],choices[j][1],j<i];}));
+   },
    tap:function(p,id){var j=choices.findIndex(function(c){return c[0]===id;});if(j===p.focus+1)p.focus++;else if(j>=0&&j>p.focus)return choices[j][2];},
    ready:function(p){return p.focus===count-1;},
    caption:function(p){return states[p.focus+1];},
    hints:[states[0],states[1],tip]
   });
  }
- action('c12s5',t('Tre passi','Three steps'),t('Svan • Il ragazzo è davanti a me. Lo scudo blocca il varco.','Svan • The boy is in front of me. The shield blocks the gap.'),
+ // Runa directs the bucket line on the quay. The messenger sends us to
+ // Sigurd, who has been cut off in the alley. Keep the two casts separate.
+ storyData[12].backdrop=function(flags){return flags.c12s3?'luogo6b':'passerella';};
+ var quay=scenes.c12.setup,arrangeAlley=directPlaces;
+ scenes.c12.setup=function(){
+   quay();
+   if(!f('c12s3')){
+     building=building.filter(function(q){return q.actor!=='sigurd';});
+     return;
+   }
+   building=building.filter(function(q){return q.actor!=='runa';});
+   var rescue=S.trials6&&S.trials6.c12s5,safe=rescue&&rescue.focus>=0;
+   n('ragazzo',safe?1365:840,safe?877:843,function(){
+     note(safe?L('È al riparo con Einar.','He is safe with Einar.'):L('Il ragazzo piange senza far rumore.','The boy is weeping silently.'),2200);
+   });
+ };
+ directPlaces=function(group){
+   arrangeAlley(group);
+   if(S.id!=='c12'||!f('c12s3'))return;
+   group.forEach(function(q){
+     if(q.id==='c12s4')q.px=639;
+     if(q.actor!=='sigurd')return;
+     q.mx=423;q.foot=809;q.px=612;q.py=843;
+     blockActor(q);q.direction=-1;q.gesture='reach';
+   });
+ };
+ // If the player backs out of the action after the hand-off or after the
+ // roof falls, the atlas must not permit a return through the blocked path.
+ function closeRoute(area,flag,stage){
+   var wasOpen=area.on;
+   area.on=function(c){
+     var p=S.trials6&&S.trials6[flag];
+     return wasOpen(c)&&!(p&&p.focus>=stage);
+   };
+ }
+ closeRoute(dock,'c12s5',0);
+ closeRoute(expeditions6.areas.find(function(s){return s.id==='vallo';}),'c13s4',1);
+ // The broken palisade already contains the lodged shield. Once it is free,
+ // cut to the original painting of Svan and Sigurd. Runa has not arrived yet.
+ action('c12s5','luogo6b',t('Tre passi','Three steps'),t('Svan · Tra il ragazzo e Sigurd','Svan · Between the boy and Sigurd'),
   [t('Einar ha entrambe le mani libere. Metti il ragazzo al sicuro.','Einar has both hands free. Get the boy to safety.'),
-   t('Einar lo tiene dietro di sé. Il bordo dello scudo è preso nel legno.','Einar holds him behind him. The rim of the shield is caught in the timber.'),
-   t('Sigurd passa. Runa corre verso Svan.','Sigurd slips through. Runa runs to Svan.'),
-   t('Runa posa l’ago. «Sono qui.»','Runa puts the needle down. “I am here.”')],
+   t('Einar tiene il ragazzo al riparo. Il bordo dello scudo è preso nel legno.','Einar shelters the boy behind him. The rim of the shield is caught in the timber.'),
+   t('Lo scudo si libera. Una punta arriva bassa da destra. Sigurd non la vede.','The shield comes free. A spear comes in low from the right. Sigurd cannot see it.'),
+   t('Svan si mette fra la punta e Sigurd. Dietro di lui, Einar porta via il ragazzo.','Svan steps between the spear and Sigurd. Behind him, Einar leads the boy away.')],
   function(i){
-    a.view('luogo6b',i<3?[['einar',388,820,407,1,true],['ragazzo',i?188:600,831,268,1],['svan',802,827,442,1,i>0],['sigurd',i===2?1242:1129,838,456,-1]]:[['runa',526,829,450,1,true],['svan',875,828,431,-1]]);
-    if(i<3){
-     var x=i===2?791:620;
-     a.timber(698,514,188,47);
-     oval(x,475,78,79,'#71392b','#492d1b',6);
-     for(var band=-2;band<=2;band++){
-       var h=Math.sqrt(73*73-band*band*676);
-       line([x+band*26,475-h,x+band*26,475+h],'#451e19',3);
-     }
-     oval(x,475,74,75,null,'#d7ad69',5);
-     for(var k=0;k<12;k++)oval(x+67*Math.cos(k*Math.PI/6),475+67*Math.sin(k*Math.PI/6),3,3,'#e5c688');
-     oval(x,475,26,26,'#293639','#b28f58',5);oval(x-3,472,18,18,'#758487');oval(x-9,465,6,6,'#bfd0ce');
-    }else line([619,558,705,615],cream,4);
+    if(i<2){
+     a.view('luogo6b',[['sigurd',437,805,487,-1,true],['svan',i?687:716,854,463,i?-1:1,!!i],
+        ['einar',i?1135:1195,866,467,-1,!i],['ragazzo',i?1320:940,873,318,i?1:-1,!!i]]);
+    }else{
+     draw('save');draw('clip',52,252,853,407,15);
+     if(i===2)draw('img','scena6_0',52,252,853,407,385,146,639,305);
+     else draw('img','scena6_0',52,242,853,427);
+     draw('restore');box(52,252,853,407,15,null,gold,2);
+    }
   },
-  [['child',t('Affidalo a Einar','Give him to Einar')],['shield',t('Ruota lo scudo','Turn the shield'),t('Il bordo urterebbe il ragazzo.','The rim would hit the boy.')],['stay',t('Resta con Svan','Stay with Svan'),t('Sigurd è ancora bloccato.','Sigurd is still trapped.')]],
-  t('Prima il ragazzo, poi lo scudo. Infine resta.','First the boy, then the shield. Then stay.'));
- // Svan is alive until the shield has come free. His last conversation
- // belongs to the original dialogue, including all the pauses.
- action('c13s4',t('Nessuno rientra','No going back'),t('Prima le persone o la quarta cassa? Guarda la trave.','The people or the fourth chest? Watch the beam.'),
-  [t('La cassa quattro è a terra. La ragazza cerca ancora il compagno.','Chest four is down. The girl is looking for the other scribe.'),
-   t('I due copisti sono fuori. Il tetto si piega.','Both scribes are out. The roof bends.'),
-   t('La trave è caduta. Shen sbarra la via con il bastone.','The beam has fallen. Shen blocks the way with his staff.')],
+  [['child',t('Affida il ragazzo a Einar','Give the boy to Einar')],['shield',t('Ruota lo scudo','Turn the shield'),t('Il bordo urterebbe il ragazzo.','The rim would hit the boy.')],['stay',t('Copri Sigurd','Shield Sigurd'),t('Sigurd è ancora bloccato.','Sigurd is still trapped.')]],
+  t('Prima il ragazzo, poi lo scudo. Infine copri Sigurd.','First the boy, then the shield. Then protect Sigurd.'),[1,0,2]);
+ // Keep the last painting through the funeral coda. Showing the normal
+ // playing area on that line would put Svan back on his feet on the quay.
+ plates6[1].to=8;
+ function scribes(i){
+   var man=i?['roles1',651,5,238,502]:['actroles1',645,8,227,500];
+   var girl=i?['roles4',1136,526,292,498]:['actroles4',1136,525,235,496];
+   peopleSprite(man,i?872:522,i?809:692,i?438:354,i?1:-1,0,false,false,0,false,'bow');
+   peopleSprite(girl,i?1322:705,i?850:717,i?405:337,1,0,false,false,0,false,'listen');
+ }
+ function exitBarrier(i){
+   // A scorched plank from the palisade falls into the stone arch.
+   draw('save');draw('move',601,i===2?588:293);draw('turn',i===2 ? .33:-.07);
+   draw('turn',Math.PI/2);
+   box(-29,-279,68,580,3,'#20120dc7');
+   draw('img','luogo6b',-35,-281,65,568,173,88,26,204);
+   draw('restore');
+   if(i===2){
+    [[367,686,121],[508,666,87],[562,712,116],[743,672,156],[636,720,75],[722,699,62],[804,713,104]].forEach(function(q){icon('sasso',q[0],q[1],q[2]);});
+   }
+ }
+ action('c13s4','luogo6c',t('Nessuno rientra','No going back'),t('Due copisti, una cassa. Il tetto sta cedendo.','Two scribes, one chest. The roof is giving way.'),
+  [t('Edric sostiene il vecchio. Einar ha preso per mano la ragazza. La cassa quattro è ancora a terra.','Edric supports the old man. Einar has taken the girl’s hand. Chest four is still on the ground.'),
+   t('Entrambi i copisti sono fuori. Il tetto geme. Lucius si volta verso la cassa.','Both scribes are out. The roof groans. Lucius turns towards the chest.'),
+   t('Shen sbarra il passaggio con il bastone. Alle sue spalle la trave precipita sulla soglia.','Shen blocks the way with his staff. Behind him the beam crashes across the threshold.')],
   function(i){
-   a.view('rovine',i?[['shen',470,839,392,1,true],['lucius',874,827,398,-1]]:[['edric',420,844,433,1,true],['einar',861,823,418,-1]]);
-   a.chest(757,607,'IV');
-   if(i<2)for(var j=0;j<2;j++){var x=(i?148:579)+j*83;oval(x,440,17,18,'#d59b72');poly([x,451,x-26,559,x+30,559],j?'#887555':'#3e5f65',ink,3);}
-   a.timber(126,i===2?555:293,702,47);
-   if(i===2){line([276,422,503,547],'#cfac70',13);for(j=0;j<9;j++)oval(533+j*38,549-(j%3)*15,32,24,'#696060','#282322',3);}
+   a.view('luogo6c',[]);
+   draw('save');draw('clip',52,252,853,407,15);
+   draw('move',52,127);draw('scale',.569,.569);
+   exitBarrier(i);
+   if(i<2){
+    scribes(i);
+    actBody('edric',i?702:355,i?833:775,i?448:416,1,0,false,false,0,i===0);
+    actBody('einar',i?1076:931,i?863:794,i?462:420,i?1:-1,0,false,false,0,true);
+   }else{
+    actBody('shen',822,851,441,1,0,false,false,0,true);
+    actBody('lucius',1129,838,436,-1,0,false,false,0,true);
+    draw('save');draw('move',976,699);draw('turn',-.23);draw('scale',1,.43);draw('turn',.51);
+    icon('bastone',0,0,390);draw('restore');
+   }
+   draw('restore');
+   a.chest(155,627,'IV');
   },
-  [['out',t('Chiama i copisti','Call the scribes')],['bar',t('Blocca il rientro','Block the way back'),t('Due persone sono ancora sulla soglia.','Two people are still at the threshold.')]],
-  t('Lascia la cassa, chiama i copisti e chiudi il passaggio.','Leave the chest, call the scribes and block the way.'));
- action('c14s5',t('Il mantello di Lucius','Lucius’s cloak'),t('Che cosa accompagna Lucius al Vallo?','What goes with Lucius to the Wall?'),
-  [t('La riga dopo XVII è vuota. Posso coprire il mantello con il registro o riporlo a parte.','The line after XVII is blank. I can cover the cloak with the register or put it aside.'),
-   t('Il mantello è ripiegato. La pietra sulla tomba è una pietra del luogo.','The cloak is folded. The stone on the grave is local stone.')],
+  [['out',t('Accompagna i copisti fuori','Lead the scribes out')],['bar',t('Blocca il rientro','Block the way back'),t('Due persone sono ancora sulla soglia.','Two people are still at the threshold.')]],
+  t('Lascia la cassa, accompagna fuori i copisti e chiudi il passaggio.','Leave the chest, lead the scribes out and block the way.'),[1,0]);
+ // After the last words the mill must not offer a second conversation with
+ // Lucius. Keep his place unchanged until that line has actually been spoken.
+ storyData[14].backdrop='luogo6d';
+ expeditions6.areas.find(function(s){return s.id==='mulino';}).sites[1][1]='luogo6d';
+ var mill=scenes.c14,arrange=mill.setup;
+ mill.setup=function(){
+   arrange();
+   if(f('c14s4')&&voice()!=='lucius')building=building.filter(function(q){return q.actor!=='lucius'&&q.id!=='c14x0';});
+ };
+ action('c14s5','luogo6d',t('Il mantello di Lucius','Lucius’s cloak'),t('Al mulino · Che cosa conservare di Lucius?','At the mill · What shall we keep of Lucius?'),
+  [t('La riga dopo XVII è vuota. Resta il mantello, con il foro di brace e la nota sulle riparazioni.','The line after XVII is blank. The cloak remains, with its burnt hole and a note on repairs.'),
+   t('Einar ripiega il mantello e infila la nota fra le pieghe della lana.','Einar folds the cloak and slips the note between the folds of wool.')],
   function(i){
-   a.view('campo',[['einar',505,809,409,1,true]]);
-   if(!i){poly([439,335,624,340,811,581,416,602],'#6c2d2b','#ebb772',5);oval(541,361,22,22,gold);}
-   else{a.chest(637,558,'L');box(551,410,171,87,12,'#70362c',gold,3);line([558,448,709,448],gold,5);}
-  },[['fold',t('Ripiega il mantello','Fold the cloak')]],t('Riponi il mantello.','Put the cloak away.'));
+   a.view('luogo6d',[['einar',637,848,453,1,!i]]);
+   a.chest(606,616,'');
+   icon('panno',606,i?521:515,i?126:159);
+   if(!i)icon('carta',734,591,69);
+   else icon('carta',611,529,57);
+  },[['fold',t('Ripiega il mantello','Fold the cloak')]],t('Riponi il mantello.','Put the cloak away.'),[0]);
  // All ten links can be inspected. Only two have conflicting stamps. A wrong
  // repair leaves every other assignment and the current focus intact.
  function model(p,i){
@@ -286,16 +445,23 @@
    question:t('Distribuisci le due casse e le chiavi. Simula la perdita di una nave.','Distribute both chests and the keys. Simulate losing a ship.'),
    sites:2,focusCount:2,
    draw:function(p,b){
-    a.view('porto',[]);
+    draw('save');draw('clip',52,252,853,407,15);
+    draw('img','banchina72',52,252,853,407,0,89,855,408);
     for(var i=0;i<2;i++){
-      var x=273+397*i,y=p.focus===i?612:455;
-      a.caption(i?'B  ·  York':'A  ·  Bergen',x,309,327);
-      poly([x-177,y,x+178,y,x+116,y+80,x-116,y+80],'#763c1b','#eec689',5);
-      if(!i)a.chest(x-70,y,'I');
-      if(i===(p.seen&1))a.chest(x+65,y,'II');
-      if(!i||p.seen&2)trialGlyph6('chiave',x,y+36,36);
+      var x=273+397*i,y=p.focus===i?823:568;
+      a.caption(i?'B  ·  York':'A  ·  Bergen',x,297,315);
+      if(p.focus===i){
+        a.caption(L('Nave perduta','Ship lost'),x,488,281,'#ffb58c');
+        continue;
+      }
+      draw('save');draw('clip',x-195,310,390,299,0);
+      draw('img','rientro72',x-194,y-208,388,259);
+      if(!i)a.chest(x-69,y-2,'I',97);
+      if(i===(p.seen&1))a.chest(x+67,y-2,'II',97);
+      if(!i||p.seen&2)icon('chiave',x,y+15,63);
+      draw('restore');
     }
-    box(53,559,850,98,1,'#153e51ec');line([57,561,900,561],teal,4);
+    draw('restore');box(52,252,853,407,15,null,gold,2);
     a.list(b,[['cargo',t('Sposta cassa II','Move chest II'),p.seen&1],['keys',t('Dividi le chiavi','Split the keys'),p.seen&2],['loseA',t('Perdi A','Lose A'),p.focus===0],['loseB',t('Perdi B','Lose B'),p.focus===1]]);
    },
    tap:function(p,id){

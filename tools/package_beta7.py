@@ -1,4 +1,4 @@
-"""Build the seven bilingual Beta 7 releases and verify every ZIP member."""
+"""Build the seven bilingual Beta 7.2 releases and verify every ZIP member."""
 import argparse
 import json
 import re
@@ -8,15 +8,15 @@ import sys
 from package_beta6 import ROOT, OUT, package
 
 
-DEST = OUT / 'saga-beta7-final'
+DEST = OUT / 'saga-beta7-2'
 NAMES = [
-    '01_La_Casa_delle_Maree_Beta7.zip',
-    '02_L_Ultimo_Romano_Beta7.zip',
-    '03_Il_Nono_Giuramento_Beta7.zip',
-    '04_La_Mappa_oltre_il_Mare_Beta7.zip',
-    '05_Corone_del_Mare_Freddo_Beta7.zip',
-    '06_Il_Martire_delle_Isole_Beta7.zip',
-    '07_L_Ultimo_Giuramento_Beta7.zip',
+    '01_La_Casa_delle_Maree_Beta7_2.zip',
+    '02_L_Ultimo_Romano_Beta7_2.zip',
+    '03_Il_Nono_Giuramento_Beta7_2.zip',
+    '04_La_Mappa_oltre_il_Mare_Beta7_2.zip',
+    '05_Corone_del_Mare_Freddo_Beta7_2.zip',
+    '06_Il_Martire_delle_Isole_Beta7_2.zip',
+    '07_L_Ultimo_Giuramento_Beta7_2.zip',
 ]
 
 # Each lead points to a new scene without disclosing its solution.
@@ -86,7 +86,7 @@ Tap Story to return to the scene. In the journal, open Trails &
 memories to review goals, clues and illustrations. If you get stuck
 on a puzzle, tap Hint."""
     return f"""{book['name']}   /   {book['edition']}
-Enrico Papalini · I nove giuramenti · Volume {n} · Beta 7
+Enrico Papalini · I nove giuramenti · Volume {n} · Beta 7.2
 
 ITALIANO
 
@@ -147,7 +147,7 @@ def books():
         raise ValueError('Expected seven books')
     for n, (meta, name) in enumerate(zip(sources, NAMES), 1):
         book = json.loads(meta.read_bytes())
-        if (book['volume'], book['beta'], book['id']) != (n, 7, meta.parent.name):
+        if book.get('revision') != '7.2' or (book['volume'], book['beta'], book['id']) != (n, 7, meta.parent.name):
             raise ValueError(f'Wrong book or edition in {meta}')
         yield n, meta.parent, name, book
 

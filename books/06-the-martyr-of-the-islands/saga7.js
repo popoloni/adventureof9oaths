@@ -95,9 +95,8 @@
    hints:[t('Osserva chi chiama Harek.','Watch who Harek calls.'),t('Il primo mantello è bruno.','The first cloak is brown.'),t('Prima Vestar, poi Páll.','First Vestar, then Páll.')]
  });
  function fallenBowl(x,y){
-   oval(x,y+5,64,18,'#120d0ab0');
-   poly([x-36,y-63,x+22,y-45,x+42,y-10,x-14,y+3,x-51,y-22],'#916444','#5f3d20',4);
-   oval(x+27,y-35,25,30,'#66412a','#db9d63',5);
+   oval(x,y+2,43,9,'#120d0ab0');
+   draw('img','intagli72',x-49,y-90,98,94,1029,297,482,512);
  }
  // The bowl falls on inspection. Putting the knife away must still be a
  // decision for Svan when the player next interacts with the shelf.
@@ -156,18 +155,15 @@
  paths.ready=function(p){return (p.seen&7)===7;};
  links.confirm=t('Consegna a Tomas','Give to Tomas');
  links.tokens[2][4]=t('Vestar • Quando ho sentito «vivo»? L’avevo saputo da Páll. Lascia il mio rifiuto, cambia solo la fonte della parola.','Vestar • When did I hear “alive”? Páll told me. Keep my refusal and correct only the source of the word.');
- function plank(){
-   box(795,530,201,286,4,'#956444','#4e3720',8);
-   line([829,552,826,793,968,791],'#b38054',6);
-   for(var i=0;i<2;i++)line([863+i*50,541,845+i*50,613],'#e8cfa3',9);
+ function plank(x,notch){
+   oval(x,814,97,13,'#160d08ad');
+   draw('img','intagli72',x-94,516,188,306,notch?561:68,214,380,607);
  }
  board('c09s1',t('Dove posare l’arpa','Where to set the harp'),yr,{
    question:t('Quale asse della barca di Leif riconosco?','Which plank from Leif’s boat do I recognise?'),
    focusCount:2,
    draw:function(p,b){
-     stage('luogo6c');person('yrsa',414,808,1,true);plank();
-     box(1175,530,205,286,4,'#855838','#4f3026',8);
-     line([1225,548,1281,612,1320,542],'#dbbc88',7);
+     stage('luogo6c');person('yrsa',414,808,1,true);plank(896,false);plank(1280,true);
      harp(p.focus===0?737:p.focus===1?1105:558,819);
      draw('restore');
      btn(b,'far',t('Accanto alla V','Beside the V'),1,p.focus===1);
@@ -185,13 +181,13 @@
    draw:function(p,b){
      // First a detail, then laughter, the nave calling out and finally
      // the hand damping the strings. The window stays at screen right.
-     draw('save');draw('clip',56,251,810,408,16);
-     if(p.focus<0)draw('img','scena6_4',56,251,810,408,0,151,717,361);
-     else if(p.focus===0)draw('img','navata72',56,251,810,408,145,3,872,438);
-     else if(p.focus===1)draw('img','scena6_4',56,251,810,408);
-     else draw('img','navata72',56,251,810,408,505,446,891,438);
-     draw('restore');box(56,251,810,408,16,null,gold,2);
-     label(461,622,688,[l('Due tacche sulla tavola','Two marks on the plank'),l('Otto vele. La zuppa.','Eight sails. Soup.'),l('«Leif!»','“Leif!”'),l('Un uomo alla finestra tace.','One man at the window is silent.')][p.focus+1]);
+     draw('save');draw('clip',56,251,810,357,16);
+     if(p.focus<0)draw('img','scena6_4',56,251,810,357,0,9,942,415);
+     else if(p.focus===0)draw('img','navata72',56,251,810,357,135,3,992,437);
+     else if(p.focus===1)draw('img','scena6_4',56,251,810,357,0,2,1024,451);
+     else draw('img','navata72',56,251,810,357,485,447,992,437);
+     draw('restore');box(56,251,810,357,16,null,gold,2);
+     label(461,637,773,[l('Due tacche sulla tavola','Two marks on the plank'),l('Otto vele. La zuppa.','Eight sails. Soup.'),l('«Leif!»','“Leif!”'),l('Un uomo alla finestra tace.','One man at the window is silent.')][p.focus+1]);
      btn(b,'song',t('Pizzica le corde','Pluck the strings'),0,p.focus===0);
      btn(b,'laugh',t('Osserva la navata','Watch the nave'),1,p.focus===1);
      btn(b,'hush',t('Ferma le corde','Still the strings'),2,p.focus===2);
