@@ -1,0 +1,55 @@
+name: I nove giuramenti · Beta 7.1 · II and III
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/beta7-piloti-ii-iii]
+    paths: ['.github/workflows/saga-beta7.yml', 'tools/candidate7.txt']
+permissions:
+  contents: read
+jobs:
+  apple:
+    runs-on: macos-26-intel
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [device, simulator, originals]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 tools/test_apple_launch.py
+      - run: python3 tools/build.py all
+      - if: matrix.check == 'device'
+        run: |
+          python3 tools/apple.py --pilots --only device
+          python3 tools/apple_package.py --pilots --only device
+      - if: matrix.check == 'simulator'
+        run: python3 tools/apple.py --pilots --only simulator
+      - if: matrix.check == 'originals'
+        run: python3 tools/apple_package.py --pilots --only simulator
+  routes:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 tools/build.py all
+      - run: |
+          for name in scelta sea6 island6 pact6 house6 chest6; do
+            node books/01-house-of-tides/qa/$name.js dist/Maree.swiftpm/Resources/gioco.js
+          done
+          node books/01-house-of-tides/qa/percorso.js
+          for name in floors6 trials6 explore6 navigation motion series ground7 gorge7 house7 continuity7; do node tools/$name.js; done
+      - run: |
+          export TRACES="$RUNNER_TEMP/traces"
+          mkdir "$TRACES"
+          node books/01-house-of-tides/qa/touch.js
+          node tools/touch-series.js
+          test "$(ls "$TRACES"/*.json | wc -l)" = 28
+
+      - run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps webkit
+          python3 tools/web_routes.py "$RUNNER_TEMP/traces" --runs 2it0 2it1 2en0 2en1 3it0 3it1 3en0 3en1
