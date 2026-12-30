@@ -1,0 +1,95 @@
+name: Publish the seven verified Beta 7 downloads
+on:
+  push:
+    branches: [release/beta7-publish]
+    paths: ['.github/workflows/publish-beta7.yml']
+permissions:
+  contents: write
+  actions: read
+concurrency: publish-the-nine-oaths-beta-7
+jobs:
+  publish:
+    if: github.repository == 'popoloni/adventureof9oaths'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      TARGET: d766a5a408f5591d4113eb391feeb9c7b1c816d2
+      TAG: v1.0.0-beta.7
+      GH_REPO: popoloni/adventureof9oaths
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.TARGET }}
+          persist-credentials: false
+      - name: Confirm tested commit and rebuild the seven games
+        run: |
+          test "$(git rev-parse HEAD)" = "$TARGET"
+          python3 tools/package_beta7.py
+          cd dist/saga-beta7-final
+          sha256sum --strict -c ../../tools/beta7_sha256.txt
+          cmp SHA256SUMS ../../tools/beta7_sha256.txt
+      - name: Stage and publish only matching assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        working-directory: dist/saga-beta7-final
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, pathlib, subprocess, urllib.request, time
+          repo, sha, tag = (os.environ[k] for k in ('GH_REPO','TARGET','TAG'))
+          def api(path, method='GET', **body):
+              args = ['gh', 'api', 'repos/'+repo+'/'+path, '-X', method]
+              data = None
+              if body:
+                  args += ['--input', '-']
+                  data = json.dumps(body).encode()
+              return json.loads(subprocess.check_output(args, input=data))
+          qa = api('actions/runs/52719263884')
+          assert qa['head_sha']==sha and qa['conclusion']=='success'
+          assert not any(t['ref']=='refs/tags/'+tag for t in api('git/matching-refs/tags/'+tag))
+          assert not any(r['tag_name']==tag for r in api('releases?per_page=100'))
+          files = {f: h for h,f in (s.split() for s in pathlib.Path('SHA256SUMS').read_text().splitlines())}
+          assert len(files)==7 and sorted(files)==sorted(p.name for p in pathlib.Path('.').glob('*.zip'))
+          url = 'https://github.com/'+repo
+          notes = """Sette avventure autonome in italiano e inglese. Ogni ZIP numerato contiene il progetto iPad, il gioco HTML offline e le istruzioni. Scegli il volume che vuoi giocare nella sezione **Assets**.
+
+          **Novità** · Indaga sull’isola con Einar, trova un varco nella gola e guida i soccorsi nella Casa. Nei volumi successivi ricostruisci la strada delle copie, ascolta le testimonianze a Birsay e segui il foglio a Kirkwall. Tutti i volumi iniziano dal prologo. Rimossi gli accessi diretti di prova dei volumi II e III.
+
+          **iPadOS 17 o successivo** · Salva prima in uno spazio manuale libero e conserva il progetto precedente. Estrai lo ZIP in una nuova cartella, apri il progetto completo `.swiftpm` in Swift Playgrounds e premi ▶ in orizzontale. Su computer apri il file `.html` in un browser.
+
+          **English** · Each numbered ZIP includes a standalone bilingual game. Back up your save and keep the previous project. Extract to a new folder. On iPadOS 17+ open the entire `.swiftpm` in Swift Playgrounds and press ▶ in landscape. On desktop open the offline `.html` in your browser. The testing shortcuts in II and III have been removed.
+
+          **Verifiche / Tests** · 28/28 percorsi per ambiente in Chromium, WebKit e JavaScriptCore. Avvio dei sette giochi su iPad A16 simulato. Il playtest su dispositivo fisico è in corso.
+
+          [Guida e novità / Guide]({0}/blob/{1}/BETA7.md) · [SHA-256]({0}/blob/{1}/tools/beta7_sha256.txt) · [Verbale / Test report]({0}/blob/c6a948b8128e04e3b2fe576ffe202f37a35053dd/BETA7_TESTS.md) · [GitHub Actions]({0}/actions/runs/52719263884)""".format(url,sha)
+          draft = api('releases','POST',tag_name=tag,target_commitish=sha,draft=True,prerelease=True,
+                       name='I nove giuramenti / The Nine Oaths · Beta 7 · I–VII',body=notes,make_latest='false')
+          ident = 'releases/'+str(draft['id'])
+          upload = draft['upload_url'].split('{')[0]
+          assert upload.startswith('https://uploads.github.com/repos/'+repo+'/')
+          for name,digest in sorted(files.items()):
+              data = pathlib.Path(name).read_bytes()
+              assert hashlib.sha256(data).hexdigest()==digest
+              req = urllib.request.Request(upload+'?name='+name, data=data,
+                headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Content-Type':'application/zip','User-Agent':'nine-oaths-release'})
+              with urllib.request.urlopen(req,timeout=150) as resp:
+                  a=json.load(resp)
+              assert a['state']=='uploaded' and a['size']==len(data) and a['digest']=='sha256:'+digest
+              print('Verified',name,a['size'],a['digest'],flush=True)
+          def verify(r):
+              assert r['prerelease'] and r['tag_name']==tag
+              assert len(r['assets'])==7
+              assert {a['name']:a['digest'][7:] for a in r['assets'] if a['state']=='uploaded'}==files
+          verify(api(ident))
+          rel = api(ident,'PATCH',draft=False,prerelease=True,make_latest='false')
+          assert not rel['draft']
+          verify(rel)
+          print(rel['html_url'],flush=True)
+          assert api('git/ref/tags/'+tag)['object']['sha']==sha
+          verify(api('releases/tags/'+tag))
+          for a in sorted(rel['assets'],key=lambda x:x['name']):
+              path=a['browser_download_url']
+              assert path==url+'/releases/download/'+tag+'/'+a['name']
+              subprocess.run(['curl','-fsSL','--retry','4','--retry-all-errors','-o','check.zip',path],check=True)
+              assert hashlib.sha256(pathlib.Path('check.zip').read_bytes()).hexdigest()==files[a['name']]
+              print('Public download verified',path,flush=True)
+          PY
