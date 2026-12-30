@@ -150,6 +150,24 @@ def normal(text):
     return " ".join(text.split())
 
 
+# 7.4 retains the original memories in the journal and replaces selected
+# live shots. Check the actual sheet used by the canvas, including on resume.
+STAGED = {
+    (2, "c13s3"): ["famiglia74"] * 2,
+    (2, "c13s4"): ["famiglia74", "romano74", "romano74"],
+    (3, "c15s2"): ["patto74", "lembo74"],
+    (3, "c18s4"): [None, "promessa74"],
+    (4, "c00s0"): [None, "lin74"],
+    (4, "c13s4"): [None, "indizi74"],
+    (5, "c09s3"): ["birsay74"] * 5,
+    (5, "c10s3"): [None, "birsay74"],
+    (5, "c15s4"): [None, "birsay74"],
+    (6, "c03s3"): ["mantelli74"],
+    (6, "c06s4"): [None, None, None, "isole74"],
+    (7, "c12s5"): ["giuramento74"] * 4,
+}
+
+
 class Probe:
     def __init__(self, page, path, number, screens):
         self.page, self.screens = page, screens
@@ -249,6 +267,13 @@ class Probe:
                         assert self.state["talk"] == d
                     elif index == 2:
                         assert active == [2]
+                book = self.data["book"]
+                custom = STAGED.get((book["volume"], speech["key"]), [])
+                shot = custom[index] if book.get("revision") == "7.4" and index < len(custom) else None
+                if shot:
+                    expected = []
+                    names = [self.data["images"][op[0]] for op in self.state["painted"]]
+                    assert shot in names, (speech["key"], index, names)
                 assert self.images == expected, (speech["key"], index, self.images, expected)
                 if active:
                     j = active[0]
@@ -262,6 +287,8 @@ class Probe:
                             self.capture(f"scene-{j}")
                         self.open(self.saved(), resume=True)
                         assert self.state["talk"] == d and self.images == expected
+                        if shot:
+                            assert any(self.data["images"][op[0]] == shot for op in self.state["painted"])
                         self.visible(spoken)
                 self.tap("next")
             after = self.state

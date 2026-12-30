@@ -46,6 +46,9 @@ jobs:
           for name in sea6 island6 pact6 house6 chest6; do
             node books/01-house-of-tides/qa/$name.js dist/Maree.swiftpm/Resources/gioco.js
           done
+          node tools/stage74_23.js
+          node tools/stage74_45.js
+          node tools/stage74_67.js
           node tools/floors6.js
           node tools/explore6.js
           node tools/trials6.js
@@ -135,3 +138,7 @@ jobs:
           done
           test "$(find "$RUNNER_TEMP/traces" -name '*.json' | wc -l)" -eq 28
           python3 tools/web_routes.py "$RUNNER_TEMP/traces" --dist "$RUNNER_TEMP/extracted"
+      - name: Rotate all 72 bilingual dialogue samples in WebKit
+        run: |
+          node tools/scene_samples74.js "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted" "$RUNNER_TEMP/samples"
+          python3 tools/web_staging74.py "$RUNNER_TEMP/extracted" "$RUNNER_TEMP/samples"

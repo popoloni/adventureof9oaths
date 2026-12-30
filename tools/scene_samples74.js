@@ -20,7 +20,7 @@ for(const pkg of fs.readdirSync(dist).filter(f=>f.endsWith('.swiftpm')).sort()){
  const root=path.join(dist,pkg,'Resources'),meta=JSON.parse(fs.readFileSync(path.join(root,'book.json'))),v=meta.volume;
  if(!sought.includes(v))continue;
  const script=new vm.Script(fs.readFileSync(path.join(root,'gioco.js'),'utf8'));
- const list=[];
+ const list=[],captions=[];
  for(const lang of ['it','en']){
   const samples=new Map(),slots=new Map(),id=v+lang+'0';let auto='';
   const g=vm.createContext({
@@ -64,11 +64,16 @@ for(const pkg of fs.readdirSync(dist).filter(f=>f.endsWith('.swiftpm')).sort()){
      const prior=player.commands.length;player.tutorial();
      assert.equal(player.commands.length,prior,id+' hidden text');
    }
+   // Some translated lines are registered by the book at startup rather
+   // than being literals in the base catalogue. Compare against the live
+   // native game when checking the HTML after an orientation change.
+   captions.push(player.tr(player.U.talk.lines[player.U.talk.index][1]));
    list.push(raw);
   }
  }
  assert.equal(list.length,12);
  fs.writeFileSync(path.join(dest,meta.package+'.json'),JSON.stringify(list));
+ fs.writeFileSync(path.join(dest,meta.package+'.captions.json'),JSON.stringify(captions));
  done.push(v);console.log('PASS',v,'six story cues restored from touch journeys in IT and EN');
 }
 assert.deepEqual(done.sort(),sought.sort());
