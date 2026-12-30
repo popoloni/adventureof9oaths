@@ -65,7 +65,10 @@ var expeditions6={
     answers:['L’acqua serve a tutti e due i pascoli.~Both pastures need the water.','Dieci passi devono essere la misura esatta.~Ten paces must be the exact distance.'],right:true,
     result:'La sorgente serve a entrambi. Al muro devo proteggere anche chi non ha mosso la pietra.~Both sides need the spring. At the wall protect those who never moved the stone.',
     retry:'La media fra due ricordi non è una misura. Da dove bevono le bestie?~Averaging memories is no measurement. Where do both herds drink?',
-    returned:function(i){if(i===5&&f('c04s4'))return 'Quattro giorni dopo. Altre due bestie sono passate di qui.~Four days later. Two more animals crossed here.';},
+    description7:function(i){
+      if(i===5&&f('c04s4'))return 'Quattro giorni dopo il patto. Due piste fresche passano nel varco. Sono le due bestie del cugino di Arni.~Four days after the settlement. Two fresh trails through the gap. These are Arni’s cousin’s two beasts.';
+    },
+    paint:function(i){if(i===5&&f('c04s4'))plateV74(5,0,0,1500,1000);},
     actions:['c04s0','c04s1','c04s3','c04s4','c04s5']
   },{
     id:'flotta',name:'Prima della partenza~Before sailing',on:function(c){return c===17||c===18;},
@@ -78,10 +81,17 @@ var expeditions6={
       ['Passerelle~Gangways','porto','penna','Un ragazzo torna indietro a riprendere la coperta.~A boy goes back for his blanket.'],
       ['Seconda nave~Second ship','ovest','sacca','Ventotto uomini portano a bordo il loro sacco.~Twenty-eight men bring bags aboard.']
     ],
-    proof:[1,5],here:4,quest:'Tutti quelli che partono sono sul ruolo?~Is everyone sailing on the roll?',
-    ask:'Con ventotto sacchi e ventisei iscritti che controllo faccio?~Twenty-eight bags, twenty-six names. What should I check?',
-    answers:['Il peso dei sacchi.~The weight of the bags.','Cerco i due uomini in più.~Find the two extra men.'],right:false,
-    result:'Verificare le presenze una per una e il margine sulla sola copia firmata.~Check each person and the margin on the signed copy.',
+    description7:function(i){
+      if(!f('c18s0'))return;
+      if(i===1)return 'Ventisei iscritti. Due dei loro nomi hanno una tacca per il servizio alle vele.~Twenty-six names. Two are marked for duty on the sails.';
+      if(i===4)return 'I due ragazzi sono scesi con i loro sacchi. Aspettano a terra.~The two lads came down with their bags. They’re waiting ashore.';
+      if(i===5)return 'Prima erano ventotto. Ora conto ventisei uomini a bordo. Due sono già alle vele.~There were twenty-eight. Now I count twenty-six aboard. Two are already on the sails.';
+    },
+    proof:[1,5],here:4,
+    get quest(){return f('c18s0')?'Chi è rimasto a bordo dopo l’ordine?~Who stayed aboard after the order?':'Tutti quelli che partono sono sul ruolo?~Is everyone sailing on the roll?';},
+    get ask(){return f('c18s0')?'Prima dell’ordine c’erano ventotto sacchi. Chi è adesso alle vele?~Before the order there were twenty-eight bags. Who is on the sails now?':'Con ventotto sacchi e ventisei iscritti che controllo faccio?~Twenty-eight bags, twenty-six names. What should I check?';},
+    get answers(){return f('c18s0')?['I due ragazzi scesi a terra.~The two lads who went ashore.','Due uomini già sul ruolo.~Two men already on the list.']:['Il peso dei sacchi.~The weight of the bags.','Cerco i due uomini in più.~Find the two extra men.'];},right:false,
+    get result(){return f('c18s0')?'Ventisei a bordo e sul ruolo, compresi i due alle vele. Due ragazzi a terra.~Twenty-six aboard and listed, including the two on the sails. Two lads ashore.':'Verificare le presenze una per una e il margine sulla sola copia firmata.~Check each person and the margin on the signed copy.';},
     retry:'Dobbiamo autorizzare uomini, non merci.~We authorise people, not goods.',
     lock:function(e,c,d){if(e==='25'&&!d.solved)return 'Il capitano chiede il ruolo. Posso usare la passerella interna.~The captain wants the roll. Take the inner gangway.';},
     actions:['c17s4','c18s0','c18s1','c18s2','c18s4']

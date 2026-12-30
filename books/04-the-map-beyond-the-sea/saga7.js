@@ -28,9 +28,9 @@
   hints:[t('Guarda dove arriva ogni corda.','Follow each rope.'),t('I nodi sostengono il telo.','The knots hold the canvas.'),t('Tira la corda con due nodi e prendi la custodia.','Pull the knotted rope and take the case.')]
  });
  function door(p,b){
-   var phase=wrist(p),n=Math.max(0,phase-2),raised=n===3;
-   a.view(phase<2?'luogo6b':'luogo6c',raised?[['yue',286,829,394,1],['einar',799,829,448,1,true],['yrsa',1127,829,424,-1,true]]:[['yue',350,829,431,1,phase>=2]]);
+   var phase=wrist(p),n=Math.max(0,phase-2);
    if(phase<2){
+    a.view('luogo6b',[['yue',350,829,431,1]]);
     a.timber(490,444,289,90);a.chest(579,443,'II');a.chest(712,443,'IV');
     oval(564,545,68,68,'#301e16ad','#b38050',11);
     for(var j=0;j<4;j++){var r=j*Math.PI/4;line([564-60*Math.cos(r),545-60*Math.sin(r),564+60*Math.cos(r),545+60*Math.sin(r)],'#c9955e',5);}
@@ -40,21 +40,7 @@
     if(phase===1)opts.push(['rear',t('Passa sul retro','Walk to the back')]);
     a.list(b,opts);
    }else{
-    if(!raised){
-     for(var i=0;i<5;i++)a.timber(462+i*68,303,67,274);
-     [353,509].forEach(function(y){
-       box(459,y,191,24,4,'#404a48','#a3ac9c',2);
-       for(var k=0;k<3;k++)oval(502+58*k,y+12,6,6,cream);
-     });
-     box(453,483,22,80,7,'#ad9a79',gold,3);
-     for(var z=0;z<n;z++)oval(466,521,26+z*13,33+z*15,null,blue,3);
-    }else{
-     a.timber(385,326,468,49);
-     poly([343,454,465,408,510,418,463,439],'#bfdbda','#263846',3);
-     line([504,413,546,404],'#7a452b',16);
-     a.caption('Einar   ·   Yrsa',627,285,352);
-    }
-    for(var h=0;h<3;h++)oval(378+h*65,620,19,19,h<n?gold:'#102331',cream,2);
+    door74(n);
     a.list(b,[['pin',t('Colpisci il perno','Strike the pin'),n>0],['panel',t('Batti sul legno','Tap the wood')],['alley',t('Torna al vicolo','Back to the alley')]]);
    }
  }
@@ -74,7 +60,7 @@
   caption:function(p){
     if(p.focus<0)return knowsDoor()?t('Ricordo quei tre rivetti. L’uscita del deposito è dietro al carro.','I remember the three rivets. The store exit is behind the cart.'):t('Un filo di luce si muove sulla pietra dietro la ruota.','A sliver of light moves on the stone behind the wheel.');
     if(!p.focus)return p.seen&2?t('Sono i cardini del deposito. Posso passare dietro la ruota.','The store hinges. I can slip behind the wheel.'):t('La luce si interrompe. C’è qualcuno oltre la porta.','The light breaks. There is someone behind the door.');
-    return [t('Fionn alza tre dita. Sul ferro ogni colpo arriva dall’altra parte.','Fionn holds up three fingers. The iron carries each knock.'),t('Una vibrazione. Il ferro risponde.','One vibration. The iron rings back.'),t('Due. Sento passi rapidi.','Two. Quick footsteps.'),t('La lama di Einar forza la fessura. Yrsa lo aiuta a sollevare la trave.','Einar slips his blade into the gap. Yrsa helps lift the beam.')][p.focus-1];
+    return [t('Fionn alza tre dita. Sul ferro ogni colpo arriva dall’altra parte.','Fionn holds up three fingers. The iron carries each knock.'),t('Una vibrazione. Il ferro risponde.','One vibration. The iron rings back.'),t('Due. Sento passi rapidi.','Two. Quick footsteps.'),t('La lama passa. Dall’altra parte Einar e Yrsa sono pronti.','The blade comes through. On the other side Einar and Yrsa are ready.')][p.focus-1];
   },
   ready:function(p){return p.focus===4;},confirm:t('Attraversa','Go through'),
   hints:[t('Non devi spostare il carro.','You need not move the cart.'),t('Cerca la luce a terra.','Look for light on the ground.'),t('Vai sul retro e batti tre volte sul perno.','Go to the back and strike the pin three times.')]
@@ -86,13 +72,8 @@
   question:t('Il foglio e la fibbia sono passati per mani diverse?','Did the sheet and the buckle come through separate hands?'),
   sites:3,focusCount:2,
   draw:function(p,b){
-    [[1,'anello',L('Metallo','Metal'),L('Ricevuta di Yue','Yue’s receipt')],[2,'cera',L('Racconto','Account'),L('Traduzione di Orm','Orm’s translation')]].forEach(function(v,i){
-     var x=260+416*i;a.card(x-174,279,352,358);
-     txt(v[2],x,320,31,ink,'bold');trialGlyph6(v[1],x,405,55);
-     txt(v[3],x,496,25,ink,'book','center',290);
-     txt(p.seen&v[0]?'I S A A K':'?',x,560,39,'#8e3622','book');
-    });
-    a.list(b,[['seed',t('Segui il seme','Follow the seed'),p.seen&1],['wax',t('Segui la cera','Follow the wax'),p.seen&2],['two',t('Due fonti autonome','Independent sources'),p.focus===0],['one',t('Un tramite comune','One intermediary'),p.focus===1]]);
+    receipts74(p.seen,true);
+    a.list(b,[['seed',t('Gira la ricevuta · seme','Turn receipt · seed'),p.seen&1],['wax',t('Gira la ricevuta · cera','Turn receipt · wax'),p.seen&2],['two',t('Due fonti autonome','Independent sources'),p.focus===0],['one',t('Un tramite comune','One intermediary'),p.focus===1]]);
   },
   tap:function(p,id){
     if(id==='seed')p.seen|=1;

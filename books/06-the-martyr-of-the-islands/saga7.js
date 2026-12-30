@@ -41,8 +41,7 @@
    baseStage();
    if(S.id==='c03'&&f('c03s2')&&!f('c03s5')){
      for(var i=0;i<3;i++)cloak(860+i*151,700-i%2*23,239,i);
-     line([853,707,1238,676],'#5b402c',7);
-     poly([1233,664,1289,672,1236,687],'#bfc4bf','#4c5050',3);
+     draw('img','indizi74',520,880,442,41,774,136,755,70);
    }
    if(S.id==='c07'&&f('c07s0'))fallenBowl(835,888);
  };
@@ -212,11 +211,11 @@
    question:t('Il funerale è finito. Dov’è il cuoco?','The funeral is over. Where is the cook?'),
    focusCount:4,
    draw:function(p,b){
-     stage(p.focus>1?'cortile':'luogo6c');
-     person('yrsa',478,p.focus>1?850:808,1,p.focus===3);
+     stage(p.focus>1?'finestra74':'luogo6c');
+     person('yrsa',p.focus>1?231:478,p.focus>1?850:808,1,p.focus===3);
      if(p.focus===1)person('svan',964,808,-1,false);
      if(p.focus>1)person('lifolf',948,850,-1,false);
-     if(p.focus===0)box(874,342,334,216,7,'#e1df9542',gold,10);
+     if(p.focus<=1)draw('img','finestra74',449,244,98,178,154,101,63,113);
      draw('restore');
      btn(b,'svan',t('Chiedi a Svan','Ask Svan'),0,p.focus===1);
      btn(b,'window',t('Cerca la finestra','Find the window'),1,p.focus===0);

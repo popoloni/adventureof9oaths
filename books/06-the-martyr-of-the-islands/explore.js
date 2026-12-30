@@ -47,8 +47,9 @@ var expeditions6={
       if(i===7&&c>=7)return 'L’impasto ha continuato a lievitare. Il coltello può tornare sullo scaffale.~The dough kept rising. The knife can go back on the shelf.';
     },
     paint:function(i,c){
+
+      if(i===1&&(f('c03s1')||f('c03s2')||c>3))scenePic('fonte74');
       if(c===5&&[0,1,2,3,8].includes(i))rain(72,.64);
-      if(i===1&&c<=3&&!f('c03s2'))icon('panno',290,660,82);
       if(c===8)box(0,0,1500,1000,0,'#613c252f');
     },
     actions:['c02s0','c03s0','c03s1','c03s3','c03s4','c05s2','c05s3','c07s3','c08s0','c08s1','c08s4']
@@ -90,7 +91,7 @@ var expeditions6={
     answers:['A chi ha cantato il nome più forte.~Whoever chanted the name loudest.','A chi ha sentito Leif e ascolta da fuori.~The man who heard Leif and listens outside.'],right:false,
     result:'Lifolf ha sentito le ultime parole. Alla finestra devo lasciare parlare lui.~Lifolf heard the last words. At the window I must let him speak.',
     retry:'La folla può ripetere una canzone. Chi era nella stanza?~A crowd can repeat a song. Who was in the room?',
-    paint:function(i,c){if(i===4&&c===11){icon('sacca',365,671,84);icon('panno',479,700,109);}},
+    paint:function(i,c){if(i===0||i===3)scenePic('finestra74');if(i===4&&c===11){icon('sacca',365,671,84);icon('panno',479,700,109);}},
     actions:['c09s4','c09s5','c10s0','c10s1','c11s1']
   },{
     id:'cantiere',name:'Kirkwall · il cantiere~Kirkwall · the works',on:function(c){return c===12||c===13||c>=15&&c<=18;},

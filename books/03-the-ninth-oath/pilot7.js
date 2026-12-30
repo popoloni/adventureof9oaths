@@ -185,7 +185,10 @@
     draw('move',45,277);draw('scale',.44,.44);
     walkingAtlas6.paintRoom(room);
     house.paint(i,15,d);
-    if(turned)mist(334,702,890);
+    if(turned){
+      panel74('patto74',5,0,0,1500,1000);
+      mist(334,702,890);
+    }
     if(i===kitchen){
       // Lifolf stays by the fire when the group leaves.
       oval(720,721,54,9,'#17101169');

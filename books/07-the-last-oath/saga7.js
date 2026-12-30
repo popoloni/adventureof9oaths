@@ -106,7 +106,7 @@
    for(var i=0;i<2;i++){
     var x=260+i*437;
     a.caption(i?L('Famiglie','Families'):L('Feriti','Wounded'),x,315,285);
-    if(p.seen&(1<<i))poly([x-33,354,x+33,354,x+33,516,x,i?482:556,x-33,516],i?'#fbf2cc':'#b3312e','#482621',4);
+    if(p.seen&(1<<i))strip74(i,x,352,222);
    }
    a.list(b,[['tip',t('Rossa · una punta','Red · one point'),p.focus===0],['tail',t('Bianca · due code','White · two tails'),p.focus===1],['care',t('Infermeria','Infirmary'),p.seen&1],['kin',t('Camere','Rooms'),p.seen&2]]);
   },
@@ -130,8 +130,8 @@
     var i=p.focus<0?3:p.focus;
     a.view(dock.sites[i][1],[['aila',750,825,412,i===7?-1:1]]);
     a.caption(dock.sites[i][0].split('~'),462,302,471);
-    line([75,625,321,589,495,620,823,557],'#2d1913',15);
-    line([75,625,321,589,495,620,823,557],'#ddae6b',9);
+    if(i===3)strip74(1,218,360,182);
+    if(p.seen&(1<<i))guide74(97,579,785);
     var opts=[];
     dock.edges.split(' ').forEach(function(e){
      if(!e.includes(String(i)))return;
@@ -319,6 +319,7 @@
         ['einar',i?1135:1195,866,467,-1,!i],['ragazzo',i?1320:940,873,318,i?1:-1,!!i]]);
     }else{
      draw('save');draw('clip',52,252,853,407,15);
+     draw('move',957,0);draw('scale',-1,1);
      if(i===2)draw('img','scena6_0',52,252,853,407,385,146,639,305);
      else draw('img','scena6_0',52,242,853,427);
      draw('restore');box(52,252,853,407,15,null,gold,2);
@@ -383,11 +384,9 @@
   [t('La riga dopo XVII è vuota. Resta il mantello, con il foro di brace e la nota sulle riparazioni.','The line after XVII is blank. The cloak remains, with its burnt hole and a note on repairs.'),
    t('Einar ripiega il mantello e infila la nota fra le pieghe della lana.','Einar folds the cloak and slips the note between the folds of wool.')],
   function(i){
-   a.view('luogo6d',[['einar',637,848,453,1,!i]]);
-   a.chest(606,616,'');
-   icon('panno',606,i?521:515,i?126:159);
-   if(!i)icon('carta',734,591,69);
-   else icon('carta',611,529,57);
+   draw('save');draw('clip',52,252,853,407,15);
+   oath74(i?7:6,52,252,853,407);
+   draw('restore');box(52,252,853,407,15,null,gold,2);
   },[['fold',t('Ripiega il mantello','Fold the cloak')]],t('Riponi il mantello.','Put the cloak away.'),[0]);
  // All ten links can be inspected. Only two have conflicting stamps. A wrong
  // repair leaves every other assignment and the current focus intact.

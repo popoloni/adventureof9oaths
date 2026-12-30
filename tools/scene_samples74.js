@@ -7,12 +7,12 @@ const assert=require('node:assert/strict');
 const [traces,dist,dest,...volumes]=process.argv.slice(2);
 assert(traces&&dist&&dest);
 const plans={
-  2:['c01s3:1','c03s2','c06s3','c07s3','c11s4','c13s4'],
-  3:['c03s3','c06s1','c18s4','c10s5:1','c13s4','c15s3'],
-  4:['c00s1','c07s4','c09s4','c10s3','c11s4:2','c13s4'],
-  5:['c02s1','c04s4','c09s3','c10s3:1','c15s4','c18s0:1'],
-  6:['c00s2','c01s3:1','c03s0','c06s4','c09s3','c14s3'],
-  7:['c11s3','c12s2','c12s5','c13s5','c14s4','c19s4']
+  2:['c01s3:1','c03s2','c06s3','c14s3','c11s5','c13s4'],
+  3:['c03s3','c06s1','c18s4:1','c10s5:1','c13s4:1','c15s2'],
+  4:['c00s1','c07s4','c09s3','c10s3','c11s4:2','c13s4:1'],
+  5:['c02s1','c04s4','c09s3','c10s3:1','c15s4:1','c18s0:1'],
+  6:['c00s2','c01s2','c03s0','c06s4','c09s4','c14s3'],
+  7:['c11s2','c12s2','c12s5:3','c13s4','c14s5','c19s2']
 };
 fs.mkdirSync(dest,{recursive:true});
 const sought=volumes.length?volumes.map(Number):[2,3,4,5,6,7],done=[];

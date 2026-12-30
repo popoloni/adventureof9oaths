@@ -7,21 +7,7 @@
   alternative:'einar>'+casePhrase('Voglio ritrovare mia madre. Rischio di sentirla anche se non c’è. Yue, mi presti la corda?','I want to find my mother. I might hear her even if she was never here. Yue, may I borrow your measuring cord?'),
   pages:[
    {question:t('Vorrei riconoscere mia madre. Che cosa posso verificare già con gli occhi?','I hope to recognise my mother. What can I already verify by sight?'),
-    sites:3,draw:function(p,button){
-     box(184,299,1132,274,10,'#c7af86','#765938',4);
-     for(var j=0;j<12;j++)line([193+j*41,305,220+j*41,566],'#a7885c55',4);
-     line([775,557,908,426,1100,484,1266,325],'#856143',3);
-     box(134,533,1232,60,8,'#87512b','#372316',4);
-     [324,739,1155].forEach(function(x,i){
-       var y=i===2?368:431;
-       line([x,y,x+8,y+28],'#2d271f',17);
-       oval(x,y,25,15,i===2?'#4a5555':'#764329',ink,3);
-       if(p.seen&(1<<i))oval(x,y,54,54,null,cream,4);
-       zone('t6:nail'+i,x-81,y-67,162,134);
-     });
-     if(p.seen===7)line([207,431,1274,431],ink,3);
-     else txt(caseL('Tocca le tre teste di ferro.','Touch all three iron heads.'),750,628,31,cream,'book');
-    },
+    sites:3,draw:function(p){shelf74(p);},
     tap:function(p,id){if(/^nail[012]$/.test(id))p.seen|=1<<Number(id.slice(-1));},
     ready:function(p){return p.seen===7;},
     caption:function(p){return p.seen===7?t('Il terzo è più alto e ha un colore diverso. Posso fermarmi qui.','The third is higher and a different colour. I can stop here.'):t('La calce è più chiara a destra. Posso scegliere la misura al posto del contatto.','The lime is lighter on the right. I can choose to measure instead of touching.');},
@@ -57,8 +43,8 @@
     hints:[t('Quale suono non figura nel foglio?','Which sound is missing on the page?'),t('Orm traduce il numero di colpi.','Orm translates the number of blows.'),t('Il fischio è soltanto nell’Eco. I colpi sono in entrambi.','Only the Echo has a whistle. The blows appear in both.')]},
    {question:t('Dove cerchi il nome di chi ha consegnato la fibbia? E quello di chi ha portato il foglio?','Where would you look for the name of the person who delivered the buckle? And the sheet?'),
     tokens:[
-     ['moneta',t('Il seme di Yue · Metallo','Yue’s seed · Metal'),t('Yue ricevette il bronzo. Conservò la striscia di carta che lo accompagnava.','Yue received the bronze. She kept the strip of paper that came with it.'),1],
-     ['cera',t('La cera di Orm · Racconto','Orm’s wax · Account'),t('Orm ha scritto la traduzione. Resta il sigillo sul documento di consegna.','Orm wrote the translation. A seal remains on the delivery slip.'),1]],
+     ['seme74',t('Il seme di Yue · Metallo','Yue’s seed · Metal'),t('Yue ricevette il bronzo. Conservò la striscia di carta che lo accompagnava.','Yue received the bronze. She kept the strip of paper that came with it.'),1],
+     ['cera74',t('La cera di Orm · Racconto','Orm’s wax · Account'),t('Orm ha scritto la traduzione. Resta il sigillo sul documento di consegna.','Orm wrote the translation. A seal remains on the delivery slip.'),1]],
     to:caseFiles.c09s1.board.targets,
     hints:[t('Chi riceve e chi consegna fanno cose diverse.','Receiving and delivering are different acts.'),t('Cerco un documento firmato.','I need a signed record.'),t('Collega ciascun oggetto alla sua ricevuta.','Link each item to its receipt.')]}
   ],finish:function(p){

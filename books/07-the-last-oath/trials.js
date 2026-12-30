@@ -68,13 +68,8 @@
    question:t('Il più piccolo disegna sulla pietra. L’altro è ancora a metà della storia.','The younger boy draws on stone. The other is only halfway through his story.'),
    focusCount:2,look:true,draw:function(p,button){
     if(p.focus===1){
-     box(129,303,1242,217,25,'#aba293','#706963',4);
-     for(var i=0;i<9;i++){
-      var x=237+127*i,s=i===2||i===6?-1:1;
-      line([x-33*s,459,x-18*s,353,x+25*s,415,x-10*s,431],ink,7);
-      if(i===7)line([x-31,381,x+32,458,x+38,353],ink,6);
-     }
-    }else icon('penna',750,390,207);
+     marks74(129,270,1242,245);
+    }else draw('img','muretto74',435,246,630,278,0,22,764,338);
     button('look',p.focus===1?caseL('Riguarda il segno','Look again'):caseL('Osserva il disegno','Look at the drawing'),750,596,463,false);
    },
    tap:function(p,id){if(id==='look')p.focus=1;},

@@ -139,14 +139,12 @@
    sites:4,focusCount:4,
    draw:function(p,b){
      var k=p.focus<0?p.choice:p.focus;
-     stage(['focolare','ovest','porto','luogo6d'][k],'einar');
-     if(k===3){
-       for(var i=0;i<9;i++){
-         oval(967+(i%3)*137,561-(i%4)*94,146,153,'#342b29b8');
-         poly([918+i*49,762,958+i*49,643-i%3*77,999+i*49,762],'#fd9342cd');
-       }
-     }else icon('lettera',843,663,156);
-     draw('restore');
+     if(k===3)plateV74(3,56,251,810,408);
+     else{
+       stage(['focolare','ovest','porto'][k],'einar');
+       icon('lettera',843,663,156);
+       draw('restore');
+     }
      var names=[t('Famiglia','Family'),t('Cantiere','Shipyard'),t('Rematori','Rowers')];
      names.forEach(function(a,i){choice(b,'site'+i,a,i,k===i);});
      choice(b,'fire',t('Magazzino','Storehouse'),3,k===3);
@@ -184,12 +182,9 @@
    focusCount:4,
    draw:function(p,b){
      if(p.focus>0)draw('img','scena6_3',57,251,812,406);
-     else{
-       stage('passerella');
-       actBody('einar',674,846,412,1,0,false,false,actorSeed('einar'),false);
-       line([726,869,1129,778],'#32251b',21);line([723,862,1123,772],'#b88648',10);
-       draw('restore');
-     }
+     else if(p.focus===0){
+       stage('luogo6b','einar');draw('restore');
+     }else draw('img','scena6_2',56,251,810,408,587,295,434,217);
      choice(b,'street',t('Segui la strada','Follow the road'),0,p.focus===0);
      if(p.focus>=0)choice(b,'door',t('Bussa da Ingrid','Knock at Ingrid’s'),1,p.focus===1);
      if(p.focus>0){

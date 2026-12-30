@@ -98,26 +98,14 @@
   // Same sightline, table edge and hands for two very different gestures.
   function table(p,b,bread){
     var near=p.focus===0,leaving=!bread&&p.focus===1;
-    vista(leaving?'cortile':'sala');
-    if(!leaving)person('yrsa',440,812,454,1,bread);
-    person('fionn',near?916:1177,814,456,-1,near);
-    if(!leaving){
-      box(510,591,476,199,8,'#482b21','#2c160e',6);
-      for(var i=0;i<5;i++)line([524,620+i*37,975,620+i*37],'#77462b',5);
-      box(476,554,542,62,7,'#975932','#422512',7);
-      line([494,569,999,569],'#cf9253',6);
-      if(bread){
-        var x=near?863:726;
-        oval(x,541,94,33,'#72431c');
-        oval(x,521,89,44,'#cf8e3d','#835020',4);
-        for(i=0;i<3;i++)line([x-45+i*40,496,x-61+i*40,535],'#f4c989',8);
-      }else{
-        poly([549,456,683,456,662,532,637,541,637,558,592,558,592,541,567,530],'#b77737','#5b381d',6);
-        oval(616,456,67,13,'#4e2b22','#ffc78b',6);
-        line([567,497,667,497],gold,6);
-      }
+    if(leaving){
+      vista('cortile');person('fionn',1177,814,456,-1,false);draw('restore');
+    }else{
+      draw('save');draw('clip',56,251,860,412,16);
+      if(p.focus<0)draw('img',bread?'scena6_4':'scena6_0',56,243,860,430);
+      else panel74('promessa74',bread?p.focus:5,56,251,860,412,bread?67:44);
+      draw('restore');
     }
-    draw('restore');
     button(b,bread?'share':'cup',bread?t('Accetta il pane','Take the bread'):t('Avvicinati alla coppa','Move to the cup'),0,near);
     button(b,bread?'stay':'alone',bread?t('Resta al tavolo','Stay at the table'):t('Esci da solo','Go out alone'),1,p.focus===1);
     label(1183,601,467,bread?L('Dopo l’incendio','After the fire'):L('Dopo la confessione','After the confession'));

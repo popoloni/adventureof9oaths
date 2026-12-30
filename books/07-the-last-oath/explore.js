@@ -56,8 +56,9 @@ var expeditions6=(function(){
       retry:'Al buio non distinguo i colori. Cerco un percorso che possa sentire con la mano.~I cannot see colours in the dark. Look for something I can feel.',
       lock:function(e,c,d){if((c===12||f('c11s4'))&&['45','25','58'].includes(e))return 'La mischia ha chiuso la catena. Passa dal molo o dai depositi.~Fighting blocks the chain. Take the quay or the stores.';},
       paint:function(i,c){
-        if(i===0){icon('panno',460,550,78);box(531,505,42,99,5,'#8f3429');}
-        if(i===6)line([207,658,774,700,1408,589],'#ba8856',10);
+        if(i===0&&(f('c11s1')||c>=12)){strip74(0,255,204,258);strip74(1,1183,204,258);}
+        if(i===3&&(f('c11s1')||c>=12))strip74(1,314,266,243);
+        if(i===6&&(f('c11s4')||c>=12))guide74(126,564,1330);
         if(i===7&&c===12){
           var dock=expeditions6.areas.find(function(a){return a.id==='evacuazione';});
           dock.paintLoad72();
