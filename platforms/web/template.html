@@ -14,11 +14,60 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:no
 main{position:fixed;inset:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);display:grid;place-items:center;overflow:hidden}
 canvas{display:block;cursor:pointer;flex:none}
 #attesa{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;background:#0b101b;color:#dacba9;font:italic clamp(17px,2.4vw,27px) Georgia,serif;text-align:center;padding:2rem}
+#review73:not([open]){display:none}
+#review73::backdrop{background:rgba(3,10,20,.62)}
+#review73{
+  position:fixed;inset:var(--review-center,50%) 0 auto;transform:translateY(-50%);
+  margin:0 auto;width:min(38rem,95vw);max-width:95vw;max-height:calc(var(--review-height,100vh) - 16px);
+  overflow:auto;overscroll-behavior:contain;padding:clamp(16px,3vw,30px);
+  background:linear-gradient(145deg,#102f3e,#091b2b 68%);color:#fff3d8;
+  border:1px solid #c29f68;border-radius:16px;box-shadow:0 12px 50px #0008;
+  font:16px/1.35 system-ui,sans-serif;
+}
+#review73,#review73 *{touch-action:auto}
+#review-title{margin:0;font:700 clamp(21px,3.8vw,28px)/1.16 Georgia,serif;overflow-wrap:anywhere}
+#review-subtitle{margin:6px 0 18px;font-size:15px;color:#a6d9d4;overflow-wrap:anywhere}
+#review73 header,#review73 footer{display:flex;align-items:center;gap:12px}
+#review73 header{justify-content:space-between;color:#efc888;margin-bottom:8px;font-weight:650}
+#review-count{font-size:13px;font-weight:400;font-variant-numeric:tabular-nums}
+#review-text{
+  display:block;width:100%;height:clamp(100px,calc(var(--review-height) * .27),210px);padding:12px 14px;
+  font:17px/1.4 system-ui,sans-serif;background:#061523;color:#fff4dc;caret-color:#ffce85;
+  border:1px solid #577f8d;border-radius:9px;resize:none;overflow:auto;
+  -webkit-touch-callout:default;-webkit-user-select:text;user-select:text;
+}
+#review-text::placeholder{color:#91a9b5}
+#review-guide,#review-error{margin:8px 0 0;color:#becccf;font-size:14px}
+#review-error{color:#ffc49e;font-weight:600}
+#review-error:empty{display:none}
+#review73 footer{justify-content:flex-end;margin-top:20px}
+#review73 button{cursor:pointer;min-height:46px;padding:8px clamp(12px,2.5vw,24px);font:600 16px system-ui,sans-serif;border:1px solid #799eae;border-radius:9px;background:transparent;color:#e3f2f1}
+#review73 #review-save{background:#efc888;border-color:#efc888;color:#0b2132}
+#review-save:disabled{opacity:.55;cursor:default}
+#review73 :focus-visible{outline:2px solid #a9ddd6;outline-offset:3px}
+#review73.compact{padding:10px 16px}
+#review73.compact #review-title{font-size:19px}
+#review73.compact #review-subtitle{margin:2px 0 6px;font-size:13px}
+#review73.compact #review-text{height:clamp(64px,calc(var(--review-height) - 182px),155px)}
+#review73.compact #review-guide{display:none}
+#review73.compact footer{margin-top:8px}
 </style>
 </head>
 <body>
 <main><canvas width="1500" height="1000" aria-label="{title} · {edition}"></canvas></main>
 <div id="attesa" role="status">{title} · Caricamento / Loading…</div>
+<dialog id="review73" aria-labelledby="review-title" aria-describedby="review-subtitle">
+  <h2 id="review-title"></h2>
+  <p id="review-subtitle"></p>
+  <header><label id="review-label" for="review-text"></label><span id="review-count"></span></header>
+  <textarea id="review-text" rows="6" autofocus aria-describedby="review-guide review-count review-error"></textarea>
+  <p id="review-guide"></p>
+  <p id="review-error" role="alert"></p>
+  <footer>
+    <button id="review-cancel" type="button"></button>
+    <button id="review-save" type="button" disabled></button>
+  </footer>
+</dialog>
 <script>
 {runtime}
 </script>

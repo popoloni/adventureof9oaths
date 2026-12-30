@@ -86,7 +86,115 @@
     if (salvato) ultimoSalvataggio = testo;
     return salvato;
   };
+  // The reviewer owns a separate, per-book diary. An inaccessible or damaged
+  // diary must never look like an empty one that is safe to overwrite.
+  const reviewKey73 = chiave + '.review73';
+  let reviewCopy73;
+  function reviewRead73() {
+    try {
+      reviewCopy73 = localStorage.getItem(reviewKey73);
+      return reviewCopy73 === null ? '' : reviewCopy73 || '!';
+    } catch (_) { reviewCopy73 = undefined; return '!'; }
+  }
+  function reviewWrite73(raw) {
+    try {
+      // Another tab may have appended a comment while the editor was open.
+      if (reviewCopy73 !== localStorage.getItem(reviewKey73)) return false;
+      if (!scrivi(reviewKey73, raw)) return false;
+      reviewCopy73 = raw;
+      return true;
+    } catch (_) { return false; }
+  }
+  function reviewExport73(filename, content, lang) {
+    try {
+      const link = document.createElement('a');
+      const file = new File([content],filename,{type:'text/plain;charset=utf-8'});
+      if (!('download' in link)) {
+        const share = {files:[file], title:lang==='en'?'Scene notes':'Note di scena'};
+        if (!navigator.canShare?.(share)) return false;
+        navigator.share(share).catch(err=>{
+          if (err.name!=='AbortError') alert(lang==='en'?'Sharing failed. Your comments are still saved.':'Condivisione non riuscita. I commenti restano salvati.');
+        });
+        return true;
+      }
+      const url = URL.createObjectURL(file);
+      try {
+        link.download = filename;
+        link.href = url;
+        document.body.append(link);
+        link.click();
+      } finally {
+        link.remove();
+        // Safari may still be reading from the URL after click() returns.
+        setTimeout(()=>URL.revokeObjectURL(url),60000);
+      }
+      return true;
+    } catch (_) { return false; }
+  }
   const gioco = (function (persist, writeSlot, readSlot) {
+    // Keep callbacks to the game private. Native dialog focus and hit testing
+    // prevent taps, editing gestures and shortcuts from reaching the canvas.
+    function reviewEditor73(title, subtitle, initial, lang) {
+      const dialog = document.getElementById('review73');
+      if (!dialog?.showModal || dialog.open) return false;
+      const field = id => dialog.querySelector('#review-'+id);
+      const note = field('text'), save = field('save'), error = field('error');
+      const en = lang === 'en';
+      dialog.lang = en ? 'en' : 'it';
+      field('title').textContent = title;
+      field('subtitle').textContent = subtitle;
+      field('label').textContent = en ? 'Scene comment' : 'Commento alla scena';
+      field('guide').textContent = en ? 'The scene is recorded automatically. What would you change, and why?'
+        : 'La scena viene registrata automaticamente. Cosa cambieresti e perché?';
+      field('cancel').textContent = en ? 'Cancel' : 'Annulla';
+      save.textContent = en ? 'Save comment' : 'Salva commento';
+      note.placeholder = en ? 'Which detail, line or action needs attention?' : 'Quale dettaglio, battuta o azione vuoi rivedere?';
+      note.value = initial || '';
+      note.oninput = () => {
+        const n = note.value.length;
+        field('count').textContent = n + ' / 5000';
+        error.textContent = n>5000 ? (en ? 'Shorten the comment.' : 'Accorcia il commento.') : '';
+        save.disabled = n>5000 || !note.value.trim();
+      };
+      note.oninput();
+      const viewport = window.visualViewport;
+      function fit() {
+        const h = viewport?.height ?? window.innerHeight;
+        dialog.style.setProperty('--review-height', h+'px');
+        dialog.style.setProperty('--review-center', ((viewport?.offsetTop || 0)+h/2)+'px');
+        dialog.classList.toggle('compact', h<450);
+      }
+      function close() {
+        viewport?.removeEventListener('resize', fit);
+        viewport?.removeEventListener('scroll', fit);
+        dialog.close();
+        note.value = '';
+      }
+      function cancel() {
+        reviewCancel73();
+        close();
+      }
+      dialog.oncancel = e=>{ e.preventDefault(); cancel(); };
+      field('cancel').onclick = cancel;
+      save.onclick = () => {
+        if (save.disabled) return;
+        if (reviewSubmit73(note.value.trim())) close();
+        else error.textContent = en ? 'Save failed. Copy your text before closing. Check storage and other open tabs.'
+          : 'Salvataggio non riuscito. Copia il testo prima di chiudere. Controlla lo spazio e le altre schede aperte.';
+      };
+      note.onkeydown = e=>{
+        if (e.key==='Enter' && (e.ctrlKey || e.metaKey) && !e.isComposing) {
+          e.preventDefault();
+          save.click();
+        }
+      };
+      fit();
+      try { dialog.showModal(); } catch (_) { return false; }
+      viewport?.addEventListener('resize', fit);
+      viewport?.addEventListener('scroll', fit);
+      note.focus();
+      return true;
+    }
 /*GIOCO*/
     return {
       boot, event, frame,
@@ -276,7 +384,9 @@
   }
   tela.addEventListener('lostpointercapture', e => inoltra('cancel', e));
   for (const tipo of ['contextmenu','dragstart','selectstart','gesturestart','gesturechange','gestureend']) {
-    document.addEventListener(tipo, e => e.preventDefault(), {passive: false});
+    document.addEventListener(tipo, e => {
+      if (!e.target?.closest?.('#review73')) e.preventDefault();
+    }, {passive: false});
   }
   function attiva(stato) {
     const visibile = stato && !document.hidden;

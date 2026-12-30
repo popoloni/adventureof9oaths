@@ -26,11 +26,64 @@ final class Palcoscenico: UIView {
         isMultipleTouchEnabled = true
         isOpaque = true
         contentMode = .redraw
+        motore.apriCommento = { [weak self] titolo, contesto, bozza, lingua in
+            guard let self, let ospite = self.ospite else { return false }
+            let editor = EditorCommento(motore: self.motore, titolo: titolo, contesto: contesto,
+                                       bozza: bozza, inglese: lingua == "en")
+            ospite.present(editor, animated: true)
+            return true
+        }
+        motore.esportaCommenti = { [weak self] nome, testo, lingua in
+            self?.condividi(nome: nome, testo: testo, inglese: lingua == "en") ?? false
+        }
         NotificationCenter.default.addObserver(self, selector: #selector(liberaMemoria(_:)),
             name: UIApplication.didReceiveMemoryWarningNotification, object: nil)
     }
 
     required init?(coder: NSCoder) { return nil }
+
+    // Presentiamo solo nella finestra del volume che ha ricevuto il tocco.
+    private var ospite: UIViewController? {
+        guard attivo, let radice = window?.rootViewController, radice.viewIfLoaded?.window != nil,
+              radice.presentedViewController == nil, !radice.isBeingDismissed else { return nil }
+        return radice
+    }
+
+    private func condividi(nome: String, testo: String, inglese: Bool) -> Bool {
+        guard let ospite, !testo.isEmpty, nome.hasSuffix(".txt"), !nome.contains("/"),
+              !nome.contains("\\"), !nome.contains("\0") else { return false }
+        let file = FileManager.default
+        let cartella = file.temporaryDirectory.appendingPathComponent(UUID().uuidString, isDirectory: true)
+        let documento = cartella.appendingPathComponent(nome)
+        do {
+            try file.createDirectory(at: cartella, withIntermediateDirectories: false)
+            try Data(testo.utf8).write(to: documento, options: .atomic)
+        } catch {
+            try? file.removeItem(at: cartella)
+            return false
+        }
+        let foglio = UIActivityViewController(activityItems: [documento], applicationActivities: nil)
+        if let finestra = foglio.popoverPresentationController {
+            finestra.sourceView = self
+            finestra.sourceRect = CGRect(x: bounds.midX, y: bounds.midY, width: 1, height: 1)
+            finestra.permittedArrowDirections = []
+        }
+        foglio.completionWithItemsHandler = { [weak self] _, _, _, errore in
+            try? FileManager.default.removeItem(at: cartella)
+            guard errore != nil else { return }
+            DispatchQueue.main.async {
+                let avviso = UIAlertController(
+                    title: inglese ? "Export failed" : "Esportazione non riuscita",
+                    message: inglese ? "Your comments are still saved. Please try again."
+                                    : "I commenti sono ancora salvati. Riprova.",
+                    preferredStyle: .alert)
+                avviso.addAction(UIAlertAction(title: "OK", style: .default))
+                self?.ospite?.present(avviso, animated: true)
+            }
+        }
+        ospite.present(foglio, animated: true)
+        return true
+    }
 
     @objc private func liberaMemoria(_ notifica: Notification) {
         matita.svuotaImmagini()
@@ -169,5 +222,166 @@ final class Palcoscenico: UIView {
 
     override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {
         inoltra(touches, "cancel")
+    }
+}
+
+// L'editor è sopra il gioco, non parte della mappa dei tocchi. Il motore
+// congela la scena e ne conserva il contesto fino a Salva o Annulla.
+private final class EditorCommento: UIViewController, UITextViewDelegate {
+    private let motore: Motore
+    private let titolo: String
+    private let contesto: String
+    private let bozza: String
+    private let inglese: Bool
+    private let testo = UITextView()
+    private let conteggio = UILabel()
+    private let salva = UIButton(type: .system)
+    private let oro = UIColor(red: 0.94, green: 0.78, blue: 0.51, alpha: 1)
+    private let acqua = UIColor(red: 0.66, green: 0.86, blue: 0.84, alpha: 1)
+    private let notte = UIColor(red: 0.03, green: 0.10, blue: 0.15, alpha: 1)
+
+    init(motore: Motore, titolo: String, contesto: String, bozza: String, inglese: Bool) {
+        self.motore = motore
+        self.titolo = titolo
+        self.contesto = contesto
+        self.bozza = bozza
+        self.inglese = inglese
+        super.init(nibName: nil, bundle: nil)
+        modalPresentationStyle = .overFullScreen
+        modalTransitionStyle = .crossDissolve
+        isModalInPresentation = true
+    }
+
+    required init?(coder: NSCoder) { return nil }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        overrideUserInterfaceStyle = .dark
+        view.backgroundColor = UIColor.black.withAlphaComponent(0.54)
+        view.accessibilityViewIsModal = true
+        let intestazione = UILabel()
+        intestazione.font = UIFont(name: "Georgia-Bold", size: 23) ?? .boldSystemFont(ofSize: 23)
+        intestazione.text = titolo
+        intestazione.textColor = oro
+        intestazione.adjustsFontSizeToFitWidth = true
+        intestazione.minimumScaleFactor = 0.72
+        intestazione.accessibilityTraits.insert(.header)
+        let scena = UILabel()
+        scena.font = .systemFont(ofSize: 16, weight: .medium)
+        scena.textColor = acqua
+        scena.text = contesto
+        scena.numberOfLines = 2
+        scena.setContentCompressionResistancePriority(.defaultLow, for: .vertical)
+        testo.accessibilityIdentifier = "review73.text"
+        testo.accessibilityLabel = inglese ? "Scene comment" : "Commento alla scena"
+        testo.text = bozza
+        testo.textContainerInset = UIEdgeInsets(top: 12, left: 10, bottom: 12, right: 10)
+        testo.font = .systemFont(ofSize: 19)
+        testo.textColor = .white
+        testo.backgroundColor = UIColor.white.withAlphaComponent(0.07)
+        testo.tintColor = oro
+        testo.layer.cornerRadius = 9
+        testo.layer.borderColor = acqua.withAlphaComponent(0.6).cgColor
+        testo.layer.borderWidth = 1
+        testo.delegate = self
+        let annulla = UIButton(type: .system)
+        annulla.configuration = .plain()
+        annulla.configuration?.title = inglese ? "Cancel" : "Annulla"
+        annulla.tintColor = acqua
+        annulla.addTarget(self, action: #selector(esci), for: .touchUpInside)
+        conteggio.font = .monospacedDigitSystemFont(ofSize: 14, weight: .regular)
+        conteggio.textAlignment = .center
+        conteggio.adjustsFontSizeToFitWidth = true
+        conteggio.minimumScaleFactor = 0.72
+        conteggio.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        salva.configuration = .filled()
+        salva.configuration?.title = inglese ? "Save" : "Salva"
+        salva.configuration?.baseForegroundColor = notte
+        salva.configuration?.baseBackgroundColor = oro
+        salva.accessibilityIdentifier = "review73.save"
+        salva.addTarget(self, action: #selector(registra), for: .touchUpInside)
+        let barra = UIStackView(arrangedSubviews: [annulla, conteggio, salva])
+        barra.spacing = 6
+        let pannello = UIStackView(arrangedSubviews: [intestazione, scena, testo, barra])
+        pannello.translatesAutoresizingMaskIntoConstraints = false
+        pannello.axis = .vertical
+        pannello.spacing = 10
+        pannello.isLayoutMarginsRelativeArrangement = true
+        pannello.directionalLayoutMargins = NSDirectionalEdgeInsets(top: 18, leading: 18, bottom: 14, trailing: 18)
+        pannello.backgroundColor = notte
+        pannello.layer.cornerRadius = 16
+        pannello.layer.borderWidth = 1
+        pannello.layer.borderColor = oro.cgColor
+        view.addSubview(pannello)
+
+        // La guida segue la tastiera anche quando si ruota l'iPad a metà nota.
+        let spazio = UILayoutGuide()
+        view.addLayoutGuide(spazio)
+        let bordo = view.safeAreaLayoutGuide
+        let larghezza = pannello.widthAnchor.constraint(equalTo: spazio.widthAnchor)
+        let altezza = pannello.heightAnchor.constraint(equalTo: spazio.heightAnchor)
+        larghezza.priority = .defaultHigh
+        altezza.priority = .defaultHigh
+        NSLayoutConstraint.activate([
+            spazio.topAnchor.constraint(equalTo: bordo.topAnchor, constant: 8),
+            spazio.bottomAnchor.constraint(equalTo: view.keyboardLayoutGuide.topAnchor, constant: -8),
+            spazio.leadingAnchor.constraint(equalTo: bordo.leadingAnchor, constant: 10),
+            spazio.trailingAnchor.constraint(equalTo: bordo.trailingAnchor, constant: -10),
+            pannello.centerXAnchor.constraint(equalTo: spazio.centerXAnchor),
+            pannello.centerYAnchor.constraint(equalTo: spazio.centerYAnchor),
+            pannello.widthAnchor.constraint(lessThanOrEqualToConstant: 624),
+            pannello.heightAnchor.constraint(lessThanOrEqualToConstant: 420),
+            pannello.widthAnchor.constraint(lessThanOrEqualTo: spazio.widthAnchor),
+            pannello.heightAnchor.constraint(lessThanOrEqualTo: spazio.heightAnchor),
+            barra.heightAnchor.constraint(equalToConstant: 44),
+            salva.widthAnchor.constraint(greaterThanOrEqualToConstant: 82),
+            larghezza, altezza
+        ])
+        textViewDidChange(testo)
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        testo.becomeFirstResponder()
+    }
+
+    func textViewDidChange(_ textView: UITextView) {
+        let n = textView.text.utf16.count
+        conteggio.text = "\(n) / 5000"
+        conteggio.textColor = n > 5000 ? .systemRed : acqua
+        salva.isEnabled = n <= 5000 && !textView.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    @objc private func registra() {
+        guard salva.isEnabled else { return }
+        guard motore.salvaCommento(testo.text.trimmingCharacters(in: .whitespacesAndNewlines)) else {
+            let avviso = UIAlertController(
+                title: inglese ? "Comment not saved" : "Commento non salvato",
+                message: inglese ? "Copy the text before closing the editor or try saving again."
+                                : "Copia il testo prima di chiudere l’editor oppure riprova a salvare.",
+                preferredStyle: .alert)
+            avviso.addAction(UIAlertAction(title: "OK", style: .default))
+            present(avviso, animated: true)
+            return
+        }
+        salva.isEnabled = false
+        dismiss(animated: true)
+    }
+
+    private func annulla() {
+        motore.annullaCommento()
+        // Chiude l'editor anche se l'avviso di conferma si sta ancora ritirando.
+        presentingViewController?.dismiss(animated: true)
+    }
+
+    @objc private func esci() {
+        guard testo.text != bozza else { annulla(); return }
+        let avviso = UIAlertController(
+            title: inglese ? "Discard changes?" : "Scartare le modifiche?",
+            message: nil, preferredStyle: .alert)
+        avviso.addAction(UIAlertAction(title: inglese ? "Keep editing" : "Continua a scrivere", style: .cancel))
+        avviso.addAction(UIAlertAction(title: inglese ? "Discard" : "Scarta",
+                                       style: .destructive) { [weak self] _ in self?.annulla() })
+        present(avviso, animated: true)
     }
 }

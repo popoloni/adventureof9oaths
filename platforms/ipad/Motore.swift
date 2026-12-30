@@ -67,6 +67,36 @@ private final class ArchivioPartite {
         return cartella?.appendingPathComponent(indice == 0 ? "auto.plist" : "manuale-\(indice).plist")
     }
 
+    // Un registro per volume, indipendente dalle quattro partite. Solo un file
+    // assente equivale a un registro nuovo. Un errore conserva la copia su disco.
+    private var registro: URL? { cartella?.appendingPathComponent("commenti-73.json") }
+
+    func leggiCommenti() -> String {
+        guard let url = registro else { return "!" }
+        do {
+            let dati = try Data(contentsOf: url)
+            guard !dati.isEmpty, let testo = String(data: dati, encoding: .utf8) else { return "!" }
+            return testo
+        } catch let errore as CocoaError where errore.code == .fileReadNoSuchFile {
+            return ""
+        } catch {
+            return "!"
+        }
+    }
+
+    func scriviCommenti(_ testo: String) -> Bool {
+        guard let url = registro else { return false }
+        let dati = Data(testo.utf8)
+        do {
+            guard try JSONSerialization.jsonObject(with: dati) is [String: Any] else { return false }
+            try file.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try dati.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+            return true
+        } catch {
+            return false
+        }
+    }
+
     // Controllo strutturale prima di sostituire una partita leggibile.
     // Le regole relative alle singole scene vengono applicate da boot().
     private func valida(_ dati: Data) -> Bool {
@@ -204,6 +234,8 @@ final class Motore {
     private var fotogramma: JSValue?
     private var checkpoint: JSValue?
     private(set) var problema: String?
+    var apriCommento: ((String, String, String, String) -> Bool)?
+    var esportaCommenti: ((String, String, String) -> Bool)?
 
     init() {
         guard let js = contesto else {
@@ -237,6 +269,24 @@ final class Motore {
         js.setObject(salva, forKeyedSubscript: "persist" as NSString)
         js.setObject(scrivi, forKeyedSubscript: "writeSlot" as NSString)
         js.setObject(leggi, forKeyedSubscript: "readSlot" as NSString)
+        let leggiNote: @convention(block) () -> String = { [weak self] in
+            self?.archivio.leggiCommenti() ?? "!"
+        }
+        let scriviNote: @convention(block) (String) -> Bool = { [weak self] testo in
+            self?.archivio.scriviCommenti(testo) ?? false
+        }
+        let editor: @convention(block) (String, String, String, String) -> Bool = {
+            [weak self] titolo, contesto, bozza, lingua in
+            self?.apriCommento?(titolo, contesto, bozza, lingua) ?? false
+        }
+        let esporta: @convention(block) (String, String, String) -> Bool = {
+            [weak self] nome, testo, lingua in
+            self?.esportaCommenti?(nome, testo, lingua) ?? false
+        }
+        js.setObject(leggiNote, forKeyedSubscript: "reviewRead73" as NSString)
+        js.setObject(scriviNote, forKeyedSubscript: "reviewWrite73" as NSString)
+        js.setObject(editor, forKeyedSubscript: "reviewEditor73" as NSString)
+        js.setObject(esporta, forKeyedSubscript: "reviewExport73" as NSString)
         js.evaluateScript(sorgente, withSourceURL: url)
         guard problema == nil else { return }
         guard let avvio = js.evaluateScript("typeof boot === 'function' ? boot : null"), !avvio.isNull,
@@ -256,6 +306,18 @@ final class Motore {
 
     func primoPiano(_ attiva: Bool) {
         musica.primoPiano(attiva && problema == nil)
+    }
+
+    func salvaCommento(_ testo: String) -> Bool {
+        guard problema == nil, let funzione = contesto?.objectForKeyedSubscript("reviewSubmit73"),
+              !funzione.isUndefined, !funzione.isNull else { return false }
+        return funzione.call(withArguments: [testo])?.toBool() == true
+    }
+
+    func annullaCommento() {
+        guard let funzione = contesto?.objectForKeyedSubscript("reviewCancel73"),
+              !funzione.isUndefined, !funzione.isNull else { return }
+        _ = funzione.call(withArguments: [])
     }
 
     func sospendi() {
