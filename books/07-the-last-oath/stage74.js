@@ -152,7 +152,13 @@ function marks74(x,y,w,h){
  var room=scenery,locate=objectPoint,arrange=directPlaces,direct=directAction;
  function onWall(){return S.id==='c19'&&f('c19s0');}
  objectPoint=function(a){
-   if(a.flag==='c13s1')return [447,847];
+   // The old chest hotspot was high on the right. Reconstruct only a
+   // pending 7.3 overlap menu at its own anchor, then use the new floor
+   // position for play. restoreChoice still verifies every original option.
+   if(a.flag==='c13s1'){
+     if(restoringChoice&&U.anchor&&U.anchor[0]>1000&&U.anchor[1]<600)return locate(a);
+     return [447,847];
+   }
    if(a.flag==='c19s2')return [943,273];
    if(a.flag==='c19s3')return [677,634];
    if(a.flag==='c19s4')return [838,838];

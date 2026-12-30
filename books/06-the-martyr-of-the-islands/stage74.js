@@ -120,7 +120,7 @@
  };
  directPlaces=function(group){
    arrange(group);
-   if(S.id!=='c03'||!f('c03s0'))return;
+   if(S.id!=='c03')return;
    group.forEach(function(q){
      if(q.actor==='lifolf'){q.mx=127;q.px=361;blockActor(q);}
    });

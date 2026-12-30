@@ -25,6 +25,20 @@ function dimensions(file){
   default:throw Error(file);
  }
 }
+// The 7.4 direction changes the live shot, not the album entry. Lock
+// every override to the corresponding line, including all three witnesses.
+const staged74={
+ '2 c13s3':['famiglia74','famiglia74'],
+ '2 c13s4':['famiglia74','romano74','romano74'],
+ '3 c15s2':['patto74','lembo74'],
+ '4 c00s0':[null,'lin74'],
+ '4 c13s4':[null,'indizi74'],
+ '5 c09s3':Array(5).fill('birsay74'),
+ '5 c10s3':[null,'birsay74'],
+ '6 c03s3':[['mantelli74','mantelli74','mantelli74']],
+ '6 c06s4':[null,null,null,'isole74'],
+ '7 c12s5':Array(4).fill('giuramento74')
+};
 function checkPlates(g,dir){
  const encountered=new Set();
  assert.equal(g.plates6.length,5);
@@ -57,8 +71,8 @@ function checkPlates(g,dir){
     assert(g.boot(snap),ref+' reload');g.play();g.S.lang=lang;g.paint();
     assert.equal(g.U.talk.index,i,ref+' restored dialogue');
     const shots=g.commands.filter(op=>op[0]==='img');
-    assert.equal(shots.length,1,ref+' unexpected sprite over a cutaway');
-    assert.equal(shots[0][1],'scena6_'+expected,ref+' wrong frame');
+    const wanted=staged74[ref]?.[i]||'scena6_'+expected;
+    assert.deepEqual(Array.from(shots,op=>op[1]),[wanted].flat(),ref+' wrong frame '+i);
     assert(g.targets.some(t=>t.id==='next'),ref+' no way to continue');
     plateLines++;
    }

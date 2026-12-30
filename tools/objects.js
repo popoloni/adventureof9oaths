@@ -74,11 +74,45 @@ function test(program, lang) {
     const art = g.commands.filter(c=>c[0]==='img');
     assert(art.length, 'missing icon ' + k);
     g.paint();
+    if(g.book.volume===4 && k==='itemc00s2' && x===1210 && y===873) {
+      // The map is painted into the loose-board close-up. Requiring a
+      // generic map icon here would reveal it before lifting the plank.
+      const close=g.commands.find(c=>c[0]==='img'&&c[1]==='addio74'&&c[6]===82&&c[7]===516);
+      assert.equal(!!close,expected,'loose board before acquiring the map');
+      if(expected){
+        assert(x>=close[2]&&x<close[2]+close[4]&&y>=close[3]&&y<close[3]+close[5]);
+        assert(g.hits(x,y).some(p=>p.entry?.take===k));
+      }
+      return;
+    }
+    if(g.book.volume===5 && k==='itemc02s0' && g.U.talk?.step74==='c02s0'){
+      // An enlarged, non-interactive count covers the desk at pickup.
+      // Inspect the actual room beneath it without advancing the dialogue.
+      assert(g.commands.filter(c=>c[0]==='img'&&c[1]===art[0][1]&&
+        json(c.slice(6))===json(art[0].slice(6))).length===25);
+      g.commands=[];g.scenery();g.worldItems();
+    }
+    // Evaluate the same affine stack as the two renderers. In Book V,
+    // the seventeen individually rotated tallies are local to the counter.
+    let m=[1,0,0,1,0,0],stack=[],near=[];
+    for(const c of g.commands){
+      const [a,b,u,d,tx,ty]=m;
+      if(c[0]==='save')stack.push(m);
+      if(c[0]==='restore')m=stack.pop();
+      if(c[0]==='move')m=[a,b,u,d,tx+a*c[1]+u*c[2],ty+b*c[1]+d*c[2]];
+      if(c[0]==='scale')m=[a*c[1],b*c[1],u*(c[2]??c[1]),d*(c[2]??c[1]),tx,ty];
+      if(c[0]==='turn'){
+        const t=Math.cos(c[1]),s=Math.sin(c[1]);
+        m=[a*t+u*s,b*t+d*s,u*t-a*s,d*t-b*s,tx,ty];
+      }
+      if(c[0]!=='img')continue;
+      const X=c[2]+c[4]/2,Y=c[3]+c[5]/2;
+      if(Math.abs(a*X+u*Y+tx-x)<70&&Math.abs(b*X+d*Y+ty-y)<70)near.push(c);
+    }
     for (const part of art) {
-      const match = g.commands.some(c => c[0]==='img' && c[1]===part[1] &&
-        json(c.slice(6))===json(part.slice(6)) &&
-        Math.abs(c[2]+c[4]/2-x)<70 && Math.abs(c[3]+c[5]/2-y)<70);
-      assert.equal(match, expected, k + ' rendered near ' + [x,y]);
+      const match = near.findIndex(c => c[1]===part[1]&&json(c.slice(6))===json(part.slice(6)));
+      assert.equal(match>=0, expected, k + ' rendered near ' + [x,y]);
+      if(match>=0)near.splice(match,1);
     }
   }
   // In the bay and on the hill paths, the old fixed point is occupied by
