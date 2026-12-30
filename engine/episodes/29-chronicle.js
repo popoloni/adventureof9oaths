@@ -1,6 +1,9 @@
 // The cutaways ride the original speech cursor. A loaded game therefore opens
 // on the same line, even in the middle of a sequence or after a language change.
 function storyboard6(talk,flag){
+ // The next objective can already be visible when the previous line plays.
+ // Keep the source step independently of the album and the display language.
+ if(flag)talk.step74=flag;
  if(typeof plates6==='undefined')return;
  var k=flag||S.id;
  if(!flag&&episode().intro!==talk.lines.map(function(l){return l.join('>');}).join('|'))return;

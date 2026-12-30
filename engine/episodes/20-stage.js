@@ -73,7 +73,7 @@ function cover(){
   txt(s,x+3,y+4,size,ink,'book','center',634);txt(s,x,y,size,i?gold:cream,'book','center',634);
  });
  txt('Enrico Papalini',x,482,37,cream,'italic');
- txt('B E T A   7 . 3',x,528,21,gold,'bold');
+ txt('B E T A   '+book.revision.split('').join(' '),x,528,21,gold,'bold');
  ribbon('play',S.won?'Rivedi il finale':S.started?'Continua':'Inizia',x,617,402,90,true);
  if(S.started){
   ribbon('chapters','Capitoli',x,724,397,76);ribbon('help','Comandi',x-115,830,214,77);

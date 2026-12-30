@@ -102,7 +102,7 @@ def check_pictures(page, data):
         room = scene["room"]
         # Starting with 7.2, the sequels keep the logical room for old
         # walks and saves. They ship only the repaired version of the pier.
-        if room == "passerella" and data["book"].get("revision") in ("7.2","7.3") and data["book"]["volume"] > 1:
+        if room == "passerella" and data["book"].get("revision") in ("7.2","7.3","7.4") and data["book"]["volume"] > 1:
             assert room not in images, "Race-only art in a sequel"
             room = "pontile72"
             assert room in data["book"]["assets"] and images[room][0]

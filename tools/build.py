@@ -64,6 +64,8 @@ def build(volume,originals=None):
         payload["reviewSeeds73"]=data(src/"review73.json")
         sources.extend([engine/"compatibility"/"review-seeds73.js",
                         engine/"review"/"diary73.js",engine/"review"/"review73.js"])
+        if meta.get("series") and meta["revision"]=="7.4":
+            sources.append(engine/"review"/"episode74.js")
     game="".join("var "+k+"="+json.dumps(v,ensure_ascii=False)+";\n" for k,v in payload.items())
     for p in sources:
         text=read(p)
