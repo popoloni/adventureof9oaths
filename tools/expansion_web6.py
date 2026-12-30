@@ -69,7 +69,7 @@ CANVAS = OBSERVER + """
 # Generate checkpoints through normal story actions. Use the same solution
 # fixture as the complete playthroughs but no definitions from the source books.
 CHECKPOINTS = """
-const out = {plates:plates6, wishes:wishes6, speeches:[], trials:[], walk:null};
+const out = {english:translations.en,plates:plates6, wishes:wishes6, speeches:[], trials:[], walk:null};
 const used = new Set();
 function speech() {
     const d = U.talk;
@@ -235,10 +235,24 @@ class Probe:
                 active = [j for j in speech["ids"] if plates[j].get("from", 0) <= index <= plates[j].get("to", 999)]
                 assert len(active) <= 1
                 expected = [(j, [0, 0, 1500, 750]) for j in active]
+                # At the gorge the cover shot precedes a separately staged strike.
+                # The raised hand is the next plate, never the first frame.
+                if self.data["book"]["volume"] == 2 and self.data["book"]["beta"] == 7 and speech["key"] == "c08s4":
+                    if index == 0:
+                        expected = [(1, [0, 0, 1500, 750])]
+                    elif index == 1:
+                        assert not active and text == "Una lama lo raggiunge."
+                        assert any(op[0] == self.data["images"].index("luogo6a") for op in self.state["painted"])
+                        self.visible(text if self.lang == "it" else self.cases["english"][text])
+                        self.capture("strike")
+                        self.open(self.saved(), resume=True)
+                        assert self.state["talk"] == d
+                    elif index == 2:
+                        assert active == [2]
                 assert self.images == expected, (speech["key"], index, self.images, expected)
                 if active:
                     j = active[0]
-                    spoken = text if self.lang == "it" else self.data["translations"]["en"][text]
+                    spoken = text if self.lang == "it" else self.cases["english"][text]
                     self.visible(spoken)
                     assert self.state["album"].count(j) == 1
                     if j not in visited:
@@ -376,7 +390,7 @@ def run(browser, options, engine):
         finally:
             page.close()
     if sorted(options.books) == list(range(2, 8)):
-        assert total == 28, total
+        assert total == 32, total
     print(f"PASS {engine} {browser.version} · {len(options.books)*5} scene e {total} schermate di prova in entrambe le lingue")
 
 

@@ -55,7 +55,10 @@ for(const [key,s] of samples){
   g.play();g.paint();
  }catch(e){if(errors.length<8)console.error(key.slice(0,100),e.message.slice(0,105));errors.push(key);}
 }
-assert(samples.size>500&&opened>20);
-console.log('Beta 6 sample fingerprint',sig.digest('hex'));
+assert.equal(samples.size,3840);
+assert.equal(opened,238);
+const id=sig.digest('hex');
+assert.equal(id,'c2eac7c454a19ac6b550fa9931d33e02c53f404933e81e5558378f4d85a4d97f');
+console.log('Beta 6 sample fingerprint',id);
 assert.equal(errors.length,0);
 console.log('PASS',samples.size,'Beta 6 snapshots,',opened,'open boards, same illustrations and save keys');

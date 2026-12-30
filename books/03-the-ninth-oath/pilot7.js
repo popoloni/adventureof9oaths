@@ -261,11 +261,67 @@
     confirm:pair('Dai l’ultimo ordine','Give the last order')
   };
 
+  // The tablet is available only after Sigurd has heard Tovi's mother.
+  // Change a drawing, never the order or the outcome. The seven minutes
+  // belong to the actual garrison and cannot be extrapolated to an empty gate.
+  var tablet={
+    question:pair('Per mandarne dodici, da quale posto avrei richiamato gli altri nove?',
+                  'To send twelve, which post would I have taken the other nine from?'),
+    sites:3,inspect:true,
+    draw:function(p,button){
+      var mode=Math.max(0,p.focus),n=mode?12:3;
+      box(65,250,1370,292,20,'#5b3928','#cb9958',4);
+      box(79,264,1342,264,13,'#172d33','#261b13',4);
+      for(var i=0;i<3;i++){
+        var x=303+447*i,how=i===0?n:(i===mode?0:9);
+        if(i)line([x-224,285,x-224,510],'#a77b51',3);
+        txt([L('Porto','Harbour'),L('Cancello nord','North gate'),L('Dormitorio','Dormitory')][i]+'  ·  '+how,x,313,33,how?cream:orange,'book','center',406);
+        for(var j=0;j<how;j++){
+          var px=x+((j%6)-2.5)*53,py=379+Math.floor(j/6)*52;
+          oval(px,py,17,17,j<3&&!i?gold:teal,'#0e2029',2);
+          line([px-7,py+5,px+6,py-6],'#785535',3);
+        }
+        if(!how)line([x-102,386,x+102,423],'#e49765',7);
+        var note=i===0?L('Tre esperti di barche','Three trained boatmen'):
+          !how?L('Senza presidio','Unguarded'):i===2?L('Nove di guardia','Nine on duty'):
+          mode?L('Tenuta ignota','Holding time unknown'):L('Ha tenuto sette minuti','Held for seven minutes');
+        txt(note,x,485,28,how?teal:orange,'normal','center',405);
+      }
+      button('actual',pair('Ordine dato','Actual order'),286,609,424,mode===0);
+      button('gate',pair('Sposta dal cancello','Take gate detail'),750,609,444,mode===1);
+      button('dorm',pair('Sposta dal dormitorio','Take dormitory detail'),1214,609,444,mode===2);
+    },
+    tap:function(p,id){
+      var i=['actual','gate','dorm'].indexOf(id);
+      if(i<0)return;
+      p.focus=i;p.seen|=1<<i;
+    },
+    ready:function(p){return !!(p.seen&6);},
+    caption:function(p){
+      if(p.focus===1)return pair('Senza uomini al cancello, per quanto avrebbe retto? La tavoletta non lo dice.',
+        'With nobody at the gate, how long would it have held? The tablet cannot tell us.');
+      if(p.focus===2)return pair('Chi avrebbe cercato i bambini nel fumo? Non posso sapere se Tovi sarebbe tornato.',
+        'Who would have looked for the children in the smoke? I cannot know whether Tovi would have come back.');
+      if(p.seen&6)return pair('Questo è l’ordine che ho dato. I sette minuti li abbiamo saputi soltanto all’alba.',
+        'This is the order I gave. We only learnt of the seven minutes at dawn.');
+      return pair('Einar ha inciso l’ordine nella cera. Prova a spostare una squadra sul suo disegno.',
+        'Einar cut the order into the wax. Move one detail on his drawing.');
+    },
+    hints:[pair('I tre esperti sono già al porto.','The three boatmen are already at the harbour.'),
+           pair('Togli una squadra dalla Casa.','Take one detail away from the House.'),
+           pair('Confronta il disegno con l’ordine dato, poi riponi la tavoletta.',
+                'Compare the drawing with the actual order, then put the tablet away.')],
+    confirm:pair('Riponi la tavoletta','Put it away')
+  };
+  trialDefine6('c15s5',{title:pair('La tavoletta di Einar','Einar’s tablet'),
+    label:pair('Sigurd · All’alba','Sigurd · At dawn'),pages:[tablet]});
+
   // A party cannot be in a room unless its visited set contains a connected
   // walk from the yard. Reject forged cursors before painting or resuming.
   var baseCursor=trialCursorValid6;
   trialCursorValid6=function(p,page){
     if(!baseCursor(p,page))return false;
+    if(page===tablet)return !p.done||tablet.ready(p);
     if(page!==walk)return true;
     if(p.focus===-1)return !p.seen&&!p.done;
     if(!(p.seen&(1<<yard))||!(p.seen&(1<<p.focus))||p.done&&!outside(p))return false;

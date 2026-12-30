@@ -27,6 +27,7 @@ var trialRoutes6={
  '3/c10s3':'p0 p1 p2 ok',
  '3/c15s1':'crew0 ok',
  '3/c15s3':'room4 room5 room8 room2 ok',
+ '3/c15s5':'gate dorm actual ok',
  '4/c07s1':'nail0 nail2 nail1 ok p0 p1 p2 ok',
  '4/c09s0':'p2 p0 p1 ok',
  '4/c09s2':'l1 r1 l0 r0 ok l1 r1 l0 r1 ok',

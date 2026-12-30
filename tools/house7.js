@@ -101,7 +101,15 @@ for(const lang of ['it','en'])for(const surveyed of [false,true]){
   assert.match(JSON.stringify(g.U.talk),/Tovi/);
   assert.doesNotMatch(JSON.stringify(g.U.talk),/sette minuti|seven minutes/);
   step(4);assert.doesNotMatch(JSON.stringify(g.U.talk),/sette minuti|seven minutes/);
-  step(5);assert.match(JSON.stringify(g.U.talk),/sette minuti|seven minutes/);
+  step(5);assert.equal(g.U.trial6,'c15s5');
+  assert.match(paint(),/sette minuti|seven minutes/);
+  assert(!g.targets.some(t=>t.id==='t6:ok'));
+  touch('gate');resume(raw);assert.match(paint(),/Senza presidio|Unguarded/);
+  assert.doesNotMatch(paint(),/sette minuti|seven minutes/);
+  touch('dorm');resume(raw);assert.match(paint(),/Tenuta ignota|Holding time unknown/);
+  touch('actual');assert.match(paint(),/sette minuti|seven minutes/);
+  touch('ok');assert.match(JSON.stringify(g.U.talk),/sette minuti|seven minutes/);
+  assert(g.f('c15s5'));assert.equal(g.S.trials6.c15s1.seen,1);
   // Reverse the ingress, test every legal ingress and egress, including a loop.
   for(const path of [[2,8,5,8,2],[0,3,6,3,4,5,4,1,2]]){
     resume(begin);
