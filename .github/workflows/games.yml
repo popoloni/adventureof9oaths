@@ -2,7 +2,7 @@ name: Test the seven games
 on:
   workflow_dispatch:
   push:
-    branches: [main, feature/roadmap-beta5, feature/beta7-3-review]
+    branches: [main, feature/roadmap-beta5, feature/beta7-3-review, feature/beta7-4-4-serie-iii-vii]
   pull_request:
 permissions:
   contents: read
@@ -27,7 +27,7 @@ jobs:
           python3 tools/isolation.py
           python3 tools/test_logic.py
           python3 tools/package_beta7.py --built
-          (cd dist/saga-beta7-4 && cmp SHA256SUMS ../../tools/beta74_series_sha256.txt && sha256sum --strict -c SHA256SUMS)
+          (cd dist/saga-beta7-4-4 && cmp SHA256SUMS ../../tools/beta744_all_sha256.txt && sha256sum --strict -c SHA256SUMS)
           python3 reference/tools/build.py all
           node tools/legacy.js reference/dist
           python3 tools/devtools/build.py
@@ -46,6 +46,11 @@ jobs:
           for name in sea6 island6 pact6 house6 chest6; do
             node books/01-house-of-tides/qa/$name.js dist/Maree.swiftpm/Resources/gioco.js
           done
+          python3 tools/test_apple_launch.py
+          for name in stride74 stride_saga74 stanza74 romano742_panels regata743 casa744 esplora744 mare744 terzo744 quarto744 quinto744; do
+            node "tools/$name.js"
+          done
+          node tools/prologo741.js dist
           node tools/stage74_23.js
           node tools/stage74_45.js
           node tools/stage74_67.js
@@ -77,15 +82,29 @@ jobs:
       - name: Replay 28 bilingual paths from the archives in JavaScriptCore
         run: |
           mkdir -p "$RUNNER_TEMP/extracted"
-          for file in dist/saga-beta7-4/*.zip; do
+          for file in dist/saga-beta7-4-4/*.zip; do
             unzip -oq "$file" -d "$RUNNER_TEMP/extracted"
           done
           test "$(find "$RUNNER_TEMP/traces" -name '*.json' | wc -l)" -eq 28
           node tools/frames72.js "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted"
+          node tools/racconto744.js "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted"
+          node tools/isole744.js "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted"
           python3 tools/review_jsc73.py "$RUNNER_TEMP/extracted"
           node tools/review_seeds73.js "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted" --check
           node tools/review_continuity73.js "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted" --english
           python3 tools/jsc_routes.py "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted"
+      - name: Retrieve pre-update games for real 7.4 saves
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          path: before744
+          ref: ef28ead227c93ab5964b207205a3b8760fefeb76
+      - name: Reopen 7.4 journeys in the new packages, including overlapping choices
+        run: |
+          export TRACES="$RUNNER_TEMP/oldtraces"
+          mkdir -p "$TRACES"
+          (cd before744 && python3 tools/build.py all && node tools/touch-series.js 3 4 5 6 7)
+          node tools/upgrade74.js before744/dist "$TRACES" "$RUNNER_TEMP/extracted" 3 4 5 6 7 --from74
   webkit:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -125,7 +144,7 @@ jobs:
         run: |
           python3 tools/build.py all
           python3 tools/package_beta7.py --built
-          (cd dist/saga-beta7-4 && cmp SHA256SUMS ../../tools/beta74_series_sha256.txt && sha256sum --strict -c SHA256SUMS)
+          (cd dist/saga-beta7-4-4 && cmp SHA256SUMS ../../tools/beta744_all_sha256.txt && sha256sum --strict -c SHA256SUMS)
           export TRACES="$RUNNER_TEMP/traces"
           mkdir -p "$TRACES"
           node books/01-house-of-tides/qa/touch.js
@@ -133,12 +152,12 @@ jobs:
       - name: Replay 28 bilingual paths from the archives in WebKit
         run: |
           mkdir -p "$RUNNER_TEMP/extracted"
-          for file in dist/saga-beta7-4/*.zip; do
+          for file in dist/saga-beta7-4-4/*.zip; do
             unzip -oq "$file" -d "$RUNNER_TEMP/extracted"
           done
           test "$(find "$RUNNER_TEMP/traces" -name '*.json' | wc -l)" -eq 28
           python3 tools/web_routes.py "$RUNNER_TEMP/traces" --dist "$RUNNER_TEMP/extracted"
       - name: Rotate all 72 bilingual dialogue samples in WebKit
         run: |
-          node tools/scene_samples74.js "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted" "$RUNNER_TEMP/samples"
+          ROMANO744=1 node tools/scene_samples74.js "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted" "$RUNNER_TEMP/samples"
           python3 tools/web_staging74.py "$RUNNER_TEMP/extracted" "$RUNNER_TEMP/samples"
