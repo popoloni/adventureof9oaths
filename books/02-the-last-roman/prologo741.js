@@ -3,9 +3,9 @@
 ;(function(){
  var steps=storyData[0].steps,rope=steps[4].take,lamp=steps[1].take;
  var spots={
-   c00s0:[213,593,369,189,511,853],c00s1:[1386,432,185,158,1252,814],
-   c00s2:[218,605,286,136,445,827],c00s4:[270,801,168,139,407,891],
-   c00s5:[804,600,738,122,334,831],c00x0:[489,650,112,111,672,863]
+   c00s0:[213,593,369,189,731,921],c00s1:[1386,432,185,158,1252,814],
+   c00s2:[218,605,286,136,445,827],c00s4:[270,801,168,139,467,902],
+   c00s5:[804,600,738,122,387,912],c00x0:[489,650,112,111,809,915]
  };
  // The coin was a gift from Lucius's father. It lies by the scrolls, outside the chest.
  var originalPoint=objectPoint,originalPlace=placeObject;
@@ -20,12 +20,27 @@
    h(a.id,a.label,p[0],p[1],p[2],p[3],interactable(a.label,a,live||a.kind==='*'),live?a.need:'');
    var q=building[building.length-1];q.entry=a;q.stance72=p.slice(4);
  };
- var originalFloor=episodeFloor;
+ // The commander's table and door are painted much closer than the
+ // storehouse. Apply this perspective to both sprites and touch bounds.
+ var originalFloor=episodeFloor,height=actorHeight,settle=settleFeet;
+ actorHeight=function(id,y,room){
+   var ht=height(id,y,room);
+   return S&&S.id==='c00'&&(room||S.room)==='vallo'&&!f('c00s0')?ht*1.235:ht;
+ };
+ settleFeet=function(spawn){
+   // Migrate only the old opening mark. Keep free walks and reaches intact.
+   var entry=S.id==='c00'&&!f('c00s0')&&(spawn||(!S.resume&&S.x===651&&S.y===862));
+   var oldBeam=S.id==='c00'&&f('c00s3')&&!S.resume&&S.x===879&&S.y===784;
+   settle(spawn);
+   if(entry){S.x=890;S.y=919;S.facing=-1;}
+   if(oldBeam)atBeam();
+ };
+ function atBeam(){S.x=575;S.y=897;S.facing=1;}
  episodeFloor=function(id){
    if(id!=='vallo'||!S||S.id!=='c00')return originalFloor(id);
-   // Front of the table, then between the trestles and the near edge.
-   var cells=!f('c00s0')?[[575,800,1401,940],[456,862,1401,940],[108,918,1401,940]]:
-     f('c00s3')?[[108,799,500,940],[108,870,1401,940],[729,742,1136,940],[1136,813,1401,940]]:
+   // Keep boots clear of the bench and near table leg, then in front of both trestles.
+   var cells=!f('c00s0')?[[730,841,1401,940],[1014,792,1401,940]]:
+     f('c00s3')?[[108,897,1401,940]]:
      [[108,781,1401,940],[521,742,1084,940]];
    return {slots:episodeFloors.vallo.slots,areas:cells.map(function(r){return navRect.apply(null,r);})};
  };
@@ -34,7 +49,13 @@
  var record=mark;
  mark=function(flag,memo){
    record(flag,memo);
-   if(S.id==='c00'&&(flag==='c00s0'||flag==='c00s3'))settleFeet(false);
+   if(S.id!=='c00')return;
+   if(flag==='c00s0'){
+     // Keep the established blocking in the storehouse after the cutaway.
+     S.x=511;S.y=862;S.facing=-1;
+   }else if(flag==='c00s3')atBeam();
+   else return;
+   settleFeet(false);
  };
  // Only actually owning the measuring line prepares the reach. If it has
  // been put down the engine's normal recovery and inventory rules still apply.
@@ -54,7 +75,20 @@
  var recover=recoverGuide;
  recoverGuide=function(pulse,tip){
    if(recover(pulse,tip))return true;
-   if(S.id!=='c00'||U.panel||U.talk||U.choices||currentStep()!==steps[5]||!has(rope))return false;
+   if(S.id!=='c00'||U.panel)return false;
+   // Leave the enlarged figures' feet clear of the two introductory hints.
+   if(!f('c00s0')){
+     if(U.talk&&!U.talk.step74&&!(S.gesti&&S.gesti.dialogo)){
+       tip('Tocca lo schermo per leggere la battuta successiva.',254);
+       return true;
+     }
+     if(!U.talk&&!U.choices&&!hand&&!(U.until>T&&U.notice)){
+       pulse(spots.c00s0[0],spots.c00s0[1],55);
+       tip('Tocca il punto nel cerchio. Per vedere gli altri, tieni premuto.',194);
+       return true;
+     }
+   }
+   if(U.talk||U.choices||currentStep()!==steps[5]||!has(rope))return false;
    if(!hand){pulse(spots.c00s5[0],spots.c00s5[1],57);tip(steps[5].goal,192);}
    return true;
  };
@@ -82,8 +116,8 @@
    // The support nearest Decimus ends at y=814. Work on the audience
    // side throughout this shot, also on entry, pickup and a restored save.
    var beam=f('c00s3');
-   dec.mx=beam?1134+150*b:f('c00s0')?826+214*a:1038;
-   dec.foot=beam?897+15*b:f('c00s0')?787-39*a:826;
+   dec.mx=beam?1134+150*b:f('c00s0')?826+214*a:1260;
+   dec.foot=beam?897+15*b:f('c00s0')?787-39*a:905;
    dec.px=dec.mx-189;dec.py=dec.foot+36;
    blockActor(dec);
    dec.walking=dec.routine=(a>0&&a<1)||(b>0&&b<1);

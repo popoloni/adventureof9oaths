@@ -1,13 +1,55 @@
 'use strict';
-// Use a frozen 7.2, 7.3 or 7.4 build and its own touch traces. Never simulate old
+// Use a frozen 7.2, 7.3 or 7.4.x build and its own touch traces. Never simulate old
 // saves by overwriting the version or injecting flags in a new game.
-// node tools/upgrade74.js <previous dist> <previous traces> <zip contents> [book...] [--from72 | --from74 | --from741]
+// node tools/upgrade74.js <previous dist> <previous traces> <zip contents> [book...] [--from72 | --from74 | --from741 | --from742]
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const assert=require('node:assert/strict');
-const origin=process.argv.includes('--from741')?'7.4.1':process.argv.includes('--from72')?'7.2':process.argv.includes('--from74')?'7.4':'7.3';
-const [before,traces,after,...only]=process.argv.slice(2).filter(s=>s!=='--from72'&&s!=='--from74'&&s!=='--from741');
+const versions=new Map([['--from72','7.2'],['--from74','7.4'],['--from741','7.4.1'],['--from742','7.4.2']]);
+const args=process.argv.slice(2),source=args.filter(s=>versions.has(s));
+assert(source.length<=1,'Choose a single source build');
+const origin=versions.get(source[0])||'7.3';
+const [before,traces,after,...only]=args.filter(s=>!versions.has(s));
 assert(before&&traces&&after);
-const json=JSON.stringify,actual=[],expected=only.length?only.map(Number):[2,3,4,5,6,7];
+const json=JSON.stringify,actual=[],expected=only.length?only.map(Number):origin==='7.4.2'?[2]:[2,3,4,5,6,7];
+// Continue each open regatta or messenger checkpoint through visible targets.
+// In particular, resuming after the turn must not ask for a second turn.
+function complete742(g,t){
+ function tap(id){
+  g.paint();
+  const p=g.targets.find(q=>q.id===id);
+  assert(p,t.id+' missing '+id);
+  const x=p.x+p.w/2,y=p.y+p.h/2;
+  assert.equal(g.at(x,y),id);
+  for(const kind of ['down','up'])g.event(kind,1,x,y,g.T+55);
+ }
+ const race=t.puzzles?.race;
+ if(race?.open){
+  assert.equal(g.U.panel,'puzzle');assert.equal(g.U.puzzle,'race');
+  assert.equal(json(g.S.puzzles.race),json(race));
+  for(let i=race.data.phase||0;i<2;i++)tap('pz:wait');
+  if(!race.data.turn)tap('pz:turn');
+  tap('pz:continue');
+  assert(g.f('c01s1')&&g.S.puzzles.race.done&&!g.S.puzzles.race.open);
+  return 'race';
+ }
+ const p=t.trials6?.c02s0;
+ if(p?.open){
+  assert.equal(g.U.panel,'trial6');assert.equal(g.U.trial6,'c02s0');
+  assert.equal(json(g.S.trials6.c02s0),json(p));
+  const pages=[['letter','cloak'],['p0','p1','p2'],['rein','left']];
+  for(let j=p.index;j<pages.length;j++){
+   const state=g.S.trials6.c02s0;
+   assert.equal(state.index,j);
+   pages[j].forEach((action,i)=>{
+    const done=j===2&&i===1?state.focus===0:state.seen&(1<<i);
+    if(!done)tap('t6:'+action);
+   });
+   tap('t6:ok');
+  }
+  assert(g.f('c02s0')&&g.S.trials6.c02s0.done&&!g.S.trials6.c02s0.open);
+  return 'messenger';
+ }
+}
 for(const folder of fs.readdirSync(before).filter(f=>f.endsWith('.swiftpm')).sort()){
  const load=dir=>new vm.Script(fs.readFileSync(path.join(dir,folder,'Resources','gioco.js'),'utf8'));
  const base=load(before),probe=vm.createContext({});base.runInContext(probe);
@@ -15,13 +57,15 @@ for(const folder of fs.readdirSync(before).filter(f=>f.endsWith('.swiftpm')).sor
  if(!expected.includes(v))continue;
  assert.equal(probe.book.revision,origin);
  const candidate=load(after),g=vm.createContext({persist:()=>true});
- candidate.runInContext(g);assert.equal(g.book.revision,v===2?'7.4.2':'7.4');assert.equal(g.book.id,probe.book.id);assert.equal(g.book.storage,probe.book.storage);
+ candidate.runInContext(g);assert.equal(g.book.revision,v===2?'7.4.3':'7.4');assert.equal(g.book.id,probe.book.id);assert.equal(g.book.storage,probe.book.storage);
+ const focused=v===2&&origin==='7.4.2';
  for(const lang of ['it','en'])for(const guide of [0,1]){
   const id=v+lang+guide,slots=new Map(),records=new Map(),seen=new Set();let auto='';
   const a=vm.createContext({persist(s){
     auto=s;if(!a.S.started)return true;
     const t=a.S,r=t.resume||{},d=t.talk,b=t.trials6&&t.trials6[a.U.trial6];
-    const key=[t.id,d?.lines[0][1],d?.index,r.choice?.title,r.walk?.id,r.reach?.id,r.selected,Object.keys(t.flags).length,t.won,b?json(b):''].join('|');
+    const race=focused&&t.puzzles?.race?.open?t.puzzles.race.data:null;
+    const key=[t.id,d?.lines[0][1],d?.index,r.choice?.title,r.walk?.id,r.reach?.id,r.selected,Object.keys(t.flags).length,t.won,b?json(b):'',race?json(race):''].join('|');
     records.set(key,s);return true;
   },readSlot:i=>slots.get(i)||'',writeSlot(i,s){slots.set(i,s);return true;}});
   base.runInContext(a);a.boot('');a.frame(0);
@@ -31,7 +75,8 @@ for(const folder of fs.readdirSync(before).filter(f=>f.endsWith('.swiftpm')).sor
    else a.event(e[1],e[2],e[3],e[4],e[0]);
   }
   assert(a.S.won&&a.U.mode==='end',id);
-  let choices=0,trials=0,dialogues=0;
+  let choices=0,trials=0,dialogues=0,arrivals=0;
+  const completed={race:0,messenger:0};
   for(const [key,raw] of records){
     const t=JSON.parse(raw);assert(g.boot(raw),id+' '+key+' '+g.loadIssue);g.play();g.frame(0);
     seen.add(t.id);
@@ -52,9 +97,27 @@ for(const folder of fs.readdirSync(before).filter(f=>f.endsWith('.swiftpm')).sor
     }
     if(g.U.panel==='trial6')trials++;
     const out=g.save();assert(g.boot(out));assert.equal(g.S.id,t.id);
+    if(focused&&(t.puzzles?.race?.open||t.trials6?.c02s0?.open)){
+      g.play();g.frame(0);
+      completed[complete742(g,t)]++;
+      assert.equal(json(g.S.bag),json(t.bag),id+' changed inventory');
+    }else if(focused&&(t.id==='c01'||t.id==='c02')){
+      // Old approach coordinates can be outside the redrawn room. The
+      // original interaction must still fire after the new path settles.
+      const target=(t.resume?.walk||t.resume?.reach)?.id;
+      if(target){
+        g.play();g.frame(0);
+        assert.equal((g.U.walk||g.U.reach)?.obj?.id,target,id+' lost '+target);
+        for(let i=0;i<180&&(g.U.walk||g.U.reach);i++)g.tick(g.T+80);
+        assert(!g.U.walk&&!g.U.reach&&(g.U.panel||g.U.choices||g.U.talk),id+' stalled at '+target);
+        arrivals++;
+      }
+    }
   }
   assert.equal(seen.size,20);
-  console.log('PASS',id,records.size,'saves,',choices,'choices,',dialogues,'dialogues,',trials,'trial states');
+  if(focused)assert.deepEqual(completed,{race:4,messenger:10},id+' missing saved cursors');
+  const extra=focused?[{...completed,arrivals}]:[];
+  console.log('PASS',id,records.size,'saves,',choices,'choices,',dialogues,'dialogues,',trials,'trial states',...extra);
  }
  actual.push(v);
 }

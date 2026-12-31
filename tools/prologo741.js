@@ -23,7 +23,7 @@ function play(lang,guided){
   const g=vm.createContext({persist(s){auto=s;return true;}});
   game.runInContext(g);
   assert.equal(g.book.volume,2);
-  assert.equal(g.book.revision,'7.4.2');
+  assert.equal(g.book.revision,'7.4.3');
   const steps=g.storyData[0].steps;
   function tap(x,y){
     g.event('down',1,x,y,g.T+1);g.event('up',1,x,y,g.T+45);
@@ -82,6 +82,25 @@ function play(lang,guided){
     }
   }
   const words=()=>g.commands.filter(c=>c[0]==='txt').map(c=>c[1]).join(' ').replace(/\s+/g,' ');
+  function staging(office){
+    const dec=g.places().find(p=>p.actor==='decimus');
+    const ht=g.actorHeight('lucio',g.S.y);
+    for(const [x,y] of [[g.S.x,g.S.y],[dec.mx,dec.foot]]){
+      assert(g.navigationMesh().areas.some(a=>g.inside(a,x,y)),'actor outside walkable floor');
+      assert(g.commands.some(c=>c[0]==='move'&&c[1]===x&&c[2]===y),'painted position differs from feet');
+    }
+    if(office){
+      assert(g.S.x>=875&&dec.mx-g.S.x>=350,'both figures must be to the right of the table');
+      assert(ht>=580&&dec.ht>=580,'command room scale');
+      assert(g.S.facing<0&&dec.direction<0,'both should face the pay chest');
+      assert(g.hits(213,593).some(q=>q.id==='c00s0'));
+      assert(g.hits(489,650).some(q=>q.id==='c00x0'));
+    }else{
+      assert(g.S.y>=897&&Math.abs(g.S.y-dec.foot)<=16,'Lucius and Decimus must be on the near side');
+      assert(Math.abs(ht-dec.ht)<14&&ht>=470,'Lucius must match Decimus at the beam');
+      assert(g.S.x<610&&dec.mx>1050,'keep the middle of the beam clear');
+    }
+  }
   function speech(flag,plates){
     const count=g.U.talk?.lines.length;
     assert(count,'missing dialogue '+flag);
@@ -100,6 +119,8 @@ function play(lang,guided){
         assert.equal(g.U.talk.index,j,where);
         assert.equal(JSON.stringify(g.S.log),log,'duplicated log at '+where);
         pictures(plates[j],where);
+        if(!flag&&plates[j]==='a')staging(true);
+        if(plates[j]==='c')staging(false);
         assert(words().includes(text),where+' missing caption '+text);
       }
       button('next');
@@ -118,6 +139,7 @@ function play(lang,guided){
   if(!guided)button('guide');
   button('play');
   speech(undefined,['a']);
+  staging(true);
   room(0,'a');touch('c00x0');speech('c00x0',['a','a']);
   room(0,'a');touch('c00s0');speech('c00s0',['e','e','e','i']);
   room(1,'i');touch('c00s1');assert(g.has(lamp));speech('c00s1',['b','b']);
@@ -135,12 +157,12 @@ function play(lang,guided){
     }
   }
   speech('c00s3',['d','h','h','h']);
-  room(4,'c');assert(!g.has(rope));
+  room(4,'c');assert(!g.has(rope));staging(false);restore();staging(false);
   touch('c00s5');assert(!g.f('c00s5')&&!g.has(rope));room(4,'c');
   touch('c00s4');assert(g.has(rope)&&!g.f('c00s5'));
   assert.notEqual(g.sceneCue(),'line','Decimus must wait for the beam');
   speech('c00s4',['c']);
-  room(5,'c');restore();room(5,'c');
+  room(5,'c');restore();room(5,'c');staging(false);
   assert(g.has(rope)&&!g.U.selected);
   if(guided){
     assert(!words().includes(g.tr('Apri la borsa in basso a sinistra.')),'stale inventory tutorial');
