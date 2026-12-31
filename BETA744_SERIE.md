@@ -73,3 +73,9 @@ python3 tools/isolation.py
 ```
 
 Per ripetere le migrazioni usa una seconda copia del repository al commit di partenza. Genera gli ZIP e le tracce di quel commit in directory separate. Esegui sul ramo aggiornato `node tools/upgrade74.js "$PREVIOUS_GAMES" "$PREVIOUS_TRACES" "$games" 3 4 5 6 7 --from74`. Il [workflow](.github/workflows/serie744.yml) contiene i comandi per WebKit, Xcode e il simulatore. Le build per dispositivo sono prive di firma.
+
+## Risultati della build distribuita
+
+Il [collaudo della consegna](https://github.com/popoloni/adventureof9oaths/actions/runs/53006828474) ha superato i sei lavori. Le impronte dei sette archivi sono state verificate sia su Linux sia su macOS. Per i cinque volumi aggiornati, WebKit ha concluso venti partite da titolo a epilogo, con e senza prologo guidato, in italiano e inglese. I progetti sono stati compilati per iPad senza firma e avviati su iPad A16 simulato con iPadOS 26.5. Nel VII il primo campione di avvio era vuoto, il successivo ha confermato il disegno della schermata. La prova strumentata ha aperto venti episodi, ripristinato dodici passaggi e controllato sessanta fotogrammi di camminata per ciascuno dei cinque giochi. Non è stato usato un iPad fisico.
+
+La [verifica delle migrazioni](https://github.com/popoloni/adventureof9oaths/actions/runs/53009131852/job/164134239819) ha inoltre riaperto 1.814 stati della beta 2 e 12.155 della 7.4 nei volumi III–VII. La verifica generale del ramo confronta i progetti I e II con i due progetti precedenti. Nel volume I resta [un problema distinto](https://github.com/popoloni/adventureof9oaths/actions/runs/53008160786/job/164130970087) con un vecchio salvataggio della beta 2 durante «Partenza». Il ramo verifica la migrazione dalla beta 2 per i volumi III–VII. Il controllo completo sui sette titoli rimane attivo per le pull request e per main.

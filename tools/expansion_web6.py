@@ -1,4 +1,4 @@
-"""Verifica in Playwright i sei HTML beta 6, anche estratti in sottocartelle.
+"""Verifica in Playwright le espansioni dei sei HTML, anche estratti in sottocartelle.
 
 Esempio: python tools/expansion_web6.py --dist dist --engine both
 Usa i browser installati da Playwright o --browser per WebKit e --chromium
@@ -426,15 +426,22 @@ class Probe:
         self.tap("x6exit")
 
     def run(self):
+        # Count the main route independently per book and per language.
+        # Optional branches are exercised separately in tools/trials6.js.
+        expected = {2: 21, 3: 10, 4: 10, 5: 12, 6: 12, 7: 15}
+        book = self.data["book"]
         for self.lang in ("it", "en"):
             self.speeches()
             count = self.trials()
+            if book.get("revision") == "7.4.4":
+                assert count == expected[book["volume"]], (book["volume"], self.lang, count)
             self.walk()
         return count
 
 
 def run(browser, options, engine):
     total = 0
+    current_roman = False
     size = (1180, 820) if engine == "webkit" else (820, 1180)
     for book in options.books:
         pattern = f"{book:02d}_*.html"
@@ -446,6 +453,8 @@ def run(browser, options, engine):
         try:
             screens = options.screens / engine / str(book) if options.screens else None
             probe = Probe(page, path, book, screens)
+            if book == 2:
+                current_roman = probe.data["book"].get("revision") in ("7.4.3", "7.4.4")
             count = probe.run()
             total += count
             print(f"PASS {engine} {path.name} IT/EN · 5 scene, {count} schermate di prova, "
@@ -456,7 +465,8 @@ def run(browser, options, engine):
         finally:
             page.close()
     if sorted(options.books) == list(range(2, 8)):
-        assert total == 77, total
+        # Three additional phases of the Roman investigation at c02s0.
+        assert total == (80 if current_roman else 77), total
     print(f"PASS {engine} {browser.version} · {len(options.books)*5} scene e {total} schermate di prova in entrambe le lingue")
 
 

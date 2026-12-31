@@ -120,20 +120,18 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Install browser test dependencies
-        run: |
-          python3 -m venv "$RUNNER_TEMP/qa"
-          "$RUNNER_TEMP/qa/bin/pip" install playwright
-          "$RUNNER_TEMP/qa/bin/playwright" install --with-deps webkit
-          echo "$RUNNER_TEMP/qa/bin" >> "$GITHUB_PATH"
       - name: Offline WebKit, save slots and expansions
         run: |
           python3 tools/build.py all
-          python3 tools/review_web73.py
-          python3 books/01-house-of-tides/qa/webkit.py
-          python3 books/01-house-of-tides/qa/websave.py
-          python3 tools/web_series.py
-          python3 tools/expansion_web6.py --dist dist --engine webkit
+          docker run --rm --shm-size=1g -v "$PWD:/repo:ro" -w /repo \
+            mcr.microsoft.com/playwright/python:v1.66.1-noble bash -ec '
+              python -m pip install playwright==1.66.1
+              python tools/review_web73.py
+              python books/01-house-of-tides/qa/webkit.py
+              python books/01-house-of-tides/qa/websave.py
+              python tools/web_series.py
+              python tools/expansion_web6.py --dist dist --engine webkit
+            '
 
   routes:
     runs-on: ubuntu-24.04
