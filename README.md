@@ -1,6 +1,6 @@
-# Adventure of the Nine Oaths · Beta 7.4.3 · II / Beta 7.4 · I, III–VII
+# Adventure of the Nine Oaths · Beta 7.4.4 · II / Beta 7.4 · I, III–VII
 
-[II · L’ultimo romano · 7.4.3](BETA743.md) · [II · 7.4.2](BETA742.md) · [III–VII · Il passo dei personaggi](BETA74_SERIE.md#il-passo-dei-personaggi) · [II–VII · 36 sequenze e prove su iPad](BETA74_SERIE.md) · [I · 41 schede](BETA74.md) · [SHA-256 dei sette ZIP](tools/beta743_series_sha256.txt) · [Piano originale](docs/PIANO_74_II_VII.md)
+[II · L’ultimo romano · 7.4.4](BETA744.md) · [II · 7.4.3](BETA743.md) · [II · 7.4.2](BETA742.md) · [III–VII · Il passo dei personaggi](BETA74_SERIE.md#il-passo-dei-personaggi) · [II–VII · 36 sequenze e prove su iPad](BETA74_SERIE.md) · [I · 41 schede](BETA74.md) · [SHA-256 dei sette ZIP](tools/beta744_series_sha256.txt) · [Piano originale](docs/PIANO_74_II_VII.md)
 
 Sette avventure punta e clicca tratte da *I nove giuramenti / The Nine Oaths* di Enrico Papalini. Puoi cominciare da qualsiasi volume. Ogni avventura comprende un prologo, 18 capitoli e un epilogo. Ogni ZIP contiene un progetto per iPad, un gioco HTML offline e la guida bilingue `Inizia_qui_Start_here.txt`.
 
@@ -16,9 +16,9 @@ Seven standalone point-and-click games. Each book includes a prologue with an op
 
 ## Avvio / Start playing
 
-Per il solo volume II, usa `python3 tools/package_beta7.py --romano`. Trovi lo ZIP 7.4.3 in `dist/romano-beta7-4-3/`. Per creare tutti i pacchetti usa `python3 tools/package_beta7.py`. I sette ZIP vengono scritti in `dist/saga-beta7-4-3/`. Per il solo volume I usa `--maree`. La tabella rimanda alla precedente release 7.2.
+Per il solo volume II, usa `python3 tools/package_beta7.py --romano`. Trovi lo ZIP 7.4.4 in `dist/romano-beta7-4-4/`. Per creare tutti i pacchetti usa `python3 tools/package_beta7.py`. I sette ZIP vengono scritti in `dist/saga-beta7-4-4/`. Per il solo volume I usa `--maree`. La tabella rimanda alla precedente release 7.2.
 
-For Book II alone, run `python3 tools/package_beta7.py --romano`. The 7.4.3 ZIP is in `dist/romano-beta7-4-3/`. Build all seven games with `python3 tools/package_beta7.py`. Find the ZIPs in `dist/saga-beta7-4-3/`. Add `--maree` to build only Book I. The table below links to the earlier 7.2 release.
+For Book II alone, run `python3 tools/package_beta7.py --romano`. The 7.4.4 ZIP is in `dist/romano-beta7-4-4/`. Build all seven games with `python3 tools/package_beta7.py`. Find the ZIPs in `dist/saga-beta7-4-4/`. Add `--maree` to build only Book I. The table below links to the earlier 7.2 release.
 
 1. **ZIP** · Estrai l’archivio del volume scelto. Su iPad, toccalo nell’app File. / Extract the archive of your chosen volume. On iPad, tap it in Files.
 2. **iPadOS 17+** · Apri il progetto `.swiftpm` in Swift Playground e tocca ▶. Ruota l’iPad in orizzontale per ingrandire la scena. / Open the complete `.swiftpm` project in Swift Playground and tap ▶. Landscape gives you a larger play area.
@@ -78,7 +78,7 @@ La saga conta 227 scene registrate. Le 156 destinazioni dei percorsi locali sono
 
 ## Build from source
 
-Use `feature/beta7-4-3-regata-ii` for Book II 7.4.3, `feature/beta7-4-saga` for the original 7.4 series, `feature/beta7-4-maree` for Book I 7.4, `feature/beta7-3-review` for the original 7.3 builds or check out `v1.0.0-beta.7.2` to reproduce the previous release. From the repository root, use Python 3.10+ and Node.js. The standard build needs no third-party packages. Open the generated files in `dist/` as described above.
+Use `feature/beta7-4-4-scene-ii` for Book II 7.4.4, `feature/beta7-4-saga` for the original 7.4 series, `feature/beta7-4-maree` for Book I 7.4, `feature/beta7-3-review` for the original 7.3 builds or check out `v1.0.0-beta.7.2` to reproduce the previous release. From the repository root, use Python 3.10+ and Node.js. The standard build needs no third-party packages. Open the generated files in `dist/` as described above.
 
 ```sh
 python3 tools/build.py all
@@ -86,7 +86,7 @@ python3 tools/build.py all
 python3 tools/build.py 02-the-last-roman
 ```
 
-To package the seven titles, run `python3 tools/package_beta7.py` with Python 3.10+. The script reopens each archive, checks the file list and CRCs, compares the contained games with the build and writes `dist/saga-beta7-4-3/SHA256SUMS` alongside the seven numbered ZIPs.
+To package the seven titles, run `python3 tools/package_beta7.py` with Python 3.10+. The script reopens each archive, checks the file list and CRCs, compares the contained games with the build and writes `dist/saga-beta7-4-4/SHA256SUMS` alongside the seven numbered ZIPs.
 
 ## Repository layout
 
@@ -172,7 +172,7 @@ python3 tools/expansion_web6.py --dist dist
 
 Use [local playtest tools](tools/devtools/README.md) for a scene inspector, opt-in attempt logging and replay with first-difference reporting. These tools run in separate offline development copies. Their recordings and the route files above use different formats.
 
-On a Mac with Xcode and an installed iPad Simulator, run `python3 tools/apple.py` for the native engine checks and `python3 tools/apple_package.py` to build the actual manifests, verify resources and launch the unmodified apps. Each accepts `--only device` for a device build or `--only simulator` for Simulator checks. Add `--romano` to check only Book II. See the [7.4.3 tests](.github/workflows/romano743.yml), the [7.4 checks for Books II–VII](.github/workflows/saga-beta74.yml), the [main iPad workflow](.github/workflows/ipad.yml) and the [seven-game Beta 7.2 checks](.github/workflows/saga-beta72.yml).
+On a Mac with Xcode and an installed iPad Simulator, run `python3 tools/apple.py` for the native engine checks and `python3 tools/apple_package.py` to build the actual manifests, verify resources and launch the unmodified apps. Each accepts `--only device` for a device build or `--only simulator` for Simulator checks. Add `--romano` to check only Book II. See the [7.4.4 tests](.github/workflows/romano744.yml), the [7.4 checks for Books II–VII](.github/workflows/saga-beta74.yml), the [main iPad workflow](.github/workflows/ipad.yml) and the [seven-game Beta 7.2 checks](.github/workflows/saga-beta72.yml).
 
 For screenshots, use [visual.py](tools/visual.py) with a fresh destination and a reviewed reference captured on the same renderer, OS and fonts. Pixel comparison requires Pillow. WebKit and the iPad Simulator have separate references.
 
