@@ -16,7 +16,8 @@
   line(s[0],1,'aila','La famiglia vi deve due giornate. Quanto lavoro perderete se il ragazzo perde la mano? Ho ancora un po’ d’argento alla cintura.','They owe you two days. How much work will you lose if the boy loses his hand? I still have some silver at my belt.');
   line(s[1],0,'aila','Ecco il prezzo di due giornate. Offrirò l’argento all’amministratore.','Enough for two days. I’ll offer the silver to the steward.');
   line(s[2],3,'n','Verso casa di Muirenn la ruota tira a sinistra. A ogni buca trattengo la stecca di fortuna accanto al bambino.','On the way to Muirenn’s house, the wheel pulls to the left. I steady the boy’s makeshift splint at every rut.');
-  line(s[2],6,'n','Einar resta con me. Da dentro mia madre mi chiama. «Aila, aiutami. Prendi la stecca sul tavolo.»','Einar stays beside me. My mother calls from inside. “Aila, help me. Take the splint from the table.”');
+  line(s[2],6,'n','Entriamo. Mia madre ha già sistemato il bambino. «Aila, vai a prendermi la stecca sul tavolo nella stanza accanto.»','We go in. My mother has settled the boy on a bed. “Aila, fetch me the splint from the table in the next room.”');
+  line(s[3],0,'aila','Riporto la stecca e la tengo ferma mentre mia madre fascia il braccio del bambino. Soltanto adesso Muirenn mi abbraccia.','I bring back the splint and hold it steady as my mother bandages the boy’s arm. Only then does Muirenn hug me.');
   line(s[3],1,'n','Muirenn apre la cassa. Einar chiede di vedere la lettera di Astrid. Mia madre me la porge. La stendo sul tavolo della stanza accanto.','Muirenn opens the chest. Einar asks to see Astrid’s letter. My mother hands it to me. I spread it on the table in the next room.');
   line(door,0,'aila','Due tacche sullo stipite, due giornate arretrate. Alla fattoria mancano braccia.','Two notches in the doorpost, two days in arrears. The farm is short of hands.');
   line(door,1,'einar','Forse gli uomini sono nei campi.','Maybe the men are in the fields.');
@@ -204,16 +205,16 @@
       if(withSilver)icon(coin,464,411,51);
     });
   }
-  function approach(early){
+  function approach(){
     return view(163,function(){
-      scenePic('cappella744');
-      figure('aila',early?674:476,875,432,1);
-      figure('einar',early?1086:927,846,401,early?1:-1);
+      scenePic('casolare_v745');
+      figure('aila',476,875,432,1);
+      figure('einar',927,846,401,-1);
     });
   }
   function together(night,letterOnTable){
     return view(194,function(){
-      if(night)draw('img','lettera744',0,0,1500,1000,0,236,465,310);
+      if(night)scenePic('ospiti_v745');
       else infirmary(letterOnTable);
       if(night)box(0,0,1500,1000,0,'#0516307a');
       figure('einar',night?985:350,852,622,night?-1:1);
@@ -232,23 +233,30 @@
     if(key==='c06s1')return farmView(false,true);
     if(key==='c06s2'){
       if(n===0||n===2)return farmView(n===2,n===0);
-      if(n===1)return prior();
-      if(n===3)return view(0,function(){draw('img','romano74',0,0,1500,750,183,427,322,161);});
-      return approach(false);
+      if(n===1)return view(106,function(){scenePic('monete_v745');});
+      if(n===3)return view(114,function(){scenePic('trasporto_v745');});
+      // This is the treatment room. Its adjacent empty room holds the
+      // supplies. Do not expose a second splint on this table.
+      if(n===6)return view(140,function(){scenePic('malato_v745');});
+      return approach();
     }
+    if(key==='c06s3'&&!n)return view(0,function(){
+      draw('img','stecca_v745',0,0,1500,750,0,22,900,450);
+    });
     if(key==='c06s4'){
       if(n===0)return view(0,function(){draw('img','lettera744',0,0,1500,750,530,215,370,185);});
       if(n!==4)return together(false,true);
     }
     if(key==='c06s5'){
       if(n===2)return view(0,function(){draw('img','lettera744',0,0,1500,750,420,201,450,225);});
-      if(n<4||n===7)return together(false,true);
-      if(n===4||n===5)return view(0,function(){
-        scenePic('cappella744');box(0,0,1500,750,0,'#05163091');
-        icon(n===4?'libro':'lettera',750,390,525);
+      if(n<4)return together(false,true);
+      if(n===4)return view(0,function(){draw('img','codice_v745',0,0,1500,750,0,19,900,450);});
+      if(n>=5&&n<=7)return view(0,function(){
+        // Hold both people and the intact seal in the same chapel.
+        draw('img','sigillo_v745',0,0,1500,750,0,35,900,450);
       });
       if(n===8||n===9)return together(true,false);
-      if(n===10)return approach(true);
+      if(n===10)return view(104,function(){scenePic('costiera_v745');});
     }
     return prior();
   };

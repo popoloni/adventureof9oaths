@@ -209,11 +209,15 @@
     }
     return lookup(id);
   };
+  // The eagle and the two gold clasps identify the same open chest
+  // on deck, beside the crew, and in the close-up of Svan's silk.
   function cargo(pos){
-    var x=pos[0],y=pos[1];
-    oval(x,y+53,115,22,'#140c0a76');
-    draw('img','cassa6',x-104,y-70,208,140);
-    icon('panno',x-2,y-46,103);
+    var x=pos[0],y=pos[1],z=.251;
+    oval(x,y+62,110,16,'#140c0a76');
+    draw('save');draw('move',x-418*z,y-311*z);draw('scale',z,z);
+    draw('cut',[6,54,23,29,530,7,549,33,580,164,751,236,742,463,823,502,889,555,865,583,814,596,
+      699,564,615,566,516,593,461,582,385,588,283,571,128,598,69,506,64,237,33,263,18,151]);
+    draw('img','seta_v745',0,0,900,600);draw('restore');
   }
   var drawPlace=drawRoom;
   drawRoom=function(id,ch,flags){
@@ -252,8 +256,8 @@
   }
   function lesson(close){
     box(0,0,1500,1000,0,'#071926');
-    if(close==='alone')draw('img','mare742',0,0,1500,750,1118,293,408,204);
-    else if(close==='wrist')draw('img','mare742',0,0,1500,750,804,155,692,346);
+    if(close==='alone')draw('img','presa_v745',0,0,1500,750,0,52,900,450);
+    else if(close==='wrist')draw('img','polso_v745',0,0,1500,750,0,52,900,450);
     else draw('img','mare742',0,0,1500,750,772,84,760,380);
     box(0,750,1500,3,0,gold);return true;
   }
@@ -272,7 +276,7 @@
     var x=f('c05s3')?798:914;
     person('svan',x-382,848,404,1);person('yrsa',x-195,832,356,1);
     person('sigurd',x+202,821,373,-1);person('einar',x+376,842,362,-1);
-    draw('img','cassa6',x-117,650,235,159);icon('panno',x,665,166);
+    cargo([x,725]);
   }
   var story=storyDraw6;
   storyDraw6=function(){
@@ -286,6 +290,7 @@
       case 'c05s2':return n?frame(quay,118,arrival):frame(deck,119,atSea);
       case 'c05s3':
         if(n===d.lines.length-1)return frame(other,0);
+        if(n===0&&d.lines.length===7)return frame('canale_v745',82);
         if(n===0)return frame(deck,119,atSea);
         if(n===1&&d.lines.length===7)return frame(deck,119,atSea);
         if(voice()==='ketil')return frame(deck,119,function(){
@@ -293,7 +298,9 @@
           person('sigurd',993,787,364,1);person('ketil',1240,798,394,-1);
         });
         return lesson(n===d.lines.length-2?'alone':n===d.lines.length-3?'wrist':'both');
-      case 'c05x0':return stop()?frame(quay,118,arrival):frame(f('c05s3')?other:deck,112,bolts);
+      case 'c05x0':
+        if(stop())return frame(quay,118,arrival);
+        return n===0?frame('seta_v745',168):frame(f('c05s3')?other:deck,112,bolts);
     }
     return story();
   };

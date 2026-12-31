@@ -113,17 +113,17 @@ for(const lang of ['it','en'])for(const assist of ['adventure','classic','story'
   }
   assert.equal(g.U.walk?.obj?.id,'c06s2');reload();arrive();
   assert(g.f('c06s2')&&!g.has(coin));
-  speech('carro744','romano74','carro744','romano74','cappella744','cappella744','cappella744');
+  speech('carro744','monete_v745','carro744','trasporto_v745','casolare_v745','casolare_v745','malato_v745');
   assert(!g.resumeSpot('c06s4'));paint('muirenn744');
   button('explore6');reload();site(5,'muirenn744',1210,586);button('x6exit');
-  walk('c06s3',1210,586);speech('romano74','famiglia74');
+  walk('c06s3',1210,586);speech('stecca_v745','famiglia74');
   assert(!g.resumeSpot('c06s3'));paint('lettera744');
   button('explore6');reload();site(5,'lettera744',1307,516);button('x6exit');
   walk('c06s4',1307,516);speech();
   walk('einar',186,442);const right=g.currentStep().right;
   button('pick:'+(1-right));speech();assert(!g.f('c06s5'));
   walk('einar',186,442);button('pick:'+right);
-  speech('lettera744','lettera744',null,null,'cappella744','cappella744','famiglia74','lettera744','lettera744','lettera744','cappella744');
+  speech('lettera744','lettera744',null,null,'codice_v745','sigillo_v745','sigillo_v745','sigillo_v745','ospiti_v745','ospiti_v745','costiera_v745');
   assert.equal(g.S.id,'c07');runs++;
 }
 console.log('II · Caithness:',runs,'routes,',touches,'taps,',loads,'restores');

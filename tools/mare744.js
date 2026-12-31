@@ -63,15 +63,15 @@ for(const lang of ['it','en'])for(const assist of ['adventure','classic','story'
     assert.equal(g.S.log.length,lines);paint(asset);
   }
   speech('timone744');
-  assert(!g.walkingAtlas6.area());assert(paint('timone744').includes('cassa6'));
+  assert(!g.walkingAtlas6.area());assert(paint('timone744').includes('seta_v745'));
   if(route==='ship'){
     walk('c05s1',246,389);
     assert(g.U.notice.includes('Svan')&&!g.U.talk&&!g.f('c05s1'));
-    walk('c05x0',1321,681);speech('timone744');
+    walk('c05x0',1321,681);paint('seta_v745');button('next');speech('timone744');
     assert(g.f('c05x0')&&!g.f('c05s0'));
   }
   walk('svan',833,615);speech('timone744');
-  walk('c05s1',101,390);speech('mare742');
+  walk('c05s1',101,390);speech('presa_v745');
   walk('c05s2',373,390);reload();
   const correct=g.currentStep().right;
   button('pick:'+(1-correct));speech('timone744');assert(!g.f('c05s2'));
@@ -79,7 +79,7 @@ for(const lang of ['it','en'])for(const assist of ['adventure','classic','story'
   reload();speech('sosta744');
   assert.equal(g.walkingAtlas6.area().id,'canale');
   g.commands=[];g.atmosphere(false);g.atmosphere(true);assert.equal(g.commands.length,0);
-  assert(!paint('sosta744').includes('cassa6'));assert(!g.places().some(q=>q.id==='c05x0'));
+  assert(!paint('sosta744').includes('seta_v745'));assert(!g.places().some(q=>q.id==='c05x0'));
   assert(g.S.x>665&&g.S.x<699,'Einar overlaps one of the two men at the pier');
   if(route==='plank'){
     // The vanished dockside c05x0 used to trigger the silk dialogue here.
@@ -107,12 +107,12 @@ for(const lang of ['it','en'])for(const assist of ['adventure','classic','story'
   }else if(route==='ship')walk('c05s3',1160,337);
   else walk('plank744',1036,666);
   assert(g.f('c05s3')&&!g.walkingAtlas6.area()&&!g.U.panel);
-  for(const [i,sheet] of ['timone744','timone744','timone744','mare742','mare742','mare742','incontro744'].entries()){
+  for(const [i,sheet] of ['canale_v745','timone744','timone744','mare742','polso_v745','presa_v745','incontro744'].entries()){
     assert.equal(g.U.talk.index,i);reload();paint(sheet);button('next');
   }
   assert(!g.U.talk);ground(1058,898,'incontro744');
   if(route==='plank'){
-    walk('c05x0',1137,747);speech('incontro744');assert(g.f('c05x0'));
+    walk('c05x0',1137,747);paint('seta_v745');button('next');speech('incontro744');assert(g.f('c05x0'));
   }
   walk('sigurd',620,615);speech('incontro744');assert.equal(g.S.id,'c06');runs++;
 }
