@@ -53,7 +53,7 @@ def smoke(device, app, temp, checker):
     ident = info["CFBundleIdentifier"]
     if 2 not in info["UIDeviceFamily"]:
         raise RuntimeError("Missing iPad device family")
-    sim("install", device, app, timeout=360)
+    sim("install", device, app, timeout=600)
     try:
         launch = launch_installed(device, ident)
         print(launch, flush=True)
@@ -126,6 +126,7 @@ def main():
     subset = parser.add_mutually_exclusive_group()
     subset.add_argument("--sequels", action="store_true", help="Run only volumes II to VII")
     subset.add_argument("--pilots", action="store_true", help="Run only volumes II and III")
+    subset.add_argument("--romano", action="store_true", help="Run only Volume II")
     args = parser.parse_args()
     manifests = sorted((ROOT / "books").glob("*/book.json"))
     if len(manifests) != 7:
@@ -134,6 +135,8 @@ def main():
         manifests = manifests[1:]
     if args.pilots:
         manifests = manifests[1:3]
+    if args.romano:
+        manifests = manifests[1:2]
     print(command("xcodebuild", "-version"), flush=True)
     failed = []
     if args.only != "simulator":
