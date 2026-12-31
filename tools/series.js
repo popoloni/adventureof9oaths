@@ -286,9 +286,16 @@ function run(script, assets, lang) {
       if (step.kind === '!') {
         const q = spot(step.id);
         assert.equal(q.need, step.need);
-        rejection(() => approach(step.id));
-        if (skip && q.mx > 640) dragged = step.need;
-        else equip(step.need);
+        const beam = g.book.volume === 2 && step.flag === 'c00s5';
+        if (beam) {
+          assert.equal(step.need, 'itemc00s4');
+          assert(g.has(step.need) && !g.U.selected, 'the rope should be ready after pickup');
+        } else rejection(() => approach(step.id));
+        // The beam accepts a direct tap in IT. EN still exercises manual use.
+        if (!beam || skip) {
+          if (skip && q.mx > 640) dragged = step.need;
+          else equip(step.need);
+        }
         count('uses');
       } else if (step.kind !== '&' && g.S.bag.length && !spot(step.id).need) {
         rejection(() => { equip(g.S.bag[0]); approach(step.id); });
@@ -297,7 +304,8 @@ function run(script, assets, lang) {
     if (step.kind === '&') craft(step);
     else approach(step.id, dragged);
     if (step.kind === '=') choose(step);
-    if (step.need) assert.equal(g.has(step.need),step.keep.includes(step.need));
+    if (step.need) assert.equal(g.has(step.need),step.keep.includes(step.need),
+      'unexpected inventory state for ' + step.need + ' after ' + step.flag);
     if (step.take) {
       assert(g.has(step.take));
       assert(g.labels[step.take]);
@@ -372,7 +380,12 @@ function run(script, assets, lang) {
       // Inspect a real future hotspot too early. The hint is transient, and
       // neither dialogue nor a quest flag for that step should be revealed.
       const later = chapter.steps.slice(1).find(s => s.pos !== undefined && !g.available(s));
-      if (later) {
+      if (g.book.volume===2 && chapter.id==='c00') {
+        // The abandoned store is a different location. Inspect the stone
+        // early once we actually get there, never from headquarters.
+        for(const flag of ['c00s1','c00s2','c00s4','c00s5'])
+          assert(!g.places().some(p=>p.id===flag));
+      } else if (later) {
         const flags = json(g.S.flags), log = g.S.log.length;
         approach(later.id);
         assert(!g.U.talk && !g.U.choices && g.U.notice && g.U.until > g.T);
@@ -385,6 +398,14 @@ function run(script, assets, lang) {
           if (seen.has(extra.flag) || extra.id === step.id) continue;
           perform(extra, true);
           assert.equal(g.task()[0], step.flag);
+        }
+        if(g.book.volume===2 && step.flag==='c00s1'){
+          const flags=json(g.S.flags), log=g.S.log.length;
+          approach('c00s2');
+          assert(!g.U.talk && !g.U.choices && g.U.notice && g.U.until>g.T);
+          assert.equal(json(g.S.flags),flags);
+          assert.equal(g.S.log.length,log);
+          count('early');
         }
         perform(step);
       }

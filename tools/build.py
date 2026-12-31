@@ -38,6 +38,33 @@ def walk_profiles(engine,meta,cast):
         result[actor]=dict(sheet=sheet,col=col,row=row,**profile)
     return result
 
+def prologue_review(payload):
+    """Derive the opening transcript entirely from authored game dialogue.
+
+    The synthetic review journey tries the wrong reply once, then succeeds.
+    All chapter and inventory data still come from the original checkpoints.
+    """
+    rows = payload['reviewSeeds73']
+    prologue = payload['storyData'][0]
+    intro = prologue['intro'].split('>', 1)[1]
+    opening = rows['c00'][0]
+    opening['talk']['lines'][0][1] = opening['log'][1][1] = intro
+    history, notes = [], []
+    for step in prologue['steps']:
+        for block in (step.get('wrong'), step['after']):
+            if not block:
+                continue
+            for line in block.split('|'):
+                speaker, words = line.split('>', 1)
+                history.append([payload['names'][speaker], words])
+        if step['kind'] == '=' or step is prologue['steps'][-1]:
+            notes.append(history[-1][1])
+    chapter, snapshot = rows['c01'][:2]
+    chapter['log']['+'][:-2] = history
+    chapter['notes'] = notes
+    snapshot['notes'] = notes.copy()
+
+
 def build(volume,originals=None):
     if not re.fullmatch(r"[a-z0-9-]+",volume):
         raise ValueError("Invalid book folder")
@@ -111,6 +138,8 @@ def build(volume,originals=None):
         sources.append(engine/"stride"/"ensemble.js")
     if meta.get("revision") in ("7.3","7.4","7.4.1"):
         payload["reviewSeeds73"]=data(src/"review73.json")
+        if meta["volume"] == 2 and meta["revision"] == "7.4.1":
+            prologue_review(payload)
         sources.extend([engine/"compatibility"/"review-seeds73.js",
                         engine/"review"/"diary73.js",engine/"review"/"review73.js"])
         if meta.get("series") and meta["revision"] in ("7.4","7.4.1"):

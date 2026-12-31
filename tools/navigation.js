@@ -198,6 +198,7 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
    start('c00');
    for(const id of ['c00s0','c00s1']){trigger(id);complete();g.advance(true);}
    trigger('c00s2');assert.equal(g.activeShot(),'lamp');
+   assert.equal(g.U.reach.duration,1860);
    const dec=()=>point('decimus');
    g.tick(g.T+940);
    assert(dec().routine&&dec().walking&&!g.U.talk);
@@ -217,8 +218,10 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
    else complete();
    g.skipShot();assert(!g.U.reach&&!g.U.choices);
    assert.equal(g.sceneCue(),'lamp');assert(g.f('c00s2')&&!g.has('itemc00s1'));
-   assert.deepEqual([dec().mx,dec().foot,dec().walking],[709,748,false]);
-   g.paint();assert(g.commands.some(c=>c[0]==='img'&&c[1]==='world0'&&c[2]===877));
+   assert.deepEqual([dec().mx,dec().foot,dec().walking],[1040,748,false]);
+   g.paint();
+   assert(g.commands.some(c=>c[0]==='img'&&c[1]==='vallo741b'&&c.length===6&&c[4]>0&&c[5]>0),
+     'the illuminated block must be shown as a complete illustration');
    g.advance(true);trigger('decimus');complete();
    assert(g.U.choices&&!g.f('c00s3'));
    const state=()=>JSON.stringify([g.S.flags,g.S.log,g.S.notes,g.S.bag,g.S.x,g.S.y,g.S.facing,
@@ -226,12 +229,45 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
    if(!expected)expected=state();assert.equal(state(),expected);
    resume();assert.equal(state(),expected);
    g.decision(g.episode().steps[3].right);g.advance(true);
-   trigger('c00s4');assert.equal(g.activeShot(),'line');
-   g.tick(g.T+680);assert(dec().walking&&dec().mx<709&&dec().mx>500);
+   const rope='itemc00s4';
+   trigger('c00s4');assert.notEqual(g.activeShot(),'line');complete();
+   assert(g.has(rope)&&g.f('c00s4')&&!g.f('c00s5'));
+   assert.notEqual(g.sceneCue(),'line','picking up the rope must not pull it');
+   assert.deepEqual([dec().mx,dec().foot,dec().walking],[1040,748,false]);
+   g.advance(true);
    if(method==='resume')resume();
-   if(method==='button')control('skipShot');else complete();
-   assert.deepEqual([dec().mx,dec().foot,dec().walking],[500,815,false]);
-   assert(g.has('itemc00s4')&&g.sceneCue()==='line');
+   function touchBeam(){
+    const beam=point('c00s5');assert.equal(beam.need,rope);
+    assert(!g.U.selected&&!g.U.panel,'the beam requires no inventory selection');
+    tap(beam.mx,beam.my);walk();
+    assert.equal(g.U.reach?.obj.id,'c00s5');
+   }
+   if(method==='normal'){
+    // Drop and recover the real item. The pickup flag alone cannot start the shot.
+    g.leaveItem(rope,1250,910);walk();complete();
+    assert(!g.has(rope)&&g.onGround(rope));
+    touchBeam();assert(!g.activeShot());complete();
+    assert(!g.f('c00s5')&&!g.U.talk&&g.onGround(rope));
+    assert.deepEqual([dec().mx,dec().foot,dec().walking],[1040,748,false]);
+    trigger('loose:'+rope);complete();
+   }
+   assert(g.has(rope)&&!g.onGround(rope));
+   touchBeam();assert.equal(g.activeShot(),'line');
+   assert.equal(g.U.reach.duration,1450);
+   g.tick(g.T+680);assert(dec().walking&&dec().mx>1040&&dec().mx<1210);
+   if(method==='resume'){
+    const x=dec().mx;resume();
+    assert.equal(g.activeShot(),'line');assert.equal(dec().mx,x);
+   }
+   assert(g.has(rope)&&!g.f('c00s5'),'the shot must not consume the rope early');
+   if(method==='button')control('skipShot');
+   else if(method==='swipe')swipe();
+   else complete();
+   assert.deepEqual([dec().mx,dec().foot,dec().walking],[1210,815,false]);
+   assert(g.S.x<dec().mx,'Lucius must stand to the left of Decimus');
+   assert(g.f('c00s5')&&!g.has(rope)&&!g.onGround(rope)&&g.sceneCue()==='line');
+   assert.equal(g.U.talk.next,'c01');
+   g.advance(true);assert.equal(g.S.id,'c01');
   }
  }
 }

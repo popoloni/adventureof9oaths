@@ -26,7 +26,9 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
    const room=g.S.room,where=g.book.volume+'/'+g.S.id+'/'+room;
    const {areas}=g.navigationMesh();
    function valid(x,y){assert(areas.some(a=>inside(a,x,y)),where+' off floor '+[x,y]);}
-   for(const [x,y] of forbidden[room]||[])assert(!areas.some(a=>inside(a,x,y)),where+' furniture '+[x,y]);
+   // In the 410 office the left desk replaces the exterior rampart.
+   const probes=where==='2/c00/vallo'?[[295,818],[488,843],[143,870]]:forbidden[room]||[];
+   for(const [x,y] of probes)assert(!areas.some(a=>inside(a,x,y)),where+' furniture '+[x,y]);
    const points=g.places(),cast=points.filter(q=>q.actor);
    const party=[...cast,{mx:g.S.x,foot:g.S.y,ht:g.actorHeight(g.heroId(),g.S.y)}];
    g.paint();
@@ -49,7 +51,7 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
      for(const a of cast)assert(Math.abs(w.x-a.mx)>=148,where+' blocked approach '+q.id);
      approaches++;g.U.walk=null;
    }
-   if(rooms.has(room))return;
+   if(rooms.has(room)&&where!=='2/c00/vallo'&&where!=='2/c16/vallo')return;
    rooms.add(room);
    // Test both directions around obstacles, with one save in mid-journey.
    // Observe interpolated positions, independent of the routing algorithm.
@@ -67,7 +69,7 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
      const site=g.depositSite(x,y);valid(site.x,site.y);
      assert(site.x>=180&&site.y<=935);
    }
-   for(const [x,y] of forbidden[room]||[]){
+   for(const [x,y] of probes){
      g.S.x=x;g.S.y=y;reload();valid(g.S.x,g.S.y);
    }
  }
