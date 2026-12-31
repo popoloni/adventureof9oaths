@@ -1,6 +1,6 @@
 # Adventure of the Nine Oaths · Beta 7.4 · I–VII
 
-[II–VII · 36 sequenze e prove su iPad](BETA74_SERIE.md) · [I · 41 schede](BETA74.md) · [SHA-256 dei sette ZIP](tools/beta74_series_sha256.txt) · [Piano originale](docs/PIANO_74_II_VII.md)
+[III–VII · Il passo dei personaggi](BETA74_SERIE.md#il-passo-dei-personaggi) · [II–VII · 36 sequenze e prove su iPad](BETA74_SERIE.md) · [I · 41 schede](BETA74.md) · [SHA-256 dei sette ZIP](tools/beta74_series_sha256.txt) · [Piano originale](docs/PIANO_74_II_VII.md)
 
 Sette avventure punta e clicca tratte da *I nove giuramenti / The Nine Oaths* di Enrico Papalini. Puoi cominciare da qualsiasi volume. Ogni avventura comprende un prologo, 18 capitoli e un epilogo. Ogni ZIP contiene un progetto per iPad, un gioco HTML offline e la guida bilingue `Inizia_qui_Start_here.txt`.
 

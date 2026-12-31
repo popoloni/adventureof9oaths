@@ -4,6 +4,39 @@ Questa candidata estende ai sei seguiti il lavoro di regia iniziato con [La Casa
 
 [Codice della prima 7.4](https://github.com/popoloni/adventureof9oaths/tree/564e78790b751005f2ef58973b68cfb5e7d05108) · [SHA-256 degli archivi di questo ramo](tools/beta74_series_sha256.txt) · [GitHub Actions](https://github.com/popoloni/adventureof9oaths/actions/runs/52845964779)
 
+## Il passo dei personaggi
+
+[Modifiche della 7.4 Passo](https://github.com/popoloni/adventureof9oaths/compare/c14872c196a4bd79d71efa6249d7eecf66709c2d...b73e4eba6273b8028bf8b7ffd627a49a285eae23) · [Test su iPad simulato e WebKit](https://github.com/popoloni/adventureof9oaths/actions/runs/52928669179)
+
+Nei volumi III–VII, per vedere la camminata lascia attivo **Movimento** e tocca un punto lontano del pavimento. Prova anche il ritorno. In **Esplora** il personaggio mantiene l’andatura che ha in **Storia**. Le ricostruzioni senza protagonista restano tali. I personaggi fermi mantengono la posa prevista dalla scena.
+
+| Volume | Dove provare | Che cosa osservare |
+|---|---|---|
+| III · Il nono giuramento | Prologo, poi ingresso nell’archivio al capitolo 16 | Lucius poggia per meno tempo sulla gamba sinistra e la solleva meno. Il passo è più corto in entrambe le direzioni. |
+| IV · La mappa oltre il mare | Prologo e capitolo 8 | Yue bambina e Yue adulta hanno stature e abiti distinti. Shen ha ancora un passo regolare. |
+| V · Corone del mare freddo | Capitoli 5 e 16 | L’orlo della veste di Yrsa segue il passo. Quando il controllo passa da Aila a Fionn cambia anche la figura in movimento. |
+| VI · Il martire delle isole | Prologo e capitolo 7 | Prova Leif e Svan. Il mantello copre la spalla durante l’oscillazione del braccio. |
+| VII · L’ultimo giuramento | Inizio del capitolo 13 | Lascia scorrere la prima battuta al Vallo. Lucius e Shen si avvicinano con tempi diversi. Shen pianta il bastone e lo sposta quando scarica il peso. |
+
+Nel III e nel VII gli ingressi sono brevi e si possono interrompere avanzando nel dialogo. **Moto ridotto** conserva la posizione finale. Nel VII il marinaio del capitolo 15 compie un solo passo dietro all’albero della barca. Il punto sensibile rimane disponibile soltanto dopo la battuta prevista.
+
+### Verifiche della camminata
+
+I pacchetti distribuiti con il suffisso `_Passo.zip` corrispondono agli archivi `_Beta7_4.zip` prodotti dal comando di preparazione, con il solo nome esterno cambiato. I pacchetti I e II hanno le stesse impronte della [versione con il passo del II](https://github.com/popoloni/adventureof9oaths/blob/c14872c196a4bd79d71efa6249d7eecf66709c2d/tools/beta74_series_sha256.txt).
+
+Il motore usa gli stessi calcoli del II per accelerazione, ginocchio, caviglia e contatto al suolo. Ogni volume carica solo i profili delle proprie illustrazioni. I controlli coprono 64 presenze nel cast, comprese le diverse età e i ruoli secondari, per 11.520 pose. I 100 capitoli hanno 32 combinazioni di volume e personaggio giocabile. Il controllo di Esplora verifica 82 percorsi con una figura visibile. Il simulatore iPad disegna tre fotogrammi di camminata per capitolo sulla copia di prova. Una seconda verifica compila con Xcode i progetti originali per Swift Playgrounds e li avvia nel simulatore.
+
+Per ripetere il confronto con la 7.4 precedente dopo avere estratto gli archivi come descritto in fondo a questa pagina, usa le partite della versione di partenza.
+
+```sh
+node tools/stride74.js dist/extracted
+node tools/stride_saga74.js dist/extracted
+node tools/navigation.js
+git worktree add --detach ../base74-passo c14872c196a4bd79d71efa6249d7eecf66709c2d
+(cd ../base74-passo && python3 tools/build.py all && mkdir -p dist/traces && TRACES="$PWD/dist/traces" node tools/touch-series.js)
+node tools/upgrade74.js ../base74-passo/dist ../base74-passo/dist/traces dist/extracted 3 4 5 6 7 --from74
+```
+
 ## Volume II · Revisione della camminata e del capitolo 2
 
 Nel ramo [feature/beta7-4-passo-ii](https://github.com/popoloni/adventureof9oaths/tree/feature/beta7-4-passo-ii) cambia solo il gioco del secondo volume. La copia consegnata come `02_L_Ultimo_Romano_Beta7_4_Passo.zip` è lo stesso archivio che il comando di preparazione chiama `02_L_Ultimo_Romano_Beta7_4.zip`. Le altre sei impronte restano identiche alla 7.4 precedente.
