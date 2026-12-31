@@ -64,7 +64,7 @@ for(const volume of [2,3])for(const lang of ['it','en'])for(const cup of [false,
     g.exploreTap6('x6exit');
   }
   if(volume===2){
-    start(1);before(3);hit(3);shot('race','famiglia74',4);
+    start(1);before(3);hit(3);shot('race','vittoria743');
     next();shot('quay','porto');finish();shot('ashore');visit('casa',0);
     hit(4);next();next();shot('haldor','famiglia74',631);
     start(3);visit('casa',3);before(2);
