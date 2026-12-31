@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: serie744-${{ github.ref }}
+  group: serie744-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: true
 jobs:
   apple:
