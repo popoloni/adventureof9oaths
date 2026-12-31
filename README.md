@@ -1,6 +1,8 @@
-# Adventure of the Nine Oaths · Beta 7.4.4 · II–VII / Beta 7.4 · I
+# Adventure of the Nine Oaths · Beta 7.4
 
-[III–VII · Scene e verifiche 7.4.4](BETA744_SERIE.md) · [Dieci scene](docs/Anteprima_III_VII_Beta7_4_4.jpg) · [II · L’ultimo romano · 7.4.4](BETA744.md) · [II · 7.4.3](BETA743.md) · [II · 7.4.2](BETA742.md) · [III–VII · Il passo dei personaggi](BETA74_SERIE.md#il-passo-dei-personaggi) · [II–VII · 36 sequenze e prove su iPad](BETA74_SERIE.md) · [I · 41 schede](BETA74.md) · [SHA-256 dei sette ZIP](tools/beta744_all_sha256.txt) · [Piano originale](docs/PIANO_74_II_VII.md)
+**[Scarica i sette giochi / Download the seven games](https://github.com/popoloni/adventureof9oaths/releases/tag/v1.0.0-beta.7.4)** · [I · 7.4](BETA74.md) · [II · 7.4.5](BETA745.md) · [III–VII · 7.4.4](BETA744_SERIE.md) · [Dodici schermate del II · spoiler](docs/Anteprima_Romano_745.jpg)
+
+[III–VII · Scene e verifiche 7.4.4](BETA744_SERIE.md) · [Dieci scene](docs/Anteprima_III_VII_Beta7_4_4.jpg) · [II · L’ultimo romano · 7.4.4](BETA744.md) · [II · 7.4.3](BETA743.md) · [II · 7.4.2](BETA742.md) · [III–VII · Il passo dei personaggi](BETA74_SERIE.md#il-passo-dei-personaggi) · [II–VII · 36 sequenze e prove su iPad](BETA74_SERIE.md) · [I · 41 schede](BETA74.md) · [SHA-256 dei sette ZIP](tools/beta74_release_sha256.txt) · [Piano originale](docs/PIANO_74_II_VII.md)
 
 Sette avventure punta e clicca tratte da *I nove giuramenti / The Nine Oaths* di Enrico Papalini. Puoi cominciare da qualsiasi volume. Ogni avventura comprende un prologo, 18 capitoli e un epilogo. Ogni ZIP contiene un progetto per iPad, un gioco HTML offline e la guida bilingue `Inizia_qui_Start_here.txt`.
 
@@ -16,24 +18,24 @@ Seven standalone point-and-click games. Each book includes a prologue with an op
 
 ## Avvio / Start playing
 
-Per il solo volume II, usa `python3 tools/package_beta7.py --romano`. Trovi lo ZIP 7.4.4 in `dist/romano-beta7-4-4/`. Per creare tutti i pacchetti usa `python3 tools/package_beta7.py`. I sette ZIP vengono scritti in `dist/saga-beta7-4-4/`. Per il solo volume I usa `--maree`. La tabella rimanda alla precedente release 7.2.
+Per il solo volume II usa `python3 tools/package_beta7.py --romano`. Trovi lo ZIP 7.4.5 in `dist/romano-beta7-4-5/`. Per creare tutti i pacchetti usa `python3 tools/package_beta7.py`. I sette ZIP vengono scritti in `dist/saga-beta7-4/`. Per il solo volume I usa `--maree`.
 
-For Book II alone, run `python3 tools/package_beta7.py --romano`. The 7.4.4 ZIP is in `dist/romano-beta7-4-4/`. Build all seven games with `python3 tools/package_beta7.py`. Find the ZIPs in `dist/saga-beta7-4-4/`. Add `--maree` to build only Book I. The table below links to the earlier 7.2 release.
+For Book II alone, run `python3 tools/package_beta7.py --romano`. The 7.4.5 ZIP is in `dist/romano-beta7-4-5/`. Build all seven games with `python3 tools/package_beta7.py`. Find the ZIPs in `dist/saga-beta7-4/`. Add `--maree` to build only Book I.
 
 1. **ZIP** · Estrai l’archivio del volume scelto. Su iPad, toccalo nell’app File. / Extract the archive of your chosen volume. On iPad, tap it in Files.
 2. **iPadOS 17+** · Apri il progetto `.swiftpm` in Swift Playground e tocca ▶. Ruota l’iPad in orizzontale per ingrandire la scena. / Open the complete `.swiftpm` project in Swift Playground and tap ▶. Landscape gives you a larger play area.
 3. **Browser** · In alternativa, apri il file `.html` in un browser con JavaScript attivo. L’anteprima di un file può bloccare il gioco e i salvataggi. / Alternatively, open the `.html` file in a JavaScript-enabled browser. File previews can block scripts and saves.
 4. **IT / EN** · Scegli **IT**, lascia attivo **Prologo guidato** e tocca **Inizia**. / Select **EN**, leave **Guided prologue** on and tap **Begin**.
 
-| Book | Titolo | Title | Swift Playground | Offline browser | File Beta 7.2 |
+| Book | Titolo | Title | Swift Playground | Offline browser | File Beta 7.4 |
 | --- | --- | --- | --- | --- | --- |
-| 01 | [La Casa delle Maree](books/01-house-of-tides) | The House of Tides | `Maree.swiftpm` | `La_Casa_delle_Maree.html` | [01_La_Casa_delle_Maree_Beta7_2.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.2/01_La_Casa_delle_Maree_Beta7_2.zip) |
-| 02 | [L’ultimo romano](books/02-the-last-roman) | The Last Roman | `UltimoRomano.swiftpm` | `02_UltimoRomano.html` | [02_L_Ultimo_Romano_Beta7_2.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.2/02_L_Ultimo_Romano_Beta7_2.zip) |
-| 03 | [Il nono giuramento](books/03-the-ninth-oath) | The Ninth Oath | `NonoGiuramento.swiftpm` | `03_NonoGiuramento.html` | [03_Il_Nono_Giuramento_Beta7_2.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.2/03_Il_Nono_Giuramento_Beta7_2.zip) |
-| 04 | [La mappa oltre il mare](books/04-the-map-beyond-the-sea) | The Map Beyond the Sea | `MappaOltreIlMare.swiftpm` | `04_MappaOltreIlMare.html` | [04_La_Mappa_oltre_il_Mare_Beta7_2.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.2/04_La_Mappa_oltre_il_Mare_Beta7_2.zip) |
-| 05 | [Corone del mare freddo](books/05-crowns-of-the-cold-sea) | Crowns of the Cold Sea | `CoroneDelMareFreddo.swiftpm` | `05_CoroneDelMareFreddo.html` | [05_Corone_del_Mare_Freddo_Beta7_2.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.2/05_Corone_del_Mare_Freddo_Beta7_2.zip) |
-| 06 | [Il martire delle isole](books/06-the-martyr-of-the-islands) | The Martyr of the Islands | `MartireDelleIsole.swiftpm` | `06_MartireDelleIsole.html` | [06_Il_Martire_delle_Isole_Beta7_2.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.2/06_Il_Martire_delle_Isole_Beta7_2.zip) |
-| 07 | [L’ultimo giuramento](books/07-the-last-oath) | The Last Oath | `UltimoGiuramento.swiftpm` | `07_UltimoGiuramento.html` | [07_L_Ultimo_Giuramento_Beta7_2.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.2/07_L_Ultimo_Giuramento_Beta7_2.zip) |
+| 01 | [La Casa delle Maree](books/01-house-of-tides) | The House of Tides | `Maree.swiftpm` | `La_Casa_delle_Maree.html` | [01_La_Casa_delle_Maree_Beta7_4.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4/01_La_Casa_delle_Maree_Beta7_4.zip) |
+| 02 | [L’ultimo romano](books/02-the-last-roman) | The Last Roman | `UltimoRomano.swiftpm` | `02_UltimoRomano.html` | [02_L_Ultimo_Romano_Beta7_4_5.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4/02_L_Ultimo_Romano_Beta7_4_5.zip) |
+| 03 | [Il nono giuramento](books/03-the-ninth-oath) | The Ninth Oath | `NonoGiuramento.swiftpm` | `03_NonoGiuramento.html` | [03_Il_Nono_Giuramento_Beta7_4_4.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4/03_Il_Nono_Giuramento_Beta7_4_4.zip) |
+| 04 | [La mappa oltre il mare](books/04-the-map-beyond-the-sea) | The Map Beyond the Sea | `MappaOltreIlMare.swiftpm` | `04_MappaOltreIlMare.html` | [04_La_Mappa_oltre_il_Mare_Beta7_4_4.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4/04_La_Mappa_oltre_il_Mare_Beta7_4_4.zip) |
+| 05 | [Corone del mare freddo](books/05-crowns-of-the-cold-sea) | Crowns of the Cold Sea | `CoroneDelMareFreddo.swiftpm` | `05_CoroneDelMareFreddo.html` | [05_Corone_del_Mare_Freddo_Beta7_4_4.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4/05_Corone_del_Mare_Freddo_Beta7_4_4.zip) |
+| 06 | [Il martire delle isole](books/06-the-martyr-of-the-islands) | The Martyr of the Islands | `MartireDelleIsole.swiftpm` | `06_MartireDelleIsole.html` | [06_Il_Martire_delle_Isole_Beta7_4_4.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4/06_Il_Martire_delle_Isole_Beta7_4_4.zip) |
+| 07 | [L’ultimo giuramento](books/07-the-last-oath) | The Last Oath | `UltimoGiuramento.swiftpm` | `07_UltimoGiuramento.html` | [07_L_Ultimo_Giuramento_Beta7_4_4.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4/07_L_Ultimo_Giuramento_Beta7_4_4.zip) |
 
 ![The islands in Book I](books/01-house-of-tides/assets/titolo.webp)
 
@@ -56,6 +58,8 @@ For Book II alone, run `python3 tools/package_beta7.py --romano`. The 7.4.4 ZIP 
 
 ## Cosa cambia / What changed
 
+**II · 7.4.5** · La ricognizione di Fionn e la fuga di Einar hanno prove separate. Il comando **Borsa · Storia** apre l’inventario della partita. Consulta le [modifiche per scena](BETA745.md) per riprovare l’imboscata e la prova dell’Eco. / Fionn’s scouting and Einar’s escape track separate evidence. **Bag · Story** opens the game inventory.
+
 **7.4 · II–VII** · Sei sequenze per libro seguono il gesto, le parole e lo stato degli oggetti. Il debug conserva nel log anche l’azione e il numero della battuta quando disponibili. Il volume I mantiene lo stesso ZIP della prima 7.4. / Six sequences per book now follow the dialogue and the state of the scene. When available, review logs include the action and current line. The original Book I 7.4 archive is unchanged.
 
 **Partita normale** · Le nuove partite cominciano dal prologo in tutti e sette i volumi. In II e III puoi riprendere una partita della 7.1 o raggiungere le prove della gola e della Casa seguendo il racconto. Da **Pausa → Movimento** puoi attivare **Moto ridotto** per togliere la camminata animata e ridurre gli effetti ambientali. La velocità del passo ha un comando separato.
@@ -66,7 +70,7 @@ All seven games start at the prologue. In Books II and III you can resume a 7.1 
 
 **II–VII** · Quando compare **Esplora**, scegli un’uscita, cammina sul posto e cerca i dettagli. Puoi tornare tramite **Alla storia**. Nel taccuino, **Piste e ricordi** raccoglie l’intenzione del protagonista, gli indizi e le tavole già incontrate. / Use **Explore** when available to follow local paths. **Story** returns you to the current chapter. In the journal, **Trails & memories** collects your character’s goal, clues and illustrations.
 
-La saga conta 227 scene registrate. Le 156 destinazioni dei percorsi locali sono comprese nei capitoli dei seguiti. / The 227 scene registrations include 107 scenes in Book I and 20 chapters in each sequel. The 156 local destinations are reached from those chapters.
+La saga conta 227 scene registrate. I 24 percorsi locali dei seguiti contano 167 tappe, compresi luoghi rivisitati in circostanze diverse. / The 227 scene registrations include 107 scenes in Book I and 20 chapters in each sequel. The sequels feature 24 local routes with 167 stops, including places revisited under different circumstances.
 
 ## Salvataggi / Saves
 
@@ -76,9 +80,11 @@ La saga conta 227 scene registrate. Le 156 destinazioni dei percorsi locali sono
 
 **Limiti / Limits** · I salvataggi sono locali e separati per volume. Non si sincronizzano fra iPad e browser. Mantieni lo stesso progetto o lo stesso browser e percorso del file. Eliminare l’app o cancellare i dati del browser può far perdere i progressi. / Each volume has its own local storage. iPad uses Application Support and the browser uses local storage where available. Keep the same installed project or the same browser and file location. Deleting the app or clearing browser data can remove saves. There is no cross-device sync.
 
+Il volume I mantiene il limite della 7.4 originale. Cinque stati della Beta 2 alla partenza, associati a `pezza` e `leif`, non vengono aperti. Il gioco conserva la copia originale. / Book I retains a known limitation. Five Beta 2 departure states referring to `pezza` or `leif` are rejected without overwriting the original save.
+
 ## Build from source
 
-Use `feature/beta7-4-4-serie-iii-vii` for the latest seven packages, `feature/beta7-4-4-scene-ii` for the earlier Book II 7.4.4 snapshot, `feature/beta7-4-saga` for the original 7.4 series, `feature/beta7-4-maree` for Book I 7.4, `feature/beta7-3-review` for the original 7.3 builds or check out `v1.0.0-beta.7.2` to reproduce the previous release. From the repository root, use Python 3.10+ and Node.js. The standard build needs no third-party packages. Open the generated files in `dist/` as described above.
+Use `main` or check out `v1.0.0-beta.7.4` to reproduce this release. From the repository root, use Python 3.10+ and Node.js. The standard build needs no third-party packages. Open the generated files in `dist/` as described above.
 
 ```sh
 python3 tools/build.py all
@@ -86,7 +92,7 @@ python3 tools/build.py all
 python3 tools/build.py 02-the-last-roman
 ```
 
-To package the seven titles, run `python3 tools/package_beta7.py` with Python 3.10+. The script reopens each archive, checks the file list and CRCs, compares the contained games with the build and writes `dist/saga-beta7-4-4/SHA256SUMS` alongside the seven numbered ZIPs.
+To package the seven titles, run `python3 tools/package_beta7.py` with Python 3.10+. The script reopens each archive, checks the file list and CRCs, compares the contained games with the build and writes `dist/saga-beta7-4/SHA256SUMS` alongside the seven numbered ZIPs.
 
 ## Repository layout
 
@@ -116,6 +122,9 @@ node books/01-house-of-tides/qa/percorso.js
 node books/01-house-of-tides/qa/scelta.js
 for test in sea6 island6 pact6 house6 chest6; do
   node "books/01-house-of-tides/qa/$test.js" dist/Maree.swiftpm/Resources/gioco.js
+done
+for test in inizio745 viaggio745 yrsa745 vallo745; do
+  node "tools/$test.js"
 done
 node tools/stage74_23.js
 node tools/stage74_45.js
@@ -152,7 +161,7 @@ node tools/tides7.js dist/Maree.swiftpm/Resources/gioco.js "$BETA6/dist/Maree.sw
 node tools/resume71.js "$PILOTS"
 ```
 
-The navigation, puzzle and investigation suites exercise selected scenes, alternate gestures, incorrect attempts and saved progress. The roadmap suite checks alternate orders, hints, manual saves and audio levels in Books IV and VI. The isolation suite rebuilds each title without the other six book directories and compares the output byte for byte. To check migration, run `node tools/legacy.js /path/to/beta2/dist` against a separate, clean Beta 2 build containing the seven original `.swiftpm` projects.
+The navigation, puzzle and investigation suites exercise selected scenes, alternate gestures, incorrect attempts and saved progress. The roadmap suite checks alternate orders, hints, manual saves and audio levels in Books IV and VI. The isolation suite rebuilds each title without the other six book directories and compares the output byte for byte. To check migration, run `MAREE_CONTROL=/path/to/frozen/dist node tools/legacy.js /path/to/beta2/dist` with the original Beta 2 projects. The control for Book I must be built from `ef28ead227c93ab5964b207205a3b8760fefeb76`. See [the build and migration checks](.github/workflows/games.yml).
 
 ### Other runtimes and visual checks
 
@@ -172,7 +181,7 @@ python3 tools/expansion_web6.py --dist dist
 
 Use [local playtest tools](tools/devtools/README.md) for a scene inspector, opt-in attempt logging and replay with first-difference reporting. These tools run in separate offline development copies. Their recordings and the route files above use different formats.
 
-On a Mac with Xcode and an installed iPad Simulator, run `python3 tools/apple.py` for the native engine checks and `python3 tools/apple_package.py` to build the actual manifests, verify resources and launch the unmodified apps. Each accepts `--only device` for a device build or `--only simulator` for Simulator checks. Add `--romano` to check only Book II. See the [7.4.4 tests](.github/workflows/romano744.yml), the [7.4 checks for Books II–VII](.github/workflows/saga-beta74.yml), the [main iPad workflow](.github/workflows/ipad.yml) and the [seven-game Beta 7.2 checks](.github/workflows/saga-beta72.yml).
+On a Mac with Xcode and an installed iPad Simulator, run `python3 tools/apple.py` for the native engine checks and `python3 tools/apple_package.py` to build the actual manifests, verify resources and launch the unmodified apps. Each accepts `--only device` for a device build or `--only simulator` for Simulator checks. Add `--romano` to check only Book II. See the [7.4.5 tests](.github/workflows/romano745.yml), the [7.4.4 tests](.github/workflows/romano744.yml), the [7.4 checks for Books II–VII](.github/workflows/saga-beta74.yml), the [main iPad workflow](.github/workflows/ipad.yml) and the [seven-game Beta 7.2 checks](.github/workflows/saga-beta72.yml).
 
 For screenshots, use [visual.py](tools/visual.py) with a fresh destination and a reviewed reference captured on the same renderer, OS and fonts. Pixel comparison requires Pillow. WebKit and the iPad Simulator have separate references.
 
@@ -186,7 +195,7 @@ python3 tools/visual.py compare dist/reference dist/run --platform ipad
 
 **Limiti dei test** · I percorsi automatici verificano le azioni previste. Per valutare il movimento e la risposta al tocco serve una prova diretta su iPad con Swift Playground.
 
-**Test limits** · See [Beta 7.4.4 for Books III–VII](BETA744_SERIE.md), [Beta 7.4 for Books II–VII](BETA74_SERIE.md), [Beta 7.4 for Book I](BETA74.md), the [Beta 7.3 review checks](BETA73.md) and the [Beta 7.2 checks](BETA72.md). The [Beta 7 guide](BETA7.md) and [original verification report](BETA7_TESTS.md) describe the earlier build. Automated routes do not measure branch coverage or determine how the controls and motion feel in Swift Playground on a physical iPad.
+**Test limits** · See [Book II · 7.4.5](BETA745.md), [Beta 7.4.4 for Books III–VII](BETA744_SERIE.md), [Beta 7.4 for Books II–VII](BETA74_SERIE.md), [Beta 7.4 for Book I](BETA74.md), the [Beta 7.3 review checks](BETA73.md) and the [Beta 7.2 checks](BETA72.md). The [Beta 7 guide](BETA7.md) and [original verification report](BETA7_TESTS.md) describe the earlier build. Automated routes do not measure branch coverage or determine how the controls and motion feel in Swift Playground on a physical iPad.
 
 ## Archivio / Archive
 
