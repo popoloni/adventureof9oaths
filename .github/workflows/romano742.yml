@@ -2,11 +2,11 @@ name: L’ultimo romano · 7.4.2 · Volume II
 on:
   push:
     branches: [feature/beta7-4-2-allineamento-ii]
-    paths: ['tools/beta742_series_sha256.txt', '.github/workflows/romano742.yml']
+    paths: ['tools/beta742_series_sha256.txt', 'tools/apple_probe.swift', 'tools/romano742_panels.js', '.github/workflows/romano742.yml']
 permissions:
   contents: read
 concurrency:
-  group: romano742-${{ github.ref }}
+  group: romano742-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: true
 jobs:
   apple:
@@ -64,6 +64,7 @@ jobs:
           mkdir -p "$TRACES"
           node tools/prologo741.js dist/saga-beta7-4-2
           node tools/stanza74.js dist/saga-beta7-4-2
+          node tools/romano742_panels.js dist/saga-beta7-4-2
           node tools/stride74.js dist/saga-beta7-4-2
           node tools/touch-series.js 2
           ROMANO742=1 node tools/scene_samples74.js "$TRACES" dist/saga-beta7-4-2 "$RUNNER_TEMP/samples" 2

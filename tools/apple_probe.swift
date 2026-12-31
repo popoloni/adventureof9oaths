@@ -145,9 +145,21 @@ enum AppleProbe {
                     extra.push("panel('field6');U.fieldSlide6="+i);
                  }
                  for(var a of expeditions6.areas){
+                    // This stop opens only between two actions, never at chapter entry.
+                    // Play the lesson before probing the map, without setting any flags.
+                    if(book.volume===2 && a.id==='canale'){
+                       extra.push("(function(){"+
+                         "enter('c05');U.talk=U.choices=null;"+
+                         "if(walkingAtlas6.area())throw Error('Channel open before lesson');"+
+                         "for(var i=0;i<3;i++){var step=episode().steps[i];"+
+                         "performStep(step,step.need||'');if(U.choices)decision(step.right);if(U.talk)advance(true);}"+
+                         "if(!exploreOpen6()||walkingAtlas6.area().id!=='canale')throw Error('Missing stop after lesson');"+
+                         "})()");
+                       continue;
+                    }
                     var c=storyData.findIndex(function(_,i){return a.on(i);});
                     if(c<0)throw Error('Missing area '+a.id);
-                    extra.push("enter(buildList["+c+"]);U.talk=U.choices=null;if(!exploreOpen6())throw Error('Exploration')");
+                    extra.push("enter(buildList["+c+"]);U.talk=U.choices=null;if(!exploreOpen6()||walkingAtlas6.area().id!=="+JSON.stringify(a.id)+")throw Error('Exploration')");
                  }
                  Object.keys(trialsByStep6).forEach(function(k) {
                    // The same trial is available at Yue's table after either order of discovery.
