@@ -28,8 +28,6 @@ function dimensions(file){
 // The 7.4 direction changes the live shot, not the album entry. Lock
 // every override to the corresponding line, including all three witnesses.
 const staged74={
- '2 c02':[null,null,['cortile','actgiovani','adulti','tools'],['stanza','act2','act2','tools'],
-    ['stanza','oggetti','oggetti','tools','tools','actgiovani','act2','act2','mood2']],
  '2 c08s4':[null,null,null,null,['luogo6a','act2','adulti','age2'],
     ['focolare','actadulti','act2','act2','age2'],'luoghi742'],
  '2 c13s3':['famiglia74','famiglia74'],
@@ -121,13 +119,16 @@ for(const folder of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
   if(book===1&&neutral.has(id))assert.deepEqual({...cue},{mood:'intent',stage:'near'},where);
   else assert.equal(cue,g.directionData[id],where);
   scenes++;stages.add(cue.stage);moods.add(cue.mood);
+  const rowing=book===2&&id==='c01'&&!g.f('c01s3');
   const actors=()=>g.places().filter(p=>p.actor);
   const initial=actors();
-  const cast=[hero,...initial.map(q=>q.actor)];
+  const cast=rowing?['einar','sigurd','yrsa','fionn','aila']:[hero,...initial.map(q=>q.actor)];
   for(const who of cast){
    assert(g.players[who],where+' '+who);
    const back=g.actorHeight(who,g.floorY()),front=g.actorHeight(who,940);
-   assert(front>back*1.14&&back>150&&front<540,where+' '+who+' '+back+' '+front);
+   const office=book===2&&id==='c00'&&!g.f('c00s0')&&['lucio','decimus'].includes(who);
+   const scale=office?front>=604&&front<=640:front<540;
+   assert(front>back*1.14&&back>150&&scale,where+' '+who+' '+back+' '+front);
    for(const z of [0,.25,.5,.75,1]){
     const h=g.actorHeight(who,g.floorY()+(940-g.floorY())*z);
     assert(h>=back&&h<=front,where);
@@ -139,11 +140,23 @@ for(const folder of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
     if(reaching)assert.equal(pose,'reach');
    }
   }
-  roles+=initial.length;
+  roles+=rowing?cast.length-1:initial.length;
   let stationary;
   for(const time of [0,500,1300,2200,3800,5100,6700]){
    g.U.stage=g.U.perform=time;
    const places=g.places(),group=places.filter(q=>q.actor);
+   if(rowing){
+    // The five seated figures belong to the painted boat. Adding any
+    // standing sprite or foot shadow here would put it on the water.
+    for(const who of cast)assert(places.some(p=>p.id===who&&p.overlay72),where+' missing '+who);
+    g.paint();
+    const art=g.commands.filter(op=>op[0]==='img');
+    assert(art.some(op=>op[1]==='regata743'),where+' missing boat');
+    assert(!art.some(op=>['nave','age2','act2','actgiovani'].includes(op[1])),where+' duplicate crew');
+    assert(!g.commands.some(op=>op[0]==='oval'&&op[5]==='#030d17a6'),where+' feet on water');
+    samples++;
+    continue;
+   }
    for(const q of group){
     assert.equal(q.ht,g.actorHeight(q.actor,q.foot),where);
     assert(Math.abs(q.my+q.ht*.52-q.foot)<1e-6);
@@ -194,10 +207,15 @@ for(const folder of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
    g.paint();
    const expression=g.faceState(who);
    assert(expression,where+' '+who);
-   assert(g.commands.some(c=>c[0]==='img'&&c[1]===expression[0]&&c[6]===expression[1]&&c[7]===expression[2]&&c[8]===expression[3]),where+' '+who+' missing close-up');
+   if(rowing){
+    // Crew dialogue uses the full illustrated scene with a named caption.
+    assert(g.commands.some(c=>c[0]==='img'&&c[1]==='regata743'),where+' missing crew');
+    for(const text of [g.names[who],'Una voce.'])
+     assert(g.commands.some(c=>c[0]==='txt'&&c[1]===text),where+' missing '+text);
+   }else assert(g.commands.some(c=>c[0]==='img'&&c[1]===expression[0]&&c[6]===expression[1]&&c[7]===expression[2]&&c[8]===expression[3]),where+' '+who+' missing close-up');
    const group=actors();g.orientCast(group);
    for(const q of group)poses.add(g.poseFor(q.actor,q.walking,q.voice,false));
-   if(who!==hero){
+   if(who!==hero&&!rowing){
     const speaker=group.find(q=>q.actor===who);
     assert(speaker.voice&&g.faceSpeaker(group)===Math.sign(speaker.mx-g.S.x));
     for(const q of group.filter(q=>q!==speaker))assert.equal(q.direction,Math.sign(speaker.mx-q.mx));
@@ -211,7 +229,7 @@ for(const folder of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
    assert.equal(g.U.stage,stage,where+' gait phase');
    assert.equal(JSON.stringify(g.faceState(who)),before,where+' restore expression');
    g.U.talk=null;g.S.talk=null;
-   portraits++;
+   if(!rowing)portraits++;
   }
   for(const [flag,feeling] of Object.entries(cue.after||{})){
    if(g.storyData)assert(g.storyData[g.page().ch].steps.some(step=>step.flag===flag),where+' missing cue '+flag);

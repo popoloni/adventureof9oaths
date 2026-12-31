@@ -9,6 +9,21 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  vm.runInContext(game,g);
  for(const id of g.buildList){
   g.boot('');g.U.mode='play';g.enter(id);g.U.talk=null;g.S.talk=null;
+  if(g.book.volume===2&&id==='c01'&&!g.f('c01s3')){
+   const crew=['einar','sigurd','yrsa','fionn','aila'];
+   const seats=()=>crew.map(who=>{
+    const q=g.places().find(p=>p.id===who);
+    assert(q?.overlay72&&g.hits(q.mx,q.my).some(p=>p.id===who),'missing seat '+who);
+    return [q.mx,q.my,q.w,q.h];
+   });
+   const initial=seats();
+   for(let i=0;i<151;i++){g.tick(i*80);assert.deepEqual(seats(),initial);}
+   g.click('menu');g.frame(15000);
+   assert.deepEqual(seats(),initial);
+   assert(g.boot(raw));g.play();
+   assert.deepEqual(seats(),initial);actors+=crew.length;
+   continue;
+  }
   const cast=()=>g.places().filter(q=>q.actor);
   const a=cast();
   if(!a.length)continue;

@@ -145,6 +145,9 @@
   function bier(p){
     scenePic('morto743');
     person('aila',276,761,428,1);
+    // At the foot of the bier Einar can turn from the body to the
+    // table without standing on either of them or hiding the clasp.
+    actBody('einar',943,771,459,p.focus===1?1:-1,0,false,false,actorSeed('einar'),p.focus===1);
     hot('letter',L('Il messo','The messenger'),589,478,616,306,p.seen&1,597);
     hot('cloak',L('Fibbia','Buckle'),1193,512,238,233,p.seen&2,597);
     zone('t6:back',35,153,213,527);
@@ -158,12 +161,12 @@
     // Three fragments, all taken from the chapter's paintings. The Echo
     // cannot identify the original owner or tell Einar where he arrived.
     scenePic('morto743');box(0,0,1500,1000,0,'#071e33c9');
-    var cuts=[['arrivo743',334,143,249,278],['morto743',545,202,122,136],['morto743',11,63,239,267]];
+    var cuts=[[34,6],[634,6],[34,606]];
     echo.points.forEach(function(q,i){
       var src=cuts[i],x=270+480*i,y=409,done=!!(p.seen&(1<<i));
       box(x-216,y-237,432,474,12,'#071926',p.focus===i?gold:'#a9c5ca',p.focus===i?6:2);
       draw('save');draw('clip',x-210,y-231,420,462,9);
-      draw('img',src[0],x-210,y-231,420,462,src[1],src[2],src[3],src[4]);
+      draw('img','indizi743',x-210,y-231,420,462,src[0],src[1],532,588);
       box(x-210,y-231,420,462,0,done?'#102b4420':'#15345961');draw('restore');
       hot('p'+i,caseValue(q[3]),x,y+32,430,569,done,699);
     });
@@ -175,9 +178,16 @@
     scenePic('stalla743');
     var x=p.focus===0?1220:p.focus===1?737:310;
     actBody('einar',x,768,482,p.focus===0?-1:1,0,false,false,actorSeed('einar'),p.focus>=0);
-    hot('rein',L('Redini','Reins'),986,493,235,423,!!p.seen,676);
-    hot('right',L('La sua destra','Its right'),651,445,401,533,p.focus===1,218);
-    hot('left',L('La sua sinistra','Its left'),1285,434,322,556,p.focus===0,218);
+    if(horse.ready(p)){
+      box(419,118,617,617,15,shade,gold,3);
+      draw('save');draw('clip',427,126,601,601,11);
+      draw('img','indizi743',427,126,601,601,605,605,590,590);
+      draw('restore');
+    }else{
+      hot('rein',L('Redini','Reins'),986,493,235,423,!!p.seen,676);
+      hot('right',L('La sua destra','Its right'),651,445,401,533,p.focus===1,218);
+      hot('left',L('La sua sinistra','Its left'),1285,434,322,556,false,218);
+    }
     var msg=p.focus===0?
       L('Annusa il guanto. Sollevo lo zoccolo anteriore sinistro. Il bordo esterno del ferro è consumato. Quanta strada ha fatto!','It sniffs my glove. I lift its left forehoof. The outside edge of the shoe has worn thin. How far it must have come!'):
       p.focus===1?L('Scatta verso il guanto. Ritraggo la mano. È da questa parte che morde.','It snaps at my glove. I pull back. This is the side it bites on.'):

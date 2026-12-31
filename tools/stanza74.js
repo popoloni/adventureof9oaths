@@ -106,13 +106,15 @@ for(const lang of ['it','en'])for(const assist of ['adventure','classic','story'
   tap(...(reverse?body:buckle));reload();
   assert.match(draw(),lang==='it'?/mattino/:/morning/);
   trial('ok');assert.equal(g.S.trials6.c02s0.choice,reverse?1:0);
-  assert.match(scene('arrivo743'),lang==='it'?/Eco della fibbia/:/Buckle Echo/);
+  assert.match(scene('indizi743'),lang==='it'?/Eco della fibbia/:/Buckle Echo/);
+  assert.equal(g.commands.filter(q=>q[0]==='img'&&q[1]==='indizi743').length,3);
   trial('p1');trial('p2');locked();trial('p0');trial('ok');
   assert.match(scene('stalla743'),lang==='it'?/ferri/:/horseshoes/);
   trial('left');locked();tap(1040,560);trial('right');locked();
   assert.match(draw(),lang==='it'?/morde/:/bites/);reload();
   tap(1290,475);reload();
-  assert.match(draw(),lang==='it'?/consumato/:/worn thin/);
+  assert.match(scene('indizi743'),lang==='it'?/consumato/:/worn thin/);
+  assert(g.commands.some(q=>q[0]==='img'&&q[1]==='indizi743'&&q[6]===605&&q[7]===605));
   if(reverse)tap(198,466);else tap(1199,930);
   speak();step(1);
   assert(g.S.explore6.paths.casa.solved);

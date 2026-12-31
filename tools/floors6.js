@@ -24,6 +24,22 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  const inside=(a,x,y)=>x>=a.x-1e-6&&x<=a.x+a.w+1e-6&&y>=a.y-1e-6&&y<=a.y+a.h+1e-6;
  function check(){
    const room=g.S.room,where=g.book.volume+'/'+g.S.id+'/'+room;
+   if(g.book.volume===2&&g.S.id==='c01'&&!g.f('c01s3')){
+     // This view has painted seats, not walkable furniture. Check the
+     // actual contacts and the point reported by the iPad reviewer.
+     const points=g.places();
+     const crew=['einar','sigurd','yrsa','fionn','aila'];
+     for(const id of crew){
+       const p=points.find(q=>q.id===id);
+       assert(p&&p.overlay72&&g.hits(p.mx,p.my).some(q=>q.id===id),where+' seat '+id);
+     }
+     assert(g.hits(1405,555).some(q=>q.id==='c01s0'),where+' sea observation');
+     for(const q of points){
+       assert(q.overlay72,where+' walk toward '+q.id);
+       assert(g.hits(q.mx,q.my).some(p=>p.id===q.id),where+' inaccessible '+q.id);
+     }
+     return;
+   }
    const {areas}=g.navigationMesh();
    function valid(x,y){assert(areas.some(a=>inside(a,x,y)),where+' off floor '+[x,y]);}
    // In the 410 office the left desk replaces the exterior rampart.

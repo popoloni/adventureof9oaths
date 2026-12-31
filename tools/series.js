@@ -165,6 +165,7 @@ function run(script, assets, lang) {
   }
   function approach(id, dragged) {
     const q = spot(id);
+    const seated = g.book.volume===2 && g.S.id==='c01' && !g.f('c01s3');
     paint();
     assert(!g.at(q.mx, q.my), 'target hidden by control: ' + id);
     let list = g.hits(q.mx, q.my);
@@ -194,6 +195,7 @@ function run(script, assets, lang) {
       button('pick:' + list.findIndex(v => v.id === id));
       count('overlaps');
     }
+    if (seated) assert(q.overlay72 && !g.U.walk && !g.U.reach, 'walk from rowing bench to '+id);
     arrive();
     require('./puzzle-route.js')(g,button);
   }
@@ -339,8 +341,18 @@ function run(script, assets, lang) {
     assert.equal(g.U.stage, before, 'movement during pause');
     g.click('back');
     paint();
+    const seated = g.book.volume===2 && g.S.id==='c01' && !g.f('c01s3');
     for (let x = 1325; x > 200; x -= 100) {
       if (g.hits(x, 908).length || g.at(x, 908) || Math.abs(g.S.x - x) < 160) continue;
+      if (seated) {
+        const seat=[g.S.x,g.S.y], flags=json(g.S.flags);
+        tap(x,908);
+        assert(!g.U.walk && !g.U.reach && !g.U.talk, 'Einar left the rowing bench');
+        g.checkpoint();resume();
+        same([g.S.x,g.S.y],seat,'restored seat');
+        assert.equal(json(g.S.flags),flags,'empty sea changed the story');
+        return;
+      }
       tap(x, 908);
       assert(g.U.walk && !g.U.walk.obj);
       g.tick(g.T + 65);
@@ -385,6 +397,10 @@ function run(script, assets, lang) {
         // early once we actually get there, never from headquarters.
         for(const flag of ['c00s1','c00s2','c00s4','c00s5'])
           assert(!g.places().some(p=>p.id===flag));
+      } else if (g.book.volume===2 && chapter.id==='c02') {
+        // The needle, hem and inner door are inside the room, not in the yard.
+        for(const flag of ['c02s2','c02s3','c02s5'])
+          assert(!g.places().some(p=>p.id===flag));
       } else if (later) {
         const flags = json(g.S.flags), log = g.S.log.length;
         approach(later.id);
@@ -403,6 +419,14 @@ function run(script, assets, lang) {
           const flags=json(g.S.flags), log=g.S.log.length;
           approach('c00s2');
           assert(!g.U.talk && !g.U.choices && g.U.notice && g.U.until>g.T);
+          assert.equal(json(g.S.flags),flags);
+          assert.equal(g.S.log.length,log);
+          count('early');
+        }
+        if(g.book.volume===2 && step.flag==='c02s1'){
+          const flags=json(g.S.flags), log=g.S.log.length;
+          approach('c02s2');
+          assert(!g.U.talk&&!g.U.choices&&!g.has('itemc02s2')&&g.U.notice);
           assert.equal(json(g.S.flags),flags);
           assert.equal(g.S.log.length,log);
           count('early');

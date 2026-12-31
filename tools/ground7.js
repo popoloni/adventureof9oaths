@@ -21,6 +21,13 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  const seen=new Set();
  for(const id of g.buildList){
   g.boot('');g.U.mode='play';g.enter(id);g.advance(true);
+  // The race is a seated close-up. Leave 'nave' unvisited so the
+  // full set-down/restore checks still run on the next walkable deck.
+  if(g.book.volume===2&&id==='c01'&&!g.f('c01s3')){
+   assert.equal(g.S.bag.length,0);
+   assert(!g.places().some(q=>q.loose));
+   continue;
+  }
   if(seen.has(g.S.room)||g.book.closeups.includes(g.S.room))continue;
   const cells=g.navigationMesh().areas;
   if(cells.length<2)continue;
