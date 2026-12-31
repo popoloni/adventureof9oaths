@@ -15,27 +15,73 @@
   function person(id,x,y,h,dir,reach){
     actBody(id,x,y,h,dir,0,false,false,actorSeed(id),!!reach);
   }
-  function landscape(room,x,y,w,h,foot,scale){
+  function landscape(room,x,y,w,h,foot,scale,reverse){
     draw('save');draw('clip',x,y,w,h,14);
     draw('move',x+w/2-750*scale,y+h-30-foot*scale);
-    draw('scale',scale,scale);drawRoom(room);
+    draw('scale',scale,scale);
+    if(reverse){draw('save');draw('move',1500,0);draw('scale',-1,1);}
+    drawRoom(room);
+    if(reverse)draw('restore');
   }
-  function stone(x,y){
-    icon('sasso',x,y-54,197);
-    line([x-13,y-85,x+7,y-42],'#272221',7);
-    line([x-27,y-54,x+23,y-75],'#272221',7);
-    line([x-11,y-83,x+9,y-40],'#dbcda9',3);
-    line([x-25,y-52,x+25,y-73],'#dbcda9',3);
+  // Preserve the three old observation bits, but let each memory stand
+  // on its own illustration. In the Echo the water is on the other side.
+  var memory=trialsByStep6.c08s1.pages[0],previousTrial=trialDraw6;
+  var closeups=[
+    ['croce744',448,44,432,398],
+    ['varco744',178,73,481,444],
+    ['varco744',560,270,337,311]
+  ];
+  trialDraw6=function(){
+    if(U.panel!=='trial6'||U.trial6!=='c08s1'||S.trials6.c08s1.index)return previousTrial();
+    var p=S.trials6.c08s1;
+    scenePic('varco744');box(0,0,1500,1000,0,'#051324c9');
+    box(0,0,1500,150,0,night);
+    emblem(85,77,90);
+    txt(l('ECO','ECHO')+'   /   1 · 2',166,42,24,gold,'bold','left',930);
+    txt(trialText6(memory.title),166,99,48,cream,'book','left',1010);
+    ribbon('t6:pause',l('Pausa','Pause'),1330,78,242,83);
+    txt(trialText6(memory.question),750,199,32,cream,'bold','center',1360);
+    memory.points.forEach(function(q,i){
+      var cut=closeups[i],seen=!!(p.seen&(1<<i)),hot=p.focus===i;
+      var x=48+478*i;
+      draw('save');draw('clip',x,246,448,414,16);
+      draw('img',cut[0],x,246,448,414,cut[1],cut[2],cut[3],cut[4]);
+      if(!seen)box(x,246,448,414,0,'#09253b49');
+      box(x,595,448,65,0,hot?gold:night);
+      txt(trialText6(q[3]),x+224,627,30,hot?ink:cream,'bold','center',390);
+      draw('restore');
+      box(x,246,448,414,16,null,seen?gold:blue,hot?5:2);
+      if(seen)star(x+412,285,18,gold);
+      zone('t6:p'+i,x,246,448,414);
+    });
+    box(0,688,1500,312,0,night);line([65,689,1435,689],gold,2);
+    var words=U.trialMsg6?trialText6(U.trialMsg6):(p.focus<0?l('Tocca le tre immagini per ritrovare il sentiero.','Touch all three memories to find the trail.'):trialText6(memory.points[p.focus][4]));
+    var lines=wrap(words,78);
+    lines.forEach(function(s,i){txt(s,750,760+36*(i-(lines.length-1)/2),31,U.trialMsg6?gold:cream,'normal','center',1350);});
+    ribbon('t6:back',l('Torna','Back'),174,902,254,83);
+    ribbon('t6:hint',l('Indizio','Hint')+'  '+p.help+'/3',475,902,294,83);
+    ribbon('t6:reset',l('Riprova','Reset'),827,902,294,83);
+    if(p.seen===7)ribbon('t6:ok',trialText6(memory.confirm),1251,902,389,83,true);
+    else txt(memory.points.filter(function(q,i){return p.seen&(1<<i);}).length+' / 3',1251,902,35,blue,'book');
+    return true;
+  };
+  function bearing(x,turn,label){
+    // A turn is a change of orientation. Keep the stream, the bank and
+    // the cross together inside the turning frame, without stretching it.
+    draw('save');draw('move',x,414);draw('clip',-226,-164,452,328,14);
+    draw('turn',turn*Math.PI/2);
+    draw('img','croce744',-233,-233,466,466,252,31,568,568);
+    draw('restore');
+    box(x-226,250,452,328,14,null,turn?gold:blue,2);
+    tag(x,283,408,label);
   }
   function river(x,y,dir,arrow){
     // Two permanent bearings and a short drift of leaves after a turn.
     // The positions of all characters are independent of this clock.
     draw('save');draw('move',x,y);
-    box(-93,-126,186,252,19,'#123d4df2','#94cdbf',2);
-    for(var i=0;i<4;i++){
-      var u=-70+i*22;
-      line([u,-105,u-4,-75,u+5,-20,u-3,56,u+3,105],'#6cabb9',2);
-    }
+    draw('save');draw('clip',-93,-126,186,252,19);
+    draw('img','luogo6b',-93,-126,186,252,455,139,189,256);
+    draw('restore');box(-93,-126,186,252,19,'#102637a8','#94cdbf',2);
     var drift=S.still6||S.reduceMotion||S.reducedMotion||U.reduceMotion||
       (typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches)||!U.drift7?0:
       Math.max(0,Math.min(1,(T-U.drift7)/760));
@@ -57,28 +103,28 @@
 
   // At the cross, an alternative to rotating the sketch is to walk up
   // from the bend and face the other bank. Both resolve the same alignment.
-  var chart=trialsByStep6.c08s1.pages[1],drawChart=chart.draw;
+  var chart=trialsByStep6.c08s1.pages[1];
   chart.sites=2;
   chart.title=t('Da che parte veniva?','Which way was he coming from?');
-  chart.question=t('Confronta il disegno con la corrente oppure cambia sponda all’ansa.',
-                   'Compare the sketch to the current or change banks at the bend.');
+  chart.question=t('Orienta l’Eco seguendo la corrente, oppure torna alla pietra dall’ansa.',
+                   'Align the Echo with the current, or return to the stone from the bend.');
   chart.draw=function(p,button){
     var onFoot=!!(p.seen&1),rock=!!(p.seen&2);
     if(!onFoot){
-      drawChart(p,button);
+      bearing(403,0,l('Il sentiero','The trail'));
+      bearing(1095,2+Math.max(0,p.focus),l('L’Eco','The Echo'));
+      button('turn',l('Ruota l’Eco','Turn the Echo'),1095,636,385,true);
       button('walk',l('Vai all’ansa','Walk to the bend'),403,636,385);
       river(750,420,1,2+Math.max(0,p.focus));
     }else{
       var other=p.focus===2;
-      landscape(rock?'bosco':'luogo6b',58,249,934,332,816,.64);
-      if(other){draw('move',1500,0);draw('scale',-1,1);drawRoom('bosco');}
-      if(rock)stone(627,816);
-      person('einar',812,816,360,-1,true);
+      landscape(rock?'croce744':'luogo6b',58,249,934,332,816,.64,!rock||other);
+      person('einar',rock?(other?854:646):861,816,360,other?-1:1,rock);
       draw('restore');
       tag(270,286,381,rock?l('Pietra incisa','Carved stone'):l('Ansa','Bend'));
       river(1220,409,other?-1:1,2);
       tag(1220,559,400,other?l('Acqua a destra','Water on the right'):l('Acqua a sinistra','Water on the left'));
-      button('chart',l('Disegno','Sketch'),303,636,326);
+      button('chart',l('Confronta','Compare'),303,636,326);
       if(rock)button('reverse',l('Gira intorno','Walk around'),750,636,361);
       button(rock?'walk':'stone',rock?l('Ansa','Bend'):l('Risali alla pietra','Up to the stone'),1197,636,429);
     }
@@ -95,10 +141,10 @@
     if(p.focus===2)return t('Einar • Ora combaciano. Chi ha lasciato il segno veniva dalla parte opposta.','Einar • They match. Whoever left the mark was coming the other way.');
     if(p.seen===1)return t('L’acqua mi scorre a sinistra. Dall’ansa posso risalire fino alla croce.','Water flows to my left. From the bend I can walk up to the cross.');
     if(p.seen===3)return t('Einar • Nell’Eco avevo l’acqua a destra. Posso guardare la pietra da un altro lato.','Einar • In the Echo, water was on my right. I can look at the stone from the other side.');
-    return earlier(3)?t('La croce è quella del sentiero laterale. L’oro segue il disegno, l’azzurro le foglie.',
-                       'It’s the cross on the side path. Gold follows the sketch, pale blue follows the leaves.'):
-                      t('La freccia d’oro segue il disegno. Le foglie seguono la corrente, in azzurro.',
-                       'Gold follows the sketch. The leaves follow the current, in pale blue.');
+    return earlier(3)?t('La croce è quella del sentiero laterale. L’oro indica l’Eco, l’azzurro il corso dell’acqua.',
+                       'It’s the cross on the side path. Gold shows the Echo, blue the flowing water.'):
+                      t('La freccia d’oro segue l’Eco. Le foglie seguono la corrente, in azzurro.',
+                       'Gold follows the Echo. The leaves follow the current, in pale blue.');
   };
   chart.check=function(p){
     if(p.focus!==2){
@@ -109,8 +155,8 @@
           'Sigurd stops. My arrow cuts across the stream. Follow the leaves.');
     }
   };
-  chart.hints[2]=t('Ruota due volte il disegno o risali dall’ansa e gira intorno alla pietra.',
-                    'Turn the sketch twice or walk up from the bend and around the stone.');
+  chart.hints[2]=t('Ruota due volte l’Eco o risali dall’ansa e gira intorno alla pietra.',
+                    'Turn the Echo twice or walk up from the bend and around the stone.');
 
   // A fork under fire. The bridge remains a useful dead end. Retreat, hints
   // and a reload preserve the observation, even if the player skips the lines.
@@ -130,20 +176,19 @@
     return !!(p&&p.seen&1)||!!(earlier(2)&&d.authors&&d.authors[2]==='einar');
   }
   function route(p,button){
-    var i=at(p),y=[0,801,797,812,839,825][i];
+    var i=at(p),y=[0,808,828,820,830,825][i];
     landscape(gorge.sites[i][1],43,246,926,426,y,.67);
     if(i===2){
       box(0,0,1500,1000,0,'#400c1033');
-      [766,905,1139].forEach(function(x,j){
-        var y=785-j*53;
+      [613,759,907].forEach(function(x,j){
+        var y=523-j*35;
         line([x+197,y-145,x,y],'#271c12',10);
         line([x+194,y-145,x,y],'#f4c07c',4);
         poly([x+180,y-134,x+197,y-161,x+215,y-150,x+192,y-129],'#a52e20');
         poly([x-12,y+9,x+5,y-16,x+19,y-2],'#ccd3c8');
       });
     }
-    if(i===3)stone(547,y);
-    person('einar',i===2?461:i===3?735:694,y,384,i===3||i===2?-1:1,i===3);
+    person('einar',[0,747,397,587,713,511][i],y,375,1,i===3);
     draw('restore');
     tag(291,288,448,towards(i));
     if(i===1||i===4)tag(233,610,334,i===1?l('← Acqua a sinistra','← Water on the left'):l('A monte →','Upstream →'),blue);

@@ -32,12 +32,20 @@ for(const pkg of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
         const room=a.room?.(i,g.page().ch,site)||a.sites[i][1];
         if(g.episodeFloors?.[room]||g.expeditions6.views[room]){
           const shadow=g.commands.find(op=>op[0]==='oval'&&op[5]==='#030d17a6');
+          // Only the two close-ups of Domnall's ledger and the cart wheel
+          // deliberately fill the screen. Aila is looking straight at them.
+          if(v===2&&a.id==='caithness'&&(i===2||i===4)){
+            assert.equal(room,'carro744');
+            assert(!shadow&&a.reconstruction(g.page().ch),at+' missing close-up');
+            assert(g.commands.some(op=>op[0]==='img'&&op[1]===room&&op[4]===1500&&op[5]===1000&&op[8]>0&&op[8]<900));
+            return;
+          }
           assert(shadow,at+' no foot contact');
           const y=shadow[2]+2;
           const lane=g.expeditions6.views[room];
           if(lane){
             assert(g.commands.some(op=>op[0]==='img'&&op[1]===room),at+' unpainted '+room);
-            assert(shadow[1]>=lane[0]&&shadow[1]<=lane[1]&&y===lane[2],at+' unsafe lane '+room);
+            assert(shadow[1]>=lane[0]&&shadow[1]<=lane[1]&&y===lane[2],at+' unsafe lane '+room+' at '+[shadow[1],y]+' in '+lane);
             newLocations.add(v+'/'+room);
           }else assert(g.episodeFloor(room).areas.some(r=>g.inside(r,shadow[1],y)),at+' '+room+' unsafe '+shadow[1]+','+y);
           counts.feet++;
@@ -68,8 +76,9 @@ for(const pkg of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
           assert(g.f(step.flag),at+' missing '+step.flag);
         }
       }
-      // Isolated checkpoints for the post-event gate tests only.
-      for(const f of flags)g.S.flags[f]=true;
+      // Build the post-event checkpoints through mark, so moving to a
+      // flooded or newly unlocked view also projects feet onto its floor.
+      for(const f of flags)g.mark(f);
       g.tick(g.T+1200);
       tap('explore6');assert.equal(g.U.panel,'explore6');
       return g.walkingAtlas6.area();
@@ -166,7 +175,25 @@ for(const pkg of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
       tap('x6map');paint();assert(!g.targets.some(t=>t.id==='x6again:'+site),at+' bypass via map');
       tap('x6exit');
     }
-    if(v===2){blocked(9,1,4);blocked(12,7,8);}
+    if(v===2){
+      blocked(9,1,4);blocked(12,7,8);
+      // The usual atlas loop starts at one chapter per area. Check the
+      // additional locations unlocked by the race, the letter and the flood,
+      // and the different destinations around the fort later in the story.
+      for(const [ch,index,key,flags] of [
+        [1,0,'sbarco744',['c01s3']],[4,4,'camera744'],
+        [6,5,'lettera744',['c06s0','c06s1','c06s2','c06s3']],
+        [10,4,'presidio744',['c10s0']],[11,5,'grata744'],[11,7,'archivio744'],
+        [11,7,'allagato744',['c11s0','c11s1']],
+        [13,7,'sigilli744'],[14,4,'banco744'],[15,7,'reliquie744'],[17,4,'aldred744'],[18,7,'magazzino744']
+      ]){
+        const a=chapter(ch,flags);navigate(a,index);
+        assert.equal(a.sites[index][1],key);
+        tap('x6find');saveLoad();paint();
+        assert.equal(d().at,index);assert(d().seen.includes(index));
+        tap('x6exit');
+      }
+    }
     if(v===3){blocked(15,4,7);blocked(15,8,7);}
     if(v===4){blocked(13,6,7);blocked(13,4,7);blocked(13,8,7);}
     if(v===5){blocked(16,0,1,['c15s4']);blocked(16,2,1,['c15s4']);stranded(15,1,'c15s4');}
@@ -175,5 +202,5 @@ for(const pkg of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
   }
 }
 assert.equal(counts.books,6);assert(counts.follow>0);
-counts.newViews=newLocations.size;assert.equal(counts.newViews,25,[...newLocations].join(' '));
+counts.newViews=newLocations.size;assert.equal(counts.newViews,59,[...newLocations].join(' '));
 console.log('PASS exploration IT + EN',counts);

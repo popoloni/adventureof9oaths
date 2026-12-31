@@ -156,7 +156,8 @@
  var wall=expeditions6.areas.find(function(a){return a.id==='vallo';});
  var open=exploreOpen6,oldStart=wall.start,desc=wall.description7,returned=wall.returned,paint=wall.paint;
  function site(c){
-   if(c===13)return f('c13s2')?4:7;
+   if(c===9)return f('c09s1')?1:f('c09s0')?0:3;
+   if(c===13)return f('c13s2')&&!f('c13s4')?6:7;
    if(c===16)return f('c16s0')?8:7;
    if(c===17)return f('c17s3')?7:4;
    if(c===18)return f('c18s4')?4:f('c18s3')?8:7;
@@ -166,10 +167,14 @@
  exploreOpen6=function(){
    if(!open())return false;
    var c=page().ch;
-   if(c>=13&&c<=18){
-    var d=S.explore6.paths.vallo,j=site(c),here=S.id+'-'+j;
+   if(c>=8&&c<=18){
+    var a=walkingAtlas6.area();
+    var d=S.explore6.paths[a.id],j=a.start(c),here=S.id+'-'+j;
+    if(c===10&&f('c10s3'))here+='-yard';
+    if(c===11&&f('c11s0'))here+=f('c11s5')?'-dry':'-wet';
     if(d.site742!==here){
-      d.site742=here;d.at=j;d.map=false;d.x=j===8?203:j===7?186:154;
+      var lane=expeditions6.views[a.sites[j][1]];
+      d.site742=here;d.at=j;d.map=false;d.x=lane?lane[0]:203;
       if(!d.visited.includes(j))d.visited.push(j);
       save();
     }
@@ -179,7 +184,7 @@
  function detail(i,c){
    if(i===6&&c>=16)return !f('c16s4')?'Due posti asciutti vicino al secchio.~Two dry places beside the bucket.':'Sigurd ed Einar hanno parlato qui. Solo loro conoscono le parole.~Sigurd and Einar spoke here. Only they know the words.';
    if(i===7&&c===17&&f('c17s3'))return 'Un nodo per anno. Solo la piena ha due testimoni.~One knot per year. Only the flood has two witnesses.';
-   if(i===4&&c===13&&f('c13s2')&&!f('c13s3'))return 'Mara ha lasciato il panno accanto al secchio. Torna alla storia per raccoglierlo.~Mara left the cloth beside the bucket. Return to the story to take it.';
+   if(i===6&&c===13&&f('c13s2')&&!f('c13s3'))return 'Mara ha lasciato il panno accanto al secchio. Torna alla storia per raccoglierlo.~Mara left the cloth beside the bucket. Return to the story to take it.';
  }
  wall.description7=function(i,c,d){return detail(i,c)||desc&&desc(i,c,d);};
  wall.returned=function(i,c,d){return detail(i,c)||returned&&returned(i,c,d);};
