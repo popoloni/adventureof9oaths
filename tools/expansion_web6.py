@@ -88,7 +88,17 @@ for (const c of storyData) {
     if (S.id!==c.id) throw Error('chapter '+c.id);
     speech();
     const area = walkingAtlas6.area();
-    if (!out.walk && area) out.walk = {raw, sites:area.sites, id:area.id};
+    if (!out.walk && area) {
+        // Copy dynamic locations while their own chapter is still active.
+        // Deferring access until JSON serialization would use epilogue flags.
+        const sites=area.sites.map((row,i)=>{
+            const site=Array.from(row);
+            if(book.volume===2 && book.revision==='7.4.4' && area.description7)
+                site[3]=area.description7(i,page().ch)||site[3];
+            return site;
+        });
+        out.walk={raw,sites,id:area.id};
+    }
     for (const step of c.steps) {
         if (step.pair) combine(...step.pair);
         else performStep(step,step.need||'');
@@ -270,6 +280,15 @@ class Probe:
                 book = self.data["book"]
                 custom = STAGED.get((book["volume"], speech["key"]), [])
                 shot = custom[index] if book.get("revision") in ("7.4","7.4.1","7.4.2","7.4.3","7.4.4") and index < len(custom) else None
+                if book["volume"] == 2 and book.get("revision") == "7.4.4":
+                    # The close-up of the key opens the offer. The album
+                    # still records the original full-size scene.
+                    shot = {
+                        ("c16s2", 0): "offerta744",
+                        ("c08s4", 4): "luogo6a",
+                        ("c08s4", 5): "rifugio744",
+                        ("c08s4", 6): "luoghi742",
+                    }.get((speech["key"], index), shot)
                 if shot:
                     expected = []
                     names = [self.data["images"][op[0]] for op in self.state["painted"]]
@@ -334,8 +353,22 @@ class Probe:
                 i = self.state["boards"][flag]["index"]
                 if i not in seen:
                     seen.add(i)
-                    self.visible(trial["pages"][i]["title"])
-                    self.visible(trial["pages"][i]["prompt"])
+                    if flag == "c02s0" and self.data["book"]["volume"] == 2 and self.data["book"].get("revision") in ("7.4.3", "7.4.4"):
+                        # The three custom screens use time and place headers
+                        # with individual prompts for each phase.
+                        heading, prompt = [
+                            (["La sera · Stanza del messo", "Evening · Messenger’s room"],
+                             ["Aila si ferma accanto alla porta.", "Aila stops by the door."]),
+                            (["Mattino · Eco della fibbia", "Morning · Buckle Echo"],
+                             ["La fibbia scivola dal panno.", "The buckle slips off the cloth."]),
+                            (["Stalle · I ferri del cavallo", "Stables · The horseshoes"],
+                             ["Sigurd mi presta il guanto.", "Sigurd lends me his glove."])
+                        ][i]
+                        self.visible(heading)
+                        self.visible(prompt)
+                    else:
+                        self.visible(trial["pages"][i]["title"])
+                        self.visible(trial["pages"][i]["prompt"])
                     self.capture(f"trial-{flag}-{i}")
                     self.tap("t6:hint")
                 self.tap("t6:" + step)
