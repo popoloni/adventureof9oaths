@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Chapter 2 of The Last Roman. Use the actual illustrated coordinates,
-// including the ends of the hanging cloth, rather than a generated route.
+// from the kitchen yard to the body, buckle, horse and finally the cloak.
 // Run after building volume II. An extracted dist folder is also accepted.
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
@@ -76,22 +76,54 @@ for(const lang of ['it','en'])for(const assist of ['adventure','classic','story'
     draw();assert(!g.targets.some(q=>q.id==='t6:ok'));
     assert(!g.f('c02s0'));
   }
-  speak();step(0);room(true);
-  for(const [x,y] of [[901,478],[934,479],[918,516],[929,553]])target(x,y,'c02s0');
+  function scene(sheet){
+    const text=draw();
+    assert(g.commands.some(c=>c[0]==='img'&&c[1]===sheet),sheet+' missing at '+text);
+    return text;
+  }
+  for(const [i,sheet] of ['archivio','archivio','arrivo743','caduta743','scena6_0','scena6_0','cortile','cortile'].entries()){
+    assert.equal(g.U.talk.index,i);
+    if(reverse)reload();
+    scene(sheet);
+    assert.equal(!!g.S.album6?.includes(0),i>=4);
+    button('next');
+  }
+  step(0);scene('cortile');
+  for(const id of ['c02s2','c02s3','c02s5'])assert(!g.places().some(q=>q.id===id));
+  for(const [x,y] of [[1210,515],[1265,570],[1320,631]])target(x,y,'c02s0');
+  if(reverse){
+    button('explore6');assert.equal(g.S.explore6.paths.casa.at,1);
+    if(lang==='en')button('x6to:4');
+    button('x6messo');assert(!g.f('c02s0'));finish();
+  }else use(1265,570,'c02s0');
+  assert.equal(g.U.panel,'trial6');locked();
+  assert.doesNotMatch(scene('morto743'),/Haldor|Rivedo|remember|lettera/);
+  const body=[594,450],buckle=[1190,500];
+  tap(...(reverse?buckle:body));locked();reload();
+  assert.equal(g.S.trials6.c02s0.seen,reverse?2:1);
+  tap(171,384);assert(!g.U.panel);assert(!g.f('c02s0'));
+  use(1265,570,'c02s0');scene('morto743');
+  tap(...(reverse?body:buckle));reload();
+  assert.match(draw(),lang==='it'?/mattino/:/morning/);
+  trial('ok');assert.equal(g.S.trials6.c02s0.choice,reverse?1:0);
+  assert.match(scene('arrivo743'),lang==='it'?/Eco della fibbia/:/Buckle Echo/);
+  trial('p1');trial('p2');locked();trial('p0');trial('ok');
+  assert.match(scene('stalla743'),lang==='it'?/ferri/:/horseshoes/);
+  trial('left');locked();tap(1040,560);trial('right');locked();
+  assert.match(draw(),lang==='it'?/morde/:/bites/);reload();
+  tap(1290,475);reload();
+  assert.match(draw(),lang==='it'?/consumato/:/worn thin/);
+  if(reverse)tap(198,466);else tap(1199,930);
+  speak();step(1);
+  assert(g.S.explore6.paths.casa.solved);
+  assert.equal(g.S.explore6.paths.casa.at,4);
+  assert.match(g.fieldNotes6()[0].body,lang==='it'?/viaggio lungo/:/long journey/);
+  room(true);
   for(const [x,y] of [[1271,479],[1335,500],[1404,545]])target(x,y,'c02s3');
   target(272,493,'c02s5');
-  if(reverse){
-    visit(true);use(870,744,'c02s2');step(0);assert(!g.has(needle));
-  }
-  use(reverse?929:918,reverse?553:516,'c02s0');
-  assert.equal(g.U.panel,'trial6');locked();
-  assert.match(draw(),lang==='it'?/seguire Haldor e aiutare Runa/:/follow Haldor and help Runa/);
-  trial(reverse?'cloak':'letter');locked();reload();
-  trial(reverse?'letter':'cloak');trial('ok');
-  assert.equal(g.S.trials6.c02s0.choice,reverse?1:0);
-  trial('p1');trial('p2');locked();trial('p0');trial('ok');
-  trial('left');locked();trial('rein');trial('right');locked();
-  trial('left');trial('ok');speak();step(1);
+  for(const [x,y] of [[901,478],[934,479],[918,516],[929,553]])
+    assert(!g.hits(x,y).some(q=>q.id==='c02s0'),'Cloth opened the investigation');
+  if(reverse){use(870,744,'c02s2');step(1);assert(!g.has(needle));}
   use(410,586,'runa');speak();step(2);
   use(870,744,'c02s2');speak();step(3);
   assert(g.has(needle));room(false);reload();

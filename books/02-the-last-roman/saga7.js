@@ -17,96 +17,7 @@
   function spec(flag,title,label,page){
     trialDefine6(flag,{title:title,label:label,pages:[page]});
   }
-  function state(k){return S.trials6&&S.trials6[k];}
-  var keeper=trialsByStep6.c02s0;
-  keeper.choices=3;
-  keeper.pages[0].confirm=t('Verifica alle stalle','Check the stables');
-  // The recollections may be revisited in either order. The envelope
-  // still passes from Runa to Haldor, before the next morning's accident.
-  var court={
-    title:t('Il cortile del messo','The messenger’s yard'),label:t('Einar · Il primo gesto','Einar · A first move'),
-    question:t('Rivedo il cortile. Devo seguire Haldor e aiutare Runa. Da chi comincio?','I see the yard again. I must follow Haldor and help Runa. Who comes first?'),
-    sites:2,inspect:true,
-    draw:function(p,b){
-      box(61,251,860,414,15,deep,bronze,2);
-      if(p.focus===1){
-        vista('cortile');person('runa',543,806,438,1,true);person('einar',981,807,392,-1,true);
-        icon('panno',765,585,198);draw('restore');
-      }else if(p.focus===0){
-        vista('cortile');person('runa',475,806,433,1,true);
-        peopleSprite(['adulti',621,0,276,509],953,817,461,-1,0,false,false,0,false,'stand');
-        icon('lettera',711,600,128);draw('restore');
-      }else draw('img','scena6_0',69,258,838,399);
-      button(b,'letter',t('Segui Haldor','Follow Haldor'),0,!!(p.seen&1));
-      button(b,'cloak',t('Aiuta Runa','Help Runa'),1,!!(p.seen&2));
-      card(952,549,462,L('Prima traccia','First lead'),p.focus<0?'…':(p.seen===3?1-p.focus:p.focus)?
-        L('Orlo rifatto','Restitched hem'):L('Busta chiusa','Sealed letter'),p.seen===3);
-    },
-    tap:function(p,id){
-      if(id!=='letter'&&id!=='cloak')return;
-      var i=id==='letter'?0:1;
-      if(p.seen===3)return;
-      p.focus=i;p.seen|=1<<i;
-    },
-    caption:function(p){
-      if(p.focus===0)return p.seen===3?
-        t('Runa ha dato la busta a Haldor. Al mattino libero il tavolo. La fibbia scivola dal panno!',
-          'Runa gave Haldor the envelope. In the morning I clear the table. The buckle slips off the cloth!'):
-        t('Runa esita. La lettera è per lei. Poi dà la busta a Haldor. Che cosa ho visto con Runa?',
-          'Runa hesitates. The letter is for her. Then she hands the envelope to Haldor. What did I see with Runa?');
-      if(p.focus===1)return p.seen===3?
-        t('Un filo chiaro sotto l’orlo. Al mattino libero il tavolo per il sacerdote. La fibbia scivola dal panno!',
-          'A pale thread under the hem. In the morning I clear the table for the priest. The buckle slips off the cloth!'):
-        t('Solleviamo il mantello. Sotto l’orlo corre un filo chiaro. Ripenso alla busta di Runa.',
-          'We lift the cloak. A pale thread runs under the hem. I think back to Runa’s envelope.');
-      return t('Scelgo quale dei due raggiungere per primo. Poi raggiungo l’altro.','I can reach them both, in either order.');
-    },
-    ready:function(p){return p.seen===3;},
-    check:function(p){p.choice=1-p.focus;},
-    hints:[t('Osserva chi si muove.','Watch who moves.'),t('Il panno può aspettare.','The cloth can wait.'),t('Segui Haldor e aiuta Runa, nell’ordine che preferisci.','Follow Haldor and help Runa in either order.')],
-    confirm:t('Afferra la fibbia','Catch the buckle')
-  };
-  keeper.pages.unshift(court);
-  var horse={
-    title:t('Dalla parte del cavallo','The horse’s side'),label:t('Einar · Le stalle','Einar · Stables'),
-    question:t('Che cosa posso verificare qui, senza conoscere il nome del cavaliere?','What can I check here without knowing the rider’s name?'),
-    sites:1,focusCount:2,
-    draw:function(p,b){
-      vista('stalle');person('sigurd',415,810,417,1,true);person('einar',p.focus===0?625:1177,844,375,-1,p.focus===0);draw('restore');
-      // Revisit the horse seen in the yard. The stones in the background
-      // belong to the recollection, separate from the stable foreground.
-      draw('save');draw('clip',380,278,250,231,15);
-      draw('img','mare742',380,278,250,231,28,4,195,180);draw('restore');
-      box(380,278,250,231,15,null,p.focus===1?'#e98e73':bronze,3);
-      if(p.seen){
-        box(344,517,321,100,10,deep,bronze,2);
-        txt(L('Segni dei denti','Bite marks'),504,547,25,cream,'bold','center',300);
-        txt(L('Redine destra','Right rein'),504,585,26,gold,'book','center',300);
-      }
-      button(b,'rein',t('Prova la redine','Test the rein'),0,!!p.seen);
-      button(b,'left',t('Guanto a sinistra','Glove on the left'),1,p.focus===0);
-      button(b,'right',t('Guanto a destra','Glove on the right'),2,p.focus===1);
-    },
-    tap:function(p,id){
-      if(id==='rein'){p.seen=1;p.focus=-1;}
-      if(id==='left'||id==='right'){
-        if(!p.seen)return t('Il cavallo punta le orecchie. Prima controllo il cuoio.','The horse pricks its ears. I check the leather first.');
-        p.focus=id==='left'?0:1;
-      }
-    },
-    caption:function(p){
-      if(p.focus===1)return t('I denti si chiudono sul guanto. Ritraggo la mano.','Its teeth close on the glove. I draw back.');
-      if(p.focus===0)return t('Mi annusa, come ieri con Sigurd. So come accostarmi al cavallo. Non so di chi fosse la fibbia.','It sniffs me, just as it sniffed Sigurd yesterday. I know how to approach the horse. I still don’t know whose buckle it was.');
-      if(p.seen)return t('La redine destra è piena di morsi. La sinistra scorre libera.','The right rein is covered in bite marks. The left slips freely.');
-      if(p.choice===1)return t('Runa • Hai visto il filo chiaro. Ora guarda le due strisce di cuoio.','Runa • You noticed the pale stitch. Now look at both leather straps.');
-      return t('Sigurd • La busta è nelle mani di mio padre. Almeno il cavallo è ancora qui.','Sigurd • Father has the letter. At least the horse is still here.');
-    },
-    ready:function(p){return !!p.seen&&p.focus===0;},
-    hints:[t('Il cavallo si difende.','The horse defends itself.'),t('Confronta le redini.','Compare the reins.'),t('Prova il cuoio, poi offri il guanto da sinistra.','Test the leather, then offer the glove from the left.')],
-    confirm:t('Torna da Runa','Back to Runa')
-  };
-  keeper.pages.push(horse);
-
+  // The messenger's walk, buckle Echo and stables are installed by messo743.
   var dig={
     room:'rovine',question:t('Come trovo l’angolo del muro sotto l’erba?','How do I find the corner of the wall under the grass?'),
     focusCount:3,
@@ -332,10 +243,6 @@
     var rows=notes();
     if(f('c16s4')&&heroId()==='einar')rows.unshift({title:L('Il pozzo','The well'),body:caseValue([quiet,translations.en[quiet]])});
     if(f('c16s2')&&canRead())rows.unshift({title:L('La chiave','The key'),body:L('Lucius mi ha offerto il suo nome. La risposta spetta a me.','Lucius offered me his name. The answer is mine.')});
-    if(f('c02s0')&&S.id==='c02'&&state('c02s0')&&state('c02s0').choice<2)
-      rows.unshift({title:L('Il primo gesto','First move'),body:state('c02s0').choice===0?
-        L('Ho ricostruito prima la consegna. Runa ha esitato prima di dare a Haldor la busta indirizzata a lei.','I traced the handover first. Runa hesitated before giving Haldor the envelope addressed to her.'):
-        L('Ho osservato prima il mantello con Runa. La busta che ha dato a Haldor è un’altra pista.','I examined the cloak with Runa first. The envelope she gave Haldor is another lead.')});
     return rows;
   };
 
@@ -346,10 +253,9 @@
       var fires=p.seen&3;
       if(fires!==[0,1,2,3,3][p.focus+1])return false;
     }
-    if(page===horse&&p.focus>=0&&!p.seen)return false;
     if(page===well&&p.seen&&p.focus<1)return false;
     if(page===wax&&!!p.seen!==(p.focus>=0))return false;
-    if([court,horse,dig,wax,sources,clasp,tower,well].includes(page)&&p.done)return page.ready(p)&&(page!==sources||p.focus===2);
+    if([dig,wax,sources,clasp,tower,well].includes(page)&&p.done)return page.ready(p)&&(page!==sources||p.focus===2);
     return true;
   };
   // Older saves tracked only the buckle Echo. Do not invent a first witness.

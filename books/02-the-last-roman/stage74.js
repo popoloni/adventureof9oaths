@@ -28,7 +28,7 @@
  // The iron peg, the pool of lamplight, the folded hem and the door belong
  // to the painting. Keep the same touch points at every presentation scale.
  var messenger={
-   c02s0:[918,516,132,142],c02s2:[870,744,144,128],
+   c02s0:[1265,530,241,332],c02s2:[870,744,144,128],
    c02s3:[1335,500,196,164],c02s5:[187,439,228,452],
    c02x0:[574,770,118,116]
  };
@@ -37,8 +37,8 @@
    var a=steps[i];
    a.goal=goal;a.hint=hint;scenes.c02.tasks[i]=[a.flag,goal,hint];
  }
- instruction(0,word('Sposta il panno appeso','Move the hanging cloth'),
-   word('Tocca il panno appeso al ferro sul lato destro dell’arco di pietra.','Tap the cloth on the iron peg on the right side of the stone arch.'));
+ instruction(0,word('Raggiungi il messo','Go to the messenger'),
+   word('Dal cortile entra nella stanza del morto. Tocca la porta di legno sotto la scala a destra.','From the yard, enter the dead man’s room. Tap the wooden door under the stairs on the right.'));
  instruction(1,steps[1].goal,word('Parla con Runa, accanto alla porta di sinistra.','Talk to Runa by the door on the left.'));
  instruction(2,word('Raccogli l’ago del morto','Pick up the dead man’s needle'),
    word('Tocca l’ago col filo blu sul pavimento illuminato, sotto il panno.','Tap the needle with the blue thread on the lit floor below the cloth.'));
@@ -57,7 +57,7 @@
  // Leave the door and the tabletop uncovered. The other chapters using
  // this backdrop retain their regular cast positions.
  var slots=castPoints;
- castPoints=function(n){return S.id==='c02'&&n===2?[[410,818],[1110,857]]:slots(n);};
+ castPoints=function(n){return S.id==='c02'&&n===2?(f('c02s0')?[[410,818],[1110,857]]:[[368,814],[992,840]]):slots(n);};
  function roomProps(flags){
    var hem=messenger.c02s3,x=hem[0],y=hem[1],rein=messenger.c02x0;
    oval(x,y+24,88,17,'#130d08a3');
@@ -80,15 +80,17 @@
  Object.defineProperty(house.sites,4,{enumerable:true,get:function(){
    return S&&S.id==='c02'?hemSite:originalSite;
  }});
- house.start=function(c){return c===3?3:previousStart(c);};
+ house.start=function(c){return c===3?3:c===2&&!f('c02s0')?1:previousStart(c);};
  house.paint=function(i,c,d){
    if(i===4&&c===2){
+     if(!f('c02s0')){scenePic('morto743');return;}
      roomProps(S.flags);
      if(!f('c02s2'))icon('ago',messenger.c02s2[0],messenger.c02s2[1],80);
    }else if(i===3&&c===3)shed(S.flags);else if(basePaint)basePaint(i,c,d);
  };
  house.description7=function(i,c,d){
    if(i===4&&c===2){
+     if(!f('c02s0'))return 'Il messo è nella stanza accanto alla cappella. Tocca «Esamina il messo» per avvicinarti con Aila.~The messenger lies beside the chapel. Tap “Examine the body” to approach with Aila.';
      if(f('c02s3'))return 'La striscia di pergamena era nascosta nella fodera.~The strip of parchment was hidden in the lining.';
      if(f('c02s2'))return 'L’orlo ha un punto nuovo. Tocca «Alla storia» per usare l’ago sulla cucitura blu.~There’s a new stitch in the hem. Tap “Story” to use the needle on the blue stitching.';
      return 'Un punto sull’orlo è più recente. Qui puoi solo osservare. Tocca «Alla storia» per raccogliere l’ago dopo aver parlato con Runa.~One stitch in the hem is newer. You can only look here. Tap “Story” to pick up the needle after speaking to Runa.';
@@ -140,9 +142,11 @@
  var place=placeObject;
  placeObject=function(a,live){
    if(messenger[a.flag]){
+     if(!f('c02s0')&&a.flag!=='c02s0'&&a.flag!=='c02x0')return;
      var m=messenger[a.flag];
      h(a.id,a.label,m[0],m[1],m[2],m[3],interactable(a.label,a,live||a.kind==='*'),live?a.need:'');
      var q=building[building.length-1];q.entry=a;
+     if(a.flag==='c02s0')q.stance72=[1265,778];
      if(a.flag==='c02s3')q.stance72=[1390,853];
      if(a.flag==='c02s5')q.stance72=[150,813];
      return;
@@ -197,6 +201,11 @@
  drawRoom=function(id,ch,flags){
    var c=ch===undefined?page().ch:ch,o=ch===undefined?S.flags:(flags||{});
    var talk=ch===undefined&&U.talk;
+   if(c===2&&id==='stanza'&&!o.c02s0){
+     scenePic('cortile');icon('corda',messenger.c02x0[0],messenger.c02x0[1],106);
+     if(ch===undefined&&S.assist!=='classic'&&!U.talk&&!U.panel)badge(1265,408,L('Dal messo','Messenger'),313);
+     return;
+   }
    if(c===1&&id==='nave'&&o.c01s3)return room('porto',ch,flags);
    if(c===3&&id==='porto')return shed(o);
    if(c===6&&id==='strada'&&o.c06s2&&!(talk&&talk.step74==='c06s2'&&!talk.index)){
@@ -208,7 +217,7 @@
    if(c===12&&id==='archivio'&&o.c11s5)return tile(family,3,0,0,1500,1000);
    if(c===13&&id==='archivio'&&o.c13s2&&!(talk&&talk.step74==='c13s2'&&talk.index<3))return room('cortile',ch,flags);
    room(id,ch,flags);
-   if(c===2&&id==='stanza')roomProps(o);
+   if(c===2&&id==='stanza'&&o.c02s0)roomProps(o);
    if(c===14&&id==='cortile'&&!o.c14s3){
      icon('sacca',1262,344,158);
    }

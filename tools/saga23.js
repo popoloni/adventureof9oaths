@@ -59,7 +59,7 @@ for(const volume of [2,3])for(const lang of ['it','en'])for(const reverse of [fa
     assert(old);assert.equal(old.trials6.c02s0.index,1);assert.equal(old.trials6.c02s0.seen,1);
     assert.equal(old.trials6.c02s0.choice,2);migrations++;
     tap('p2 p1 ok');
-    assert.match(frame(),reverse?/filo chiaro|pale stitch/:/busta|letter/);
+    assert.match(frame(),lang==='it'?/ferri del cavallo/:/horseshoes/);
     tap('left');assert(!g.f('c02s0'));tap('rein right');assert(!g.f('c02s0'));
     tap('left ok');assert.equal(g.S.trials6.c02s0.choice,reverse?1:0);
     page(9);before(5);step(5);tap('straight dig');assert(!g.f('c09s5'));tap('align dig ok');

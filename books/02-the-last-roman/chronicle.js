@@ -22,7 +22,7 @@ var wishes6=[
  ["Devo pagare la traversata senza dire chi sono.", "I have to buy passage without giving my name."]
 ];
 var plates6=[
- {"at": ["c02"], "title": ["La busta", "The envelope"], "note": ["Il messo ha teso la busta a Runa. Quattro minuti dopo è arrivato Haldor. Runa ha esitato prima di consegnargliela.", "The messenger held the envelope out to Runa. Haldor arrived four minutes later. Runa hesitated before handing it over."]},
+ {"at": ["c02"], "from": 4, "to": 5, "title": ["La busta", "The envelope"], "note": ["Il messo ha teso la busta a Runa. Quattro minuti dopo è arrivato Haldor. Runa ha esitato prima di consegnargliela.", "The messenger held the envelope out to Runa. Haldor arrived four minutes later. Runa hesitated before handing it over."]},
  {"at": ["c08s3"], "title": ["Sotto la radice", "Under the root"], "note": ["Da una riva all’altra passa una persona alla volta.", "Only one can cross at a time."]},
  {"at": ["c08s4"], "title": ["L’ordine di Ketil", "Ketil’s command"], "note": ["Quella mano alzata ci disse di andare.", "His raised hand told us to go on."]},
  {"at": ["c13s3", "c13s4"], "title": ["Un solo panno", "One cloth"], "note": ["Io e mio fratello abbiamo dovuto fare a turno.", "My brother and I had to take turns."]},
