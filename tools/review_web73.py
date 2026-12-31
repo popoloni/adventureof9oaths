@@ -123,11 +123,13 @@ def exercise(browser, path, volume):
         with page.expect_download(timeout=10000) as download:
             tap("r73-export")
         file = download.value
-        assert re.fullmatch(rf"Giuramenti_{volume:02d}_Beta7_4_\d{{8}}_\d{{6}}\.txt", file.suggested_filename)
+        revision = "7.4.1" if volume == 2 else "7.4"
+        tag = revision.replace(".", "_")
+        assert re.fullmatch(rf"Giuramenti_{volume:02d}_Beta{tag}_\d{{8}}_\d{{6}}\.txt", file.suggested_filename)
         log = file.path().read_text(encoding="utf-8-sig")
-        assert f"Volume {volume}" in log and scene in log and "Beta 7.4" in log
+        assert f"Volume {volume}" in log and scene in log and log.splitlines()[0].endswith(f"Beta {revision}")
         if volume > 1:
-            assert f"7.4 / {volume:02d} / c15" in log
+            assert f"{revision} / {volume:02d} / c15" in log
         assert log.count(note) == log.count(pin) == 1 and "OMIT-CANCELLED" not in log
         coords = re.findall(r"x=(\d+), y=(\d+)", log)
         assert any(abs(int(x)-750) <= 3 and abs(int(y)-500) <= 3 for x, y in coords), coords

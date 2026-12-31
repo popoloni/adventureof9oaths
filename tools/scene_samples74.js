@@ -54,7 +54,7 @@ for(const pkg of fs.readdirSync(dist).filter(f=>f.endsWith('.swiftpm')).sort()){
    assert.equal(player.U.talk.step74,action);
    assert.equal(player.U.talk.index,+index);
    const report=player.reviewDiary73.context(null,player.commands);
-   assert(report.body.includes('7.4 / 0'+v+' / '+player.S.id+' / '+action+' / '+(+index+1)),report.body);
+   assert(report.body.includes(meta.revision+' / 0'+v+' / '+player.S.id+' / '+action+' / '+(+index+1)),report.body);
    if(player.S.id==='c00'){
      // In a guided prologue the bottom quarter belongs to the subtitle.
      // Both a floating hint and the tutorial skip button would cover it.

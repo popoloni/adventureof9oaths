@@ -18,7 +18,9 @@ function reviewEditor73(title,body,initial,lang){
  opened=true;return true;
 }
 function reviewExport73(filename,data,lang){
- if(!filename.startsWith('Giuramenti_'+('0'+book.volume).slice(-2)+'_Beta7_4_')||!filename.endsWith('.txt')||lang!==S.lang)throw Error('export arguments');
+ var prefix='Giuramenti_'+('0'+book.volume).slice(-2)+'_Beta'+book.revision.split('.').join('_')+'_';
+ if(!filename.startsWith(prefix)||!/^\d{8}_\d{6}\.txt$/.test(filename.slice(prefix.length))||lang!==S.lang)throw Error('export arguments');
+ if(!data.split('\n')[0].endsWith('Beta '+book.revision))throw Error('export revision');
  exported=data;return true;
 }
 (function(){
@@ -64,7 +66,7 @@ function reviewExport73(filename,data,lang){
      show();
      var entry=JSON.parse(savedDiary).notes.slice(-1)[0];
      check(entry.context.includes(id)&&entry.context.includes('x=750, y=500'),'context');
-     if(book.series)check(entry.context.includes('7.4 / 0'+book.volume+' / '+id),'book and chapter reference');
+     if(book.series)check(entry.context.includes(book.revision+' / 0'+book.volume+' / '+id),'book and chapter reference');
      debug('note');reviewCancel73();show();checkpoint();
      if(!n){
        tap('menu');tap('saves');tap('save:1');

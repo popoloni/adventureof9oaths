@@ -109,11 +109,11 @@ def build(volume,originals=None):
             raise ValueError(f"{volume}: missing walk assets or polygon renderer")
         payload["walkAtlas74"]=walk_profiles(engine,meta,payload["cast"])
         sources.append(engine/"stride"/"ensemble.js")
-    if meta.get("revision") in ("7.3","7.4"):
+    if meta.get("revision") in ("7.3","7.4","7.4.1"):
         payload["reviewSeeds73"]=data(src/"review73.json")
         sources.extend([engine/"compatibility"/"review-seeds73.js",
                         engine/"review"/"diary73.js",engine/"review"/"review73.js"])
-        if meta.get("series") and meta["revision"]=="7.4":
+        if meta.get("series") and meta["revision"] in ("7.4","7.4.1"):
             sources.append(engine/"review"/"episode74.js")
     game="".join("var "+k+"="+json.dumps(v,ensure_ascii=False)+";\n" for k,v in payload.items())
     for p in sources:

@@ -8,10 +8,10 @@ import sys
 from package_beta6 import ROOT, OUT, package
 
 
-DEST = OUT / 'saga-beta7-4'
+DEST = OUT / 'saga-beta7-4-1'
 NAMES = [
     '01_La_Casa_delle_Maree_Beta7_4.zip',
-    '02_L_Ultimo_Romano_Beta7_4.zip',
+    '02_L_Ultimo_Romano_Beta7_4_1.zip',
     '03_Il_Nono_Giuramento_Beta7_4.zip',
     '04_La_Mappa_oltre_il_Mare_Beta7_4.zip',
     '05_Corone_del_Mare_Freddo_Beta7_4.zip',
@@ -28,10 +28,12 @@ LEADS = {
         'of your friends standing? Work out what they could see from there.',
     ),
     2: (
-        'Nel cortile scegli chi seguire per primo. Quando la fibbia ti lascia\n'
-        'un ricordo, cerca alle stalle un modo per verificarlo.',
-        'In the yard, choose whom to follow first. When the buckle brings back\n'
-        'a memory, look for a way to test it in the stables.',
+        'Il prologo è ambientato sul Vallo, in Britannia. Apri il cofano\n'
+        'con Lucius e osserva che cosa rivela la luce nel deposito.\n'
+        'Per rigiocare solo il prologo usa la revisione delle scene.',
+        'The prologue takes place on the Wall in Britain. Open the pay chest\n'
+        'with Lucius and see what the light reveals in the storehouse.\n'
+        'To replay just the prologue, use scene review.',
     ),
     3: (
         'Nella Casa prendi nota dei percorsi tra le stanze. Quando si alza il\n'
@@ -180,7 +182,8 @@ def books():
         raise ValueError('Expected seven books')
     for n, (meta, name) in enumerate(zip(sources, NAMES), 1):
         book = json.loads(meta.read_bytes())
-        if book.get('revision') != '7.4' or (book['volume'], book['beta'], book['id']) != (n, 7, meta.parent.name):
+        revision = '7.4.1' if n == 2 else '7.4'
+        if book.get('revision') != revision or (book['volume'], book['beta'], book['id']) != (n, 7, meta.parent.name):
             raise ValueError(f'Wrong book or edition in {meta}')
         yield n, meta.parent, name, book
 
@@ -205,19 +208,26 @@ def check_game(n, src, book):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--built', action='store_true', help='Use a just completed tools/build.py all')
-    parser.add_argument('--maree', action='store_true', help='Build and package only the Volume I 7.4 candidate')
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument('--maree', action='store_true', help='Build and package only the Volume I 7.4 candidate')
+    scope.add_argument('--romano', action='store_true', help='Build and package only Volume II 7.4.1')
     args = parser.parse_args()
+    releases = list(books())
+    dest = DEST
+    if args.maree:
+        releases, dest = releases[:1], OUT / 'maree-beta7-4'
+    elif args.romano:
+        releases, dest = releases[1:2], OUT / 'romano-beta7-4-1'
     if not args.built:
-        subprocess.run([sys.executable, 'tools/build.py', '01-house-of-tides' if args.maree else 'all'], cwd=ROOT, check=True)
-    releases = list(books())[:1] if args.maree else list(books())
-    dest = OUT / 'maree-beta7-4' if args.maree else DEST
+        source = releases[0][1].name if len(releases) == 1 else 'all'
+        subprocess.run([sys.executable, 'tools/build.py', source], cwd=ROOT, check=True)
     for n, src, name, book in releases:
         check_game(n, src, book)
     dest.mkdir(parents=True, exist_ok=True)
     hashes = [package(src, n, name, edition=7, guide_factory=guide, destination=dest)
               for n, src, name, book in releases]
     if sorted(p.name for p in dest.glob('*.zip')) != [release[2] for release in releases]:
-        raise ValueError(f'Unexpected ZIPs in {DEST}')
+        raise ValueError(f'Unexpected ZIPs in {dest}')
     (dest / 'SHA256SUMS').write_text('\n'.join(hashes) + '\n', encoding='ascii')
 
 

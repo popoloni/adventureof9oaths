@@ -15,7 +15,7 @@ for(const folder of fs.readdirSync(before).filter(f=>f.endsWith('.swiftpm')).sor
  if(!expected.includes(v))continue;
  assert.equal(probe.book.revision,origin);
  const candidate=load(after),g=vm.createContext({persist:()=>true});
- candidate.runInContext(g);assert.equal(g.book.revision,'7.4');assert.equal(g.book.id,probe.book.id);assert.equal(g.book.storage,probe.book.storage);
+ candidate.runInContext(g);assert.equal(g.book.revision,v===2?'7.4.1':'7.4');assert.equal(g.book.id,probe.book.id);assert.equal(g.book.storage,probe.book.storage);
  for(const lang of ['it','en'])for(const guide of [0,1]){
   const id=v+lang+guide,slots=new Map(),records=new Map(),seen=new Set();let auto='';
   const a=vm.createContext({persist(s){
