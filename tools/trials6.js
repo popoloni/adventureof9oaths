@@ -9,7 +9,10 @@ const routes=require('./puzzle-route.js').trials;
 const dist=path.resolve(__dirname,'../dist');
 const wrong={
  '2/c08s1':'p0 p1 p2 ok turn ok',
+ '2/c11s3':'book wood',
+ '2/c12s4':'l0 r0 l1 r1 l2 r2 ok',
  '2/c15s4':'l0 r1 l1 r0 l2 r1 ok',
+ '2/c17s4':'l0 r0 l1 r1 l2 r2 ok',
  '3/c15s1':'crew0 crew1 ok',
  '3/c15s3':'room7',
  '4/c09s2':'l0 r1 l1 r1 ok',
@@ -83,7 +86,13 @@ for(const name of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm'))){
     assert.equal(g.U.panel,'trial6');
     assert(!g.f(step.flag));
     assert.equal(JSON.stringify(g.S.bag),bag);
-    counts.errors++;load(start);
+    // The failed attempt must also be recoverable from the autosave.
+    load(raw);
+    assert(!g.f(step.flag));
+    assert.equal(JSON.stringify(g.S.bag),bag);
+    // Correct the three new deductions in place after the failed attempt.
+    counts.errors++;
+    if(!['2/c11s3','2/c12s4','2/c17s4'].includes(key))load(start);
    }
    if(g.trialsByStep6[step.flag].alternative){
     const records=g.caseRecords().length;
@@ -174,5 +183,5 @@ assert.equal(counts.echoes,18);
 assert.equal(counts.permutations,108);
 assert.equal(counts.plays,136);
 assert.equal(counts.optional,4);
-assert.equal(counts.errors,18);
+assert.equal(counts.errors,2*Object.keys(wrong).length);
 console.log('PASS II–VII, IT/EN',counts);

@@ -58,6 +58,16 @@ for(const pkg of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
       at=v+'/'+lang+'/'+c;
       g.boot('');g.S.lang=lang;g.play();g.enter('c'+String(c).padStart(2,'0'));
       if(g.U.talk)g.advance(true);
+      if(v===2&&c===5){
+        // The channel is open only during the stop. Reach the helm first.
+        for(const step of g.episode().steps.slice(0,3)){
+          paint();assert(!g.targets.some(t=>t.id==='explore6'),at+' premature stop');
+          g.performStep(step,step.need||'');
+          if(g.U.choices)g.decision(step.right);
+          if(g.U.talk)g.advance(true);
+          assert(g.f(step.flag),at+' missing '+step.flag);
+        }
+      }
       // Isolated checkpoints for the post-event gate tests only.
       for(const f of flags)g.S.flags[f]=true;
       g.tick(g.T+1200);
@@ -106,7 +116,7 @@ for(const pkg of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
     const areas=g.expeditions6.areas;
     assert.equal(areas.length,routeChapters[v].length);
     for(const [index,chapterNo] of routeChapters[v].entries()){
-      const a=chapter(chapterNo,v===2&&chapterNo===5?['c05s2']:[]);
+      const a=chapter(chapterNo);
       assert.equal(a.id,areas[index].id,at);
       if(lang==='it'){counts.areas++;counts.sites+=a.sites.length;}
       const baseline=JSON.stringify([g.S.flags,g.S.bag,g.S.x,g.S.y,g.S.id]);
@@ -131,6 +141,16 @@ for(const pkg of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
       if(g.targets.some(t=>t.id==='x6track')){
         tap('x6track');assert(!g.U.panel&&g.U.walk,at);counts.follow++;
       }else tap('x6exit');
+      if(v===2&&chapterNo===5){
+        assert(g.U.walk,at+' missing link back to the ship');
+        for(let i=0;i<240&&!g.f('c05s3');i++)g.tick(g.T+80);
+        if(g.U.talk)g.advance(true);
+        paint();
+        assert(g.f('c05s3')&&!g.walkingAtlas6.area(),at+' channel after departure');
+        assert(!g.targets.some(t=>t.id==='explore6'),at+' stop still available');
+        assert(g.boot(raw));g.play();paint();
+        assert(g.f('c05s3')&&!g.walkingAtlas6.area(),at+' restored channel after departure');
+      }
       g.rewind(chapterNo);assert(!g.S.explore6,at+' rewind kept later observations');
     }
     function blocked(c,from,to,flags){

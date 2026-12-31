@@ -15,6 +15,8 @@ Tieni premuto il medaglione per due secondi, rilascialo e scegli **Attiva debug*
 
 ## Schede con anticipazioni
 
+La sosta del capitolo 5 è facoltativa. Dopo la prima lezione al timone, scegli **Esplora** per visitare il porto o **Riprendi il mare** per proseguire. Se completi la ricerca puoi anche usare **Segui la pista** per tornare alla nave. Le tre nuove prove della storia sono **Quelli che muoiono prima** (11), **La rete del molo** (12) e **I nodi di Aila** (17). Puoi correggere un errore anche dopo aver ricaricato la partita.
+
 ### Capitolo 1 · Due anni più grandi · pp. 14–27
 
 **c01s0–s4**. Mancava la timoniera. Nel romanzo Aila stabilisce la rotta, Einar decide quando virare. Ora sono in cinque. All’arrivo Runa li aspetta e Sigurd mette Koll al sicuro. Seguono le due esitazioni di Haldor.
@@ -160,13 +162,14 @@ game=dist/romano-beta7-4-2
 node tools/prologo741.js "$game"
 node tools/stanza74.js "$game"
 node tools/stride74.js "$game"
+node tools/romano742_panels.js "$game"
 export TRACES="$(mktemp -d)"
 export SAGA74_SAMPLES="$(mktemp -d)"
 node tools/touch-series.js 2
 ROMANO742=1 node tools/scene_samples74.js "$TRACES" "$game" "$SAGA74_SAMPLES" 2
 ```
 
-For the iPad runs use a Mac with Xcode and an installed simulator runtime. The device build compiles without signing. The simulator tests cover launch, restored scenes and review. Installation in Swift Playgrounds on a physical tablet remains a separate check.
+For the iPad runs use a Mac with Xcode and an installed simulator runtime. The device build compiles without signing. The simulator tests cover launch, restored scenes and review. The channel cannot be reached at chapter entry. The simulator now plays Svan’s lesson before opening its map. Installation in Swift Playgrounds on a physical tablet remains a separate check.
 
 ```sh
 python3 tools/apple_package.py --romano --only device
@@ -189,4 +192,4 @@ node tools/trials6.js
 node tools/saga23.js
 ```
 
-[Checksums](tools/beta742_series_sha256.txt) · [Apple and WebKit checks](https://github.com/popoloni/adventureof9oaths/actions/runs/52952631785) · [Review guide](BETA73.md)
+[Checksums](tools/beta742_series_sha256.txt) · [Apple and WebKit checks](https://github.com/popoloni/adventureof9oaths/actions/runs/52953983580) · [Review guide](BETA73.md)
