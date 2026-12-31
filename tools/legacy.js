@@ -116,7 +116,24 @@ for(const pkg of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
      assert(g.places().length>0,'must be able to resume the scene');
      retired++;
    }else{
-     if(status.choices)assert.equal(JSON.stringify(g.U.choices.options),JSON.stringify(status.choices.options));
+     // Sigurd's unanswered question at the ford was rewritten before 7.4.4.
+     // Check the precise old and new prompts, then play both answers separately.
+     if(volume===2&&status.choices&&old.S.id==='c08'&&status.choices.title==='Posso tornare per Ketil!'){
+       assert.equal(expected.resume.choice.source.id,'sigurd');
+       assert.deepEqual(JSON.parse(JSON.stringify(status.choices.options)),[
+         ['Bloccheresti il ferito. Tieni libero il passaggio.','0'],['Di’ ad Aila di spostarsi di lato.','1']]);
+       assert(g.f('c08s3')&&!g.f('c08s4'));
+       assert.equal(g.U.choices.title,'Yrsa guarda suo padre e non si muove. Che cosa le grido?');
+       assert.deepEqual(JSON.parse(JSON.stringify(g.U.choices.options)),[
+         ['«Yrsa, dammi la mano. Attraversa!»','0'],['«Aspettalo lì, di lato!»','1']]);
+       for(const index of [1,0]){
+         const replay=vm.createContext({persist:()=>true});
+         vm.runInContext(read(path.join('dist',file)),replay);
+         assert(replay.boot(raw));replay.play();replay.decision(index);
+         assert.equal(!!replay.f('c08s4'),index===0);
+         assert.equal(replay.U.talk.lines[0][1],index?'Di lato c’è il vuoto. Tendile la mano!':'Ascoltalo!');
+       }
+     }else if(status.choices)assert.equal(JSON.stringify(g.U.choices.options),JSON.stringify(status.choices.options));
      for(const k of ['walk','reach'])if(status[k]){
        const m=expected.resume[k];
        const shifted=volume===7&&expected.id==='c10'&&!expected.flags.c10s3&&
@@ -150,7 +167,7 @@ for(const pkg of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  const corrupt=JSON.parse(slots[1]);corrupt.resume={scene:corrupt.id,walk:{x:405,y:881,id:'missing-reference'}};corrupt.talk=null;
  assert(!g.boot(JSON.stringify(corrupt)));assert(g.S.won);
  if(control&&unsupported){
-   assert(loads>0&&g.S.won);
+   assert.equal(unsupported,5);assert.equal(retired,29);assert.equal(loads,456);assert(g.S.won);
    console.warn('::warning::Maree 7.4 compared with frozen 7.4, rejected:',unsupported,'retired interactions:',retired);
  }else assert.equal(retired,pkg==='Maree.swiftpm'?29:retiredStep?1:0);
  console.log(unsupported?'BASELINE':'PASS',pkg,{loads,choices,ground,retired,unsupported});
