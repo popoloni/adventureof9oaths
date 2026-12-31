@@ -263,9 +263,10 @@ def test(browser, html, screenshots):
         for place in ["cortile","ala"]:
             hotspot("vai_"+place)
             wait(lambda s:s["story"]["walk6"]["where"]==place, place)
+        bed=next(q for q in snapshot()["places"] if q["id"]=="lettoOvest")
         btn("bag")
         bagged=next(q for q in snapshot()["targets"] if q["id"]=="item:cassa6")
-        drag(bagged["x"]+80,bagged["y"]+69,686,486)
+        drag(bagged["x"]+80,bagged["y"]+69,bed["mx"],bed["my"])
         wait(lambda s:s["story"]["flags"].get("letto6"),"cassa ai piedi del letto")
         quiet()
         assert "cassa6" not in snapshot()["items"]
