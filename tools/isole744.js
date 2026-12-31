@@ -34,7 +34,7 @@ const checks={
    c11s1:['camere744',779,501],c11s2:['infermeria744',1375,289],
    c11s4:['depositi744',802,474],c12s1:['pontile72',739,399],
    c13s0:['fumo744',253,730],c13s3:['fumo744',1339,437],
-   c14s5:['mugnaio744',135,660],c15s3:['pozza744',1167,365],
+   c14s5:['mantello744',759,522],c15s3:['pozza744',1167,365],
    c16s2:['assemblea744',1175,467],c17s0:['tavolo744',749,556],
    c18s1:['difesa744',1074,661],c18s4:['cucina744',759,536],
    c19s0:['otryg744',754,530]
@@ -53,6 +53,11 @@ for(const v of [6,7]){
    if(a.length!==3){g.event(a[1],a[2],a[3],a[4],a[0]);continue;}
    g.frame(a[0]);assert.equal(g.S.id,a[1]);assert.equal(g.U.mode,a[2]);
    for(const c of g.commands)if(c[0]==='img')assets.add(c[1]);
+   if(v===7&&g.U.talk&&!g.U.panel){
+    const talk=g.U.talk, line=(talk.step74||talk.storyKey6)+':'+talk.index;
+    const required={'c10s5:1':'ritiro744','c10s5:2':'telo744','c14s4:1':'acqua744','c17s2:0':'legami744'}[line];
+    if(required)assert(g.commands.some(c=>c[0]==='img'&&c[1]===required),id+' '+line+' '+required);
+   }
    if(g.U.mode!=='play'||g.U.panel||g.U.walk||g.U.reach||g.U.talk||g.U.choices||g.U.trial6)continue;
    const step=g.currentStep(),k=step.flag,stage=g.stageName744();
    if(stage)sets.add(stage);

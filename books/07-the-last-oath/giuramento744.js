@@ -17,7 +17,7 @@
     case 11:return o.c11s3?'depositi':o.c11s1?'infermeria':o.c11s0?'camere':'grano';
     case 12:return '';
     case 13:return o.c13s4?'gelate':o.c13s3?'varco':'fumo';
-    case 14:return 'mugnaio';
+    case 14:return o.c14s4&&!o.c14s5&&voice()!=='lucius'?'mantello':'mugnaio';
     case 15:return o.c15s4?'campo':'pozza';
     case 16:return 'assemblea';
     case 17:return 'tavolo';
@@ -27,7 +27,7 @@
  }
  var plan={
   view:view,shared:['cortile','porto'],
-  details:['bordo','borsa','bozzello','lettera','liste','traghetto','difesa','cucina'],
+  details:['bordo','borsa','bozzello','lettera','liste','traghetto','difesa','cucina','mantello'],
   scales:{coro:.91,pietruzze:1.04,goccia:1.06,lingua:.92,sedie:1.12,uscio:1.12,turni:1.05,pozza:.9,mercato:.9,assemblea:.95},
   talkAt:{c07_einar:750,c07_astrid:742,c17_aila:575,c10_edric:1184,c10_aila:377,c10_fionn:879},
   approach:{c00s0:555,c00x0:859,c07s0:785,c07s1:1068,c17s0:906,c17x0:877},
@@ -55,7 +55,7 @@
    c10s0:[613,490,222,193],c10s1:[897,486,226,194],c10s3:[1268,483,303,221],c10x0:[196,720,256,230],
    c11s0:[1265,296,440,341],c11s1:[826,465,455,542],c11s2:[1373,290,196,397],c11s3:[1231,247,154,289],c11s4:[704,452,823,414],
    c12s0:[728,351,511,148],c12s1:[733,388,513,110],c13s0:[246,753,454,236],c13s1:[1016,595,355,274],c13s3:[1351,457,277,431],c13x0:[789,852,353,184],
-   c14s0:[1262,515,281,163],c14s3:[1286,523,298,191],c14s5:[121,613,211,391],c14x0:[359,478,286,187],
+   c14s0:[1262,515,281,163],c14s3:[1286,523,298,191],c14s5:[741,530,962,552],c14x0:[359,478,286,187],
    c15s0:[237,850,434,222],c15s2:[966,603,165,240],c15s3:[1181,370,431,237],c15s4:[243,293,408,219],c15x0:[287,462,511,273],
    c16s0:[367,402,158,110],c16s1:[349,491,378,205],c16s2:[1179,439,353,254],c16x0:[435,873,447,159],
    c17s0:[720,546,833,168],c17s1:[1274,566,178,132],c17x0:[902,422,996,135],
@@ -176,6 +176,9 @@
    c18s2:['Dal cortile arrivò un ritornello. Riconobbi la voce di Yrsa fra quelle dei bambini.','A refrain drifted up from the yard. I recognised Yrsa’s voice among the children.','cortile'],
    c18s4:['Lasciai Lifolf ai fornelli. Sotto la Casa, nella rimessa, Sigurd era accanto alla barca di Leif.','I left Lifolf to his pots. In the shed below the House, Sigurd stood beside Leif’s boat.','rimessa']
   },
+  caption:function(v){
+   if(v==='telo')txt(caseL('Nessun segreto sopra il Thing','No secret above the Thing'),846,661,55,'#522b19','book','center',814);
+  },
   still:function(k,i,d){
    if(k==='c01s0')return 'guanto';
    if(k==='c15s4')return 'campo';
@@ -184,6 +187,9 @@
    
    if(k==='c17s2'&&i===0)return 'legami';
    if(k==='c07s3')return 'torsten';
+   if(k==='c10s5'&&i===1)return 'ritiro';
+   if(k==='c10s5'&&i===2)return 'telo';
+   if(k==='c14s4'&&i===1)return 'acqua';
    if(k==='c13s0')return 'casse';
    if(k==='c12s3')return 'vicolo';
    if(k==='c11s5'&&i===0)return 'incolonnati';

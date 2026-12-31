@@ -134,7 +134,7 @@ function marks74(x,y,w,h){
        break;
      case 'c13s4':still(5);scenes7.chest(153,740,'IV',234);break;
      case 'c14s0':
-       landscape('luogo6d');box(0,0,1500,750,0,'#06131e78');
+       landscape('mugnaio744');box(0,0,1500,750,0,'#06131e78');
        draw('img','indizi74',125,35,1250,680,843,345,612,333);
        txt('Lucius XVII',1038,258,54,'#532612','italic','center',361);
        line([823,338,1235,338],'#78593994',2);

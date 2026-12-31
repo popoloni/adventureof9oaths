@@ -184,7 +184,9 @@ function staging744(plan){
     var k=d.step74||d.storyKey6||'',line=d.lines[d.index],b=plan.bridges[k];
     var v=b&&line&&line[1]===b[0]?b[2]:plan.still(k,d.index,d);
     if(!v)return previous();
-    draw('save');draw('clip',0,0,1500,750);draw('move',0,-110);scenePic(asset(v));draw('restore');
+    draw('save');draw('clip',0,0,1500,750);draw('move',0,-110);scenePic(asset(v));
+    if(plan.caption)plan.caption(v);
+    draw('restore');
     box(0,750,1500,250,0,'#071926');box(0,750,1500,3,0,gold);return true;
   };
   plan.items.forEach(function(flag,i){

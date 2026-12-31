@@ -403,7 +403,7 @@
    arrange();
    if(f('c14s4')&&voice()!=='lucius')building=building.filter(function(q){return q.actor!=='lucius'&&q.id!=='c14x0';});
  };
- action('c14s5','luogo6d',t('Il mantello di Lucius','Lucius’s cloak'),t('Al mulino · Che cosa conservare di Lucius?','At the mill · What shall we keep of Lucius?'),
+ action('c14s5','mugnaio744',t('Il mantello di Lucius','Lucius’s cloak'),t('Al mulino · Che cosa conservare di Lucius?','At the mill · What shall we keep of Lucius?'),
   [t('La riga dopo XVII è vuota. Resta il mantello, con il foro di brace e la nota sulle riparazioni.','The line after XVII is blank. The cloak remains, with its burnt hole and a note on repairs.'),
    t('Einar ripiega il mantello e infila la nota fra le pieghe della lana.','Einar folds the cloak and slips the note between the folds of wool.')],
   function(i){

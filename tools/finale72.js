@@ -124,13 +124,13 @@ for(const lang of ['it','en']){
  before(14,5);resume();
  assert.equal(g.voice(),'lucius');assert(g.caseListeners().includes('lucius'));
  g.advance(false);resume();assert.match(current(),/Smise di respirare|stopped breathing/);
- assert(!g.caseListeners().includes('lucius'));g.advance(true);resume();
+ assert(!g.caseListeners().includes('lucius'));assert(pictures().includes('acqua744'));g.advance(true);resume();
  assert(!g.places().some(p=>p.actor==='lucius'||p.id==='c14x0'));
- assert.equal(pictures()[0],'mugnaio744');
+ assert.equal(pictures()[0],'mantello744');
  for(const [ch,img] of [[4,'uscio744'],[14,'mugnaio744']]){
    g.commands=[];g.slotPicture('stanza',0,0,ch);assert.equal(pictures()[0],img);
  }
- step(5);tap('fold');resume();assert(pictures().includes('luogo6d'));tap('ok');
+ step(5);tap('fold');resume();assert(pictures().includes('mugnaio744'));tap('ok');
  assert(g.f('c14s5'));assert(!g.caseListeners().includes('lucius'));
  console.log('VII',lang,'PASS 24 access orders, alley, threshold, mill, old and new saves,',saves,'reloads');
 }
