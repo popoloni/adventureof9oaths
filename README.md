@@ -1,6 +1,6 @@
-# Adventure of the Nine Oaths · Beta 7.4.4 · II / Beta 7.4 · I, III–VII
+# Adventure of the Nine Oaths · Beta 7.4.4 · II–VII / Beta 7.4 · I
 
-[II · L’ultimo romano · 7.4.4](BETA744.md) · [II · 7.4.3](BETA743.md) · [II · 7.4.2](BETA742.md) · [III–VII · Il passo dei personaggi](BETA74_SERIE.md#il-passo-dei-personaggi) · [II–VII · 36 sequenze e prove su iPad](BETA74_SERIE.md) · [I · 41 schede](BETA74.md) · [SHA-256 dei sette ZIP](tools/beta744_series_sha256.txt) · [Piano originale](docs/PIANO_74_II_VII.md)
+[III–VII · Scene e verifiche 7.4.4](BETA744_SERIE.md) · [Dieci scene](docs/Anteprima_III_VII_Beta7_4_4.jpg) · [II · L’ultimo romano · 7.4.4](BETA744.md) · [II · 7.4.3](BETA743.md) · [II · 7.4.2](BETA742.md) · [III–VII · Il passo dei personaggi](BETA74_SERIE.md#il-passo-dei-personaggi) · [II–VII · 36 sequenze e prove su iPad](BETA74_SERIE.md) · [I · 41 schede](BETA74.md) · [SHA-256 dei sette ZIP](tools/beta744_all_sha256.txt) · [Piano originale](docs/PIANO_74_II_VII.md)
 
 Sette avventure punta e clicca tratte da *I nove giuramenti / The Nine Oaths* di Enrico Papalini. Puoi cominciare da qualsiasi volume. Ogni avventura comprende un prologo, 18 capitoli e un epilogo. Ogni ZIP contiene un progetto per iPad, un gioco HTML offline e la guida bilingue `Inizia_qui_Start_here.txt`.
 
@@ -78,7 +78,7 @@ La saga conta 227 scene registrate. Le 156 destinazioni dei percorsi locali sono
 
 ## Build from source
 
-Use `feature/beta7-4-4-scene-ii` for Book II 7.4.4, `feature/beta7-4-saga` for the original 7.4 series, `feature/beta7-4-maree` for Book I 7.4, `feature/beta7-3-review` for the original 7.3 builds or check out `v1.0.0-beta.7.2` to reproduce the previous release. From the repository root, use Python 3.10+ and Node.js. The standard build needs no third-party packages. Open the generated files in `dist/` as described above.
+Use `feature/beta7-4-4-serie-iii-vii` for the latest seven packages, `feature/beta7-4-4-scene-ii` for the earlier Book II 7.4.4 snapshot, `feature/beta7-4-saga` for the original 7.4 series, `feature/beta7-4-maree` for Book I 7.4, `feature/beta7-3-review` for the original 7.3 builds or check out `v1.0.0-beta.7.2` to reproduce the previous release. From the repository root, use Python 3.10+ and Node.js. The standard build needs no third-party packages. Open the generated files in `dist/` as described above.
 
 ```sh
 python3 tools/build.py all
@@ -186,7 +186,7 @@ python3 tools/visual.py compare dist/reference dist/run --platform ipad
 
 **Limiti dei test** · I percorsi automatici verificano le azioni previste. Per valutare il movimento e la risposta al tocco serve una prova diretta su iPad con Swift Playground.
 
-**Test limits** · See [Beta 7.4 for Books II–VII](BETA74_SERIE.md), [Beta 7.4 for Book I](BETA74.md), the [Beta 7.3 review checks](BETA73.md) and the [Beta 7.2 checks](BETA72.md). The [Beta 7 guide](BETA7.md) and [original verification report](BETA7_TESTS.md) describe the earlier build. Automated routes do not measure branch coverage or determine how the controls and motion feel in Swift Playground on a physical iPad.
+**Test limits** · See [Beta 7.4.4 for Books III–VII](BETA744_SERIE.md), [Beta 7.4 for Books II–VII](BETA74_SERIE.md), [Beta 7.4 for Book I](BETA74.md), the [Beta 7.3 review checks](BETA73.md) and the [Beta 7.2 checks](BETA72.md). The [Beta 7 guide](BETA7.md) and [original verification report](BETA7_TESTS.md) describe the earlier build. Automated routes do not measure branch coverage or determine how the controls and motion feel in Swift Playground on a physical iPad.
 
 ## Archivio / Archive
 
