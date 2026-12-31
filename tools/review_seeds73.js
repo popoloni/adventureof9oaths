@@ -126,14 +126,14 @@ let scenes=0,books=0;
 for(const name of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm')).sort()){
   const source=read(path.join(dist,name,'Resources','gioco.js'));
   const {g,first,order}=record(source);
-  const derived=g.book.volume===2&&g.book.revision==='7.4.1';
+  const derived=g.book.volume===2&&['7.4.1','7.4.2'].includes(g.book.revision);
   const compiled=derived&&clone(g.reviewSeeds73);
   const data=encode(g,first,order);
   validate(g,first,order,data);
   const file=path.join('books',g.book.id,'review73.json');
   const out='{\n'+Object.entries(data).map(([k,v])=>json(k)+':'+json(v)).join(',\n')+'\n}\n';
   // II builds its opening transcript from the story, independent of user saves.
-  if(derived)assert.deepEqual(compiled,clone(data),'Stale compiled prologue checkpoints');
+  if(derived&&check)assert.deepEqual(compiled,clone(data),'Stale compiled Volume II checkpoints');
   else if(check)assert(read(file)===out,'Stale seeds in '+file);
   else fs.writeFileSync(file,out);
   console.log(file,order.length,'scenes,',Buffer.byteLength(out),'bytes');

@@ -55,10 +55,10 @@
    question:t('Aila mi porge la cera. Distingui quello che speriamo di sentire dal dettaglio aggiunto più tardi.','Aila hands me the wax. Separate what we hope to hear from the detail added later.'),
    tokens:[
     ['corda',t('Corda tesa','A taut rope'),t('Si racconta che Decimus tagliò una corda.','They say Decimus cut a rope.'),1],
-    ['panno',t('Ferita al fianco','Wound in the side'),t('Soltanto la fonte più recente parla della ferita.','Only the most recent source mentions the wound.'),0],
+    ['panno',t('La ferita è al fianco','Wounded in the side'),t('Yrsa parla della ferita. Soltanto il testo tardo dice dove.','Yrsa mentions a wound. Only the late text says where.'),0],
     ['legno',t('Bambino dietro la porta','Child behind the door'),t('Il salvataggio appartiene alla storia che ho imparato.','The rescue is part of the story I learned.'),1]],
    to:[t('Aggiunta tarda','Later addition'),t('Racconto già noto','Familiar account')],
-   hints:[t('Seleziona un dettaglio per rileggere Aila.','Select a detail to hear Aila again.'),t('Il racconto parla del bambino e della corda.','The tale mentions a child and a rope.'),t('Isola soltanto la ferita fra le aggiunte.','Only the wound belongs among the additions.')],confirm:t('Copri la cera','Cover the wax')},
+   hints:[t('Seleziona un dettaglio per rileggere Aila.','Select a detail to hear Aila again.'),t('Yrsa parla del bambino, della corda e di una ferita.','Yrsa mentions a child, a rope and a wound.'),t('Tra le aggiunte va solo la posizione della ferita.','Only the location of the wound is a later addition.')],confirm:t('Copri la cera','Cover the wax')},
   echo(t('Il manico d’osso','The bone handle'),t('Ritrova il punto in cui il fuoco cambia.','Find where the fire changes.'),'vallo',[
    [263,440,'light',t('Fiamme alte','High flames'),t('Pianto, corda, rosso sul fianco. La mano tira forte.','Crying, a rope, red on a side. A hand pulls hard.')],
    [746,381,'lama',t('Il manico','The handle'),t('Il pianto svanisce. Il manico sale lentamente sopra un altro fuoco.','The crying fades. The handle rises slowly over another fire.')],

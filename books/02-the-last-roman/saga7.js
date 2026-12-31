@@ -21,12 +21,8 @@
   var keeper=trialsByStep6.c02s0;
   keeper.choices=3;
   keeper.pages[0].confirm=t('Verifica alle stalle','Check the stables');
-  var yard=storyData[2];
-  yard.intro=scenes.c02.intro='n>'+T7('Il messo è morto in cortile. «Nord», «il segno», «Roma». Sotto il panno appeso al ferro intravedo la sua fibbia.',
-       'The messenger died in the yard. “North”, “the sign”, “Rome”. I catch a glimpse of his buckle under the cloth on the iron peg.');
-  yard.steps[0].after='n>'+T7('Runa mi riporta nella stanza. La fibbia ha nove incisioni. Non ho visto il volto di chi la portava.',
-       'Runa takes me back to the room. There are nine cuts in the buckle. I never saw the wearer’s face.');
-  plates6[0].note=t('Haldor raccolse la busta. Io vidi la cucitura del mantello.','Haldor took the letter. I saw the stitching on the cloak.');
+  // The recollections may be revisited in either order. The envelope
+  // still passes from Runa to Haldor, before the next morning's accident.
   var court={
     title:t('Il cortile del messo','The messenger’s yard'),label:t('Einar · Il primo gesto','Einar · A first move'),
     question:t('Rivedo il cortile. Devo seguire Haldor e aiutare Runa. Da chi comincio?','I see the yard again. I must follow Haldor and help Runa. Who comes first?'),
@@ -36,6 +32,10 @@
       if(p.focus===1){
         vista('cortile');person('runa',543,806,438,1,true);person('einar',981,807,392,-1,true);
         icon('panno',765,585,198);draw('restore');
+      }else if(p.focus===0){
+        vista('cortile');person('runa',475,806,433,1,true);
+        peopleSprite(['adulti',621,0,276,509],953,817,461,-1,0,false,false,0,false,'stand');
+        icon('lettera',711,600,128);draw('restore');
       }else draw('img','scena6_0',69,258,838,399);
       button(b,'letter',t('Segui Haldor','Follow Haldor'),0,!!(p.seen&1));
       button(b,'cloak',t('Aiuta Runa','Help Runa'),1,!!(p.seen&2));
@@ -50,15 +50,15 @@
     },
     caption:function(p){
       if(p.focus===0)return p.seen===3?
-        t('Haldor raccoglie la busta ancora sigillata. La fibbia scivola da sotto il panno!',
-          'Haldor picks up the sealed letter. The buckle slips out from under the cloth!'):
-        t('Haldor raccoglie la busta ancora sigillata. Ora corro ad aiutare Runa.',
-          'Haldor picks up the sealed letter. Now I hurry over to help Runa.');
+        t('Runa ha dato la busta a Haldor. Al mattino libero il tavolo. La fibbia scivola dal panno!',
+          'Runa gave Haldor the envelope. In the morning I clear the table. The buckle slips off the cloth!'):
+        t('Runa esita. La lettera è per lei. Poi dà la busta a Haldor. Che cosa ho visto con Runa?',
+          'Runa hesitates. The letter is for her. Then she hands the envelope to Haldor. What did I see with Runa?');
       if(p.focus===1)return p.seen===3?
-        t('Solleviamo il mantello. Sotto l’orlo corre un filo chiaro. La fibbia scivola da sotto il panno!',
-          'We lift the cloak. A pale thread runs under the hem. The buckle slips out from under the cloth!'):
-        t('Solleviamo il mantello. Sotto l’orlo corre un filo chiaro. Faccio ancora in tempo a seguire Haldor.',
-          'We lift the cloak. A pale thread runs under the hem. I still have time to follow Haldor.');
+        t('Un filo chiaro sotto l’orlo. Al mattino libero il tavolo per il sacerdote. La fibbia scivola dal panno!',
+          'A pale thread under the hem. In the morning I clear the table for the priest. The buckle slips off the cloth!'):
+        t('Solleviamo il mantello. Sotto l’orlo corre un filo chiaro. Ripenso alla busta di Runa.',
+          'We lift the cloak. A pale thread runs under the hem. I think back to Runa’s envelope.');
       return t('Scelgo quale dei due raggiungere per primo. Poi raggiungo l’altro.','I can reach them both, in either order.');
     },
     ready:function(p){return p.seen===3;},
@@ -73,12 +73,15 @@
     sites:1,focusCount:2,
     draw:function(p,b){
       vista('stalle');person('sigurd',415,810,417,1,true);person('einar',p.focus===0?625:1177,844,375,-1,p.focus===0);draw('restore');
-      oval(512,442,134,141,'#122733ec',p.focus===1?'#e98e73':bronze,3);
-      trialGlyph6('horse',512+(p.focus===1?32:0),445,112);
+      // Revisit the horse seen in the yard. The stones in the background
+      // belong to the recollection, separate from the stable foreground.
+      draw('save');draw('clip',380,278,250,231,15);
+      draw('img','mare742',380,278,250,231,28,4,195,180);draw('restore');
+      box(380,278,250,231,15,null,p.focus===1?'#e98e73':bronze,3);
       if(p.seen){
-        line([465,468,378,505,302,505],aqua,6);line([551,454,609,501,707,500],bronze,6);
-        for(var j=0;j<4;j++)line([636+j*16,491,628+j*16,512],'#fff1c2',4);
-        txt(L('Denti','Teeth'),662,551,26,cream,'bold','center',125);
+        box(344,517,321,100,10,deep,bronze,2);
+        txt(L('Segni dei denti','Bite marks'),504,547,25,cream,'bold','center',300);
+        txt(L('Redine destra','Right rein'),504,585,26,gold,'book','center',300);
       }
       button(b,'rein',t('Prova la redine','Test the rein'),0,!!p.seen);
       button(b,'left',t('Guanto a sinistra','Glove on the left'),1,p.focus===0);
@@ -93,7 +96,7 @@
     },
     caption:function(p){
       if(p.focus===1)return t('I denti si chiudono sul guanto. Ritraggo la mano.','Its teeth close on the glove. I draw back.');
-      if(p.focus===0)return t('Mi annusa. L’Eco riconosce un gesto. La fibbia può essere passata di mano.','It sniffs me. The Echo matches a gesture. The buckle may have changed hands.');
+      if(p.focus===0)return t('Mi annusa, come ieri con Sigurd. So come accostarmi al cavallo. Non so di chi fosse la fibbia.','It sniffs me, just as it sniffed Sigurd yesterday. I know how to approach the horse. I still don’t know whose buckle it was.');
       if(p.seen)return t('La redine destra è piena di morsi. La sinistra scorre libera.','The right rein is covered in bite marks. The left slips freely.');
       if(p.choice===1)return t('Runa • Hai visto il filo chiaro. Ora guarda le due strisce di cuoio.','Runa • You noticed the pale stitch. Now look at both leather straps.');
       return t('Sigurd • La busta è nelle mani di mio padre. Almeno il cavallo è ancora qui.','Sigurd • Father has the letter. At least the horse is still here.');
@@ -108,19 +111,12 @@
     room:'rovine',question:t('Come trovo l’angolo del muro sotto l’erba?','How do I find the corner of the wall under the grass?'),
     focusCount:3,
     draw:function(p,b){
-      vista('rovine');person('aila',345,810,392,1);draw('restore');
-      box(370,276,518,353,14,'#173037eb',bronze,3);
-      line([417,370,634,370,634,588],aqua,7);
-      line([417,322,683,322,683,588],'#50849e',6);
       var aligned=p.focus>=1;
-      line(aligned?[417,346,657,346,657,593]:[417,346,657,346,836,543],gold,6);
-      oval(658,346,26,26,null,gold,3);
-      if(p.focus===2){
-        box(513,406,302,167,10,'#7c6a5a','#38271c',6);
-        oval(669,490,93,49,'#40352c');
-        line([640,514,664,461,688,474,731,442],'#2d2220',14);
-        line([639,509,661,461,685,474],'#ecbe7e',6);
-      }
+      draw('save');draw('clip',56,251,860,412,16);
+      if(p.focus===2)draw('img','luoghi742',56,251,860,412,1192,347,337,161);
+      else if(aligned)draw('img','luoghi742',56,251,860,412,943,237,581,278);
+      else draw('img','luoghi742',56,251,860,412,768,115,768,368);
+      draw('restore');
       button(b,'align',t('Segui la svolta','Trace the bend'),0,aligned);
       button(b,'straight',t('Prosegui diritto','Continue straight'),1,p.focus===0);
       button(b,'dig',t('Scava sul segno','Dig at the mark'),2,p.focus===2);
@@ -133,9 +129,11 @@
         p.focus=2;
       }
     },
-    caption:function(p){return p.focus===2?t('Cenere fresca e uno stoppino. Mi dicono che qualcuno è passato di recente. E i passi di allora?',
-      'Fresh ash and a wick. Someone came here recently. Whose footsteps did I hear back then?'):
-      t('L’acqua corre lungo due lati. La riga d’oro è il muro che immagino.','Water runs along two sides. The gold line is where I imagine the wall.');},
+    caption:function(p){return p.focus===2?t('Accanto al selciato, sotto un altro blocco, trovo cenere e uno stoppino bruciato. Qualcuno è stato qui di recente.',
+      'Beside the paving, under another block, I find ash and a burnt wick. Someone was here recently.'):
+      p.focus===0?t('La terra cede. Aila mi indica il punto dove l’acqua cambia direzione.','The ground gives way. Aila points to where the water turns.'):
+      p.focus===1?t('Alla curva la lama tocca qualcosa di duro.','At the bend my knife touches something hard.'):
+      t('Seguo i riflessi sull’erba. Dove piega l’acqua sotto la pioggia?','I follow the glints in the grass. Where does the rainwater turn?');},
     hints:[t('Osserva i rivoli.','Watch the streams.'),t('Il muro piega ad angolo retto.','The wall makes a right angle.'),t('Segui la svolta e scava.','Trace the bend and dig.')],
     ready:function(p){return p.focus===2;}
   };
@@ -167,8 +165,8 @@
       }
     },
     caption:function(p){
-      return p.focus===1?t('Aila • Sei giorni prima della fuga fu scritto l’ordine. Vedi anche quando arrivò?',
-        'Aila • It was written six days before the escape. Can you see when it arrived?'):
+      return p.focus===1?t('Aila • Sei giorni dopo la stesura Runa seppe della fuga. Quando fu ricevuto l’ordine?',
+        'Aila • Six days after it was written, Runa heard of the escape. When was the order received?'):
         t('Sigurd • Vorrei leggere soltanto «nessun danno». Anche le altre parole sono di mio padre.',
           'Sigurd • I wish I could read only “no harm”. The other words are Father’s too.');
     },
@@ -186,7 +184,7 @@
       [0,1].forEach(function(i){
         var x=233+i*335,chosen=i?cold:hot;
         box(x-149,254,298,295,15,deep,chosen?aqua:bronze,3);
-        trialGlyph6('light',x,395,i?53:90);
+        icon('fuoco',x,392,i?106:185);
         if(chosen){
           var first=p.focus===0||p.focus===2;
           txt((first!==!!i)?'I':'II',x,292,35,gold,'book');
@@ -220,14 +218,14 @@
     hints:[t('Quando cambia la mano?','When does the hand change?'),t('Il vecchio solleva la lama dopo il pianto.','The old man lifts the blade after the crying.'),t('Fiamme alte, poi braci. Apri entrambe le carte.','High flames, then embers. Open both records.')]
   };
   spec('c15s3',t('Due mani, due fuochi','Two hands, two fires'),t('Einar · Aila','Einar · Aila'),sources);
-  var last=storyData[15].steps[5];
-  last.after=last.after.split('|').slice(0,2).join('|');
+  // Keep the entire knife scene in XV. The next morning belongs to the opening of XVI.
+
   var clasp={
-    room:'archivio',question:t('Lucius porge un’altra fibbia. Mi fa ancora male dietro l’occhio.','Lucius offers another buckle. The pain behind my eye is still there.'),
+    room:'archivio',question:t('Lucius mi mostra la fibbia. Sento ancora dolore dietro l’occhio.','Lucius shows me the buckle. The pain behind my eye is still there.'),
     focusCount:2,
     draw:function(p,b){
       vista('archivio');person('lucius',530,843,437,1,p.focus<0);person('einar',p.focus===0?1083:984,845,403,-1,false);
-      if(p.focus<0)trialGlyph6('buckle',770,630,65);
+      if(p.focus<0)draw('img','oggetti',714,591,113,99,737,751,338,296);
       if(p.focus===1)icon('panno',749,681,148);
       draw('restore');
       button(b,'decline',t('Oggi no','Not today'),0,p.focus===0);
@@ -267,7 +265,7 @@
     },
     caption:function(p){
       if(p.focus===2)return t('Una chiave nel palmo. Voglio sentire che cosa mi chiede.','A key in his palm. I want to hear what he asks.');
-      if(p.focus===1)return t('Riprende fiato e mi tende la mano.','He catches his breath and offers me his hand.');
+      if(p.focus===1)return t('Gli offro il braccio sul tratto sconnesso. Lo lascia appena il terreno torna piano.','I offer him my arm on the uneven stretch. He lets go as soon as the ground levels out.');
       return t('Lucius trascina una gamba. Il suo passo è molto più corto del mio.','Lucius drags one leg. His stride is much shorter than mine.');
     },
     hints:[t('Guarda Lucius.','Watch Lucius.'),t('Lascialo riposare.','Give him time to rest.'),t('Rallenta e poi avvicinati.','Slow down, then step closer.')],
@@ -280,30 +278,27 @@
     draw:function(p,b){
       var home=p.focus===2;
       vista(home?'stalle':'luogo6d');
-      person(home?'einar':'lucius',517,815,415,1);
+      person(home?'einar':'lucius',home?679:517,815,390,1);
       person('sigurd',p.focus<0?805:1083,819,410,-1);
-      if(home)icon('acqua',794,730,108);
+      // The wooden bucket is in the painting beside Einar. Leave it visible.
       draw('restore');
-      button(b,'backstep',t('Arretra','Step away'),0,p.focus===0);
+      button(b,'backstep',t('Ripensa al rifiuto','Consider the refusal'),0,p.focus===0);
       button(b,'wait',t('Resta un poco','Stay a while'),1,p.focus===1);
       button(b,'well',t('Scendi al pozzo','Go to the well'),2,home);
     },
     tap:function(p,id){
       if(id==='backstep'){p.focus=0;p.seen=0;}
-      if(id==='wait'&&p.focus<0)return t('Mi allontano di due passi.','I step away first.');
-      if(id==='wait'&&p.focus>=0&&p.focus!==2){p.focus=1;p.seen=1;}
-      if(id==='well'){
-        if(p.focus<0)return t('Prima mi allontano dalla chiave.','First I step away from the key.');
-        p.focus=2;
-      }
+      if(id==='wait'&&p.focus!==2){p.focus=1;p.seen=1;}
+      if(id==='well')p.focus=2;
     },
     caption:function(p){
       if(p.focus===2&&p.seen)return t('Sono rimasto un po’ con Lucius. Einar mi ha tenuto un posto accanto al pozzo.','I lingered with Lucius. Einar kept me a place at the well.');
-      if(p.focus===2)return t('Einar mi guarda. Si fa da parte e mi lascia posto.','Einar looks up. He moves aside to make room.');
+      if(p.focus===2)return t('Einar aspetta accanto al secchio del pozzo. Si fa da parte e mi lascia posto.','Einar is waiting beside the well bucket. He moves aside to make room.');
       if(p.focus===1)return t('Lucius • Non ti chiederò di rispondere una seconda volta.','Lucius • I will not ask you to answer twice.');
-      return t('Il vento copre il rumore della chiave nella tasca di Lucius.','Wind muffles the sound of the key in Lucius’s pocket.');
+      if(p.focus===0)return t('Ho detto di no. Eppure quella via d’uscita mi tenta ancora.','I said no. Yet that way out still tempts me.');
+      return t('Ho fatto due passi indietro. Lucius ha già riposto la chiave. Posso scendere.','I’ve taken two steps back. Lucius has put the key away. I can go down now.');
     },
-    hints:[t('La chiave resta a Lucius.','The key stays with Lucius.'),t('Decidi se restare ancora.','Decide whether to linger.'),t('Arretra, poi scendi al pozzo.','Step back, then go down to the well.')],
+    hints:[t('La chiave resta a Lucius.','The key stays with Lucius.'),t('Decidi se restare ancora.','Decide whether to linger.'),t('Scendi al pozzo, poi conferma.','Go down to the well, then confirm.')],
     ready:function(p){return p.focus===2;}
   };
   spec('c16s4',t('Una risposta privata','A private answer'),t('Sigurd · Il pozzo','Sigurd · Well'),well);
@@ -339,8 +334,8 @@
     if(f('c16s2')&&canRead())rows.unshift({title:L('La chiave','The key'),body:L('Lucius mi ha offerto il suo nome. La risposta spetta a me.','Lucius offered me his name. The answer is mine.')});
     if(f('c02s0')&&S.id==='c02'&&state('c02s0')&&state('c02s0').choice<2)
       rows.unshift({title:L('Il primo gesto','First move'),body:state('c02s0').choice===0?
-        L('Ho seguito la busta prima di aiutare Runa.','I followed the letter before helping Runa.'):
-        L('Ho aiutato Runa prima di guardare la busta.','I helped Runa before inspecting the letter.')});
+        L('Ho ricostruito prima la consegna. Runa ha esitato prima di dare a Haldor la busta indirizzata a lei.','I traced the handover first. Runa hesitated before giving Haldor the envelope addressed to her.'):
+        L('Ho osservato prima il mantello con Runa. La busta che ha dato a Haldor è un’altra pista.','I examined the cloak with Runa first. The envelope she gave Haldor is another lead.')});
     return rows;
   };
 

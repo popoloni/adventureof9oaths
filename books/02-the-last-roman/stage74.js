@@ -17,8 +17,11 @@
  function shed(flags){
    tile(coast,0,0,0,1500,1000);
    if(flags.c03s1){
-     stone(1,779,440,54);
+     // Svan corrects the position of the port, then the inland road.
+     // Keep the third stone on the floor, beyond the edge of the map.
+     stone(1,779,flags.c03s3?419:440,54);
      stone(2,flags.c03s3?863:963,442,56);
+     if(flags.c03s3)icon('legno',820,438,37);
      if(flags.c03s2)stone(1,852,715,81);
    }
  }
@@ -43,7 +46,7 @@
    word('Scegli l’ago nella borsa. Tocca la cucitura blu del mantello sul tavolo, a destra di Aila.',
         'Select the needle in the bag. Tap the blue stitching on the cloak on the table to Aila’s right.'));
  instruction(4,steps[4].goal,word('Parla con Aila, davanti al tavolo. Leggerà la pergamena.','Talk to Aila by the table. She can read the parchment.'));
- instruction(5,steps[5].goal,word('La copia è pronta. Tocca la porta di legno a sinistra di Runa.','The copy is ready. Tap the wooden door to Runa’s left.'));
+ instruction(5,steps[5].goal,word('Hai preso una delle tre copie. Tocca la porta di legno a sinistra di Runa.','You have one of the three copies. Tap the wooden door to Runa’s left.'));
  var prompt=actionPrompt,early=earlyResponse;
  var unpick=word('Per scucire la fodera devo prima scegliere l’ago nella borsa.','I need to select the needle in my bag to unpick the lining.');
  actionPrompt=function(a){return a===steps[3]?unpick:prompt(a);};
@@ -90,7 +93,7 @@
      if(f('c02s2'))return 'L’orlo ha un punto nuovo. Tocca «Alla storia» per usare l’ago sulla cucitura blu.~There’s a new stitch in the hem. Tap “Story” to use the needle on the blue stitching.';
      return 'Un punto sull’orlo è più recente. Qui puoi solo osservare. Tocca «Alla storia» per raccogliere l’ago dopo aver parlato con Runa.~One stitch in the hem is newer. You can only look here. Tap “Story” to pick up the needle after speaking to Runa.';
    }
-   if(i===3&&c===3&&f('c03s3'))return 'Svan ha spostato soltanto il porto di Muirenn. Il Vallo è rimasto per terra.~Svan only moved Muirenn’s port. The Wall stayed on the floor.';
+   if(i===3&&c===3&&f('c03s3'))return 'Svan ha mosso il porto e la strada. Fra i due, la scheggia misura il tempo. Il Vallo resta a terra.~Svan moved the port and the road. The chip between them measures time. The Wall is still on the floor.';
    if(i===3&&c===3&&f('c03s2'))return 'Due sassi sul piano e il terzo a terra. Dal bordo misuro la distanza del porto.~Two stones on the table, one below. I measure the harbour from the edge.';
    if(baseRead)return baseRead(i,c,d);
  };
@@ -126,7 +129,7 @@
  pocket.label=word('Tasca di Fionn','Fionn’s pocket');
  scenes.c14.tasks[3]=[pocket.flag,pocket.goal,pocket.hint];
  show.goal=word('Mostra la base ad Aila','Show Aila the base');
- show.hint=word('Prendi la pedina dalla borsa e mostrala ad Aila. Poi torna in tasca.','Choose the piece from the bag to show it to Aila. Then put it back in your pocket.');
+ show.hint=word('Scegli la pedina nella borsa e mostrala ad Aila. Poi conservala come prova.','Choose the piece in your bag and show it to Aila. Then keep it as evidence.');
  scenes.c14.tasks[4]=[show.flag,show.goal,show.hint];
  // 7.3 serialized a different name for the same object at the wall.
  // Accept it even if dragged, put down or waiting for the end of a walk.
@@ -159,14 +162,15 @@
       has(token)||has(oldToken)||onGround(token)||onGround(oldToken))return;
    box(665,221,482,150,17,'#102634ef',gold,2);
    point(0,737,293,62);
-   txt(L('Nella mia tasca','In my pocket'),810,268,26,gold,'bold','left',294);
+   txt(f('c14s4')&&!f('c17s5')?L('Nella mia borsa','In my bag'):L('Nella mia tasca','In my pocket'),810,268,26,gold,'bold','left',294);
    txt(L('La pedina d’osso','The bone piece'),810,319,29,cream,'book','left',302);
  };
  var journal=fieldNotes6;
  fieldNotes6=function(){
    var entries=journal();
    if(f('c07s0')&&(heroId()==='fionn'||f('c14s4')&&heroId()==='aila')){
-     var note=f('c14s4')?L('Aila ha visto i tre tratti. Fionn ha rimesso la pedina in tasca.','Aila saw the three strokes. Fionn put the piece back in his pocket.'):
+     var note=f('c17s5')?L('Ho ripreso la pedina dalla borsa per parlare a Yrsa. È ancora in tasca.','I took the piece out of my bag to talk to Yrsa. It’s still in my pocket.'):
+       f('c14s4')?L('Aila ha visto i tre tratti. Fionn ha messo la pedina nella borsa, come prova.','Aila saw the three strokes. Fionn put the piece in his bag as evidence.'):
        f('c07s3')?L('Ho bruciato la richiesta di Niall. La pedina è rimasta con me.','I burned Niall’s request. I kept the piece.'):
        L('Il mercante mi ha lasciato una pedina d’osso. La base gira.','The merchant left me a bone piece. The base turns.');
      entries.unshift({title:L('La pedina di Fionn','Fionn’s piece'),body:note});
@@ -251,11 +255,11 @@
    return true;
  };
  // Give each change of place and each handover a separate saveable beat.
- var splint=storyData[6].steps[3],drain=storyData[11].steps[5];
- splint.after='n>'+word('Tengo ferma la stecca mentre Muirenn fascia il braccio del bambino.','I hold the splint steady as Muirenn binds the boy’s arm.')+
-   '|n>'+word('Soltanto allora Muirenn mi consegna la lettera di Astrid.','Only then does Muirenn hand me Astrid’s letter.');
+ var drain=storyData[11].steps[5];
  drain.after='n>'+word('Edwin punta la leva sotto la grata nord. Scaviamo finché foglie e rami cedono.','Edwin wedges the lever under the north grate. We dig until the leaves and branches give way.')+
-   '|n>'+word('L’acqua corre nel fossato romano. Fra le pietre bagnate resta il segno della piena.','Water rushes into the Roman ditch. A tide mark remains on the wet stones.');
+   '|n>'+word('L’acqua corre nel fossato romano. Fra le pietre bagnate resta il segno della piena.','Water rushes into the Roman ditch. A tide mark remains on the wet stones.')+
+   '|n>'+word('Aila e Lucius separano due pagine incollate. Un conto di sei sacchi d’avena. Nel margine, un luogo sparito dalle mappe.','Aila and Lucius separate two stuck pages. A bill for six sacks of oats. In the margin, a place that vanished from the maps.')+
+   '|fionn>'+word('Odio quando l’avena diventa interessante.','I hate it when oats get interesting.');
  var story=storyDraw6;
  storyDraw6=function(){
    var d=U.talk;if(!d)return story();
@@ -296,7 +300,7 @@
   var restore=restoreChoice;
   restoreChoice=function(c){
     restore(c);
-    if(U.choices||S.id!=='c02'||!c.source||c.source.kind!=='objects'||
+    if(U.choices||!c.source||c.source.kind!=='objects'||
        c.title!=='Che cosa scegli?'||!Array.isArray(c.anchor)||c.anchor.length!==2||
        !c.anchor.every(Number.isFinite)||!Array.isArray(c.options)||c.options.length<3)return;
     var list=places(),pairs=[],cancel='Lascia stare';

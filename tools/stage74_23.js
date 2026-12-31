@@ -65,7 +65,7 @@ for(const volume of [2,3])for(const lang of ['it','en'])for(const cup of [false,
   }
   if(volume===2){
     start(1);before(3);hit(3);shot('race','famiglia74',4);
-    next();shot('quay','famiglia74',631);finish();shot('ashore');visit('casa',0);
+    next();shot('quay','porto');finish();shot('ashore');visit('casa',0);
     hit(4);next();next();shot('haldor','famiglia74',631);
     start(3);visit('casa',3);before(2);
     assert.equal(shot('table','fidchell74').length,2);
@@ -116,7 +116,7 @@ for(const volume of [2,3])for(const lang of ['it','en'])for(const cup of [false,
     start(13);before(2);hit(2);next();next();next();shot('shelf','famiglia74',4);
     next();shot('one-cloth');hit(3);shot('lip','famiglia74',631);
     hit(4);shot('cloth','famiglia74',631);next();shot('brow','romano74',631);
-    start(14);before(3);shot('pocket');hit(3);shot('bone','fidchell74',34);
+    start(14);before(3);shot('pocket');hit(3);assert(shot('bone','fidchell74').some(op=>op[6]===34),'piece base');
     assert(g.has(piece)&&!g.has(alias));finish();
     if(cup){
       const old=JSON.parse(g.save().split(piece).join(alias));

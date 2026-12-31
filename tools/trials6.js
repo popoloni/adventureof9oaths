@@ -172,7 +172,7 @@ for(const name of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm'))){
 assert.deepEqual([...tested].sort(),Object.keys(routes).sort());
 assert.equal(counts.echoes,18);
 assert.equal(counts.permutations,108);
-assert.equal(counts.plays,130);
+assert.equal(counts.plays,136);
 assert.equal(counts.optional,4);
 assert.equal(counts.errors,18);
 console.log('PASS II–VII, IT/EN',counts);

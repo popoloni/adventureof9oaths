@@ -28,6 +28,10 @@ function dimensions(file){
 // The 7.4 direction changes the live shot, not the album entry. Lock
 // every override to the corresponding line, including all three witnesses.
 const staged74={
+ '2 c02':[null,null,['cortile','actgiovani','adulti','tools'],['stanza','act2','act2','tools'],
+    ['stanza','oggetti','oggetti','tools','tools','actgiovani','act2','act2','mood2']],
+ '2 c08s4':[null,null,null,null,['luogo6a','act2','adulti','age2'],
+    ['focolare','actadulti','act2','act2','age2'],'luoghi742'],
  '2 c13s3':['famiglia74','famiglia74'],
  '2 c13s4':['famiglia74','romano74','romano74'],
  '3 c15s2':['patto74','lembo74'],
@@ -163,7 +167,11 @@ for(const folder of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
     assert.deepEqual(depth,depth.slice().sort((a,b)=>a-b),where+' paint order');
     // The first game's walk sheet uses a three-pixel shadow offset.
     const feet=g.commands.filter(op=>op[0]==='oval'&&(op[5]==='#030d17a6'||book===1&&op[5]==='#03111fb3'));
-    assert.equal(feet.length,layout.length,where+' contact shadows');
+    // The merchant appears only until the handover. This is a scripted
+    // extra with a hand hotspot, not an ordinary dialogue target.
+    const extra=book===2&&id==='c07'&&!g.f('c07s0');
+    if(extra)assert(feet.some(op=>op[1]===283&&op[2]===806),where+' merchant on the floor');
+    assert.equal(feet.length,layout.length+Number(extra),where+' contact shadows');
     for(const a of layout)assert(feet.some(op=>op[1]===a.mx&&op[2]===a.foot-(op[5]==='#03111fb3'?3:2)),where+' '+a.actor+' feet');
     // Compare the entire resting body, including orientation and the crop,
     // so a wobbling sprite cannot pass with an identical shadow.

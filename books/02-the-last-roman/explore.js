@@ -60,17 +60,17 @@ var expeditions6={
     start:function(c){return c===7?0:1;},edges:'01 12 03 13 14 25 34 45',
     sites:[
       ['Stalla~Stable','stalle','fuoco','Le braci sul retro non si vedono dalla strada.~You cannot see the embers behind the stable from the road.'],
-      ['Bivio~Fork','strada','mappa','Da qui si vede l’acqua sulla sinistra. Il ponte è sotto tiro.~The water lies to the left. The bridge is exposed.'],
+      ['Bivio~Fork','strada','mappa','L’acqua corre a sinistra. Dalla strada non vedo oltre l’ansa.~The water runs to the left. From the road I can’t see beyond the bend.'],
       ['Ponte alto~High bridge','passerella','corda','Da sotto si distinguono persino i nodi delle corde. È troppo scoperto.~Even the knots show from below. There is too little cover.'],
       ['Pietra incisa~Carved stone','bosco','croce','Dal sentiero laterale la croce sembra capovolta. E se arrivassi dalla parte opposta?~The cross looks upside down from the side path. What if I came from the other way?',397,553],
       ['Ansa~Bend','luogo6b','acqua','Nel riflesso il bosco cambia sponda. La corrente continua a valle.~In the reflection the forest changes banks. The water still flows downstream.'],
-      ['Radice~Root','luogo6a','legno','Fra radice e roccia entra un uomo solo. Di fianco c’è il vuoto.~Only one person fits between root and rock. The ground falls away beside it.']
+      ['Radice~Root','luogo6a','legno','Fra i massi spunta una radice. Il resto del sentiero sparisce fra gli alberi.~A root shows between the rocks. The rest of the path disappears into the trees.']
     ],
     proof:[1,3],here:4,quest:'Perché il torrente sembra cambiare lato?~Why does the stream appear to change sides?',
-    ask:'Quale percorso provo?~Which way shall I try?',
-    answers:['A valle verso il ponte.~Downstream towards the bridge.','A monte, seguendo la curva.~Upstream along the bend.'],right:false,
-    retry:'Al ponte si vedono perfino i nodi. Devo restare al coperto.~Even the knots show on the bridge. I need cover.',
-    result:'Il sentiero gira a monte. Alla radice si passa in fila, senza tornare indietro.~The path turns upstream. At the root we must keep moving in single file.',
+    ask:'Come verifico da che parte veniva il viandante?~How do I check which way the traveller came?' ,
+    answers:['Mi fido del riflesso nel torrente.~Trust the reflection in the stream.','Confronto la croce con la corrente.~Compare the cross with the current.'],right:false,
+    retry:'Nel riflesso le sponde sembrano scambiarsi. Guarda come scorre l’acqua.~The banks seem to swap in the reflection. Watch how the water flows.',
+    result:'La croce resta fissa. Il lato del torrente cambia se giro intorno alla pietra.~The cross stays still. The stream changes sides when I walk round the stone.',
     lock:function(e,c,d){
       if(c===8&&['01','03'].includes(e))return 'I dardi tagliano la via della stalla.~Darts cut off the stable.';
       if(e==='25')return 'Troppo esposto agli occhi di chi è sull’altra riva.~The opposite bank has a clear view.';
@@ -99,6 +99,7 @@ var expeditions6={
     result:'Segui gli angoli e il dislivello. L’acqua dovrebbe uscire dalla grata nord.~Follow the corners and the slope. The water should escape through the north grate.',
     lock:function(e,c,d){
       if(c===9&&['14','25','34','36'].includes(e))return 'Su questa sponda si perdono i rivoli. È buio oltre le rovine.~The water disappears on this bank. It is dark beyond the ruins.';
+      if(c===10&&['47','67'].includes(e))return 'Mara ha chiuso il magazzino. Lucius ci porterà oltre la porta domattina.~Mara has locked the storeroom. Lucius will take us through tomorrow morning.';
       if(c<16&&['58','78'].includes(e))return 'La torre è chiusa. Solo Lucius ha la chiave.~The tower is locked. Only Lucius has the key.';
       if(e==='25'&&!d.solved&&c>9)return 'Il muro basso si confonde con l’erba. Ricontrollo la curva.~The low wall blends into the turf. Check the bend again.';
     },

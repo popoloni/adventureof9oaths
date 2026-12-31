@@ -21,11 +21,11 @@
     draw('scale',scale,scale);drawRoom(room);
   }
   function stone(x,y){
-    poly([x-67,y,x-46,y-112,x-17,y-145,x+26,y-137,x+63,y-28,x+53,y],
-         '#555247','#322f28',5);
-    poly([x-65,y,x-44,y-112,x-17,y-145,x+26,y-137,x-14,y-117,x-30,y],'#817e6c');
-    line([x-11,y-108,x+14,y-26],'#e9dfbc',8);
-    line([x-31,y-68,x+21,y-85],'#e9dfbc',8);
+    icon('sasso',x,y-54,197);
+    line([x-13,y-85,x+7,y-42],'#272221',7);
+    line([x-27,y-54,x+23,y-75],'#272221',7);
+    line([x-11,y-83,x+9,y-40],'#dbcda9',3);
+    line([x-25,y-52,x+25,y-73],'#dbcda9',3);
   }
   function river(x,y,dir,arrow){
     // Two permanent bearings and a short drift of leaves after a turn.
@@ -190,7 +190,7 @@
 
   function wounded(x,y,h){
     // A bowed traveller with a linen sling and blood on the dressing.
-    peopleSprite(cast.aldred,x,y,h,1,0,false,false,0,false,'bow');
+    peopleSprite(['adulti',1121,515,246,504],x,y,h,-1,0,false,false,0,false,'bow');
     draw('save');draw('move',x,y);draw('scale',h/300,h/300);
     line([-28,-229,29,-138,-53,-126,-43,-170],'#533c2a',17);
     line([-28,-229,29,-138,-53,-126,-43,-170],'#dccaa7',12);
@@ -200,7 +200,7 @@
   }
   function lineUp(p,button){
     var a=p.focus,blocked=a===2;
-    var man=a<1?475:a===4?979:686;
+    var man=a<1?516:a===4?924:686;
     var sig=blocked?883:a<1?725:a===1?1011:1179;
     var einar=a<0?976:1363;
     landscape('luogo6a',37,248,1426,324,828,.96);
@@ -213,7 +213,9 @@
       line([x-9,793,x+11,796,x-10,800,x+10,803],'#dacfa9',4);
     });
     person('ketil',116,806,241,-1,true);
-    person('yrsa',a<1?282:a===4?711:431,825,226,a===4?-1:1);
+    person('yrsa',a<1?246:a===4?644:363,825,226,a===4?-1:1);
+    person('fionn',man-111,810,222,1,true);
+    person('aila',a<1?846:a===4?1048:1069,805,218,-1,true);
     wounded(man,828,229);
     person('sigurd',sig,821,240,blocked||a===1?-1:1,blocked);
     person('einar',einar,827,237,-1,a===3||a===4);
@@ -253,7 +255,7 @@
       },
       caption:function(p){
         return [
-          t('Sigurd • Passo io per primo. Tu dove ti metti?','Sigurd • I’ll go first. Where will you stand?'),
+          t('Sigurd • Aila è scesa per prima. Fionn sorregge il ferito. Einar, dove ti metti?','Sigurd • Aila went down first. Fionn’s supporting the wounded man. Einar, where will you stand?'),
           t('Einar • Sono fuori. Portatelo verso di me, piano.','Einar • I’m clear. Bring him towards me. Slowly.'),
           t('Sigurd • Ketil è ancora laggiù. Lasciami tornare!','Sigurd • Ketil’s still down there. Let me go back!'),
           t('Il ferito e Sigurd sono faccia a faccia. Non possono affiancarsi. Dietro di loro anche Yrsa si ferma.','Sigurd faces the wounded man. No room to pass. Behind them Yrsa stops too.'),
@@ -274,7 +276,10 @@
   function translated(a,b){translations.en[a]=b;return a;}
   var blow=translated('Una lama lo raggiunge.','A blade strikes him.');
   var order=translated('Ketil alza la mano. Un ordine. Andate.','Ketil raises his hand. An order. Go.');
-  storyData[8].steps[4].after='ketil>Ascoltalo!|n>'+blow+'|n>'+order+'|sigurd>Muovetevi.|n>Yrsa non vedrà più suo padre vivo.';
+  storyData[8].steps[4].after='ketil>Ascoltalo!|n>'+blow+'|n>'+order+'|sigurd>Muovetevi.|n>'+
+    translated('Yrsa cerca di tornare indietro. Svan la trattiene per la cintura. Le mani di Sigurd tremano.','Yrsa tries to turn back. Svan holds her by the belt. Sigurd’s hands shake.')+'|n>'+
+    translated('Prima dell’alba Svan e Sigurd rientrano nella casa dove ci siamo rifugiati. Ketil è morto.','Before dawn Svan and Sigurd return to the house where we took shelter. Ketil is dead.')+'|n>'+
+    translated('Fionn, da solo, gira la pedina. Tre incisioni come sul fodero. Chi ha fatto quel segno?','Alone, Fionn turns the piece over. Three cuts like those on the scabbard. Who made that mark?');
   plates6[2].from=2;
   var inheritedDraw=storyDraw6;
   storyDraw6=function(){
@@ -303,6 +308,7 @@
   }
   function burial(p,button){
     landscape('rovine',47,251,814,415,819,.63);
+    person('aila',634,814,377,1,p.focus>=0);
     person('einar',464,819,403,1);
     person('yrsa',785,819,392,1,p.choice<0);
     oval(1082,832,217,27,'#19121587');
@@ -328,8 +334,11 @@
       button('wrap',l('Riponi l’arpa','Stow the harp'),1322,623,278);
     }
   }
-  storyData[9].intro=scenes.c09.intro='n>'+translated('Il giorno dopo la sepoltura raggiungiamo il Vallo. Al focolare rivedo Yrsa accanto alla tomba.',
-    'We reach the Wall the day after the burial. At the hearth I see Yrsa beside the grave again.');
+  storyData[9].intro=scenes.c09.intro='n>'+translated('Il giorno dopo la sepoltura raggiungiamo il Vallo. Oggi Yrsa porta alla cintura il coltello di suo padre.',
+    'We reach the Wall the day after the burial. Today Yrsa wears her father’s knife at her belt.')+'|n>'+
+    translated('Sotto il muschio Yrsa scopre nove incisioni. Aila le copia. Poco più in là c’è un’altra pietra, liscia, nel focolare.',
+      'Under the moss Yrsa finds nine carvings. Aila copies them. A little further on there’s another stone, smooth, in the hearth.')+'|n>'+
+    translated('Prima di toccarla ripenso a ieri. Alla tomba di Ketil.','Before touching it I think of yesterday. Of Ketil’s grave.');
   var hearth=trialsByStep6.c09s0;
   hearth.choices=3;
   hearth.pages.unshift({
@@ -344,11 +353,11 @@
     reset:function(p){p.choice=-1;},
     caption:function(p){
       if(p.choice<0)return account();
-      if(p.choice===0)return t('Yrsa • Tengo la mano sulle corde finché anche l’ultima smette di vibrare. Oggi no, papà.',
-                              'Yrsa • I keep my hand on the strings until the last one falls still. Not today, Father.');
-      if(p.focus<0)return t('Yrsa • Chiudo l’arpa nella tela. Il coltello di papà mi scivola dalla cintura.',
-                           'Yrsa • I wrap the harp in cloth. Father’s knife slips from my belt.');
-      return t('Yrsa • Lo porto a destra, come mi dicevi. Neanche una nota.','Yrsa • On my right, just as you said. Not a single note.');
+      if(p.choice===0)return t('Yrsa • Fermo le corde. «Lasciava metà della birra a chi aveva remato più di lui.» Aila mi prende la mano.',
+                              'Yrsa • I still the strings. “He left half his beer for whoever rowed harder than him.” Aila takes my hand.');
+      if(p.focus<0)return t('Yrsa • Avvolgo l’arpa nella tela. Mi scivola il mio coltello. Papà mi aveva avvertita.',
+                           'Yrsa • I wrap the harp in cloth. My knife slips. Father warned me.');
+      return t('Yrsa • A sinistra, come dicevi. «Russava. E litigava sulle cinture.» Aila mi prende la mano.','Yrsa • On the left, as you said. “He snored. And he argued about belts.” Aila takes my hand.');
     },
     ready:function(p){return p.focus>=0;},
     confirm:t('Torna al Vallo','Back to the Wall'),

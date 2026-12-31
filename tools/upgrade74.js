@@ -39,8 +39,15 @@ for(const folder of fs.readdirSync(before).filter(f=>f.endsWith('.swiftpm')).sor
     if(t.talk){assert.equal(g.U.talk?.index,t.talk.index,key);dialogues++;}
     if(t.resume?.choice){
       assert(g.U.choices,id+' lost '+key);
-      assert.equal(json(g.U.choices.options),json(t.resume.choice.options),id+' changed options');
-      assert.equal(g.U.choices.title,t.resume.choice.title,id+' changed title');
+      if(v===2&&t.id==='c08'&&t.resume.choice.title==='Posso tornare per Ketil!'){
+        const step=g.storyData[8].steps[4];
+        assert(g.f('c08s3')&&!g.f('c08s4'));
+        assert.equal(g.U.choices.title,step.question);
+        assert.equal(json(g.U.choices.options),json(step.options.map((o,i)=>[o,String(i)])));
+      }else{
+        assert.equal(json(g.U.choices.options),json(t.resume.choice.options),id+' changed options');
+        assert.equal(g.U.choices.title,t.resume.choice.title,id+' changed title');
+      }
       choices++;
     }
     if(g.U.panel==='trial6')trials++;
