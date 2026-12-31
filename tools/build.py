@@ -121,7 +121,7 @@ def build(volume,originals=None):
     if meta.get('series'):
         sources=sorted(engine.glob("*.js"))+sorted((engine/"episodes").glob("*.js"))
         # Pilot sequences extend the existing trial and exploration registrations.
-        tail=sorted(src.glob("parte*_742.js")) + sorted(src.glob("*743.js")) + sorted(src.glob("*744.js"))
+        tail=sorted(src.glob("parte*_742.js")) + sorted(src.glob("*743.js")) + sorted(src.glob("*744.js")) + sorted(src.glob("*745*.js"))
         sources.extend(sorted((p for p in src.glob("*.js") if p.name!="stage74.js" and p not in tail),
                               key=lambda p:(p.name=="saga7.js",p.name=="pilot7.js",p.name)))
         if meta["volume"] in (3,6,7):
@@ -140,13 +140,13 @@ def build(volume,originals=None):
             raise ValueError(f"{volume}: missing walk assets or polygon renderer")
         payload["walkAtlas74"]=walk_profiles(engine,meta,payload["cast"])
         sources.append(engine/"stride"/"ensemble.js")
-    if meta.get("revision") in ("7.3","7.4","7.4.1","7.4.2","7.4.3","7.4.4"):
+    if meta.get("revision") in ("7.3","7.4","7.4.1","7.4.2","7.4.3","7.4.4","7.4.5"):
         payload["reviewSeeds73"]=data(src/"review73.json")
-        if meta["volume"] == 2 and meta["revision"] in ("7.4.1","7.4.2","7.4.3","7.4.4"):
+        if meta["volume"] == 2 and meta["revision"] in ("7.4.1","7.4.2","7.4.3","7.4.4","7.4.5"):
             prologue_review(payload)
         sources.extend([engine/"compatibility"/"review-seeds73.js",
                         engine/"review"/"diary73.js",engine/"review"/"review73.js"])
-        if meta.get("series") and meta["revision"] in ("7.4","7.4.1","7.4.2","7.4.3","7.4.4"):
+        if meta.get("series") and meta["revision"] in ("7.4","7.4.1","7.4.2","7.4.3","7.4.4","7.4.5"):
             sources.append(engine/"review"/"episode74.js")
     game="".join("var "+k+"="+json.dumps(v,ensure_ascii=False)+";\n" for k,v in payload.items())
     for p in sources:
