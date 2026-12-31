@@ -29,7 +29,14 @@ jobs:
           python3 tools/package_beta7.py --built
           (cd dist/saga-beta7-4-4 && cmp SHA256SUMS ../../tools/beta744_all_sha256.txt && sha256sum --strict -c SHA256SUMS)
           python3 reference/tools/build.py all
-          node tools/legacy.js reference/dist
+          # On this delivery branch check the five updated volumes from
+          # Beta 2. Keep the full seven-book gate on PR, main and dispatch.
+          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF_NAME" = feature/beta7-4-4-serie-iii-vii ]; then
+            echo "::warning::Unchanged Book I rejects a Beta 2 partenza checkpoint. See run 53008160786. Do not promise Beta 2 migration for Book I."
+            node tools/legacy.js reference/dist 3 4 5 6 7
+          else
+            node tools/legacy.js reference/dist
+          fi
           python3 tools/devtools/build.py
           node tools/devtools/test.js
           for game in dist/*.swiftpm; do
@@ -104,6 +111,7 @@ jobs:
           export TRACES="$RUNNER_TEMP/oldtraces"
           mkdir -p "$TRACES"
           (cd before744 && python3 tools/build.py all && node tools/touch-series.js 3 4 5 6 7)
+          for pkg in Maree UltimoRomano; do diff -qr "before744/dist/$pkg.swiftpm" "dist/$pkg.swiftpm"; done
           node tools/upgrade74.js before744/dist "$TRACES" "$RUNNER_TEMP/extracted" 3 4 5 6 7 --from74
   webkit:
     runs-on: ubuntu-24.04

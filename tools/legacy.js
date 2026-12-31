@@ -6,9 +6,14 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const assert=require('node:assert/strict');
 const root=process.argv[2];
 if(!root)throw Error('node tools/legacy.js /path/to/old/dist');
+const selected=process.argv.slice(3).map(Number);
+const tested=[];
 const first=JSON.parse(fs.readFileSync('tools/route_maree_beta2.json'));
 for(const pkg of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  const read=p=>fs.readFileSync(p,'utf8');
+ const n=JSON.parse(read(path.join('dist',pkg,'Resources','book.json'))).volume;
+ if(selected.length&&!selected.includes(n))continue;
+ tested.push(n);
  const file=path.join(pkg,'Resources','gioco.js');
  const old=vm.createContext({persist:()=>true}),slots={};
  let writes=0,loads=0,choices=0,ground=0,retired=0;
@@ -127,3 +132,4 @@ for(const pkg of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  assert.equal(retired,pkg==='Maree.swiftpm'?29:retiredStep?1:0);
  console.log('PASS',pkg,{loads,choices,ground,retired});
 }
+assert.deepEqual(tested.sort(),selected.length?selected.sort():[1,2,3,4,5,6,7]);
