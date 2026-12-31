@@ -47,7 +47,9 @@ jobs:
           node tools/stride_saga74.js dist/saga-beta7-4
           node tools/pace_ipad74.js dist/saga-beta7-4
           node tools/navigation.js
+          node books/01-house-of-tides/qa/touch.js
           node tools/touch-series.js
+          node tools/review_seeds73.js "$TRACES" dist/saga-beta7-4 --check
           ROMANO745=1 node tools/scene_samples74.js "$TRACES" dist/saga-beta7-4 "$SAGA74_SAMPLES"
           python3 tools/apple.py --only simulator
   routes:
