@@ -70,11 +70,19 @@ for(const pkg of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
    const expected=expectedState(raw);
    for(const k of ['id','flags','bag','log','memory','talk'])
      assert.equal(JSON.stringify(g.S[k]),JSON.stringify(expected[k]),pkg+" "+old.S.id+" "+k);
-   // The new shore walk lanes constrain objects to y=911 instead of 917.
+   // Beta 2 dropped on (808,917). The 7.4.4 shore now reaches that
+   // position in VII. The bed in V and the splint in II constrain x.
    const expectedGround=JSON.parse(JSON.stringify(old.S.loose||[]));
-   if([2,7].includes(g.book.volume)&&old.S.id==='c06')
-     for(const p of expectedGround)if(p.x===808&&p.y===917)p.y=911;
-   assert.equal(JSON.stringify(g.S.loose||[]),JSON.stringify(expectedGround));
+   for(const p of expectedGround){
+     if(p.x!==808||p.y!==917)continue;
+     if(volume===5&&old.S.id==='c14')p.x=730;
+     if(volume===2&&old.S.id==='c06'&&old.S.flags.c06s2&&!old.S.flags.c06s3)p.x=578;
+   }
+   assert.equal(JSON.stringify(g.S.loose||[]),JSON.stringify(expectedGround),pkg+' '+old.S.id+' '+JSON.stringify(old.S.flags).slice(-110));
+   for(const p of expectedGround){
+     const q=g.places().find(a=>a.loose===p.key);
+     assert(q&&q.mx===p.x&&q.my===p.y,pkg+' '+old.S.id+' unreachable '+p.key);
+   }
    if(status.choices)choices++;
    if((status.choices||status.walk||status.reach)&&!g.S.resume){
      if(retiredStep){assert(status.choices);checkRetired(raw);}

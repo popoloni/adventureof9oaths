@@ -93,7 +93,7 @@ for (const c of storyData) {
         // Deferring access until JSON serialization would use epilogue flags.
         const sites=area.sites.map((row,i)=>{
             const site=Array.from(row);
-            if(book.volume===2 && book.revision==='7.4.4' && area.description7)
+            if(book.revision==='7.4.4' && area.description7)
                 site[3]=area.description7(i,page().ch)||site[3];
             return site;
         });
@@ -289,6 +289,12 @@ class Probe:
                         ("c08s4", 5): "rifugio744",
                         ("c08s4", 6): "luoghi742",
                     }.get((speech["key"], index), shot)
+                if book["volume"] == 5 and book.get("revision") == "7.4.4" and (speech["key"], index) == ("c19s1", 0):
+                    # From the stern we count sails in the distance. The
+                    # original plate still has to unlock in the album.
+                    assert active == [4]
+                    shot = "poppa744"
+                    assert any(self.data["images"][op[0]] == "utensili744" for op in self.state["painted"])
                 if shot:
                     expected = []
                     names = [self.data["images"][op[0]] for op in self.state["painted"]]
