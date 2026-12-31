@@ -48,15 +48,16 @@
       if(id!=='letter'&&id!=='cloak')return;
       var i=id==='letter'?0:1;
       if(p.seen!==3){p.focus=i;p.seen|=1<<i;}
+      if(p.seen===3)return;
       return i===0?
-        t('Il morto è stato lavato. Il fango è rimasto nelle suole. Sul tavolo ci sono i suoi oggetti.','They washed the dead man. Mud still clings to his soles. His belongings are on the table.'):
-        t('Aila mi ferma il polso. Copio sulla cera i nove segni senza toccare la fibbia. Il settimo è capovolto.','Aila catches my wrist. I copy all nine marks in wax without touching the buckle. The seventh is upside down.');
+        t('Il lenzuolo copre il morto. Aila mi indica i suoi oggetti sul tavolo, a destra della lampada.','A sheet covers the body. Aila points to his belongings on the table, to the right of the lamp.'):
+        t('Aila mi ferma il polso. Copio sulla cera i nove segni senza toccare la fibbia. Il settimo è capovolto. Ora guardo il messo.','Aila catches my wrist. I copy all nine marks in wax without touching the buckle. The seventh is upside down. Now I examine the messenger.');
     },
     ready:function(p){return p.seen===3;},
     check:function(p){p.choice=1-p.focus;},
     hints:[t('Osserva chi è arrivato prima di cercare il suo nome.','Look at the traveller before trying to name him.'),
            t('Gli oggetti sono sul tavolo a destra.','His belongings are on the table on the right.'),
-           t('Guarda il messo e la fibbia, poi libera il tavolo per il sacerdote.','Examine the body and buckle, then clear the table for the priest.')]
+           t('Guarda il messo e la fibbia. Libererai il tavolo al mattino.','Examine the body and buckle. You’ll clear the table in the morning.')]
   };
   var horse={
     title:t('I ferri del cavallo','The horseshoes'),sites:1,focusCount:2,
@@ -94,20 +95,32 @@
   // Both the painted door in the yard and its map destination lead to
   // the same story action. Looking from the map alone never consumes it.
   var atlasDraw=exploreDraw6,atlasTap=exploreTap6;
+  function phase(){
+    var p=S.trials6&&S.trials6.c02s0;
+    return p?p.index:0;
+  }
   function doorway(){
     if(S.id!=='c02'||f('c02s0')||U.panel!=='explore6'||!U.explore6||U.explore6.question)return 0;
     var d=S.explore6.paths.casa;
-    return !d.map&&(d.at===1||d.at===4)?d.at:0;
+    return !d.map&&(d.at===1||d.at===(phase()===2?2:4))?d.at:0;
   }
   exploreDraw6=function(){
     var painted=atlasDraw(),at=painted&&doorway();
-    if(at===1)ribbon('x6messo',L('Dal messo','Messenger'),1265,570,278,86,true);
-    if(at===4)ribbon('x6messo',L('Esamina il messo','Examine the body'),611,589,341,86,true);
+    if(at===1){
+      if(phase()===2)ribbon('x6messo',L('Alle stalle','To the stables'),203,393,325,86,true);
+      else ribbon('x6messo',L('Dal messo','Messenger'),1265,570,278,86,true);
+    }
+    if(at===4)ribbon('x6messo',phase()?L('Eco della fibbia','Buckle Echo'):L('Esamina il messo','Examine the body'),611,589,341,86,true);
+    if(at===2)ribbon('x6messo',L('Esamina i ferri','Check the shoes'),676,512,330,86,true);
     return painted;
   };
   exploreTap6=function(id,x,y){
-    if(id!=='x6messo'||!doorway())return atlasTap(id,x,y);
+    var at=doorway();
+    if(id!=='x6messo'||!at)return atlasTap(id,x,y);
     atlasTap('x6exit',x,y);
+    // If already at the bier or the horse, resume on that spot. Do not
+    // walk back to a different door just to reopen the same observation.
+    if(at===2||at===4)return trialStart6(storyData[2].steps[0],'');
     var door=places().find(function(q){return q.id==='c02s0';});
     if(door)go(door);
     return true;
@@ -152,14 +165,15 @@
     hot('cloak',L('Fibbia','Buckle'),1193,512,238,233,p.seen&2,597);
     zone('t6:back',35,153,213,527);
     var msg=!p.seen?L('Aila si ferma accanto alla porta. Guardiamo il morto e i suoi oggetti senza toccarli.','Aila stops by the door. We examine the body and his belongings without touching them.'):
-      p.seen===1?L('Il messo è stato lavato. A destra della lampada vedo un riflesso sul panno.','They washed the messenger. Something glints on the cloth to the right of the lamp.'):
+      p.seen===1?L('Il lenzuolo copre il morto. A destra della lampada vedo un riflesso sul panno.','The body lies under a sheet. Something glints on the cloth to the right of the lamp.'):
       p.seen===2?L('Copio le nove incisioni sulla cera senza toccare il bronzo. Ora osservo il morto.','I copy nine cuts into wax without touching the bronze. I need to examine the body.'):
-      L('Ho copiato i nove segni della fibbia. Il mattino seguente Runa mi chiede di liberare il tavolo per il sacerdote.','I copied the nine marks on the buckle. Next morning Runa asks me to clear the table for the priest.');
+      L('Il settimo dei nove segni è capovolto. Finisco di copiarli e lascio la stanza. Il mattino seguente Runa mi chiede di liberare il tavolo.','The seventh of the nine marks is upside down. I finish copying them and leave the room. Next morning Runa asks me to clear the table.');
     footer(p,L('La sera  ·  Stanza del messo','Evening  ·  Messenger’s room'),msg,room.ready(p)&&L('Al mattino · Libera il tavolo','Next morning · Clear table'));
   }
   function vision(p){
     // Three fragments, all taken from the chapter's paintings. The Echo
     // cannot identify the original owner or tell Einar where he arrived.
+    if(p.seen===7)return yard(p);
     scenePic('morto743');box(0,0,1500,1000,0,'#071e33c9');
     var cuts=[[34,6],[634,6],[34,606]];
     echo.points.forEach(function(q,i){
@@ -171,30 +185,62 @@
       hot('p'+i,caseValue(q[3]),x,y+32,430,569,done,699);
     });
     var msg=p.focus<0?L('La fibbia scivola dal panno. La afferro. Il bronzo si fa gelido e la stanza scompare. Che cosa sento?','The buckle slips off the cloth. I catch it. The bronze turns icy and the room fades away. What can I sense?'):caseValue(echo.points[p.focus][4]);
-    if(p.seen===7)msg+=' '+L('Torna la voce di Runa. «Einar?» Apro gli occhi. Devo controllare i ferri del cavallo.','Runa’s voice returns. “Einar?” I open my eyes. I need to check the horseshoes.');
-    footer(p,L('Mattino  ·  Eco della fibbia','Morning  ·  Buckle Echo'),msg,p.seen===7&&L('Vai alle stalle','Go to the stables'));
+    footer(p,L('Mattino  ·  Eco della fibbia','Morning  ·  Buckle Echo'),msg,false);
+  }
+  function detail(key,x,y,w,h,src){
+    box(x-3,y-3,w+6,h+6,11,shade,gold,2);
+    draw('save');draw('clip',x,y,w,h,9);
+    draw('img',key+'_i745',x,y,w,h,src[0],src[1],src[2],src[3]);
+    draw('restore');
+  }
+  function yard(p){
+    // Retain every Echo fragment, including the last one selected. The
+    // boy can review them in any order before stepping into the stable.
+    box(0,0,1500,1000,0,ink);
+    detail('guanto',32,127,933,622,[0,0,900,600]);
+    echo.points.forEach(function(q,i){
+      var y=228+206*i,src=[[34,6],[634,6],[34,606]][i];
+      box(994,y-87,473,175,10,shade,p.focus===i?gold:'#a9c5ca',p.focus===i?4:2);
+      draw('img','indizi743',1006,y-78,152,156,src[0],src[1],532,548);
+      txt(caseValue(q[3]),1307,y,30,p.focus===i?gold:cream,'bold','center',276);
+      zone('t6:p'+i,994,y-87,473,175);
+    });
+    zone('t6:ok',826,217,137,385);
+    var msg=caseValue(echo.points[p.focus][4])+' '+L('L’Eco svanisce. In cortile Sigurd mi presta il guanto. Che cosa diranno i ferri del cavallo?',
+      'The Echo fades. In the yard Sigurd lends me his glove. What will the horseshoes tell me?');
+    footer(p,L('Dopo l’Eco  ·  Cortile','After the Echo  ·  Yard'),msg,L('Vai alle stalle','Go to the stables'));
   }
   function stables(p){
-    scenePic('stalla743');
-    var x=p.focus===0?1220:p.focus===1?737:310;
-    actBody('einar',x,768,482,p.focus===0?-1:1,0,false,false,actorSeed('einar'),p.focus>=0);
-    if(horse.ready(p)){
-      box(419,118,617,617,15,shade,gold,3);
-      draw('save');draw('clip',427,126,601,601,11);
-      draw('img','indizi743',427,126,601,601,605,605,590,590);
-      draw('restore');
+    var ready=horse.ready(p),close=p.seen&&p.focus<0;
+    if(ready){
+      box(0,0,1500,1000,0,ink);
+      draw('save');draw('clip',0,0,362,780,0);scenePic('stalla743');draw('restore');
+      // Show what approaching from the left actually allowed Einar to
+      // see: the horse accepted the glove, and he can now lift its hoof.
+      detail('muso',390,155,533,536,[142,0,596,600]);
+      detail('zoccolo',939,155,532,536,[150,0,596,600]);
     }else{
+      scenePic('stalla743');
+      if(close){
+        detail('redini',26,162,528,352,[0,0,900,600]);
+        zone('t6:rein',26,162,528,352);
+      }else{
+        actBody('einar',p.focus===1?737:310,768,482,1,0,false,false,actorSeed('einar'),p.focus===1);
+      }
       hot('rein',L('Redini','Reins'),986,493,235,423,!!p.seen,676);
-      hot('right',L('La sua destra','Its right'),651,445,401,533,p.focus===1,218);
+      hot('right',L('La sua destra','Its right'),701,445,287,533,p.focus===1,218);
       hot('left',L('La sua sinistra','Its left'),1285,434,322,556,false,218);
     }
-    var msg=p.focus===0?
-      L('Annusa il guanto. Sollevo lo zoccolo anteriore sinistro. Il bordo esterno del ferro è consumato. Quanta strada ha fatto!','It sniffs my glove. I lift its left forehoof. The outside edge of the shoe has worn thin. How far it must have come!'):
-      p.focus===1?L('Scatta verso il guanto. Ritraggo la mano. È da questa parte che morde.','It snaps at my glove. I pull back. This is the side it bites on.'):
-      p.seen?L('La redine destra è piena di morsi. La sinistra è pulita. Da che lato gli porgo il guanto di Sigurd?','The right rein is covered in bite marks. The left is clean. Which side should I offer Sigurd’s glove from?'):
-      L('Sigurd mi presta il guanto. Per vedere i ferri devo avvicinarmi. Il cavallo ha quasi reciso una redine coi denti.','Sigurd lends me his glove. To see the horseshoes I have to get close. It has almost bitten through one rein.');
-    var ready=horse.ready(p);
-    zone('t6:'+(ready?'ok':'back'),55,169,337,569);
+    var msg=ready?
+      L('Annusa il guanto. Sollevo lo zoccolo anteriore sinistro. Il bordo esterno del ferro è consumato. Copio sulla cera la posizione dei chiodi.',
+        'It sniffs my glove. I lift its left forehoof. The outside edge of the shoe has worn thin. I copy the pattern of nails in wax.'):
+      p.focus===1?L('Scatta verso il guanto. Ritraggo la mano. È da questa parte che morde. Devo passare dall’altro lato.',
+        'It snaps at my glove. I pull back. This is the side it bites on. I need to try the other side.'):
+      p.seen?L('La redine destra è piena di morsi. La sinistra è intatta. Da che lato gli porgo il guanto? Il cavallo è di fronte a me.',
+        'The right rein is covered in bite marks. The left one is unmarked. Which side should I offer the glove from? The horse is facing me.'):
+      L('Se il messo è venuto da lontano, i ferri saranno consumati. Prima di avvicinarmi guardo le redini. Il cavallo ha quasi reciso una delle due.',
+        'If the messenger came a long way, the shoes will be worn. Before I go any closer I check the reins. The horse has almost bitten through one.');
+    zone('t6:'+(ready?'ok':'back'),55,close?531:169,326,close?207:569);
     if(ready){
       box(78,425,280,60,10,shade,gold,2);
       txt(L('Da Runa','To Runa'),218,455,29,cream,'book');

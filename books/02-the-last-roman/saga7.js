@@ -95,9 +95,10 @@
       [0,1].forEach(function(i){
         var x=233+i*335,chosen=i?cold:hot;
         box(x-149,254,298,295,15,deep,chosen?aqua:bronze,3);
-        icon('fuoco',x,392,i?106:185);
+        draw('save');draw('clip',x-141,262,282,212,12);
+        draw('img',i?'attese745':'lama745',x-141,262,282,212,50,0,798,600);draw('restore');
         if(chosen){
-          var first=p.focus===0||p.focus===2;
+          box(x-35,265,70,54,10,deep);var first=p.focus===0||p.focus===2;
           txt((first!==!!i)?'I':'II',x,292,35,gold,'book');
         }
         txt(i?L('Un vecchio','An old man'):L('Il pianto','Crying'),x,510,30,cream,'book');

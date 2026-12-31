@@ -8,7 +8,7 @@
   function show(place,people,paint,offset){
     box(0,0,1500,1000,0,'#071926');
     draw('save');draw('clip',0,0,1500,750,0);draw('move',0,-(offset===undefined?183:offset));
-    scenePic(place+'744');
+    scenePic(place==='reliquie'?'reliquie745':place+'744');
     if(paint)paint();
     (people||[]).forEach(actor);
     draw('restore');box(0,750,1500,3,0,gold);return true;
@@ -19,7 +19,7 @@
   function knife(){
     return show('reliquie',[
       ['lucius',172,859,481,1],['aila',386,912,459,1],
-      ['yrsa',1349,854,431,-1],['sigurd',1111,894,453,-1],['einar',906,928,448,-1]]);
+      ['yrsa',1349,854,431,-1],['sigurd',1111,894,453,-1],['einar',946,928,505,-1]]);
   }
   function watch(){return show('torre',[['einar',543,897,451,1],['lucius',937,879,484,-1]]);}
   function archive(){return show('archivio',[['lucius',375,856,455,1],['einar',646,904,441,1],['aila',930,893,448,-1]]);}

@@ -29,12 +29,14 @@
   };
   // The emphatic poses point a hand at the listener. Reserve that
   // gesture for actual speech, never for a silent two-person idle.
-  var costume=bodyFor;
+  var costume=bodyFor,standing={
+    einar:['fermi_f745',173,18,399,984],lucius:['fermi_f745',838,18,456,984]
+  };
   bodyFor=function(id,pose){
     if(S&&['c10','c11','c12','c13','c16','c18','c19'].includes(S.id)&&
       ['lucius','einar','anna'].includes(id)&&
       !['speak','insist','reach','step'].includes(pose))
-      return {image:cast[id],sign:facesRight(id)};
+      return {image:standing[id]||cast[id],sign:facesRight(id)};
     return costume(id,pose);
   };
   // Aila remains below while Einar goes up to speak to Lucius alone.

@@ -25,19 +25,30 @@
   }
   // Preserve the three old observation bits, but let each memory stand
   // on its own illustration. In the Echo the water is on the other side.
-  var memory=trialsByStep6.c08s1.pages[0],previousTrial=trialDraw6;
-  var closeups=[
-    ['croce744',448,44,432,398],
-    ['varco744',178,73,481,444],
-    ['varco744',560,270,337,311]
-  ];
+  var previousTrial=trialDraw6;
+  var fragments={
+    c08s1:[0,'varco744',[
+      ['croce744',448,44,432,398],
+      ['varco744',178,73,481,444],
+      ['varco744',560,270,337,311]
+    ]],
+    c09s0:[1,'cenere744',[
+      ['braci745',108,0,650,600],['ciotola745',120,0,650,600],['racconti745',121,0,650,600]
+    ]],
+    c15s1:[1,'reliquie745',[
+      ['lama745',80,0,650,600],['eco745',124,0,650,600],['attese745',110,0,650,600]
+    ]]
+  };
   trialDraw6=function(){
-    if(U.panel!=='trial6'||U.trial6!=='c08s1'||S.trials6.c08s1.index)return previousTrial();
-    var p=S.trials6.c08s1;
-    scenePic('varco744');box(0,0,1500,1000,0,'#051324c9');
+    var detail=fragments[U.trial6];
+    if(U.panel!=='trial6'||!detail)return previousTrial();
+    var p=S.trials6[U.trial6];
+    if(p.index!==detail[0])return previousTrial();
+    var pages=trialsByStep6[U.trial6].pages,memory=pages[p.index],closeups=detail[2];
+    scenePic(detail[1]);box(0,0,1500,1000,0,'#051324c9');
     box(0,0,1500,150,0,night);
     emblem(85,77,90);
-    txt(l('ECO','ECHO')+'   /   1 · 2',166,42,24,gold,'bold','left',930);
+    txt(l('ECO','ECHO')+'   /   '+(p.index+1)+' · '+pages.length,166,42,24,gold,'bold','left',930);
     txt(trialText6(memory.title),166,99,48,cream,'book','left',1010);
     ribbon('t6:pause',l('Pausa','Pause'),1330,78,242,83);
     txt(trialText6(memory.question),750,199,32,cream,'bold','center',1360);
@@ -55,7 +66,7 @@
       zone('t6:p'+i,x,246,448,414);
     });
     box(0,688,1500,312,0,night);line([65,689,1435,689],gold,2);
-    var words=U.trialMsg6?trialText6(U.trialMsg6):(p.focus<0?l('Tocca le tre immagini per ritrovare il sentiero.','Touch all three memories to find the trail.'):trialText6(memory.points[p.focus][4]));
+    var words=U.trialMsg6?trialText6(U.trialMsg6):(p.focus<0?l('Tocca le tre immagini per ascoltare i ricordi.','Touch the three pictures to hear the memories.'):trialText6(memory.points[p.focus][4]));
     var lines=wrap(words,78);
     lines.forEach(function(s,i){txt(s,750,760+36*(i-(lines.length-1)/2),31,U.trialMsg6?gold:cream,'normal','center',1350);});
     ribbon('t6:back',l('Torna','Back'),174,902,254,83);
@@ -163,7 +174,7 @@
   function waysFrom(i){
     // Use the same footpaths and closures as Explore. The party leaves
     // the fork after the cross is aligned, even without the optional quiz.
-    var d=S.explore6&&S.explore6.paths.gola||{solved:false};
+    var d=S.explore6&&S.explore6.paths.fuga||{solved:false};
     return gorge.edges.split(' ').filter(function(e){
       return e.includes(String(i))&&!gorge.lock(e,8,d);
     }).map(function(e){return Number(e.replace(String(i),''));});
@@ -172,8 +183,8 @@
   function towards(i){return caseValue(gorge.sites[i][0].split('~'));}
   function bridgeSeen(){
     var p=S.trials6&&S.trials6.c08s2;
-    var d=S.explore6&&S.explore6.paths.gola;
-    return !!(p&&p.seen&1)||!!(earlier(2)&&d.authors&&d.authors[2]==='einar');
+    var d=S.explore6&&S.explore6.paths.fuga;
+    return !!(p&&p.seen&1)||!!(d&&d.seen.includes(2));
   }
   function route(p,button){
     var i=at(p),y=[0,808,828,820,830,825][i];
@@ -326,25 +337,7 @@
     translated('Prima dell’alba Svan e Sigurd rientrano nella casa dove ci siamo rifugiati. Ketil è morto.','Before dawn Svan and Sigurd return to the house where we took shelter. Ketil is dead.')+'|n>'+
     translated('Fionn, da solo, gira la pedina. Tre incisioni come sul fodero. Chi ha fatto quel segno?','Alone, Fionn turns the piece over. Three cuts like those on the scabbard. Who made that mark?');
   plates6[2].from=2;
-  var inheritedDraw=storyDraw6;
-  storyDraw6=function(){
-    if(!U.talk||U.talk.storyKey6!=='c08s4'||U.talk.index>=2)return inheritedDraw();
-    if(U.talk.index===0){showPlate6(1);return true;}
-    if(U.talk.lines[1][1]!==blow)return inheritedDraw();
-    landscape('luogo6a',0,0,1500,750,827,1.22);
-    person('yrsa',386,821,451,1,true);
-    peopleSprite(players.ketil.still,790,827,497,-1,0,false,false,0,false,'bow');
-    peopleSprite(cast.aldred,1264,822,488,-1,0,false,false,0,false,'speak');
-    poly([863,592,1079,495,1091,523],'#aabec3','#3d3632',4);
-    line([887,583,1088,511],'#dce4df',4);
-    line([1073,480,1099,539],'#c38f51',10);line([1086,511,1158,484],'#68442e',12);
-    for(var i=0;i<4;i++)line([1118+i*7,490-i*2,1123+i*7,507-i*2],'#be815b',6);
-    oval(866,590,11,7,'#832f26');
-    draw('restore');
-    box(0,750,1500,250,0,'#071926');line([0,750,1500,750],gold,3);
-    return true;
-  };
-
+  // The cut, raised hand and retreat are now three successive paintings.
   function account(){
     return bridgeSeen()?l('Einar • Ho visto i dardi sul ponte. Da quella parte non potevamo tornare.',
                           'Einar • I saw the darts hit the bridge. We couldn’t go back that way.'):
@@ -352,18 +345,8 @@
                           'Einar • If Sigurd had gone back the wounded man would have been trapped under the root.');
   }
   function burial(p,button){
-    landscape('rovine',47,251,814,415,819,.63);
-    person('aila',634,814,377,1,p.focus>=0);
-    person('einar',464,819,403,1);
-    person('yrsa',785,819,392,1,p.choice<0);
-    oval(1082,832,217,27,'#19121587');
-    for(var i=0;i<4;i++)for(var j=0;j<5-i;j++){
-      var x=925+i*40+j*80,y=812-i*32+(j%2?4:-2);
-      draw('save');draw('move',x,y);draw('scale',(i+j)%2?1:-1,.86);
-      icon('sasso',0,0,139-9*i+((j*7)%13));
-      draw('restore');
-    }
-    if(p.focus===1)icon('lama',819,653,93);
+    draw('save');draw('clip',47,251,814,415,19);
+    draw('img',p.focus===1?'ricordo745':'tomba745',47,251,814,415,0,p.focus===1?116:64,900,459);
     draw('restore');
     tag(365,292,565,l('Ieri · La tomba di Ketil','Yesterday · Ketil’s grave'));
     // Index the same carved lyre before the hand, at silence, and wrapped.

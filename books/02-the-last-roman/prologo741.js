@@ -252,7 +252,15 @@
    switch(d.step74){
     case 'c00s0': if(n<3)return cutaway('e');break;
     case 'c00s2':
-     art('b');cutaway('f',58);cuts(255,335,1,-.005,true);return true;
+     art('b');
+     // Lucius approaches the block only when the lamp is actually used.
+     // Keep the same incisions on the lit brick and in the close-up.
+     if(!n){
+       draw('img','lampada_i745',0,0,1500,750,0,36,900,450);
+       cuts(94,681,.162,-.104,false);
+       box(0,750,1500,250,0,'#071926');box(0,750,1500,3,0,gold);return true;
+     }
+     cutaway('f',58);cuts(255,335,1,-.005,true);return true;
     case 'c00s3':return n?inset('h',caseL('Il patto al tramonto','The pact at dusk')):inset('d');
     case 'c00s5':
      if(n<6)return cutaway('g',9);

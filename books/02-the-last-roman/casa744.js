@@ -117,6 +117,9 @@
   }
   var boy=t('Madre e bambino','Mother and child');
   var cartLine=t('Il carro è qui. Solo l’amministratore può lasciarci partire.','The cart is here. Only the steward can let us leave.');
+  var wheel=t('Ruota del carro','Cart wheel');
+  var axle=t('Il mozzo regge. Se l’amministratore accetta il pagamento, con questo carro possiamo raggiungere mia madre.',
+    'The hub is sound. If the steward accepts payment we can reach my mother in this cart.');
   chapter.setup=function(){
     if(!paid()){
       var first=available(s[0]);
@@ -128,6 +131,8 @@
       if(!f('c06s1'))spot(s[1]);
       spot(s[2]);spot(door);
       h('family744',boy,cart[0],cart[1],cart[2],cart[3],function(){say('aila>'+cartLine);});
+      building[building.length-1].stance72=cart.slice(4);
+      h('wheel745',wheel,1398,594,195,388,function(){say('aila>'+axle);});
       building[building.length-1].stance72=cart.slice(4);
     }else{
       if(!f('c06s3'))spot(s[3]);
@@ -227,6 +232,9 @@
     if(!d||S.id!=='c06')return prior();
     var n=d.index,key=d.step74;
     if(!key&&(d.lines[0].join('>')===c.intro.split('|')[0]||d.lines[0].join('>')===opening.split('|')[0]))key='c06';
+    if(!key&&d.lines[0][1]===axle)return view(0,function(){
+      draw('img','carro744',0,0,1500,750,361,197,538,269);
+    });
     if(key==='c06')return farmView(n===3,false);
     if(key==='c06x0')return view(n?192:105,function(){scenePic(n?'muro744':'fattoria744');});
     if(key==='c06s0')return farmView(true,false);

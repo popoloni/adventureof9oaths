@@ -22,12 +22,12 @@
       'Touch the pale piece with the carved mark on the table, just to the right of the board.'));
   s[0].after='fionn>'+P('Tre tratti incrociati. La base gira appena. Metto la pedina nella borsa prima che qualcuno se ne accorga.',
     'Three crossing strokes. The base turns a little. I slip the piece into my bag before anyone notices.')+
-    '|fionn>'+P('Aspetto il tramonto. Nella stalla della locanda sono solo. Sul banco accanto alla tazza posso svitare la base senza perdere nulla nella paglia.',
-      'I wait until dusk. I’m alone in the stable behind the inn. At the bench by the cup I can unscrew the base without losing anything in the straw.');
+    '|fionn>'+P('Al tramonto porto la pedina nella stalla della locanda. La poso sul banco accanto alla tazza. Se svito la base qui, non finirà nella paglia.',
+      'At dusk I take the piece into the stable behind the inn. I set it on the bench by the cup. If I unscrew the base here, it won’t fall into the straw.');
   taskAt(1,P('Svita la pedina sul banco','Open the piece on the bench'),
-    P('Scegli la pedina nella borsa. Tocca il banco a destra, accanto alla tazza, sopra le braci.',
-      'Choose the piece in your bag. Touch the bench by the cup on the right, above the embers.'));
-  s[1].label=P('Banco della stalla','Stable workbench');
+    P('Seleziona la pedina nella borsa e tocca la sua base sul banco a destra, accanto alla tazza.',
+      'Select the piece in your bag and touch its base on the right-hand bench, beside the cup.'));
+  s[1].label=P('Base della pedina','Base of the piece');
   s[1].after='fionn>'+P('Sotto la base filettata ritrovo i tre tratti. Nella pedina c’è un rotolino legato con un filo rosso.',
     'The same three strokes are cut into the threaded base. A little roll tied with red thread is hidden inside.');
   taskAt(2,P('Leggi il rotolino sul banco','Read the slip on the bench'),
@@ -42,11 +42,25 @@
   door.label=P('Uscita sul sentiero','Door to the trail');
   door.after='fionn>'+P('Dal sentiero non si vedono né il banco né le braci. Nessuno mi ha seguito. Posso lavorare qui dentro.',
     'Neither the bench nor the embers can be seen from the trail. No one followed me. I can work here in private.');
-  var line=caseLine;
+  var line=caseLine,checked='fionn>'+P('Ho controllato il sentiero. Nessuno in vista. Posso bruciare il foglietto prima di tornare dagli altri.',
+    'I checked the trail. Nobody in sight. I can burn the note before going back to the others.');
   caseLine=function(a){
-    if(a===door&&f('c07s2'))return 'fionn>'+P('Ho controllato il sentiero. Nessuno in vista. Posso bruciare il foglietto prima di tornare dagli altri.',
-      'I checked the trail. Nobody in sight. I can burn the note before going back to the others.');
-    return line(a);
+    return a===door&&f('c07s2')?checked:line(a);
+  };
+  var notes=fieldNotes6;
+  fieldNotes6=function(){
+    var pages=notes();
+    if(S.id==='c07'&&f('c07s0')&&!f('c07s3')){
+      var entry=pages.find(function(a){return a.title===L('La pedina di Fionn','Fionn’s piece');});
+      if(entry)entry.body=f('c07s2')?
+        L('Niall vuole la rotta di Sigurd. Ricorderò i tre tratti incrociati e brucerò solo il foglietto.',
+          'Niall wants Sigurd’s route. I’ll remember the three crossing strokes and burn only the note.'):
+        f('c07s1')?L('Tre incisioni anche sulla base. Nella cavità ho trovato un rotolino col filo rosso.',
+          'The same three cuts mark the base. Inside I found a slip tied with red thread.'):
+        L('Tre incisioni sul fianco. Posso svitare la base sul banco accanto alla tazza.',
+          'Three cuts on the side. I can unscrew the base on the bench beside the cup.');
+    }
+    return pages;
   };
   var height=actorHeight;
   actorHeight=function(who,y,room){
@@ -100,6 +114,25 @@
     if(m.length===6)q.stance72=m.slice(4);
     else q.overlay72=true;
   };
+  // The old magnified pawn overlapped the doorway. Keep a pending
+  // disambiguation menu intact on upgrade without reviving that overlap.
+  var restore=restoreChoice;
+  restoreChoice=function(saved){
+    restore(saved);
+    if(U.choices||S.id!=='c07'||!saved.source||saved.source.kind!=='objects'||
+       saved.title!=='Che cosa scegli?'||!Array.isArray(saved.anchor)||saved.anchor.length!==2||
+       !saved.anchor.every(Number.isFinite)||!Array.isArray(saved.options)||saved.options.length!==3)return;
+    var active=currentStep();
+    if((active!==s[1]&&active!==s[2])||!available(active))return;
+    var oldName=active===s[1]?'Base filettata':'Messaggio di N.';
+    if(JSON.stringify(saved.options)!==JSON.stringify([[oldName,'0'],['Porta della stalla','1'],['Lascia stare','2']]))return;
+    var first=resumeSpot(active.id),exit=resumeSpot(door.id);
+    if(first&&exit){
+      U.anchor=saved.anchor.slice();
+      ask(saved.title,[[oldName,go.bind(null,first)],['Porta della stalla',go.bind(null,exit)],['Lascia stare',null]]);
+      U.choices.source=saved.source;
+    }
+  };
   function table(){
     scenePic('scacchiera_v745');
     oval(821,750,51,10,'#30160690');
@@ -120,7 +153,7 @@
     if(!o.c07s0)return table();
     scenePic('stalla744');
     if(o.c07s1&&!o.c07s2)bench();
-    else if(!o.c07s1&&ch===undefined&&(U.selected===piece||U.walk&&U.walk.item===piece||U.reach&&U.reach.item===piece))setPiece();
+    else if(!o.c07s1&&(ch!==undefined||has(piece)))setPiece();
   };
   function frame(asset,offset,people,detail){
     box(0,0,1500,1000,0,'#071926');
@@ -144,14 +177,19 @@
     var k=d.step74||d.storyKey6,j=d.index;
     var first=d.lines[0].join('>');
     if(!k&&first===chapter.intro.split('|')[0])k='c07';
-    if(k==='c07'&&first===oldIntro.split('|')[0])return story();
+    if(first===oldIntro.split('|')[0]){
+      if(!j)return frame('stalla744',186,[['ketil',720,878,504,1],['yrsa',1000,904,458,-1]]);
+      return frame('oste_v745',162,j===1?[['fionn',472,841,377,1]]:
+        [['fionn',533,910,423,1],[j===2?'aila':'einar',830,895,419,-1]]);
+    }
+    if(k==='c07x0'&&d.lines.length>1)return story();
     switch(k){
       case 'c07':
         if(j<2)return frame('stalla744',186,[['ketil',720,878,504,1],['yrsa',1000,904,458,-1]]);
         if(j===2)return frame('oste_v745',135,[['fionn',472,841,377,1]]);
         if(j===3||j===4)return frame('oste_v745',162,[['fionn',533,910,423,1],[j===3?'aila':'einar',830,895,419,-1]]);
         return frame('',53,[],table);
-      case 'c07s0':return j===0?frame('pedone_v745',62):frame('stalla744',158,[['fionn',921,878,487,1]]);
+      case 'c07s0':return j===0?frame('pedone_v745',62):frame('stalla744',158,[['fionn',921,878,487,1]],setPiece);
       case 'c07x0':return frame('bosco_v745',124,[['fionn',525,817,441,1]]);
       case 'c07s1':return frame('base_v745',51);
       case 'c07s2':return j===0?frame('messaggio_v745',189,[],message):frame('stalla744',179,[['fionn',980,889,456,1]]);
@@ -177,7 +215,7 @@
     if(oldPaint)oldPaint(i,ch,d);
     if(i===0&&ch===7){
       if(f('c07s1')&&!f('c07s2'))bench();
-      if(!f('c07s1')&&U.selected===piece)setPiece();
+      if(!f('c07s1')&&has(piece))setPiece();
     }
   };
   var follow=Object.getOwnPropertyDescriptor(route,'actions').get;

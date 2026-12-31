@@ -30,7 +30,7 @@
     allagato744:[308,810,823,586,765],
     appunti744:[423,1243,881,873,570],
     sigilli744:[194,1267,867,883,629],
-    reliquie744:[985,1329,871,689,541],
+    reliquie745:[985,1329,899,689,541],
     magazzino744:[205,939,864,732,388],
     aldred744:[513,857,805,1178,508],
     banco744:[329,1198,845,761,642],
@@ -166,7 +166,7 @@
     switch(S.id){
       case 'c12':return ['appunti744','Tavolette~Tablets'];
       case 'c13':return ['sigilli744','Cera~Wax'];
-      case 'c15':return ['reliquie744','Manico d’osso~Bone handle'];
+      case 'c15':return ['reliquie745','Manico d’osso~Bone handle'];
       case 'c18':return ['magazzino744','Leggio~Stand'];
       default:return ['archivio744','Il leggio~Reading stand'];
     }
