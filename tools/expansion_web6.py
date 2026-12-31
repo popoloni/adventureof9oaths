@@ -269,7 +269,7 @@ class Probe:
                         assert active == [2]
                 book = self.data["book"]
                 custom = STAGED.get((book["volume"], speech["key"]), [])
-                shot = custom[index] if book.get("revision") in ("7.4","7.4.1") and index < len(custom) else None
+                shot = custom[index] if book.get("revision") in ("7.4","7.4.1","7.4.2") and index < len(custom) else None
                 if shot:
                     expected = []
                     names = [self.data["images"][op[0]] for op in self.state["painted"]]

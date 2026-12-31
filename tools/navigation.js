@@ -200,7 +200,14 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
    trigger('c00s2');assert.equal(g.activeShot(),'lamp');
    assert.equal(g.U.reach.duration,1860);
    const dec=()=>point('decimus');
-   g.tick(g.T+940);
+   const stance=[g.S.x,g.S.y],scale=g.actorHeight('lucio',g.S.y)/497;
+   function checkLamp(){
+    g.paint();
+    assert.deepEqual([g.S.x,g.S.y],stance);
+    assert(g.commands.some(c=>c[0]==='scale'&&c[1]===-scale&&c[2]===scale),'torso must keep its full scale');
+    assert.equal(g.commands.filter(c=>c[0]==='img'&&c[1]==='roles0'&&c[6]===0&&c[7]===0).length,2);
+   }
+   g.tick(g.T+120);checkLamp();g.tick(g.T+820);checkLamp();
    assert(dec().routine&&dec().walking&&!g.U.talk);
    const frozen=dec().mx;
    g.event('down',1,560,630,g.T);g.tick(g.T+1800);
@@ -230,10 +237,17 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
    resume();assert.equal(state(),expected);
    g.decision(g.episode().steps[3].right);g.advance(true);
    const rope='itemc00s4';
+   function inFront(){
+    const actor=dec();
+    assert(actor.foot>=897&&actor.foot<=912&&actor.ht>=470,'keep Decimus in front of both trestles');
+    assert.equal(actor.ht,g.actorHeight('decimus',actor.foot));
+    assert(g.navigationMesh().areas.some(area=>g.inside(area,actor.mx,actor.foot)));
+   }
+   inFront();
    trigger('c00s4');assert.notEqual(g.activeShot(),'line');complete();
    assert(g.has(rope)&&g.f('c00s4')&&!g.f('c00s5'));
    assert.notEqual(g.sceneCue(),'line','picking up the rope must not pull it');
-   assert.deepEqual([dec().mx,dec().foot,dec().walking],[1040,748,false]);
+   assert.deepEqual([dec().mx,dec().foot,dec().walking],[1134,897,false]);
    g.advance(true);
    if(method==='resume')resume();
    function touchBeam(){
@@ -248,13 +262,14 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
     assert(!g.has(rope)&&g.onGround(rope));
     touchBeam();assert(!g.activeShot());complete();
     assert(!g.f('c00s5')&&!g.U.talk&&g.onGround(rope));
-    assert.deepEqual([dec().mx,dec().foot,dec().walking],[1040,748,false]);
+    assert.deepEqual([dec().mx,dec().foot,dec().walking],[1134,897,false]);
     trigger('loose:'+rope);complete();
    }
    assert(g.has(rope)&&!g.onGround(rope));
    touchBeam();assert.equal(g.activeShot(),'line');
    assert.equal(g.U.reach.duration,1450);
-   g.tick(g.T+680);assert(dec().walking&&dec().mx>1040&&dec().mx<1210);
+   for(let i=0;i<8;i++){g.tick(g.T+85);inFront();}
+   assert(dec().walking&&dec().mx>1134&&dec().mx<1284);
    if(method==='resume'){
     const x=dec().mx;resume();
     assert.equal(g.activeShot(),'line');assert.equal(dec().mx,x);
@@ -263,7 +278,7 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
    if(method==='button')control('skipShot');
    else if(method==='swipe')swipe();
    else complete();
-   assert.deepEqual([dec().mx,dec().foot,dec().walking],[1210,815,false]);
+   inFront();assert.deepEqual([dec().mx,dec().foot,dec().walking],[1284,912,false]);
    assert(g.S.x<dec().mx,'Lucius must stand to the left of Decimus');
    assert(g.f('c00s5')&&!g.has(rope)&&!g.onGround(rope)&&g.sceneCue()==='line');
    assert.equal(g.U.talk.next,'c01');

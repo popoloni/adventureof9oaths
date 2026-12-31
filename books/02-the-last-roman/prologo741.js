@@ -79,12 +79,15 @@
    if(!dec)return;
    var k=shotProgress(),a=f('c00s2')?1:activeShot()==='lamp'?cueEase(k,.19,.77):0,
        b=f('c00s5')?1:activeShot()==='line'?cueEase(k,.05,.79):0;
-   dec.mx=f('c00s0')?826+214*a+170*b:1038;
-   dec.foot=f('c00s0')?787-39*a+67*Math.min(b*1.82,1):826;
+   // The support nearest Decimus ends at y=814. Work on the audience
+   // side throughout this shot, also on entry, pickup and a restored save.
+   var beam=f('c00s3');
+   dec.mx=beam?1134+150*b:f('c00s0')?826+214*a:1038;
+   dec.foot=beam?897+15*b:f('c00s0')?787-39*a:826;
    dec.px=dec.mx-189;dec.py=dec.foot+36;
    blockActor(dec);
    dec.walking=dec.routine=(a>0&&a<1)||(b>0&&b<1);
-   dec.gait=(214*a+170*b)/49;
+   dec.gait=(beam?150*b:214*a)/49;
    if(dec.walking)dec.direction=1;
    else if(b===1)dec.gesture='reach';
    else if(sceneCue()==='lamp'&&a===1)dec.gesture='ponder';
@@ -123,8 +126,11 @@
  icon=function(id,x,y,w){
    if(id!==lamp)return drawIcon(id,x,y,w);
    var h=w*53/71;
-   draw('save');draw('clip',x-w/2,y-h/2,w,h,w*.18);
-   draw('img','vallo741i',x-w/2,y-h/2,w,h,668,189,71,53);draw('restore');
+   draw('save');draw('move',x-w/2,y-h/2);draw('scale',w/71,w/71);
+   // Trace the clay lip and the flame so the shelf never follows the hand.
+   draw('cut',[5,34,10,34,10,25,14,9,16,27,15,34,25,33,45,29,60,30,67,35,
+               66,42,59,48,53,51,28,51,20,45,10,43,6,40]);
+   draw('img','vallo741i',0,0,71,53,668,189,71,53);draw('restore');
  };
  // Outside the office door or beneath the missing tiles. Rain stays off
  // the desk and the covered parts of the storehouse.
@@ -136,7 +142,25 @@
  }
  var originalScene=scenery,originalHero=hero;
  hero=function(points){
-   if(S.id!=='c00'||activeShot()!=='line')return originalHero(points);
+   if(S.id!=='c00')return originalHero(points);
+   if(activeShot()==='lamp'){
+     // A rigid upper body pivots at the hip. The boots and their contact
+     // shadow stay planted at the same scale as in the standing drawing.
+     var ht=actorHeight('lucio',S.y),k=ht/497,t=shotProgress();
+     var lean=.39*cueEase(t,.025,.46);
+     footShade72(S.x,S.y,369*k,ht,false);
+     draw('save');draw('move',S.x,S.y);draw('scale',-k,k);draw('move',-257,-504);
+     draw('save');draw('clip',64,241,304,271,0);
+     draw('img','roles0',0,0,512,512,0,0,512,512);draw('restore');
+     draw('move',258,266);draw('turn',lean);draw('move',-258,-266);
+     draw('save');draw('cut',[52,0,470,0,470,236,323,236,305,278,229,280,228,319,169,318,163,282,84,290]);
+     draw('img','roles0',0,0,512,512,0,0,512,512);draw('restore');
+     // Keep the flame upright even while the arm descends.
+     draw('move',417,143);draw('turn',-lean);for(var j=1;j<=6;j++)oval(19,-23,10+j*5,12+j*5,'#ffb5370c');
+     icon(lamp,0,-14,88);
+     draw('restore');return;
+   }
+   if(activeShot()!=='line')return originalHero(points);
    actBody('lucio',S.x,S.y,actorHeight('lucio',S.y),1,U.distance/49,false,false,actorSeed('lucio'),true);
  };
  scenery=function(){
