@@ -11,6 +11,29 @@ def data(p):
     return json.loads(read(p))
 def encode(p):
     return b64encode(p.read_bytes()).decode("ascii")
+def walk_profiles(engine,meta,cast):
+    """Select by illustration, not character name. People age across books."""
+    table={}
+    for path in sorted((engine/"stride").glob("*.json")):
+        entries=data(path)
+        if table.keys() & entries.keys():
+            raise ValueError(f"{path}: duplicated walk profile")
+        table.update(entries)
+    result={}
+    for actor,(sheet,x,y,w,h,*_) in cast.items():
+        col,row=int((x+w/2)//512),int((y+h/2)//(768 if sheet=="ospiti" else 512))
+        key=f"{sheet}:{col}:{row}"
+        if key not in table or sheet not in meta["sheets"]:
+            raise ValueError(f"{meta['id']}: missing walk profile for {actor} ({key})")
+        profile=table[key]
+        for part in ("body","arm","hand","cane"):
+            if part!="body" and part not in profile: continue
+            points=profile[part]
+            if len(points)<6 or len(points)%2 or not all(0<=n<=512 for n in points):
+                raise ValueError(f"{key}: invalid {part} polygon")
+        result[actor]=dict(sheet=sheet,col=col,row=row,**profile)
+    return result
+
 def build(volume,originals=None):
     if not re.fullmatch(r"[a-z0-9-]+",volume):
         raise ValueError("Invalid book folder")
@@ -26,6 +49,16 @@ def build(volume,originals=None):
         text = read(p)
         if not meta.get("stride"):
             text = re.sub(r"(?ms)^ *// BEGIN stride\n.*?^ *// END stride\n", "", text)
+        if "// BEGIN atlas" in text:
+            def choose(match):
+                extended,_,legacy=match[1].partition("      // ELSE atlas\n")
+                return extended if meta.get("walkAtlas74") else legacy
+            text=re.sub(r"(?ms)^ *// BEGIN atlas\n(.*?)^ *// END atlas\n",choose,text)
+        if "// @stride " in text:
+            # One implementation of travel and leg IK. Inline at build time
+            # to preserve the approved volume II byte for byte.
+            for name in ("travel","joints"):
+                text=text.replace("  // @stride "+name+"\n",read(engine/"stride"/(name+".js")))
         return text
     keys=[data(p)["storage"] for p in (ROOT/"books").glob("*/book.json")]
     if len(set(keys))!=len(keys):
@@ -67,6 +100,11 @@ def build(volume,originals=None):
         story=src/"story"
         sources=[story/"00-characters.js", *sorted(engine.glob("*.js"))]
         sources.extend(p for p in sorted(story.glob("*.js")) if p.name!="00-characters.js")
+    if meta.get("walkAtlas74"):
+        if not meta.get("stride") or "einar" not in meta["assets"] or "einar" not in meta["sheets"]:
+            raise ValueError(f"{volume}: missing walk assets or polygon renderer")
+        payload["walkAtlas74"]=walk_profiles(engine,meta,payload["cast"])
+        sources.append(engine/"stride"/"ensemble.js")
     if meta.get("revision") in ("7.3","7.4"):
         payload["reviewSeeds73"]=data(src/"review73.json")
         sources.extend([engine/"compatibility"/"review-seeds73.js",

@@ -2,28 +2,7 @@
 // existing footstep sound and the passage between poses on both platforms.
 // Each outline is in local pixels of an existing 512 px illustration.
 var stride74=(function(){
-  var pitch=153, tau=Math.PI*2;
-  function speed(){return S.fast?.44:.309;}
-  function smooth(a){a=clamp(a,0,1);return a*a*(3-2*a);}
-  // Integrate a short start and finish ramp by distance, independent of FPS.
-  function travel(t,length){
-    var v=speed(),h=Math.min(110,length/v*.5),end=length/v+h;
-    if(t<=0||!length)return 0;
-    if(t>=end)return length;
-    if(t<h)return v*t*t/(2*h);
-    if(end-t<h)return length-v*(end-t)*(end-t)/(2*h);
-    return v*(t-h*.5);
-  }
-  function advance(w,dt,r,dx){
-    if(w.start===undefined){w.start=U.distance;w.ratio=r?Math.abs(dx)/r:1;}
-    var ratio=r?Math.abs(dx)/r:w.ratio;
-    w.ratio+=(ratio-w.ratio)*Math.min(1,dt/95);
-    var done=U.distance-w.start;
-    // The target may be a waypoint. Never brake twice at a corner.
-    var left=w.via&&w.via.length?Infinity:r;
-    var ramp=Math.min(done,left);
-    return dt*speed()*Math.sqrt(.26+.74*clamp(ramp/24,0,1));
-  }
+  // @stride travel
   var figures={
     einar:{sheet:'einar',col:1,row:0,hip:[248,267],height:473,
       body:[38,0,323,0,298,131,293,184,287,194,287,219,292,255,317,295,290,300,261,311,226,319,197,316,180,309,207,268,229,199,236,163,251,141,208,161,165,204,120,240,40,208],
@@ -52,48 +31,7 @@ var stride74=(function(){
       hand:[326,140,352,145,418,107,472,91,468,133,404,163,397,195,345,197,315,184],
       lean:.008}
   };
-  // A thigh, a greave and a boot have independent joints. The cropped leg
-  // is the supporting leg in the illustrated passing pose of the first book.
-  var thigh=[214,278,264,267,265,321,261,357,254,370,244,382,224,382,210,374,201,360,207,338],
-      greave=[211,376,249,375,251,378,244,404,246,452,213,461,207,417],
-      boot=[209,428,244,426,248,446,268,453,301,458,299,483,202,483];
-  function tile(sheet,col,row,poly,x,y,px,py,angle,sx,sy){
-    draw('save');draw('move',x,y);draw('turn',angle||0);
-    if(sx!==undefined)draw('scale',sx,sy);
-    draw('move',-px,-py);draw('cut',poly);
-    draw('img',sheet,0,0,512,512,col*512,row*512,512,512);
-    draw('restore');
-  }
-  function piece(p,poly,x,y,px,py,angle,sx,sy){
-    tile(p.sheet,p.col,p.row,poly,x,y,px,py,angle,sx,sy);
-  }
-  // Support moves by exactly the distance travelled in the opposite direction.
-  // Swing starts and ends with the same velocity. Rotate around the heel
-  // on landing and the ball at toe-off, never around the centre of a sprite.
-  function foot(phase,length,weight){
-    var z=phase%2,u=Math.max(0,z-1),swing=Math.sin(Math.PI*u);
-    var x=z<=1?.5-z:u-.5-Math.sin(tau*u)/Math.PI;
-    var roll=z<1?-.17*(1-smooth(z/.13))+.30*smooth((z-.8)/.2):
-        .30+.37*Math.sin(tau*u)-.47*smooth(u);
-    roll*=weight;
-    var pivot=roll>0?54:-18,c=Math.cos(roll),s=Math.sin(roll);
-    var up=weight*swing*swing*(32+14*Math.cos(Math.PI*u));
-    return {x:x*length+pivot*(1-c)+27*s,y:-27*c-pivot*s-up,roll:roll};
-  }
-  function leg(p,x,y,f,near){
-    var dx=f.x-x,dy=f.y-y,r=Math.hypot(dx,dy);
-    var upper=112,lower=91;
-    // Knee is always forward, including when walking to the left (the
-    // complete skeleton is mirrored only once at the stage anchor).
-    var along=(r*r+upper*upper-lower*lower)/(2*r);
-    var bend=Math.sqrt(Math.max(0,upper*upper-along*along));
-    var kx=x+(dx*along+dy*bend)/r,ky=y+(dy*along-dx*bend)/r;
-    var skin='einar';
-    var w=p.dress?.90:near?1.08:1;
-    if(!p.dress)tile(skin,2,0,thigh,x,y,240,270,-Math.atan2(kx-x,ky-y)-.13,w,Math.hypot(kx-x,ky-y)/104);
-    tile(skin,2,0,greave,kx,ky,228,377,-Math.atan2(f.x-kx,f.y-ky),w,Math.hypot(f.x-kx,f.y-ky)/72);
-    tile(skin,2,0,boot,f.x,f.y,227,449,f.roll,w,1);
-  }
+  // @stride joints
   function paint(p,x,y,ht,dir,distance,progress,left,heading){
     var k=ht/p.height,z=(distance/pitch)%2;
     var weight=smooth(Math.min(progress,left)/58);
