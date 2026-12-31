@@ -12,7 +12,18 @@ const bookOne = JSON.parse(read(path.join(root, 'books/01-house-of-tides/qa/rott
 const json = JSON.stringify;
 const solveBoard = require('./puzzle-route.js');
 
-function test(program, lang) {
+// Physical samples within each painted item (1500 x 1000). Independent
+// of the hitboxes, so a misplaced hotspot will fail even on the right set.
+const illustratedII = {
+  c07s0: ['oste744', [[1023,525],[1026,573],[1030,608]]],
+  c11s3: ['allagato744', [[1191,439],[1246,419],[1306,426]]],
+  c14s1: ['banco744', [[146,730],[205,692],[267,731]]],
+  c15s3: ['reliquie744', [[1092,411],[1159,454],[1217,509]]],
+  c18s0: ['magazzino744', [[702,346],[722,387],[746,408]]],
+  c18s1: ['magazzino744', [[869,573],[933,612],[984,650]]]
+};
+
+function test(program, lang, assetsHere) {
   let raw = '', pickups = 0, drops = 0, combinations = 0, reloads = 0;
   const slots = {}, trials = new Set();
   const g = vm.createContext({
@@ -68,9 +79,39 @@ function test(program, lang) {
   }
   // Inspect the draw list, not just flags. Icons can be composed of several
   // sprite regions, e.g. the unlit lamp. Look for each region near the target.
-  function visible(k,x,y,expected) {
+  function visible(k,x,y,expected,source) {
+    const region=g.book.volume===2&&illustratedII[source];
+    if(region){
+      const [room,points]=region;
+      g.paint();
+      if(!expected){
+        // Inspect the playable set, beneath any dialogue illustration.
+        g.commands=[];g.scenery();g.worldItems();
+      }
+      const full=g.commands.find(c=>c[0]==='img'&&c[1]===room&&c[2]===0&&c[3]===0&&c[4]===1500&&c[5]===1000);
+      if(expected){
+        assert(full,source+' missing painting '+room);
+        assert(assetsHere.has(room),source+' missing file '+room);
+      }
+      for(const [px,py] of points){
+        const q=g.hits(px,py).filter(p=>p.entry?.take===k&&p.entry.flag===source);
+        assert.equal(q.length,Number(expected),source+' pickup at '+[px,py]);
+        if(expected)assert(!g.at(px,py),source+' control in front of object');
+      }
+      assert.equal(!!g.f(source),!expected,source+' pickup flag');
+      if(!expected&&source==='c07s0')assert(!full,'the gaming piece was still in the merchant’s hand');
+      const cover={c15s3:'tools',c18s0:room,c18s1:'cassa6'}[source];
+      if(cover){
+        const replaced=g.commands.some(c=>c[0]==='img'&&c[1]===cover&&c!==full&&
+          c[2]<x&&c[2]+c[4]>x&&c[3]<y&&c[3]+c[5]>y);
+        assert.equal(replaced,!expected,source+' replacement at '+[x,y]);
+      }
+      return;
+    }
     g.commands = [];
-    g.icon(k,0,0,80);
+    // At the Wall Fionn retrieves his old piece from a closed pouch.
+    // The carried icon is still the piece when he drops it on the ground.
+    g.icon(g.book.volume===2&&source==='c14s3'?'sacca':k,0,0,80);
     const art = g.commands.filter(c=>c[0]==='img');
     assert(art.length, 'missing icon ' + k);
     g.paint();
@@ -262,7 +303,7 @@ function test(program, lang) {
         // Fionn only pockets the parchment after the third decision.
         const reading=scene==='scrivano'&&id==='pergamena'&&!g.f('p19Metallo')?
           (g.f('p19Sigurd')?'p19Metallo':'p19Sigurd'):null;
-        if (item) {check(item,'scene'); visible(item,q.mx,q.my,true);}
+        if (item) {check(item,'scene'); visible(item,q.mx,q.my,true,q.entry?.flag);}
         g.act(q,key);
         if(g.U.panel==='trial6')trials.add(g.book.volume+'/'+g.U.trial6);
         solveBoard(g,button);
@@ -276,7 +317,7 @@ function test(program, lang) {
           check(item,'scene');visible(item,q.mx,q.my,true);
         }else if (item) {
           check(item,'bag');
-          visible(item,q.mx,q.my,false);
+          visible(item,q.mx,q.my,false,q.entry?.flag);
           if(item==='cassa6'){
             const action=g.places().find(p=>p.id===id);
             assert(action&&!action.pickup&&action.need===item);
@@ -313,6 +354,8 @@ const books = fs.readdirSync(path.join(root, 'books')).filter(d=>/^0[1-7]-/.test
 assert.equal(books.length,7);
 for (const d of books) {
   const pkg = JSON.parse(read(path.join(root,'books',d,'book.json'))).package;
-  const program = new vm.Script(read(path.join(root,'dist',pkg+'.swiftpm/Resources/gioco.js')));
-  for (const lang of ['it','en']) test(program,lang);
+  const resources=path.join(root,'dist',pkg+'.swiftpm/Resources');
+  const program = new vm.Script(read(path.join(resources,'gioco.js')));
+  const assets=new Set(fs.readdirSync(resources).filter(p=>/\.(webp|png)$/.test(p)).map(p=>path.parse(p).name));
+  for (const lang of ['it','en']) test(program,lang,assets);
 }

@@ -115,7 +115,14 @@ for(const dir of fs.readdirSync(path.join(root,'books')).filter(k=>/^0[1-7]-/.te
     assert(g.U.perform>time,ref+' clock failed to resume');
     // The pulse over the new Echo image has a deliberately quantized tint.
     const echo=first&&id==='i_eco';
-    if(cue&&!echo)assert.notEqual(json(draw()),start,ref+' inert weather');
+    // The logical room is still needed for saves, but its fire, spray or
+    // gulls do not belong on a replacement painting. Verify silence on
+    // each static set, and motion only on its rain and Echo variants.
+    const repainted=book.volume===2&&![0,1,2,5,6].includes(g.page().ch);
+    const moving=()=>!repainted||id==='c09'||id==='c10'&&g.f('c10s3')||
+      id==='c15'&&g.f('c15s1')&&!g.f('c15s2');
+    if(!moving())assert.equal(json(draw()),'[]',ref+' foreign overlay');
+    if(cue&&!echo&&moving())assert.notEqual(json(draw()),start,ref+' inert weather');
     assert.equal(json(g.S),before,ref+' presentation wrote state');
     if(!cue){
       assert(first,ref+' missing cue');
@@ -157,9 +164,11 @@ for(const dir of fs.readdirSync(path.join(root,'books')).filter(k=>/^0[1-7]-/.te
       }
       if(waves.size)assert.equal(waves.size,clocks.length,ref+' static crests');
       assert.equal(json(g.S),state,ref+' side effect');
-      assert.notEqual(json(samples),previous,ref+' unused cue '+flag);
+      if(!moving()&&previous)assert(samples.every(v=>v==='[]'),ref+' old scene effect '+flag);
+      else assert.notEqual(json(samples),previous,ref+' unused cue '+flag);
       previous=json(samples);
-      if(!flag)assert(new Set(samples).size>=(echo?3:6),ref+' no motion');
+      if(!moving())assert(samples.every(v=>v==='[]'),ref+' stray effect');
+      else if(!flag||repainted)assert(new Set(samples).size>=(echo?3:6),ref+' no motion');
       assert.equal(json(draw()),samples.at(-1),ref+' unstable when frozen');
       if(cue.room==='consiglio'&&g.atmosphere.cueFor(id).rain)
         assert.equal(draw().filter(c=>c[0]==='clip').length,3,'rain belongs behind the windows');

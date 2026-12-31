@@ -12,6 +12,45 @@ const json = JSON.stringify;
 const only = process.argv.slice(2).map(Number);
 const ids = new Set(), stores = new Set();
 const totals = {it:Object.create(null), en:Object.create(null)};
+// Book II changes set within a chapter. Keep a second, explicit record
+// of the expected painting at each action, including returns and exits.
+const setsII = {
+  c03: ['rimessa'], c04: ['camera'],
+  c05: ['timone','timone','timone','sosta','incontro'],
+  c06: ['carro','carro','carro','muirenn','lettera','lettera'],
+  c07: ['oste','stalla','stalla','stalla'],
+  c08: ['bivio','croce','bivio','varco','luogo6a'],
+  c09: ['cenere','rovine','angolo','angolo','angolo','angolo'],
+  c10: ['presidio','presidio','presidio','presidio','corte','corte'],
+  c11: ['archivio','allagato','allagato','allagato','allagato','allagato'],
+  c12: ['appunti'], c13: ['sigilli','sigilli','sigilli','pozzo','pozzo','sigilli'],
+  c14: ['banco'], c15: ['reliquie'],
+  c16: ['archivio','torre','torre','torre','torre'],
+  c17: ['aldred','aldred','aldred','aldred','archivio','archivio'],
+  c18: ['magazzino','magazzino','magazzino','magazzino','torre','corte'],
+  c19: ['rosso','rosso','scalo','scalo','carta']
+};
+// Touch samples from the displayed artwork, not the generated controls.
+// In particular check the actual helm, the steward and the earth below
+// the watercourse. Actor positions and Aila's belt move with the cast.
+const landmarksII = {
+  c03s0:[1259,560], c03s1:[1244,612], c03s2:[935,791],
+  c04s0:[1275,662], c04s2:[1283,512], c04s3:[203,449],
+  c05s1:[304,391], c05s2:[303,392], c05s3:[1156,314],
+  c06s2:[715,365], c06s3:[1198,620], c06s4:[1320,497],
+  c07s0:[1022,554], c07s1:[1041,430], c07s2:[1048,472], c07s3:[1303,686],
+  c08s1:[1128,354], c08s2:[278,481], c08s3:[990,496],
+  c09s0:[748,585], c09s2:[1189,442], c09s3:[662,689], c09s4:[942,473], c09s5:[907,600],
+  c10s2:[345,624], c10s4:[1095,747],
+  c11s0:[188,493], c11s1:[592,761], c11s3:[1237,432],
+  c12s1:[1076,548], c12s3:[842,563], c13s0:[862,632], c13s1:[839,602], c13s3:[1296,701],
+  c14s1:[219,731], c14s2:[726,658], c14s3:[1151,609],
+  c15s0:[1146,457], c15s1:[758,543], c15s3:[1139,422], c15s4:[1130,475],
+  c16s0:[1148,618], c16s2:[1062,553], c16s3:[579,782], c16s4:[422,619],
+  c17s1:[677,691], c17s4:[1183,595],
+  c18s0:[722,373], c18s1:[917,607], c18s3:[1280,433], c18s5:[234,499],
+  c19s0:[1383,672], c19s1:[641,450], c19s2:[1398,672], c19s3:[1234,616], c19s4:[1011,553]
+};
 
 function run(script, assets, lang) {
   let raw = '', writes = 0, context = 'title';
@@ -162,6 +201,33 @@ function run(script, assets, lang) {
     assert(q.mx > 0 && q.mx < 1500 && q.my > 0 && q.my < 1000 && q.w > 0 && q.h > 0);
     assert(g.hits(q.mx, q.my).some(v => v.id === id));
     return q;
+  }
+  function checkSet(chapter,step) {
+    const sets = setsII[chapter.id];
+    if(g.book.volume!==2 || !sets)return;
+    const n=chapter.steps.indexOf(step);
+    const room=sets.length===1 ? sets[0] : sets[n];
+    const key=room==='luogo6a' ? room : room+'744';
+    paint();
+    assert(g.commands.some(c=>c[0]==='img'&&c[1]===key&&c[2]===0&&c[3]===0&&c[4]===1500&&c[5]===1000),
+      step.flag+' expected '+key);
+    const p=g.places();
+    // The helm, purse and steward are already there before their turns.
+    // The other future objects are elsewhere or have yet to be revealed.
+    for (const future of chapter.steps.slice(n+1)) {
+      if(future.pos===undefined)continue;
+      const onStage=['c05s1','c06s1','c06s2'].includes(future.flag);
+      assert.equal(p.some(q=>q.id===future.id),onStage,step.flag+' visibility of '+future.id);
+      if(!onStage)count('gated');
+    }
+    if(step.pos!==undefined)assert.equal(spot(step.id).entry?.flag,step.flag);
+    const sample=landmarksII[step.flag];
+    if(sample){
+      assert(!g.at(...sample),step.flag+' covered at '+sample);
+      assert(g.hits(...sample).some(q=>q.id===step.id),step.flag+' misses painted detail at '+sample);
+      count('samples');
+    }
+    count('sets');
   }
   function approach(id, dragged) {
     const q = spot(id);
@@ -341,16 +407,16 @@ function run(script, assets, lang) {
     assert.equal(g.U.stage, before, 'movement during pause');
     g.click('back');
     paint();
-    const seated = g.book.volume===2 && g.S.id==='c01' && !g.f('c01s3');
+    const seated = g.book.volume===2 && (g.S.id==='c01' && !g.f('c01s3') || g.S.id==='c07' && !g.f('c07s0'));
     for (let x = 1325; x > 200; x -= 100) {
       if (g.hits(x, 908).length || g.at(x, 908) || Math.abs(g.S.x - x) < 160) continue;
       if (seated) {
         const seat=[g.S.x,g.S.y], flags=json(g.S.flags);
         tap(x,908);
-        assert(!g.U.walk && !g.U.reach && !g.U.talk, 'Einar left the rowing bench');
+        assert(!g.U.walk && !g.U.reach && !g.U.talk, 'walk during a fixed view');
         g.checkpoint();resume();
         same([g.S.x,g.S.y],seat,'restored seat');
-        assert.equal(json(g.S.flags),flags,'empty sea changed the story');
+        assert.equal(json(g.S.flags),flags,'empty space changed the story');
         return;
       }
       tap(x, 908);
@@ -401,7 +467,7 @@ function run(script, assets, lang) {
         // The needle, hem and inner door are inside the room, not in the yard.
         for(const flag of ['c02s2','c02s3','c02s5'])
           assert(!g.places().some(p=>p.id===flag));
-      } else if (later) {
+      } else if (later && (g.book.volume!==2 || g.places().some(p=>p.id===later.id))) {
         const flags = json(g.S.flags), log = g.S.log.length;
         approach(later.id);
         assert(!g.U.talk && !g.U.choices && g.U.notice && g.U.until > g.T);
@@ -410,8 +476,12 @@ function run(script, assets, lang) {
         count('early');
       }
       for (const step of chapter.steps) {
+        checkSet(chapter,step);
         for (const extra of chapter.extras) {
           if (seen.has(extra.flag) || extra.id === step.id) continue;
+          // Wait until the optional object is in this room. The final
+          // assertion below still requires every single extra to be played.
+          if (g.book.volume===2&&!g.places().some(q=>q.id===extra.id))continue;
           perform(extra, true);
           assert.equal(g.task()[0], step.flag);
         }

@@ -1,0 +1,81 @@
+name: L’ultimo romano · 7.4.4 · Volume II
+on:
+  push:
+    branches: [feature/beta7-4-4-scene-ii]
+    paths: ['tools/beta744_series_sha256.txt', 'tools/apple_probe.swift', 'tools/romano742_panels.js', '.github/workflows/romano744.yml']
+permissions:
+  contents: read
+concurrency:
+  group: romano744-${{ github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+jobs:
+  apple:
+    name: iPad · ${{ matrix.phase }} · II
+    runs-on: macos-26-intel
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [scenes, simulator, device]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify the Volume II archive and compare its Playgrounds project
+        run: |
+          python3 tools/package_beta7.py --romano
+          cd dist/romano-beta7-4-4
+          grep '  02_' ../../tools/beta744_series_sha256.txt | shasum -a 256 -c -
+          unzip -oq 02_*.zip
+          diff -qr UltimoRomano.swiftpm ../UltimoRomano.swiftpm
+      - name: Compile the original project and boot an iPad for the simulator build
+        if: matrix.phase != 'scenes'
+        run: python3 tools/apple_package.py --romano --only ${{ matrix.phase }}
+      - name: Check chapter starts, walking, 12 saved scenes and review on iPad
+        if: matrix.phase == 'scenes'
+        run: |
+          python3 tools/test_apple_launch.py
+          export TRACES="$RUNNER_TEMP/traces"
+          export SAGA74_SAMPLES="$RUNNER_TEMP/samples"
+          mkdir -p "$TRACES"
+          node tools/prologo741.js dist/romano-beta7-4-4
+          node tools/touch-series.js 2
+          ROMANO744=1 node tools/scene_samples74.js "$TRACES" dist/romano-beta7-4-4 "$SAGA74_SAMPLES" 2
+          python3 tools/apple.py --romano --only simulator
+  routes:
+    name: WebKit · II · IT / EN
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify all seven digests and unpack the offline games for web_routes
+        run: |
+          python3 tools/package_beta7.py
+          cd dist/saga-beta7-4-4
+          sha256sum --strict -c ../../tools/beta744_series_sha256.txt
+          for file in *.zip; do unzip -oq "$file" '*.html'; done
+          unzip -oq 02_*.zip 'UltimoRomano.swiftpm/*'
+          diff -qr UltimoRomano.swiftpm ../UltimoRomano.swiftpm
+      - name: Check Volume II and record touch journeys
+        run: |
+          export TRACES="$RUNNER_TEMP/traces"
+          mkdir -p "$TRACES"
+          node tools/prologo741.js dist/saga-beta7-4-4
+          node tools/stanza74.js dist/saga-beta7-4-4
+          node tools/romano742_panels.js dist/saga-beta7-4-4
+          node tools/stride74.js dist/saga-beta7-4-4
+          node tools/mare744.js dist/saga-beta7-4-4
+          node tools/casa744.js dist/saga-beta7-4-4
+          node tools/esplora744.js dist/saga-beta7-4-4
+          node tools/touch-series.js 2
+          ROMANO744=1 node tools/scene_samples74.js "$TRACES" dist/saga-beta7-4-4 "$RUNNER_TEMP/samples" 2
+      - name: Replay Volume II in both languages, guided and unassisted
+        run: |
+          docker run --rm --shm-size=1g \
+            -v "$RUNNER_TEMP/traces:/traces:ro" \
+            -v "$PWD/dist/saga-beta7-4-4:/games:ro" \
+            -v "$PWD/tools/web_routes.py:/web_routes.py:ro" \
+            mcr.microsoft.com/playwright/python:v1.66.1-noble \
+            bash -ec 'python -m pip install playwright==1.66.1 && python /web_routes.py /traces --dist /games --runs 2it0 2it1 2en0 2en1'

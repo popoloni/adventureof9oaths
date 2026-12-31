@@ -16,7 +16,31 @@ function reload(g){
 }
 function checkDesk(g){
   const desc=g.book.volume+'/'+g.S.id;
-  const clear=x=>assert(Math.abs(x-738)>=145,desc+' hides the drawing at '+x);
+  // The saved room name is shared. In Book II each painting has a
+  // different desk. Use the register, tablets, seals, inventory, buckle
+  // and supply list rather than the House's old central drawing.
+  const desks={
+    c11:['archivio744',186,483,145],
+    c12:['appunti744',837,556,145],
+    c13:['sigilli744',833,631,145],
+    c15:['reliquie744',1149,453,145],
+    c16:['archivio744',1155,618,145],
+    c18:['magazzino744',722,388,145]
+  };
+  const desk=g.book.volume===2?desks[g.S.id]:null;
+  if(g.book.volume===2){
+    assert(desk,desc+' needs an authored desk position');
+    const [,x,y]=desk;
+    assert(g.commands.some(c=>c[0]==='img'&&c[1]===desk[0]&&c[4]===1500&&c[5]===1000),desc);
+    assert(!g.commands.some(c=>c[0]==='img'&&c[1]==='archivio'),desc+' old desk mask');
+    if(g.S.id==='c12'){
+      // The copies and the wax are on the table before the first
+      // conversation. They become usable at separate story steps.
+      for(const [sx,sy,px] of [[62,28,1076],[334,787,837]])
+        assert(g.commands.some(c=>c[0]==='img'&&c[1]==='tools'&&c[6]===sx&&c[7]===sy&&c[2]+c[4]/2===px),desc);
+    }else assert(g.hits(x,y).some(p=>p.id===g.S.id+'s0'),desc+' missing prop');
+  }
+  const clear=x=>assert(Math.abs(x-(desk?desk[1]:738))>=(desk?desk[3]:145),desc+' hides the drawing at '+x);
   clear(g.S.x);
   const height=g.actorHeight(g.heroId(),g.S.y);
   assert(height>=400&&height<=510,desc+' wrong scale against the desk '+height);
@@ -93,7 +117,7 @@ for(const folder of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
   else{
     for(const id of g.buildList){
       start(g,id);
-      if(g.S.room==='archivio')checkDesk(g);
+      if(g.S.room==='archivio'||g.book.volume===2&&id==='c16')checkDesk(g);
     }
     // A detour has its own background. Its geometry must be independent of
     // the room that launched the map.

@@ -43,6 +43,12 @@ for(const lang of ['it','en'])for(const assist of ['adventure','classic','story'
   tap(871,580);button('pick:'+g.currentStep().right);assert(g.f('c01s2'));speak();
   tap(810,212);assert(g.f('c01s3'));paint('vittoria743');reload();paint('vittoria743');
   speak();paint('pontile72');
+  // Only Einar and Sigurd stay on the landing. The rest of the crew
+  // must not overlap the pier or remain as invisible dialogue targets.
+  assert.deepEqual(Array.from(g.places().filter(q=>q.actor),q=>q.actor),['sigurd']);
+  assert.deepEqual(Array.from(g.hits(255,637),q=>q.id),['sigurd']);
+  assert.equal(g.commands.filter(q=>q[0]==='img'&&q[1]==='act2').length,2);
+  assert(!g.commands.some(q=>q[0]==='img'&&q[1]==='regata743'));
   g.commands=[];g.atmosphere(false);
   const clips=g.commands.filter(c=>c[0]==='clip');
   assert.equal(clips.length,2);
@@ -50,6 +56,11 @@ for(const lang of ['it','en'])for(const assist of ['adventure','classic','story'
     assert(!(left<=744&&744<=left+w&&top<=457&&457<=top+h),'Swell above the pier');
     assert(top+h<=414||top>=504,'Water enters the planks');
   }
+  tap(255,637);assert.equal(g.U.walk?.obj?.id,'sigurd');reload();
+  for(let i=0;i<120&&(g.U.walk||g.U.reach);i++)g.tick(g.T+80);
+  assert(g.f('c01s4'));assert.equal(g.U.talk?.step74,'c01s4');
+  while(g.U.talk&&g.S.id==='c01')button('next');
+  assert.equal(g.S.id,'c02');
   runs++;
 }
 console.log('PASS II · race, house and pier', {runs,touches,loads});

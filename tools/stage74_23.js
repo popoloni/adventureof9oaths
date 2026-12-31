@@ -34,22 +34,29 @@ for(const volume of [2,3])for(const lang of ['it','en'])for(const cup of [false,
   function finish(){while(g.U.talk)g.advance(true);}
   function next(){assert(g.U.talk);g.advance(false);}
   function start(c){finish();g.enter('c'+String(c).padStart(2,'0'));finish();}
-  function tap(s){
-    for(const key of s.split(' ')){
-      frame();const p=g.targets.find(t=>t.id==='t6:'+key);
-      assert(p,g.U.trial6+' '+key+' '+g.targets.map(a=>a.id));
-      const x=p.x+p.w/2,y=p.y+p.h/2;
-      assert.equal(g.at(x,y),p.id);
-      g.event('down',1,x,y,g.T+2);g.event('up',1,x,y,g.T+32);taps++;
-      if(g.U.panel==='trial6'&&!g.U.trialMsg6)load();
-    }
+  function button(id){
+    frame();const p=g.targets.find(t=>t.id===id);
+    assert(p,id+' '+g.targets.map(a=>a.id));
+    const x=p.x+p.w/2,y=p.y+p.h/2;
+    assert.equal(g.at(x,y),p.id);
+    g.event('down',1,x,y,g.T+2);g.event('up',1,x,y,g.T+32);taps++;
+    if(g.U.panel==='trial6'&&!g.U.trialMsg6)load();
   }
+  function tap(s){for(const key of s.split(' '))button('t6:'+key);}
   function hit(i,trial,wrong){
     finish();
     const s=g.episode().steps[i];assert(g.available(s),s.flag);
     const target=g.places().find(p=>p.id===s.id);assert(target,s.id);
     if(s.need)assert(g.has(s.need),s.need);
-    g.act(target,s.need||'');
+    if(volume===2){
+      // The book now changes rooms within a chapter. Reach the painted
+      // target on its floor before triggering a change of scene.
+      assert(g.hits(target.mx,target.my).some(q=>q.id===s.id),s.flag);
+      g.U.selected=s.need||'';g.go(target);
+      for(let t=0;t<140&&(g.U.walk||g.U.reach);t++)g.tick(g.T+80);
+      assert(!g.U.walk&&!g.U.reach,'Blocked approach to '+s.flag);
+      if(g.U.panel==='puzzle')require('./puzzle-route.js')(g,button);
+    }else g.act(target,s.need||'');
     if(g.U.panel==='trial6'){
       if(trial===false)return;
       tap(trial||route[volume+'/'+s.flag]);
@@ -64,16 +71,28 @@ for(const volume of [2,3])for(const lang of ['it','en'])for(const cup of [false,
     g.exploreTap6('x6exit');
   }
   if(volume===2){
+    // Positions refer to the painted bench, the floorboards and Svan's
+    // correction. Count only the stone and splinter crops in the tool atlas.
+    function centres(sheet,sx,sy){
+      return Array.from(g.commands.filter(c=>c[0]==='img'&&c[1]===sheet&&c[6]===sx&&c[7]===sy),
+        c=>[c[2]+c[4]/2,c[3]+c[5]/2]);
+    }
+    function pebbles(name,locations,splinter){
+      shot(name,'rimessa744');
+      assert(!g.commands.some(c=>c[0]==='img'&&c[1]==='fidchell74'));
+      assert.deepEqual(centres('tools',928,323),locations);
+      assert.deepEqual(centres('tools',324,539),splinter?[[1210,608]]:[]);
+    }
     start(1);before(3);hit(3);shot('race','vittoria743');
-    next();shot('quay','porto');finish();shot('ashore');visit('casa',0);
+    next();shot('quay','sbarco744');finish();shot('ashore');visit('casa',0);
     hit(4);next();next();shot('haldor','famiglia74',631);
     start(3);visit('casa',3);before(2);
-    assert.equal(shot('table','fidchell74').length,2);
+    pebbles('table',[[1190,551],[1333,603],[1407,623]],false);
+    assert.deepEqual(Array.from(g.hits(935,802),q=>q.id),['c03s2']);
     hit(2);finish();visit('casa',3);
-    const beforeMove=shot('floor','fidchell74').map(c=>c[2]);assert.equal(beforeMove.length,3);
+    pebbles('floor',[[1190,551],[1333,603],[935,802]],false);
     hit(3);finish();
-    const afterMove=shot('muirenn','fidchell74').map(c=>c[2]);
-    assert.deepEqual([...afterMove],[beforeMove[0],beforeMove[1]-100,beforeMove[2]]);
+    pebbles('muirenn',[[1190,551],[1261,603],[935,802]],true);
     start(6);before(2);
     const inspect=()=>{g.exploreTap6('x6find');return g.U.explore6.say;};
     function travel(i){g.exploreTap6('x6dismiss');g.exploreTap6('x6to:'+i);}
@@ -109,14 +128,26 @@ for(const volume of [2,3])for(const lang of ['it','en'])for(const cup of [false,
     assert(g.has(piece)&&!g.has('itemc07s2'));
     assert.match(g.fieldNotes6()[0].body,/bruciato|burned/);
     start(8);assert(!g.has(piece));
-    start(11);before(1);hit(1);shot('boy','romano74',631);
-    hit(2);hit(3);hit(4);hit(5,null,true);finish();shot('flood','piena74');
-    hit(5);shot('grate','romano74',4);next();shot('drained','famiglia74',631);
-    finish();assert.equal(g.S.id,'c12');shot('watermark','famiglia74',631);
+    start(11);shot('register','archivio744');before(1);shot('crack','allagato744');
+    assert.deepEqual(Array.from(g.hits(600,727),q=>q.id),['c11s1']);
+    hit(1);shot('boy','romano74',631);
+    hit(2);hit(3);hit(4);hit(5,null,true);finish();shot('flood','allagato744');
+    hit(5);shot('grate','grata744');next();shot('drained','deflusso744');
+    finish();assert.equal(g.S.id,'c12');shot('watermark','appunti744');
+    assert.deepEqual(centres('tools',62,28),[[1076,562]]);
+    assert.deepEqual(centres('tools',334,787),[[837,548]]);
     start(13);before(2);hit(2);next();next();next();shot('shelf','famiglia74',4);
-    next();shot('one-cloth');hit(3);shot('lip','famiglia74',631);
+    next();shot('one-cloth','scena6_3');finish();shot('well','pozzo744');
+    assert.deepEqual(Array.from(g.hits(1296,714),q=>q.id),['c13s3']);
+    hit(3);shot('lip','famiglia74',631);
     hit(4);shot('cloth','famiglia74',631);next();shot('brow','romano74',631);
-    start(14);before(3);shot('pocket');hit(3);assert(shot('bone','fidchell74').some(op=>op[6]===34),'piece base');
+    start(14);before(3);shot('pocket','banco744');
+    const stones=Array.from({length:11},(_,i)=>[487+51*i,627+i%2*4]);
+    assert.deepEqual(centres('tools',928,323),stones);
+    assert(centres('oggetti',740,12).some(([x,y])=>x===1154&&y===594));
+    hit(3);assert(shot('bone','fidchell74').some(op=>op[6]===34),'piece base');
+    assert.deepEqual(centres('tools',928,323),stones);
+    assert(!centres('oggetti',740,12).some(([x,y])=>x===1154&&y===594));
     assert(g.has(piece)&&!g.has(alias));finish();
     if(cup){
       const old=JSON.parse(g.save().split(piece).join(alias));

@@ -93,7 +93,11 @@ for(const lang of ['it','en'])for(const assist of ['adventure','classic','story'
   for(const [x,y] of [[1210,515],[1265,570],[1320,631]])target(x,y,'c02s0');
   if(reverse){
     button('explore6');assert.equal(g.S.explore6.paths.casa.at,1);
-    if(lang==='en')button('x6to:4');
+    if(lang==='en'){
+      button('x6to:4');scene('morto743');
+      assert.equal(g.at(1194,506),'x6find');
+      assert(!g.commands.some(c=>c[0]==='img'&&c[1]==='stanza'));
+    }
     button('x6messo');assert(!g.f('c02s0'));finish();
   }else use(1265,570,'c02s0');
   assert.equal(g.U.panel,'trial6');locked();
@@ -153,7 +157,23 @@ for(const lang of ['it','en'])for(const assist of ['adventure','classic','story'
   use(1110,645,'aila');speak();step(5);
   use(reverse?272:187,reverse?493:439,'c02s5');speak();
   assert.equal(g.S.id,'c03');
-  assert.equal(g.expeditions6.areas.find(a=>a.id==='casa').sites[4][1],'focolare');
+  // The next visit is the sealed arch by the chapel. Neither the hem,
+  // the needle nor the investigation button may survive the transition.
+  while(g.U.talk)button('next');
+  button('explore6');
+  if(g.S.explore6.paths.casa.map)button('x6map');
+  assert.equal(g.S.explore6.paths.casa.at,3);scene('rimessa744');
+  button('x6to:4');reload();scene('stanza');
+  assert.equal(g.at(706,414),'x6find');
+  assert.notEqual(g.at(1335,500),'x6find');
+  assert(!g.targets.some(q=>q.id==='x6messo'));
+  assert(!g.commands.some(c=>c[0]==='img'&&(
+    ['focolare','morto743'].includes(c[1])||
+    c[1]==='oggetti'&&c[6]===372&&c[7]===740||
+    c[1]==='tools'&&c[6]===1254&&c[7]===775)));
+  tap(706,414);
+  assert.match(g.U.explore6.say,lang==='it'?/vecchio arco/:/old arch/);
+  button('x6exit');assert(!g.f('c03s0'));
   runs++;
 }
 console.log('PASS II · Stanza del messo',runs,'routes,',touches,'touches,',loads,'resumes');
