@@ -467,7 +467,7 @@ function run(script, assets, lang) {
         // The needle, hem and inner door are inside the room, not in the yard.
         for(const flag of ['c02s2','c02s3','c02s5'])
           assert(!g.places().some(p=>p.id===flag));
-      } else if (later && (g.book.volume!==2 || g.places().some(p=>p.id===later.id))) {
+      } else if (later && g.places().some(p=>p.id===later.id)) {
         const flags = json(g.S.flags), log = g.S.log.length;
         approach(later.id);
         assert(!g.U.talk && !g.U.choices && g.U.notice && g.U.until > g.T);
@@ -481,7 +481,7 @@ function run(script, assets, lang) {
           if (seen.has(extra.flag) || extra.id === step.id) continue;
           // Wait until the optional object is in this room. The final
           // assertion below still requires every single extra to be played.
-          if (g.book.volume===2&&!g.places().some(q=>q.id===extra.id))continue;
+          if (!g.places().some(q=>q.id===extra.id))continue;
           perform(extra, true);
           assert.equal(g.task()[0], step.flag);
         }
