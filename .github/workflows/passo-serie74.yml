@@ -1,0 +1,83 @@
+name: Il passo · 7.4 · III–VII
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/beta7-4-passo-iii-vii]
+    paths: ['tools/beta74_series_sha256.txt', '.github/workflows/passo-serie74.yml']
+permissions:
+  contents: read
+concurrency:
+  group: passo-serie74-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  apple:
+    name: iPad · ${{ matrix.phase }} · II–VII
+    runs-on: macos-26-intel
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      matrix:
+        # For a probe-only repair, rerun the instrumented simulator.
+        # Regular pushes and manual dispatches retain all six checks.
+        phase: ${{ fromJSON(github.event_name == 'push' && contains(github.event.head_commit.message, '[scenes only]') && '["scenes"]' || '["scenes","simulator","device"]') }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 tools/test_apple_launch.py
+      - name: Compare Playgrounds projects with the verified archives
+        run: |
+          python3 tools/package_beta7.py
+          cd dist/saga-beta7-4
+          shasum -a 256 -c ../../tools/beta74_series_sha256.txt
+          for file in 0[2-7]*.zip; do unzip -oq "$file"; done
+          for pkg in *.swiftpm; do diff -qr "$pkg" "../$pkg"; done
+      - name: Build original unsigned apps
+        if: matrix.phase == 'device'
+        run: python3 tools/apple_package.py --sequels --only device
+      - name: Boot and inspect the six original apps
+        if: matrix.phase == 'simulator'
+        run: python3 tools/apple_package.py --sequels --only simulator
+      - name: Restore 72 checkpoints, render all chapters and test review controls
+        if: matrix.phase == 'scenes'
+        run: |
+          export TRACES="$RUNNER_TEMP/traces"
+          export SAGA74_SAMPLES="$RUNNER_TEMP/samples"
+          mkdir -p "$TRACES"
+          node tools/stride74.js dist/saga-beta7-4
+          node tools/stride_saga74.js dist/saga-beta7-4
+          node tools/navigation.js
+          node tools/touch-series.js
+          node tools/scene_samples74.js "$TRACES" dist/saga-beta7-4 "$SAGA74_SAMPLES"
+          python3 tools/apple.py --sequels --only simulator
+  routes:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[scenes only]')
+    name: WebKit · ${{ matrix.pair }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        pair: ['2 3', '4 5', '6 7']
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Reproduce archives and perform touches on the shipped engines
+        run: |
+          python3 tools/package_beta7.py
+          (cd dist/saga-beta7-4 && sha256sum --strict -c ../../tools/beta74_series_sha256.txt && for file in *.zip; do unzip -oq "$file"; done)
+          export TRACES="$RUNNER_TEMP/traces"
+          mkdir -p "$TRACES"
+          node tools/touch-series.js ${{ matrix.pair }}
+          node tools/scene_samples74.js "$TRACES" dist/saga-beta7-4 "$RUNNER_TEMP/samples" ${{ matrix.pair }}
+      - name: Replay both languages, guided and unassisted, in WebKit
+        run: |
+          runs=()
+          for v in ${{ matrix.pair }}; do runs+=("${v}it0" "${v}it1" "${v}en0" "${v}en1"); done
+          docker run --rm --shm-size=1g \
+            -v "$RUNNER_TEMP/traces:/traces:ro" \
+            -v "$PWD/dist/saga-beta7-4:/games:ro" \
+            -v "$PWD/tools/web_routes.py:/web_routes.py:ro" \
+            mcr.microsoft.com/playwright/python:v1.66.1-noble \
+            bash -ec 'python -m pip install playwright==1.66.1 && python /web_routes.py /traces --dist /games --runs "$@"' _ "${runs[@]}"
