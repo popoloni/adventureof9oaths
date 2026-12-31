@@ -4,7 +4,7 @@
 // nominal height on the near floor, its back edge and any lateral limits.
 var mapIV744=(function(){
  var sets={
-   inizio_0:  [731,[949],435,856],
+   inizio_0:  [817,[0],566,856,180,1320],
    inizio_1:  [724,[938,1167,1378],424,854],
    inizio_2:  [577,[877,1108],415,767],
    svolte_3:  [516,[798,1098],394,840],
@@ -86,7 +86,14 @@ var mapIV744=(function(){
  // Some nonessential sights can only be examined before leaving a place.
  var local={c00x0:'inizio_0',c10x0:'svolte_1',c11x0:'ritorno_0',c13x1:'lotta_0 lotta_1',c18x0:'prove_3',c19x0:'adunanza_1 adunanza_2'};
  function stage(){return view(page().ch,S.flags);}
- function set(){return sets[stage()];}
+ // After the two painted close-ups the same room is framed more tightly
+ // around the desk. Keep Shen on the window side, away from the paper.
+ var writingCorner=[914,[570],612,856,180,1320];
+ function desk(){return S.id==='c00'&&f('c00s2');}
+ function set(){return desk()?writingCorner:sets[stage()];}
+ function target(a){
+   return a.flag==='c00x0'&&desk()?[128,787,220,122]:targets[a.flag];
+ }
  function pending(a){
    var r=S.resume||{},m=r.choice;
    return [r.walk,r.reach].some(function(w){return w&&w.id===a.id;})||
@@ -103,11 +110,11 @@ var mapIV744=(function(){
  };
  var oldPoint=objectPoint,oldPlace=placeObject,oldSlots=castPoints,oldDirect=directPlaces;
  objectPoint=function(a){
-   var p=targets[a.flag];
+   var p=target(a);
    return !p||oldLayout?oldPoint(a):p.slice(0,2);
  };
  placeObject=function(a,live){
-   var p=targets[a.flag],key=a.flag,optional=a.kind==='*';
+   var p=target(a),key=a.flag,optional=a.kind==='*';
    if(!p||oldLayout)return oldPlace(a,live);
    var inset=S.id==='c13'&&(f('c13s2')&&!f('c13s3'))||S.id==='c10'&&f('c10s0')&&!f('c10s1');
    var here=optional?(!inset&&(!local[key]||local[key].split(' ').includes(stage()))):
@@ -137,7 +144,7 @@ var mapIV744=(function(){
  var height=actorHeight,oldMesh=navigationMesh,stand=settleFeet,record=mark;
  actorHeight=function(id,y,room){
    if(oldLayout||room||!S||!page()||!set())return height(id,y,room);
-   return set()[2]*(id==='yuebambina'?.755:id==='sigurd'?1.052:id==='shen'?1.018:1)*(1+(y-870)*.00115);
+   return set()[2]*(id==='yuebambina'?.80:id==='sigurd'?1.052:id==='shen'?1.018:1)*(1+(y-870)*.00115);
  };
  navigationMesh=function(){
    if(!S||!page()||!set())return oldMesh();
@@ -149,7 +156,21 @@ var mapIV744=(function(){
    return mesh;
  };
  function enterSet(){S.x=set()[0];S.y=Math.max(909,set()[3]+24);S.facing=S.x>790?-1:1;}
- settleFeet=function(spawn){stand(spawn);if(spawn&&set())enterSet();};
+ settleFeet=function(spawn){
+   stand(spawn);
+   // Old chapter starts and the two old desk stances predate Shen's move.
+   var former=S.id==='c00'&&!(S.resume&&S.resume.walk)&&
+     (S.x===731&&S.y===909||desk()&&S.x===775&&S.y===883);
+   if((spawn||former)&&set())enterSet();
+ };
+ var facing=faceSpeaker;
+ faceSpeaker=function(points){
+   if(desk()&&f('c00s3')&&!U.talk&&!U.walk&&!U.reach){
+     var shen=points.find(function(q){return q.actor==='shen';});
+     if(shen)return shen.mx<S.x?-1:1;
+   }
+   return facing(points);
+ };
  mark=function(k,memo){
    var before=stage();record(k,memo);
    if(stage()!==before||k==='c00s2'||k==='c14s3'){
@@ -175,6 +196,11 @@ var mapIV744=(function(){
  floorApproach=function(areas,w){
    var v=mapIV744.stage(),objects=clear[v];
    if(!objects||!w.obj||w.obj.loose||w.obj.id.indexOf('place:')===0)return approach(areas,w);
+   if(v==='inizio_0'){
+     // Keep the taller figures clear of one another and of the sheet.
+     if(w.obj.actor==='shen')return navClosest(areas,{x:901,y:898});
+     if(w.obj.id==='c00s3')return navClosest(areas,{x:1015,y:875});
+   }
    var actors=places().filter(function(q){return q.actor;});
    var guests={inizio_3:452,svolte_1:399,ritorno_3:452,adunanza_0:416};
    if(guests[v])actors.push({mx:guests[v]});

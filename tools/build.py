@@ -78,11 +78,17 @@ def build(volume,originals=None):
     # their hooks from older books so their published archives stay identical.
     def runtime_source(p):
         text = read(p)
-        # Keep the iPad timing and image cache revision local to Volume II.
-        if meta["volume"] != 2:
+        # The delayed-frame clock is shared. Only articulated books need
+        # the transparent body-part cache introduced by the Roman edition.
+        if not meta.get("stride") and p.suffix == ".swift":
             text = re.sub(r"(?ms)^ *// BEGIN romano745\n.*?^ *// END romano745\n", "", text)
-        if not meta.get("stride"):
-            text = re.sub(r"(?ms)^ *// BEGIN stride\n.*?^ *// END stride\n", "", text)
+        if "// BEGIN stride" in text:
+            def choose_stride(match):
+                active, _, classic = match[1].partition("    // ELSE stride\n")
+                if not meta.get("stride"):
+                    return classic
+                return match[0].replace("    // ELSE stride\n" + classic, "")
+            text = re.sub(r"(?ms)^ *// BEGIN stride\n(.*?)^ *// END stride\n", choose_stride, text)
         if "// BEGIN atlas" in text:
             def choose(match):
                 extended,_,legacy=match[1].partition("      // ELSE atlas\n")
@@ -91,7 +97,7 @@ def build(volume,originals=None):
         if "// @stride " in text:
             # One implementation of travel and leg IK. Inline at build time
             # to preserve the approved volume II byte for byte.
-            for name in ("travel","joints"):
+            for name in ("travel","joints","pace"):
                 text=text.replace("  // @stride "+name+"\n",read(engine/"stride"/(name+".js")))
         return text
     keys=[data(p)["storage"] for p in (ROOT/"books").glob("*/book.json")]

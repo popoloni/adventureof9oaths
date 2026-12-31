@@ -3,6 +3,7 @@
 var stride74=(function(){
   // @stride travel
   // @stride joints
+  // @stride pace
   var normal={pitch:pitch,support:1,lift:1,speed:1,lean:0};
   var lucius={pitch:104,support:.78,lift:.30,speed:.72,lean:.050};
   var shen={pitch:116,support:.85,lift:.60,speed:.81,lean:.034};
@@ -102,6 +103,23 @@ var stride74=(function(){
     }
     paint(id,x,y,ht,dir,d,progress,left,ratio);
   };
+  // Count late frames only for the two choreographed arrivals. Keep the
+  // dialogue clock capped. Persist the difference to resume the same pose.
+  var stage=stageTime;
+  stageTime=function(dt){
+    if((book.volume===3&&S.id==='c16'||book.volume===7&&S.id==='c13')&&
+       U.mode==='play'&&!U.panel&&U.talk&&(U.perform||0)<1900){
+      var elapsed=T-U.lastArrivalFrame;
+      if(dt===90&&elapsed>90&&elapsed<=600){
+        U.talk.arrival74=lateTime()+Math.min(elapsed,360)-90;
+      }
+    }
+    U.lastArrivalFrame=T;
+    stage(dt);
+  };
+  function lateTime(){
+    return Number.isFinite(U.talk.arrival74)?U.talk.arrival74:0;
+  }
   // Short, one-off arrivals. The chapter clock already pauses and is saved.
   // Never move the interaction targets, and never repeat on an idle frame.
   var previous=performDirectedNPC;
@@ -111,7 +129,7 @@ var stride74=(function(){
     if((archive||wall)&&U.talk&&!S.still6&&U.perform<1900&&!f(S.id+'s0')&&
        U.talk.lines[0][1]===lines(episode().intro)[0][1]){
       var length=archive?142:id==='shen'?164:184,dir=archive?1:-1;
-      var d=travel(Math.max(0,U.perform-(id==='shen'?185:0))*style(id).speed,length);
+      var d=exploreStep(Math.max(0,U.perform+lateTime()-(id==='shen'?185:0))*style(id).speed,length);
       if(d<length){
         paint(id,q.mx-dir*(length-d),q.foot,q.ht,dir,d,d,length-d,1);
         return;
@@ -124,8 +142,8 @@ var stride74=(function(){
     paint('sailor74',x,y,113,1,pitch*r,pitch*r,pitch*(1-r),1);
   }
   return {
-    advance:function(w,dt,r,dx){return advance(w,dt*style(heroId()).speed,r,dx);},
-    travel:function(t,length){return travel(t*style(heroId()).speed,length);},
+    advance:function(w,dt,r,dx){return storyStep(w,dt*style(heroId()).speed,r,dx);},
+    travel:function(t,length){return exploreStep(t*style(heroId()).speed,length);},
     foot:foot,step:step,style:style,contact:contact,sailor:sailor
   };
 })();

@@ -252,6 +252,10 @@ function tick(t){
     // END romano745
     // BEGIN stride
     delta=stride74.advance(w,dt,r,dx);
+    // ELSE stride
+    // The classic sprite uses constant velocity. Recover only the part
+    // omitted by the 90 ms scene clock, without accelerating the scene.
+    if(dt>90)delta*=dt/90;
     // END stride
     if(Math.abs(dx)>3)S.facing=dx<0?-1:1;
     if(r>delta){

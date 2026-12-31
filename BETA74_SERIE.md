@@ -209,3 +209,30 @@ git worktree add --detach ../base72-serie v1.0.0-beta.7.2
 (cd ../base72-serie && python3 tools/build.py all && mkdir -p dist/traces && TRACES="$PWD/dist/traces" node tools/touch-series.js)
 node tools/upgrade74.js ../base72-serie/dist ../base72-serie/dist/traces dist/extracted --from72
 ```
+
+## Passo iPad · seconda verifica sui sette volumi
+
+Il ramo `fix/passo-ipad-serie-74` deriva dalla [correzione del volume II](https://github.com/popoloni/adventureof9oaths/commit/4f2d66383260abd25a264bb1f843b2629170c85c). I nomi delle edizioni e il formato dei salvataggi restano gli stessi. L’archivio del II coincide con quello della correzione precedente. Le [impronte dei sette ZIP di questa revisione](tools/beta74_release_sha256.txt) si riferiscono a questo ramo.
+
+Il motore limitava a 90 ms anche il tempo trascorso camminando. Con un fotogramma ogni 330 ms si perdevano 240 ms a ogni aggiornamento. Il cammino ora recupera fino a 360 ms per fotogramma. Quando un blocco dura più di 600 ms, il personaggio compie solo un breve passo. L’apertura del menu e la ripresa da un salvataggio non accumulano distanza.
+
+| Volumi | Tratto di 468 unità con fotogrammi ogni 330 ms, prima | Dopo | A 30 Hz, dopo |
+| --- | ---: | ---: | ---: |
+| I | 4,29 s | 1,32 s | 1,17 s |
+| II già corretto | 1,32 s | 1,32 s | 1,27 s |
+| III–VII | 5,94 s | 1,32 s | 1,27 s |
+
+Si tratta di tempi del gioco con intervalli simulati. Il primo volume mantiene la sua velocità di crociera e le sue pose. Nei volumi III–VII il passo normale e quello veloce aumentano del 25% in Storia ed Esplora. Come nel II, su iPad si riutilizzano i ritagli degli arti e si svuota la cache quando occorre memoria. La zoppia di Lucius e quella di Shen nel VII conservano le differenze di appoggio. Gli ingressi di Lucius in archivio e di entrambi sul Vallo recuperano il tempo dei fotogrammi lenti senza accelerare il dialogo.
+
+Nel prologo del IV, Lin Yue e Shen sono proporzionati al braciere e allo scrittoio. La ciotola, il foglio e il punto di conversazione seguono l’inquadratura. Terminata la copia, Yue si volta verso Shen. Le due illustrazioni a pieno schermo sono invariate.
+
+Per verificare le copie dopo l’estrazione, conserva le cartelle dei progetti in una directory comune. Il test di cadenza copre 140 capitoli, due velocità e tre frequenze di aggiornamento. La prova iPad attraversa la scena in entrambe le direzioni svuotando la cache prima del ritorno. Per ripetere i controlli locali dalla radice del repository usa i seguenti comandi.
+
+```sh
+python3 tools/package_beta7.py
+(cd dist/saga-beta7-4 && shasum -a 256 -c ../../tools/beta74_release_sha256.txt && for f in *.zip; do unzip -oq "$f"; done)
+node tools/pace_ipad74.js dist/saga-beta7-4
+node tools/stride_saga74.js dist/saga-beta7-4
+node tools/quarto744.js
+node tools/navigation.js
+```

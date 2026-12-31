@@ -84,6 +84,19 @@ for(const lang of ['it','en']){
      const views=paintings[ch].split(' '),src=views[i]||views[0],tag='step-'+s.flag;
      g.tick(g.T+530);image(tag,src);resume();image(tag,src);
      const spots=g.places(),people=spots.filter(p=>p.actor);
+     if(ch===0&&!detail.has(s.flag)){
+       const desk=i>=3,yue=g.commands.find(a=>a[0]==='img'&&a[1]==='actroles4');
+       assert(yue&&yue[5]>=(desk?485:460)&&yue[5]<535,s.flag+' Yue scale');
+       assert(g.hits(desk?117:434,780).some(q=>q.id==='c00x0'),s.flag+' bowl under brush');
+       if(!desk)assert(!people.length,'Shen has not arrived');
+       else{
+         const shen=people.find(q=>q.actor==='shen');
+         assert(shen&&shen.ht>=600&&shen.foot-shen.ht>232,'Shen scale or guide overlap');
+         assert(yue[5]<shen.ht*.87&&g.S.x-shen.mx>=320,'Yue and Shen separation');
+         assert(g.hits(572,535).some(q=>q.actor==='shen'),'Shen robe');
+         if(s.flag==='c00s4')assert.equal(g.faceSpeaker(people),-1,'Face Shen after writing');
+       }
+     }
      if(!detail.has(s.flag)){
        const party=people.concat([{mx:g.S.x,foot:g.S.y}]);
        for(const [k,q] of party.entries()){

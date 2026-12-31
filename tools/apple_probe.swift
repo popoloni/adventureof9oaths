@@ -41,23 +41,31 @@ private extension Motore {
     }
 
     // Report simulated game time, not the wall time of a CI machine.
-    func courtyardWalk(to x: Int, interval: Double, with renderer: Disegnatore) throws -> Int {
+    func timedWalk(to x: Int, y: Int, interval: Double, with renderer: Disegnatore) throws -> Int {
         let start = try evaluate("T").toDouble()
-        _ = try evaluate("depart(\(x),866)")
-        let limit = interval == 330 ? 1980.0 : 1650.0
+        _ = try evaluate("depart(\(x),\(y))")
+        let direct = try evaluate("U.walk.x===\(x) && U.walk.y===\(y) && !U.walk.via?.length")
+        try verify(direct.toBool(), "Expected an unobstructed walk")
+        let limit = interval == 330 ? 1650.0 : 1400.0
         for i in 1...Int(limit / interval) {
             let elapsed = Double(i) * interval
             try autoreleasepool { try drawFrame(start + elapsed, with: renderer) }
             if try evaluate("!U.walk").toBool() {
-                let arrived = try evaluate("S.x===\(x) && S.y===866 && !U.reach").toBool()
-                try verify(arrived && elapsed >= 1050, "Incorrect courtyard arrival at \(elapsed) ms")
+                let arrived = try evaluate("S.x===\(x) && S.y===\(y) && !U.reach").toBool()
+                try verify(arrived && elapsed >= 1050, "Incorrect walking arrival at \(elapsed) ms")
                 return Int(elapsed.rounded())
             }
-            let pose = try evaluate("commands.some(c=>c[0]==='cut')").toBool()
-            try verify(pose, "Missing courtyard stride at \(elapsed) ms")
+            // Book I uses the four walking cells of Einar's sheet. The
+            // other six projects issue polygon clips for articulated limbs.
+            let pose = try evaluate("""
+                book.volume===1
+                  ? commands.some(c=>c[0]==='img' && c[1]==='einar' && c[6]+c[7]>0)
+                  : commands.some(c=>c[0]==='cut')
+                """).toBool()
+            try verify(pose, "Missing walking pose at \(elapsed) ms")
         }
         throw NSError(domain: "AppleProbe", code: 4, userInfo: [
-            NSLocalizedDescriptionKey: "Courtyard walk exceeded \(limit) ms with \(interval) ms frames"
+            NSLocalizedDescriptionKey: "Walk exceeded \(limit) ms with \(interval) ms frames"
         ])
     }
 
@@ -155,19 +163,29 @@ enum AppleProbe {
                 await Task.yield()
             }
             if probeStride { report["walkFrames74"] = walkFrames }
-            if try resumed.evaluate("book.volume===2").toBool() {
-                try progress("Einar in the courtyard, normal and delayed frames")
-                _ = try resumed.evaluate("boot('');play();enter('c02');if(U.talk)advance(true)")
-                try resumed.drawFrame(1000, with: graphics)
-                let ready = try resumed.evaluate("S.x===718 && S.y===866 && !S.fast && !S.still6").toBool()
-                try verify(ready, "Unexpected courtyard start")
-                for interval in [1000.0 / 30, 330.0] {
-                    let outward = try resumed.courtyardWalk(to: 1186, interval: interval, with: graphics)
-                    graphics.svuotaImmagini()
-                    let back = try resumed.courtyardWalk(to: 718, interval: interval, with: graphics)
-                    report[interval == 330 ? "courtyardDelayedMs" : "courtyard30HzMs"] = [outward, back]
-                    await Task.yield()
-                }
+            // Same 468-unit horizontal trip as the original Volume II
+            // courtyard test. Start at the authored spawn in each game.
+            let volume = Int(try resumed.evaluate("book.volume").toInt32())
+            let scene = volume == 1 ? "chiave" : "c02"
+            try progress("Walking in \(scene), normal and delayed frames")
+            _ = try resumed.evaluate("boot('');play();enter('\(scene)');if(U.talk)advance(true)")
+            try resumed.drawFrame(1000, with: graphics)
+            let ready = try resumed.evaluate("""
+                S.id==='\(scene)' && !S.fast && !S.still6 && !U.talk && !U.panel &&
+                (book.volume!==2 || (S.x===718 && S.y===866))
+                """).toBool()
+            try verify(ready, "Unexpected walking start in \(scene)")
+            let x = Int(try resumed.evaluate("S.x").toInt32())
+            let y = Int(try resumed.evaluate("S.y").toInt32())
+            report["walkScene"] = scene
+            report["walkRoute"] = [[x,y],[x+468,y]]
+            let prefix = volume == 2 ? "courtyard" : "walk"
+            for interval in [1000.0 / 30, 330.0] {
+                let outward = try resumed.timedWalk(to: x + 468, y: y, interval: interval, with: graphics)
+                graphics.svuotaImmagini()
+                let back = try resumed.timedWalk(to: x, y: y, interval: interval, with: graphics)
+                report[prefix + (interval == 330 ? "DelayedMs" : "30HzMs")] = [outward, back]
+                await Task.yield()
             }
             // Exercise the native renderer with each cutaway, local map entry and
             // trial panel. Only the simulator probe can jump directly to these states.
