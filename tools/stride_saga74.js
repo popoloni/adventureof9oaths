@@ -54,6 +54,12 @@ for(const v of [3,4,5,6,7]){
     g.enter(c.id);if(g.U.talk)g.advance(true);
     const id=g.heroId(),m=s.style(id);
     seen.add(id);chapters++;
+    // Two synchronized footfall cues per stride, including the limping lead.
+    for(const beat of [m.pitch*m.support,2*m.pitch]){
+      assert(!s.contact(beat-3,1));
+      assert(s.contact(beat-1,2));
+      assert(!s.contact(beat+1,1));
+    }
     for(const fast of [true,false]){
       g.S.fast=ref.S.fast=fast;g.U.distance=ref.U.distance=60;
       for(const t of [0,20,110,400,770,1100,3350]){

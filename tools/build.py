@@ -30,7 +30,7 @@ def walk_profiles(engine,meta,cast):
         if key not in table or sheet not in meta["sheets"]:
             raise ValueError(f"{meta['id']}: missing walk profile for {actor} ({key})")
         profile=table[key]
-        for part in ("body","arm","hand","cane"):
+        for part in ("body","arm","hand","cane","lining","over"):
             if part!="body" and part not in profile: continue
             points=profile[part]
             if len(points)<6 or len(points)%2 or not all(0<=n<=512 for n in points):

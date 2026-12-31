@@ -1,11 +1,11 @@
 'use strict';
-// Use a frozen 7.3 (or 7.2) build and its own touch traces. Never simulate old
+// Use a frozen 7.2, 7.3 or 7.4 build and its own touch traces. Never simulate old
 // saves by overwriting the version or injecting flags in a new game.
-// node tools/upgrade74.js <previous dist> <previous traces> <zip contents> [book...] [--from72]
+// node tools/upgrade74.js <previous dist> <previous traces> <zip contents> [book...] [--from72 | --from74]
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const assert=require('node:assert/strict');
-const origin=process.argv.includes('--from72')?'7.2':'7.3';
-const [before,traces,after,...only]=process.argv.slice(2).filter(s=>s!=='--from72');
+const origin=process.argv.includes('--from72')?'7.2':process.argv.includes('--from74')?'7.4':'7.3';
+const [before,traces,after,...only]=process.argv.slice(2).filter(s=>s!=='--from72'&&s!=='--from74');
 assert(before&&traces&&after);
 const json=JSON.stringify,actual=[],expected=only.length?only.map(Number):[2,3,4,5,6,7];
 for(const folder of fs.readdirSync(before).filter(f=>f.endsWith('.swiftpm')).sort()){

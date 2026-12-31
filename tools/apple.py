@@ -181,6 +181,8 @@ def test_one(device, info, app, ident, capture=None):
             raise RuntimeError(f"No iPad Simulator report from {name} after {stage}")
         result = json.loads(report.read_bytes())
         print(name, result, flush=True)
+        if info.get("walkAtlas74") and result.get("walkFrames74") != (120 if capture else 60):
+            raise RuntimeError(f"Missing native walking frames for {name}: {result}")
         if samples and info.get("series") and result.get("restored74") != 12:
             raise RuntimeError(f"Missing bilingual scene or review checks for {name}: {result}")
         if not result["ok"] or result["storage"] != info["storage"]:

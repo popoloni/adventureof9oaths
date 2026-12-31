@@ -67,7 +67,12 @@ var stride74=(function(){
       var f=p.far;
       piece(p,p.hand,f[0]+f[3],f[1]+f[4],f[0],f[1],f[2]-.38*sway*(p.face||1));
     }
-    if(p.patch)cloth(p,p.patch);
+    if(p.patch){
+      // Follow the folds under the sleeve, including at the two extremes.
+      if(p.lining){draw('save');draw('cut',p.lining);}
+      cloth(p,p.patch);
+      if(p.lining)draw('restore');
+    }
     if(p.tile){
       var r=p.tile,src=p.source;
       draw('save');draw('cut',p.body);
@@ -79,6 +84,7 @@ var stride74=(function(){
       var q=p.shoulder;
       piece(p,p.arm,q[0],q[1],q[0],q[1],p.rest+p.extent*sway*(p.face||1));
     }
+    if(p.over)piece(p,p.over,cx,cy,cx,cy,0);
     draw('restore');
     if(p.cane)staff(p,hip,tilt,z,m.support,span,weight);
     draw('restore');

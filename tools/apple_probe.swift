@@ -97,6 +97,8 @@ enum AppleProbe {
             try verify(manual.toBool(), "Manual slot did not persist")
             try progress("Autosave, restore and manual save passed")
             let count = Int(try resumed.evaluate("buildList.length").toInt32())
+            let probeStride = try resumed.evaluate("!!book.walkAtlas74").toBool()
+            var walkFrames = 0
             // The test runner creates this directory only for --capture.
             let frames = folder.appendingPathComponent("frames", isDirectory: true)
             let capture = FileManager.default.fileExists(atPath: frames.path)
@@ -116,12 +118,22 @@ enum AppleProbe {
                         try resumed.drawFrame(75, with: graphics)
                         try resumed.drawFrame(157, with: graphics, capture: capture ?
                             frames.appendingPathComponent(key + "-play.png") : nil)
+                        if probeStride {
+                            _ = try resumed.evaluate("depart(S.x>750?300:1150,S.y)")
+                            for t in [247.0, 337.0, 427.0] {
+                                try resumed.drawFrame(t, with: graphics)
+                                let walking = try resumed.evaluate("!!U.walk && commands.some(c=>c[0]==='cut')")
+                                try verify(walking.toBool(), "Missing stride in scene \(i) at \(t)")
+                                walkFrames += 1
+                            }
+                        }
                     }
                 }
                 try progress("Scene \(i + 1)/\(count)")
                 if i == count/2 { graphics.svuotaImmagini() }
                 await Task.yield()
             }
+            if probeStride { report["walkFrames74"] = walkFrames }
             // Exercise the native renderer with each cutaway, local map entry and
             // trial panel. Only the simulator probe can jump directly to these states.
             let extras = try resumed.evaluate("""
