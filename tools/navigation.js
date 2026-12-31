@@ -105,25 +105,27 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  }
  if(vol===7){
   start('c01');assert.equal(g.S.room,'cattedrale');
+  // The new choir is open down the middle. Both the reliquary and
+  // the survey trench are impassable even on a diagonal approach.
+  assert(g.stageName744()==='coro744');
   g.S.x=175;g.S.y=936;
-  g.depart(175,795);
-  assert(g.U.walk.via.length>=2);
-  assert(g.U.walk.via.every(v=>v.x>=296));
-  g.tick(g.T+80);resume();walk();
-  assert.deepEqual([g.S.x,g.S.y],[175,795]);
-  g.S.fast=true;g.depart(170,855);walk();
-  assert.deepEqual([g.S.x,g.S.y],[170,804]);
+  g.depart(712,743);g.tick(g.T+80);resume();walk();
+  assert.deepEqual([g.S.x,g.S.y],[712,743]);
+  for(const x of [165,1375]){
+    g.depart(x,691);walk();
+    assert.deepEqual([g.S.x,g.S.y],[x,846]);
+  }
   const key=Object.keys(g.labels).find(k=>k.startsWith('item'));
   g.give(key);g.leaveItem(key,2,846);walk();complete();resume();
   const placed=point('loose:'+key);
-  assert(placed&&placed.mx>=180&&(placed.mx>=308||placed.my>=917));
+  assert(placed&&placed.mx>=180&&(placed.mx>=397||placed.my>=846));
   assert(g.hits(placed.mx,placed.my).some(q=>q.loose===key));
   trigger(placed.id);complete();assert(g.has(key)&&!g.onGround(key));
   exerciseMesh();start('c15');
   for(const step of g.episode().steps.slice(0,3))g.mark(step.flag);
-  g.event('down',2,815,427,g.T+4);g.tick(g.T+650);g.paint();
+  g.event('down',2,1216,368,g.T+4);g.tick(g.T+650);g.paint();
   assert(!point('mast-man')&&!g.commands.some(c=>c.includes('Il sesto uomo')));
-  g.event('up',2,815,427,g.T+1);
+  g.event('up',2,1216,368,g.T+1);
   trigger('c15s3');complete();
   assert.equal(g.sceneCue(),'count');assert.equal(point('sigurd').gesture,'reach');
   function sixth(elapsed=0){
@@ -166,31 +168,32 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
   const mid=sixth(320);assert(mid>0&&mid<55);resume();assert.equal(sixth(320),mid);
   for(let n=0;n<6;n++)g.tick(g.T+80);
   assert.equal(sixth(800),55);g.advance(false);
-  assert(g.hits(815,427).some(q=>q.id==='mast-man'));
-  assert(!g.hits(765,427).some(q=>q.id==='mast-man'));
+  assert.equal(g.U.talk.index,3);assert(!point('mast-man'));g.advance(false);
+  assert(g.hits(1216,368).some(q=>q.id==='mast-man'));
+  assert(!g.hits(1172,368).some(q=>q.id==='mast-man'));
   trigger('mast-man');complete();assert(g.U.talk);
  }
  if(vol===4){
   start('c08');assert.equal(g.S.room,'archivio');
-  assert(!g.visibleTouch({actor:true,foot:748},1195,544));
-  assert(g.visibleTouch({actor:true,foot:818},1195,544));
-  for(const y of [749,837]){
-   g.S.x=1340;g.S.y=y;g.paint();
-   const body=g.commands.indexOf(draws('move',1340,y));
-   const desk=g.commands.indexOf(draws('clip',1329,592));
-   assert(body>0&&desk>0);assert.equal(body<desk,y===749);
+  g.paint();
+  assert(g.commands.some(c=>c[0]==='img'&&c[1]==='studio_1_744'));
+  assert(g.hits(173,552).some(q=>q.id==='c08s0'));
+  // The sideboard at left and the two lecterns are both behind the
+  // playable floor. The old House desk must never mask a traveller.
+  assert(!g.navigationMesh().masks.length);
+  for(const x of [266,707,1320]){
+    g.depart(x,742);walk();assert.deepEqual([g.S.x,g.S.y],[x,831]);
+    resume();assert.deepEqual([g.S.x,g.S.y],[x,831]);g.paint();assert(draws('move',x,831));
   }
-  g.depart(1320,742);walk();assert.deepEqual([g.S.x,g.S.y],[1320,742]);
-  exerciseMesh();start('c02');g.depart(1090,650);walk();assert.equal(g.S.y,735);
-  let tablet;
-  for(const [id,shot] of [['c02s0','refused'],['c02s1','admitted']]){
+  exerciseMesh();start('c02');g.depart(210,666);walk();assert.equal(g.S.y,767);
+  for(const [id,shot,plate] of [['c02s0','refused','echi_0_744'],['c02s1','admitted','echi_1_744']]){
+   const y=shot==='refused'?292:543;
+   assert(g.hits(208,y).some(q=>q.id===id));
    trigger(id);assert.equal(g.activeShot(),shot);complete();g.paint();
-   const now=draws('box',747,469);
-   assert(now);if(tablet)assert.deepEqual(now,tablet);tablet=now;
-   const elder=g.commands.some(c=>c[0]==='img'&&c[1]==='roles1'&&c[2]===494&&c[3]===335);
-   assert.equal(elder,shot==='admitted');g.advance(true);
+   assert(g.commands.some(c=>c[0]==='img'&&c[1]===plate));
+   resume();g.paint();assert(g.commands.some(c=>c[0]==='img'&&c[1]===plate));g.advance(true);
   }
-  g.depart(1090,650);walk();assert.deepEqual([g.S.x,g.S.y],[1090,650]);exerciseMesh();
+  g.depart(210,666);walk();assert.deepEqual([g.S.x,g.S.y],[210,666]);exerciseMesh();
  }
  if(vol===2){
   let expected;

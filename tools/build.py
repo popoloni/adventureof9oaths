@@ -128,6 +128,8 @@ def build(volume,originals=None):
             sources.append(engine/"compatibility"/"retired-choices72.js")
         if (src/"stage74.js").exists():
             sources.append(src/"stage74.js")
+        if meta["volume"] in (6,7) and meta["revision"]=="7.4.4":
+            sources.append(engine/"compatibility"/"staging744.js")
         sources.extend(tail)
     else:
         story=src/"story"

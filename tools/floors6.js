@@ -130,9 +130,12 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
    }
    const {areas}=g.navigationMesh();
    function valid(x,y){assert(areas.some(a=>inside(a,x,y)),where+' off floor '+[x,y]);}
-   const set=g.book.volume===2?romanSets[g.S.id]:null;
+   const set=g.book.volume===2?romanSets[g.S.id]:g.book.volume===4&&g.S.id==='c19'?['adunanza_1_744',[338,574],[1328,584]]:null;
+   const targets=g.stageName744&&g.stageName744();
    if(g.book.volume===2)assert(set,where+' missing furniture probes');
-   const probes=set?set.slice(1):forbidden[room]||[];
+   const probes=targets?[[740,705],[375,643],[1130,667]]:set?set.slice(1):forbidden[room]||[];
+   if(targets)g.paint();
+   if(targets)assert(g.commands.some(c=>c[0]==='img'&&c[1]===targets),where+' missing '+targets);
    for(const [x,y] of probes)assert(!areas.some(a=>inside(a,x,y)),where+' furniture '+[x,y]);
    const points=g.places(),cast=points.filter(q=>q.actor);
    const party=[...cast,{mx:g.S.x,foot:g.S.y,ht:g.actorHeight(g.heroId(),g.S.y)}];

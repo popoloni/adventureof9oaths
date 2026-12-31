@@ -407,7 +407,7 @@ function run(script, assets, lang) {
     assert.equal(g.U.stage, before, 'movement during pause');
     g.click('back');
     paint();
-    const seated = g.book.volume===2 && (g.S.id==='c01' && !g.f('c01s3') || g.S.id==='c07' && !g.f('c07s0'));
+    const seated = (g.fixedShot744 && g.fixedShot744()) || g.book.volume===2 && (g.S.id==='c01' && !g.f('c01s3') || g.S.id==='c07' && !g.f('c07s0'));
     for (let x = 1325; x > 200; x -= 100) {
       if (g.hits(x, 908).length || g.at(x, 908) || Math.abs(g.S.x - x) < 160) continue;
       if (seated) {

@@ -35,10 +35,12 @@ const staged74={
  '2 c13s4':['famiglia74','romano74','romano74'],
  '3 c15s2':['patto74','lembo74'],
  '4 c00s0':[null,'lin74'],
+ '4 c13s2':[null,'lotta_2_744'],
  '4 c13s4':[null,'indizi74'],
  '5 c09s3':Array(5).fill('birsay74'),
+ '5 c19s1':[['poppa744',...Array(8).fill('utensili744')]],
  '5 c10s3':[null,'birsay74'],
- '6 c03s3':[['mantelli74','mantelli74','mantelli74']],
+ '6 c03s3':[['mantelli74','mantelli74','mantelli74'],'tomas744'],
  '6 c06s4':[null,null,null,'isole74'],
  '7 c12s5':Array(4).fill('giuramento74')
 };
@@ -205,7 +207,9 @@ for(const folder of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
     assert.deepEqual(depth,depth.slice().sort((a,b)=>a-b),where+' paint order');
     // The first game's walk sheet uses a three-pixel shadow offset.
     const feet=g.commands.filter(op=>op[0]==='oval'&&(op[5]==='#030d17a6'||book===1&&op[5]==='#03111fb3'));
-    assert.equal(feet.length,layout.length,where+' contact shadows');
+    const visitors=book===4?{c03:[452,847],c10:[399,841],c14:[452,916],c17:[416,831]}[id]:null;
+    const visitor=visitors&&feet.some(op=>op[1]===visitors[0]&&op[2]===visitors[1]-2);
+    assert.equal(feet.length,layout.length+Number(!!visitor),where+' contact shadows');
     for(const a of layout)assert(feet.some(op=>op[1]===a.mx&&op[2]===a.foot-(op[5]==='#03111fb3'?3:2)),where+' '+a.actor+' feet');
     // Compare the entire resting body, including orientation and the crop,
     // so a wobbling sprite cannot pass with an identical shadow.

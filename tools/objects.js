@@ -23,6 +23,51 @@ const illustratedII = {
   c18s1: ['magazzino744', [[869,573],[933,612],[984,650]]]
 };
 
+const illustratedIII = {
+  c14s3: ['chiusa744', [[141,433],[206,607],[272,790]]],
+  c18s0: ['ricostruzione744', [[168,537],[223,544],[263,545]]],
+  c19s2: ['pacco744', [[1166,407],[1240,389],[1307,401]]]
+};
+
+const illustratedIV = {
+  c01s0: ['inizio_1_744', [[116,600],[230,584]]],
+  c01s1: ['inizio_1_744', [[445,571],[510,612]]],
+  c03s3: ['svolte_0_744', [[964,683],[1005,679]]],
+  c04s1: ['mercanti_1_744', [[857,581]]],
+  c05s0: ['mercanti_2_744', [[422,650],[503,667]]],
+  c05s2: ['mercanti_2_744', [[1386,591],[1430,412]]],
+  c06s0: ['mercanti_3_744', [[188,524],[256,515]]],
+  c12s1: ['ritorno_2_744', [[1204,514]]],
+  c10s1: ['mani_3_744', [[853,553],[925,613]]],
+  c13s3: ['passi_2_744', [[901,232],[849,305]]],
+  c14s4: ['ritorno_3_744', [[341,552]]],
+  c15s0: ['prove_0_744', [[1433,555]]],
+  c16s0: ['prove_1_744', [[237,523]]],
+  c18s0: ['prove_3_744', [[130,509]]],
+  c18s1: ['prove_3_744', [[359,499]]]
+};
+
+const illustratedVI={
+  c01s1:['approdo744',[[1099,461],[1104,564]]],c02s2:['quote744',[[223,646]]],
+  c04s1:['piolo744',[[296,711]]],
+  c05s4:['imposta744',[[1291,615]]],c07s0:['cucina744',[[1210,547],[1321,579]]],
+  c12s2:['proposta744',[[257,431],[397,634],[496,801]]],
+  c11s0:['offerte744',[[1299,714]]],c13s0:['razioni744',[[926,565]]],
+  c14s0:['wick744',[[269,617]]],c15s0:['consiglio744',[[432,526]]],
+  c16s2:['chiodi744',[[1042,651]]],c17s2:['cava744',[[690,731],[842,767]]],
+  c18s3:['abside744',[[1169,607]]],c19s1:['copie744',[[764,594]]]
+};
+const illustratedVII={
+  c02s1:['pietruzze744',[[1056,433],[1265,433]]],
+  c03s1:['bordo744',[[1198,285]]],c05s3:['goccia744',[[962,743]]],
+  c06s1:['lettera744',[[1037,570]]],c07s0:['sigillaio744',[[564,426]]],
+  c07s1:['sigillaio744',[[855,447]]],c09s0:['mercato744',[[96,394]]],
+  c10s0:['turni744',[[618,507]]],c10s1:['turni744',[[883,507]]],
+  c11s0:['grano744',[[1125,290],[1364,291]]],c11s3:['infermeria744',[[1230,249]]],
+  c14s0:['mugnaio744',[[1250,520]]],c16s0:['assemblea744',[[363,404]]],
+  c17s0:['tavolo744',[[434,561],[889,581]]],c17s1:['tavolo744',[[1260,563]]]
+};
+
 function test(program, lang, assetsHere) {
   let raw = '', pickups = 0, drops = 0, combinations = 0, reloads = 0;
   const slots = {}, trials = new Set();
@@ -80,7 +125,7 @@ function test(program, lang, assetsHere) {
   // Inspect the draw list, not just flags. Icons can be composed of several
   // sprite regions, e.g. the unlit lamp. Look for each region near the target.
   function visible(k,x,y,expected,source) {
-    const region=g.book.volume===2&&illustratedII[source];
+    const region=({2:illustratedII,3:illustratedIII,4:illustratedIV,6:illustratedVI,7:illustratedVII}[g.book.volume]||{})[source];
     if(region){
       const [room,points]=region;
       g.paint();
@@ -99,8 +144,8 @@ function test(program, lang, assetsHere) {
         if(expected)assert(!g.at(px,py),source+' control in front of object');
       }
       assert.equal(!!g.f(source),!expected,source+' pickup flag');
-      if(!expected&&source==='c07s0')assert(!full,'the gaming piece was still in the merchant’s hand');
-      const cover={c15s3:'tools',c18s0:room,c18s1:'cassa6'}[source];
+      if(g.book.volume===2&&!expected&&source==='c07s0')assert(!full,'the gaming piece was still in the merchant’s hand');
+      const cover=g.book.volume===2&&{c15s3:'tools',c18s0:room,c18s1:'cassa6'}[source];
       if(cover){
         const replaced=g.commands.some(c=>c[0]==='img'&&c[1]===cover&&c!==full&&
           c[2]<x&&c[2]+c[4]>x&&c[3]<y&&c[3]+c[5]>y);

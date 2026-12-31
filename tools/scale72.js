@@ -27,7 +27,14 @@ function checkDesk(g){
     c16:['archivio744',1155,618,145],
     c18:['magazzino744',722,388,145]
   };
-  const desk=g.book.volume===2?desks[g.S.id]:null;
+  const spots={
+    2:desks,
+    4:{c06:['mercanti_3_744',207,519,145],c08:['studio_1_744',173,552,145],c09:['studio_2_744',1085,511,145],c12:['ritorno_2_744',1044,509,145],c15:['prove_0_744',1432,557,145],c17:['adunanza_0_744',140,507,145]},
+    6:{c08:['deposizioni744',774,453,102],c13:['razioni744',952,566,135],c19:['dispacci744',885,444,102]},
+    7:{c00:['corrieri744',260,616,108],c07:['sigillaio744',571,422,105],c10:['turni744',613,490,98],c17:['tavolo744',720,546,100]}
+  };
+  const desk=spots[g.book.volume]?.[g.S.id];
+  if(desk)assert(g.commands.some(c=>c[0]==='img'&&c[1]===desk[0]&&c[4]===1500),desc+' wrong desk');
   if(g.book.volume===2){
     assert(desk,desc+' needs an authored desk position');
     const [,x,y]=desk;
@@ -125,8 +132,10 @@ for(const folder of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
       g.S.room='cortile';
       const projected=g.actorHeight('einar',814,room);
       g.S.room=room;
-      assert.equal(g.actorHeight('einar',814),projected);
-      assert(projected>g.actorHeight('einar',753)&&projected<g.actorHeight('einar',940));
+      assert.equal(g.actorHeight('einar',814,room),projected);
+      const live=g.actorHeight('einar',814);
+      assert(live>g.actorHeight('einar',753)&&live<g.actorHeight('einar',940));
+      assert(projected>g.actorHeight('einar',753,room)&&projected<g.actorHeight('einar',940,room));
       rooms++;
     }
   }

@@ -15,7 +15,7 @@ for(const file of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
 }
 const ref=games[2],near=(a,b)=>assert(Math.abs(a-b)<1e-7,a+' != '+b);
 let poses=0,roles=0,chapters=0,paths=0,leads=0;
-function hasWalk(g){return g.commands.some(c=>c[0]==='cut');}
+function hasWalk(g){return g.commands.some((c,i,a)=>c[0]==='cut' && a[i+1]?.[0]==='img' && Object.values(g.walkAtlas74).some(p=>a[i+1][1]===p.sheet));}
 function verify(g,id){
   let depth=0,clips=0;
   for(const a of g.commands){
@@ -77,14 +77,19 @@ for(const v of [3,4,5,6,7]){
     assert(!g.U.walk);
     if(g.exploreOpen6()){
       const a=g.walkingAtlas6.area(),d=g.S.explore6.paths[a.id];
-      g.exploreTap6('x6ground',d.x<700?1180:270,845);g.frame(g.T+160);
+      // A narrow lane (e.g. the merchant desk) can be entirely to one
+      // side of the screen. Always head for the farther end of its floor.
+      const key=(a.room&&a.room(d.at,g.page().ch,d))||a.sites[d.at][1];
+      const [lo,hi]=g.expeditions6.views[key]||g.walkingAtlas6.floors[key];
+      const goal=d.x<(lo+hi)/2?hi:lo;
+      g.exploreTap6('x6ground',goal,845);g.frame(g.T+55);
       const atlas=a.reconstruction&&a.reconstruction(g.page().ch);
       assert.equal(hasWalk(g),!atlas,v+' '+c.id+' explore');
       if(!atlas)paths++;
       g.exploreTap6('x6exit');
     }
     g.S.still6=true;g.depart(800,g.S.y);g.frame(g.T+60);
-    assert(!g.U.walk&&!hasWalk(g));g.S.still6=false;
+    assert(!g.U.walk&&!hasWalk(g),v+' '+c.id+' reduced motion');g.S.still6=false;
   }
   leads+=seen.size;
   if(v===3||v===7){

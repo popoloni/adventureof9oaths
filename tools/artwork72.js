@@ -8,7 +8,7 @@ for(const folder of fs.readdirSync(root).filter(f=>f.endsWith('.swiftpm'))){
  const dir=path.join(root,folder,'Resources'),g=vm.createContext({persist:()=>true});
  vm.runInContext(fs.readFileSync(path.join(dir,'gioco.js'),'utf8'),g);
  const meta=JSON.parse(fs.readFileSync(path.join(dir,'book.json'),'utf8'));
- assert.equal(meta.revision,meta.volume===2?'7.4.4':'7.4');
+ assert.equal(meta.revision,meta.volume>=2?'7.4.4':'7.4');
  g.boot('');g.play();books.add(meta.volume);
  const images=key=>g.commands.filter(c=>c[0]==='img'&&c[1]===key);
  function render(fn){
@@ -54,8 +54,8 @@ for(const folder of fs.readdirSync(root).filter(f=>f.endsWith('.swiftpm'))){
  }
  if(meta.volume===5){
    g.S.id='c09';
-   page('c09s1',0);const jamb=images('luogo6b')[0][6];
-   page('c09s1',1);assert.notEqual(images('luogo6b')[0][6],jamb);
+   page('c09s1',0);const jamb=images('vicoloMercato744')[0][6];
+   page('c09s1',1);assert.notEqual(images('vicoloMercato744')[0][6],jamb);
  }
  if(meta.volume===6){
    g.S.id='c09';

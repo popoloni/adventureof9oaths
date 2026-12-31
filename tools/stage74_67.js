@@ -66,8 +66,8 @@ for(const [v,game] of [[6,'MartireDelleIsole'],[7,'UltimoGiuramento']]){
     chapter(1);step(0);next();next();shot('stationary');assert.equal(ships(),8);
     step(1);assert(!has('isole74'));step(2);shot('banner');legacy();frame(1);
     step(3);step(4);shot('belts');frame(2);next();shot('copies');frame(3);
-    chapter(3);step(0);shot('fall');frame(4);g.advance(true);g.paint();assert(has('luogo6a'));
-    step(1);shot('cloth');frame(5);g.advance(true);shot('basket');assert(has('fonte74'));
+    chapter(3);step(0);shot('fall');frame(4);g.advance(true);g.paint();assert(has('ferito744'));
+    step(1);shot('cloth');frame(5);g.advance(true);shot('basket');assert(has('ferito744'));
     step(2);shot('aid');assert(has('scena6_0'));g.advance(true);shot('spear');assert(has('indizi74'));
     assert(g.exploreOpen6());g.paint();assert(has('fonte74'));g.exploreTap6('x6find');
     assert.match(g.U.explore6.say,/cesta è scoperta|basket is uncovered/);g.exploreTap6('x6exit');
@@ -111,7 +111,7 @@ for(const [v,game] of [[6,'MartireDelleIsole'],[7,'UltimoGiuramento']]){
     step(1,true);tap('tip care tail kin');const strips=shot('doors');
     for(const sx of [294,1058])assert(strips.some(op=>op[1]==='indizi74'&&op[6]===sx));
     tap('ok');shot('family');frame(0);step(2);shot('register');assert.match(words(),/Wyre/);
-    step(3);assert.equal(dock().icon7(6),'legno');step(4,true);tap('go6');shot('guide');tap('go7 ok');shot('chain');assert(has('luogo6a'));
+    step(3);assert.equal(dock().icon7(6),'legno');step(4,true);tap('go6');shot('guide');tap('go7 ok');shot('chain');assert(has('catena744'));
     assert.notEqual(dock().icon7(6),'legno');step(5);g.advance(true);step(0);step(1,true);
     for(const [j,id,total] of [[0,'unload',60],[1,'unload',60],[2,'pair',62],[3,'pair',64]]){
       tap(id);shot('load'+j);assert.equal(dock().passengerCount(),total);

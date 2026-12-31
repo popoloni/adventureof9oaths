@@ -46,7 +46,7 @@ for(const lang of ['it','en']){
  assert(!reg.actor&&!reg.hint.includes('Edric'));
  assert(!g.S.log.some(l=>/Restava Edric/.test(l[1])));
  const spot=g.places().find(p=>p.id===reg.id);
- assert.deepEqual([spot.mx,spot.my],[747,423]);
+ assert.deepEqual([spot.mx,spot.my],[1268,483]);
  assert(g.has(reg.need));
  const walking=JSON.parse(g.save());
  walking.resume={scene:'c10',selected:reg.need,reach:{id:'edric',item:reg.need,remaining:100}};
@@ -126,8 +126,8 @@ for(const lang of ['it','en']){
  g.advance(false);resume();assert.match(current(),/Smise di respirare|stopped breathing/);
  assert(!g.caseListeners().includes('lucius'));g.advance(true);resume();
  assert(!g.places().some(p=>p.actor==='lucius'||p.id==='c14x0'));
- assert.equal(pictures()[0],'luogo6d');
- for(const [ch,img] of [[4,'stanza'],[14,'luogo6d']]){
+ assert.equal(pictures()[0],'mugnaio744');
+ for(const [ch,img] of [[4,'uscio744'],[14,'mugnaio744']]){
    g.commands=[];g.slotPicture('stanza',0,0,ch);assert.equal(pictures()[0],img);
  }
  step(5);tap('fold');resume();assert(pictures().includes('luogo6d'));tap('ok');
