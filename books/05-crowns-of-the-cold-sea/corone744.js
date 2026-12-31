@@ -165,9 +165,10 @@ var corone744=(function(){
       bed?730:v==='albero'?1120:v==='poppa'?1213:1394,940)],blocked:[],masks:[]};
   };
   actorHeight=function(id,y,room){
+    if(room==='prua744'||room==='albero744')return scale(id,y,room)*.81;
     if(legacyLayout||room||!S||!page()||!here()||S.room!==episode().room)return scale(id,y,room);
     var v=here(),h=id==='halli'?303:id==='sigurd'?439:420;
-    var m={canto:1.1,cortile:.87,slitta:.86,leif:.84,approdo:.9,imbarco:.89,privato:1.1,zuppa:1.1,tribunale:.94,scorte:.99,confine:.91,fonte:.89,muro:.9,tracce:.9,thing:.89,cantiere:.91};
+    var m={albero:.85,canto:1.1,cortile:.87,slitta:.86,leif:.84,approdo:.9,imbarco:.89,privato:1.1,zuppa:1.1,tribunale:.94,scorte:.99,confine:.91,fonte:.89,muro:.9,tracce:.9,thing:.89,cantiere:.91};
     return h*(m[v]||1)*(1+(y-840)*.00113);
   };
   function start(){
@@ -544,7 +545,7 @@ var corone744=(function(){
       ['albero',1094,675,276],['sacca',1067,649,343],['ragazzi',751,547,569]
     ],
     mare:[
-      ['prua',738,435,408],['albero',530,452,312],['poppa',1111,324,432],
+      ['prua',698,435,408],['albero',481,438,312],['poppa',1081,324,432],
       ['albero',1335,614,332],['poppa',508,428,339],['poppa',989,604,280]
     ]
   };
@@ -563,7 +564,7 @@ var corone744=(function(){
     var description=a.description7,oldPaint=a.paint;
     function art(i){
       var q=spec(a,i),v=asset(q[0]);
-      var lane={albero:[313,794,856],poppa:[357,1099,855],prua:[211,689,855]}[q[0]]||[162,1327,856];
+      var lane={albero:[313,794,856],poppa:[357,1099,855],prua:[211,476,855]}[q[0]]||[162,1327,856];
       atlas.views[v]=lane.concat([q[1],q[2]]);
       a.sites[i][4]=q[1];a.sites[i][5]=q[2];
       return v;

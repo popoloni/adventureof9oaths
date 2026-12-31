@@ -147,7 +147,7 @@ for(const [v,game] of [[4,'MappaOltreIlMare'],[5,'CoroneDelMareFreddo']]){
     start(15);before(4);open(4,true);tap('route'+route+' ok p1 p0 p2 ok l0 r0 l1 r1 l2 r2 ok site'+(route===1?0:1)+' fire');
     shot('burnt','birsay74');tap('ok');g.advance();reload();shot('smoke','birsay74');
     g.advance();reload();shot('halli','scena6_2');open(5,true);shot('staff','scena6_2');
-    tap('street');reload();shot('street','luogo6b');tap('door judge listen ok');shot('ingrid','scena6_3');
+    tap('street');reload();shot('street','ingrid744');tap('door judge listen ok');shot('ingrid','scena6_3');
     assert.match(JSON.stringify(g.fieldNotes6()),/Non sappiamo|We do not know/);
    }
   }

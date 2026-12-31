@@ -11,11 +11,11 @@
   focusCount:2,
   draw:function(p,b){
    var down=wrist(p)>0;
-   a.view('luogo6a',[['yue',388,822,458,1,down],['fionn',1080,822,446,-1]]);
-   poly([56,259,899,259,864,down?542:324,162,down?587:349],'#983e2adf','#d69e58',3);
-   for(var i=1;i<6;i++)line([64+i*133,262,172+i*107,down?570-i*5:337],'#e1b46c',9);
-   line([737,270,745,down?574:466,739,down?622:503],'#e9c78e',8);
-   trialGlyph6('mappa',p.focus===1?334:567,563,65);
+   var shot=p.focus===1?'scena6_2':down?'lotta_1_744':'mani_1_744';
+   draw('save');draw('clip',52,252,853,407,15);
+   if(p.focus===1)draw('img',shot,52,252,853,407);
+   else draw('img',shot,52,252,853,407,0,down?126:87,900,429);
+   draw('restore');box(52,252,853,407,15,null,gold,2);
    a.list(b,[['case',t('Prendi la custodia','Take the case'),p.focus===1],['rope',t('Corda con due nodi','Two-knot rope'),down],['strap',t('Tira la cinghia','Pull the strap')]]);
   },
   tap:function(p,id){
@@ -30,11 +30,12 @@
  function door(p,b){
    var phase=wrist(p),n=Math.max(0,phase-2);
    if(phase<2){
-    a.view('luogo6b',[['yue',350,829,431,1]]);
-    a.timber(490,444,289,90);a.chest(579,443,'II');a.chest(712,443,'IV');
-    oval(564,545,68,68,'#301e16ad','#b38050',11);
-    for(var j=0;j<4;j++){var r=j*Math.PI/4;line([564-60*Math.cos(r),545-60*Math.sin(r),564+60*Math.cos(r),545+60*Math.sin(r)],'#c9955e',5);}
-    line([698,568,867,548],phase?gold:cream,phase?9:4);
+    if(!phase)a.view('lotta_2_744',[['yue',410,839,389,1]]);
+    else{
+      draw('save');draw('clip',52,252,853,407,15);
+      draw('img','lotta_2_744',52,252,853,407,351,185,549,262);
+      draw('restore');box(52,252,853,407,15,null,gold,2);
+    }
     var opts=[['cart',t('Scavalca il carro','Climb the cart')],['light',t('Guarda sotto la porta','Look under the door'),!!(p.seen&1)]];
     if(knowsDoor())opts.push(['hinge',t('Riconosci i tre rivetti','Match three rivets'),!!(p.seen&2)]);
     if(phase===1)opts.push(['rear',t('Passa sul retro','Walk to the back')]);
@@ -102,13 +103,18 @@
    names.forEach(function(name,i){
     var y=373+i*105,idx=shade(p,i);
     txt(name,104,y,27,ink,'bold','left',307);
-    if(i===2){for(var j=0;j<3;j++)line([446,y-18+j*16,597+j*17,y-15+j*16],'#684126',5);}
-    else{
-      line([442,y+12,515,y-21,539,y],'#6b3420',5);
-      if(!i)line([539,y,595,y-17,650,y+15],'#6b3420',5);else txt('?',614,y,36,ink);
+    draw('save');draw('clip',427,y-39,227,78,6);
+    if(i===2)draw('img','mani_2_744',427,y-39,227,78,194,365,286,98);
+    else draw('img','carte_3_744',427,y-39,227,78,99+i*362,148+i*95,353,121);
+    draw('restore');
+    if(i===1){
+      box(582,y-39,72,78,5,shade);txt('?',618,y,37,cream,'book');
     }
     b('r'+i,[L('Decidi','Decide'),L('Copia','Copy'),L('Segnala il dubbio','Mark uncertain'),L('Ometti','Omit')][idx],985,y,387,idx!==0);
-    if(idx===1)line([1210,y+12,1280,y-18,1340,y+9,1392,y-9],ink,5);
+    if(idx===1){
+      if(i===2)draw('img','mani_2_744',1207,y-32,180,64,194,365,286,98);
+      else draw('img','carte_3_744',1207,y-32,180,64,99+i*362,148+i*95,353,121);
+    }
     if(idx===2)txt('···  ?',1303,y,38,ink);
     if(idx===3)line([1220,y,1375,y],ink,2);
    });
@@ -127,15 +133,16 @@
  step.after=old+'|n>'+casePhrase('Yue riavvolse l’originale. Davanti a Shen rimase la copia, una lacuna e una riga vuota.','Yue rolled up the original. Shen kept the copy with a gap and a blank line.');
  // The two speakers use full-length figures in the existing costume sheets.
  function speakers(focus){
-   a.view('archivio',[]);
-   peopleSprite(['roles1',615,516,280,504],275,589,303,1,0,false,false,0,false,focus===0?'speak':'stand');
+   draw('save');draw('clip',52,252,853,407,15);
+   draw('img','prove_2_744',52,252,853,407,0,87,555,265);
+   draw('restore');box(52,252,853,407,15,null,gold,2);
    peopleSprite(['roles4',598,1,346,510],675,589,291,-1,0,false,false,0,false,focus===1?'speak':'listen');
  }
  a.add('c17s0',t('La voce e la traduzione','The witness and the translation'),{
    question:t('Chi ricorda la festa? Chi ha scelto le parole che ho udito?','Who recalls the feast? Who chose the words I heard?'),focusCount:2,
    draw:function(p,b){
     speakers(p.focus);
-    a.caption('Theodoros',275,619,248,p.focus===0?blue:gold);a.caption('Orm',675,619,217,p.focus===1?blue:gold);
+    a.caption('Theodoros',260,619,248,p.focus===0?blue:gold);a.caption('Orm',675,619,217,p.focus===1?blue:gold);
     a.list(b,[['translate',t('Chiedi a Orm','Ask Orm'),p.focus===1],['repeat',t('Fai ripetere','Ask him to repeat'),p.focus>=0]]);
    },
    tap:function(p,id){if(id==='repeat')p.focus=0;if(id==='translate'){if(p.focus<0)return t('Orm • Voglio che tu senta prima la sua voce.','Orm • I want you to hear his voice first.');p.focus=1;}},
