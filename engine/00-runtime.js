@@ -245,6 +245,11 @@ function tick(t){
   if(U.panel||U.mode!=='play')return;
   if(U.walk){
     var w=U.walk,leg=w.via&&w.via.length?w.via[0]:w,dx=leg.x-S.x,dy=leg.y-S.y,r=Math.hypot(dx,dy),delta=dt*(S.fast?.72:.405);
+    // BEGIN romano745
+    // Keep the 90 ms scene clock cap, but count late display callbacks for
+    // movement. A fresh game, a restored session and a long stall never jump.
+    if(dt>0 && T-old<=600)dt=Math.min(360,T-old);
+    // END romano745
     // BEGIN stride
     delta=stride74.advance(w,dt,r,dx);
     // END stride

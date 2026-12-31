@@ -78,6 +78,9 @@ def build(volume,originals=None):
     # their hooks from older books so their published archives stay identical.
     def runtime_source(p):
         text = read(p)
+        # Keep the iPad timing and image cache revision local to Volume II.
+        if meta["volume"] != 2:
+            text = re.sub(r"(?ms)^ *// BEGIN romano745\n.*?^ *// END romano745\n", "", text)
         if not meta.get("stride"):
             text = re.sub(r"(?ms)^ *// BEGIN stride\n.*?^ *// END stride\n", "", text)
         if "// BEGIN atlas" in text:

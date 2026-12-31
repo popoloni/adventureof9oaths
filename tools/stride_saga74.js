@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Run on the same extracted packages that go into the Apple/WebKit jobs.
-// The II build serves as a numerical reference, not a second implementation.
+// Compare with the shared stride before the Volume II tempo adjustment.
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const assert=require('node:assert/strict');
@@ -63,8 +63,8 @@ for(const v of [3,4,5,6,7]){
     for(const fast of [true,false]){
       g.S.fast=ref.S.fast=fast;g.U.distance=ref.U.distance=60;
       for(const t of [0,20,110,400,770,1100,3350]){
-        near(s.travel(t,626),ref.stride74.travel(t*m.speed,626));
-        near(s.advance({start:0},t,330,200),ref.stride74.advance({start:0},t*m.speed,330,200));
+        near(s.travel(t,626),ref.stride74.base.travel(t*m.speed,626));
+        near(s.advance({start:0},t,330,200),ref.stride74.base.advance({start:0},t*m.speed,330,200));
       }
     }
     g.U.distance=0;

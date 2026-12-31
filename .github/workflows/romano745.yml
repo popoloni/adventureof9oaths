@@ -1,8 +1,8 @@
 name: L’ultimo romano · 7.4.5 · Volume II
 on:
   push:
-    branches: [feature/beta7-4-5-romano-ii]
-    paths: ['tools/beta74_release_sha256.txt', 'tools/apple_probe.swift', 'tools/romano742_panels.js', '.github/workflows/romano745.yml']
+    branches: [feature/beta7-4-5-romano-ii, fix/romano-745-passo-ipad]
+    paths: ['books/02-the-last-roman/walk74.js', 'engine/00-runtime.js', 'tools/build.py', 'tools/stride74.js', 'platforms/ipad/Disegnatore.swift', 'tools/beta74_release_sha256.txt', 'tools/apple_probe.swift', 'tools/romano742_panels.js', '.github/workflows/romano745.yml']
 permissions:
   contents: read
 concurrency:

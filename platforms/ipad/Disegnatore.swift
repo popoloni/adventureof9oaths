@@ -54,7 +54,56 @@ final class Disegnatore {
         return valore
     }
 
+    // BEGIN romano745
+    // A knee, sleeve or boot keeps the same polygon and source rectangle
+    // throughout the walk. Cache only its tight transparent bitmap. The
+    // animated joint transforms, floor contact and layer order stay live.
+    private struct Pezzo: Hashable {
+        let foglio: String
+        let zona: Regione
+        let vertici: [CGFloat]
+    }
+    private var pezzi: [Pezzo: (UIImage, CGRect)] = [:]
+
+    private func disegnaPezzo(_ punti: [Any], _ c: [Any]) -> Bool {
+        let nome = c.parola(1)
+        let tavola = CGRect(x: 0, y: 0, width: 512, height: 512)
+        guard fogli.contains(nome), c.rettangolo(2) == tavola,
+              c.rettangolo(6).size == tavola.size, punti.count.isMultiple(of: 2) else { return false }
+        let v = punti.indices.map { punti.numero($0) }
+        let chiave = Pezzo(foglio: nome, zona: Regione(c.rettangolo(6)), vertici: v)
+        if let (immagine, area) = pezzi[chiave] {
+            immagine.draw(in: area)
+            return true
+        }
+        guard pezzi.count < 32, let sorgente = fotogramma(c) else { return false }
+        let forma = CGMutablePath()
+        forma.move(to: CGPoint(x: v[0], y: v[1]))
+        for i in stride(from: 2, to: v.count, by: 2) {
+            forma.addLine(to: CGPoint(x: v[i], y: v[i+1]))
+        }
+        forma.closeSubpath()
+        let area = forma.boundingBoxOfPath.integral.insetBy(dx: -2, dy: -2).intersection(tavola)
+        guard !area.isEmpty else { return false }
+        let formato = UIGraphicsImageRendererFormat()
+        formato.scale = 1
+        formato.opaque = false
+        formato.preferredRange = .standard
+        let immagine = UIGraphicsImageRenderer(size: area.size, format: formato).image { r in
+            r.cgContext.translateBy(x: -area.minX, y: -area.minY)
+            r.cgContext.addPath(forma)
+            r.cgContext.clip()
+            sorgente.draw(in: tavola)
+        }
+        pezzi[chiave] = (immagine, area)
+        immagine.draw(in: area)
+        return true
+    }
+    // END romano745
     func svuotaImmagini() {
+        // BEGIN romano745
+        pezzi.removeAll()
+        // END romano745
         ritagli.removeAll()
         immagini.removeAll()
         ordineFondali.removeAll()
@@ -175,7 +224,15 @@ final class Disegnatore {
         var livelli = 0
         ctx.setLineCap(.round)
         ctx.setLineJoin(.round)
+        // BEGIN romano745
+        var indice = -1
+        var consumato = false
+        // END romano745
         for c in comandi {
+            // BEGIN romano745
+            indice += 1
+            if consumato { consumato = false; continue }
+            // END romano745
             switch c.parola(0) {
             case "img":
                 fotogramma(c)?.draw(in: c.rettangolo(2))
@@ -216,6 +273,16 @@ final class Disegnatore {
             // BEGIN stride
             case "cut":
                 guard c.count > 1, let punti = c[1] as? [Any], punti.count >= 6 else { continue }
+                // BEGIN romano745
+                // Only consume an isolated cut / image / restore sequence.
+                // Multi-image clips and other scene masks use the general path.
+                if indice + 2 < comandi.count, comandi[indice+1].parola(0) == "img",
+                   comandi[indice+2].parola(0) == "restore",
+                   disegnaPezzo(punti, comandi[indice+1]) {
+                    consumato = true
+                    continue
+                }
+                // END romano745
                 ctx.beginPath()
                 ctx.move(to: CGPoint(x: punti.numero(0), y: punti.numero(1)))
                 for i in stride(from: 2, to: punti.count - 1, by: 2) {

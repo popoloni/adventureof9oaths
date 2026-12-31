@@ -2,7 +2,15 @@
 
 Questa revisione riguarda soltanto il volume II. Il [piano](PIANO_ROMANO_745.md) parte da 96 schede cumulative. Le prime 42 risalgono a versioni anteriori alla 7.4.4. Ho ricontrollato anche quelle perché un cambio di fondale o di inquadratura può spostare un bersaglio già corretto. Le altre 54 riguardano la partita completata sulla 7.4.4.
 
-[Scarica il volume II](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4/02_L_Ultimo_Romano_Beta7_4_5.zip) · [Dodici schermate, con anticipazioni](docs/Anteprima_Romano_745.jpg) · [Verifiche iPad e WebKit](https://github.com/popoloni/adventureof9oaths/actions/runs/53018287441)
+[Archivio originale della release 7.4](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4/02_L_Ultimo_Romano_Beta7_4_5.zip) · [Dodici schermate, con anticipazioni](docs/Anteprima_Romano_745.jpg) · [Verifiche iPad e WebKit](https://github.com/popoloni/adventureof9oaths/actions/runs/53018287441)
+
+## Revisione Passo iPad
+
+Il ramo `fix/romano-745-passo-ipad` conserva la versione 7.4.5 del volume II e il formato dei salvataggi. Per provarlo, apri il progetto `UltimoRomano.swiftpm` della nuova copia in una cartella separata. Il link sopra conserva la prima edizione.
+
+La velocità di cammino in Storia ed Esplora aumenta del 25% sia a passo normale sia a passo veloce. In Storia una schermata lenta ora può far avanzare il cammino fino a 360 ms per fotogramma, con intervalli interni di massimo 20 ms per l’accelerazione e la frenata. Pause e interruzioni lunghe non si accumulano. Il tempo dei dialoghi e le pose non cambiano. Su iPad il disegno riutilizza i ritagli degli arti e li libera quando il sistema richiede memoria.
+
+Il controllo di riferimento fa camminare Einar nel cortile del capitolo 2 da (718, 866) a (1186, 866) e ritorno. Il test locale usa `python3 tools/package_beta7.py --romano` e `node tools/stride74.js`. Il simulatore ripete il percorso a 30 Hz e con fotogrammi ogni 330 ms. Questi tempi simulati misurano il comportamento del gioco e non la frequenza effettiva di uno specifico iPad.
 
 ## Come orientarsi
 

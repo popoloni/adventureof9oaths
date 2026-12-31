@@ -81,3 +81,46 @@ for(const fast of [false,true]){
   assert(!g.U.walk);assert(!g.commands.some(c=>c[0]==='cut'));
 }
 console.log('PASS II ·',poses,'poses, 6 leads, both headings and speeds, 6000 contact samples, resume, exploration, reduced motion');
+
+// Chapter 2 on iPad. These are elapsed game milliseconds, never CI wall time.
+function courtyard(intervals,fast){
+  begin(2,fast);
+  assert.deepEqual([g.S.x,g.S.y],[718,866]);
+  const result=[];
+  for(const x of [1186,718]){
+    g.depart(x,866);
+    let at=g.T,last=g.S.x,i=0;
+    while(g.U.walk){
+      assert(i<120);
+      g.frame(g.T+intervals[i++%intervals.length]);
+      assert(Math.abs(x-g.S.x)<Math.abs(x-last));
+      last=g.S.x;
+    }
+    assert.equal(g.S.x,x);assert.equal(g.S.y,866);
+    const ms=Math.round(g.T-at);
+    assert(ms>=(fast?850:1200)&&ms<=(fast?1280:1650),ms);
+    result.push(ms);
+  }
+  return result;
+}
+for(const fast of [false,true]){
+  const normal=courtyard([1000/30],fast);
+  const late=courtyard([330],fast);
+  const jitter=courtyard([330,250,375,375,250,300],fast);
+  assert(normal.every(ms=>ms<=(fast?950:1300)));
+  console.log('PASS II · courtyard ms · fast',fast,'30 Hz',normal,'330 ms',late,'jitter',jitter);
+  begin(2,fast);
+  // A paused or suspended game must not bank movement time.
+  g.depart(1186,866);g.frame(g.T+45);
+  let x=g.S.x;
+  g.panel('menu');g.frame(g.T+5200);assert.equal(g.S.x,x);
+  g.panel('');g.frame(g.T+3000);assert(g.S.x>x&&g.S.x-x<55);
+  const saved=g.save();
+  assert(g.boot(saved));g.play();x=g.S.x;
+  g.frame(98000);assert.equal(g.S.x,x);
+  g.frame(98330);assert(g.S.x>x&&g.S.x<1186);
+  // Exploration uses absolute elapsed time and the same new cruising speed.
+  const length=900;
+  const speed=(step.travel(900,length)-step.travel(300,length))/600;
+  assert(Math.abs(speed-(fast?.55:.38625))<1e-8);
+}

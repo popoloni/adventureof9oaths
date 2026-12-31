@@ -40,6 +40,27 @@ private extension Motore {
         }
     }
 
+    // Report simulated game time, not the wall time of a CI machine.
+    func courtyardWalk(to x: Int, interval: Double, with renderer: Disegnatore) throws -> Int {
+        let start = try evaluate("T").toDouble()
+        _ = try evaluate("depart(\(x),866)")
+        let limit = interval == 330 ? 1980.0 : 1650.0
+        for i in 1...Int(limit / interval) {
+            let elapsed = Double(i) * interval
+            try autoreleasepool { try drawFrame(start + elapsed, with: renderer) }
+            if try evaluate("!U.walk").toBool() {
+                let arrived = try evaluate("S.x===\(x) && S.y===866 && !U.reach").toBool()
+                try verify(arrived && elapsed >= 1050, "Incorrect courtyard arrival at \(elapsed) ms")
+                return Int(elapsed.rounded())
+            }
+            let pose = try evaluate("commands.some(c=>c[0]==='cut')").toBool()
+            try verify(pose, "Missing courtyard stride at \(elapsed) ms")
+        }
+        throw NSError(domain: "AppleProbe", code: 4, userInfo: [
+            NSLocalizedDescriptionKey: "Courtyard walk exceeded \(limit) ms with \(interval) ms frames"
+        ])
+    }
+
     func tap(_ id: String, at time: Double) throws {
         let q = try evaluate("targets.find(q => q.id === '\(id)')")
         try verify(!q.isUndefined && !q.isNull, "Missing control \(id)")
@@ -134,6 +155,20 @@ enum AppleProbe {
                 await Task.yield()
             }
             if probeStride { report["walkFrames74"] = walkFrames }
+            if try resumed.evaluate("book.volume===2").toBool() {
+                try progress("Einar in the courtyard, normal and delayed frames")
+                _ = try resumed.evaluate("boot('');play();enter('c02');if(U.talk)advance(true)")
+                try resumed.drawFrame(1000, with: graphics)
+                let ready = try resumed.evaluate("S.x===718 && S.y===866 && !S.fast && !S.still6").toBool()
+                try verify(ready, "Unexpected courtyard start")
+                for interval in [1000.0 / 30, 330.0] {
+                    let outward = try resumed.courtyardWalk(to: 1186, interval: interval, with: graphics)
+                    graphics.svuotaImmagini()
+                    let back = try resumed.courtyardWalk(to: 718, interval: interval, with: graphics)
+                    report[interval == 330 ? "courtyardDelayedMs" : "courtyard30HzMs"] = [outward, back]
+                    await Task.yield()
+                }
+            }
             // Exercise the native renderer with each cutaway, local map entry and
             // trial panel. Only the simulator probe can jump directly to these states.
             let extras = try resumed.evaluate("""
