@@ -18,6 +18,7 @@
     "actroles4",
     "adulti",
     "age3",
+    "einar",
     "giovani",
     "mood3",
     "moodadulti",
@@ -50,6 +51,7 @@
     "archivio",
     "camera",
     "cortile",
+    "einar",
     "focolare",
     "giovani",
     "mood3",
@@ -89,5 +91,7 @@
     "THE NINTH",
     "OATH"
   ],
-  "revision": "7.4"
+  "revision": "7.4",
+  "stride": true,
+  "walkAtlas74": true
 }

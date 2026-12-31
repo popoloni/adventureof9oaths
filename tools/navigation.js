@@ -126,25 +126,46 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
   g.event('up',2,815,427,g.T+1);
   trigger('c15s3');complete();
   assert.equal(g.sceneCue(),'count');assert.equal(point('sigurd').gesture,'reach');
-  function sixth(){
+  function sixth(elapsed=0){
    g.paint();
    const hull=g.commands.findIndex(c=>c[0]==='img'&&c[1]==='rientro72');
    assert(hull>=0,'painted hull and mast are missing');
    const boat=g.commands[hull],mast=boat[2]+boat[4]/2;
-   // Count full atlas figures behind the hull, excluding the later actors
-   // on shore. Test the sailor's actual displacement relative to the mast.
-   const crew=g.commands.slice(0,hull).filter(c=>c[0]==='img'&&/^roles[123]$/.test(c[1])&&c[8]===512&&c[9]===512);
-   const man=crew.find(c=>c[1]==='roles1'&&c[6]===512&&c[7]===0);
-   assert.equal(crew.length,man?6:5);
-   assert.equal(new Set(crew.map(c=>c[2]+c[4]/2)).size,crew.length,'crew stacked at the same position');
-   assert(crew.every(c=>c[2]>=boat[2]&&c[2]+c[4]<=boat[2]+boat[4]&&c[3]>=boat[3]&&c[3]+c[5]<=boat[3]+boat[5]));
-   return man?man[2]+man[4]/2-mast:null;
+   const clip=g.commands.indexOf(draws('clip',489,115));
+   assert(clip>=0&&clip<hull);
+   const deck=g.commands.slice(clip+1,hull);
+   // A clipped torso and staff share the same source tile. Count the
+   // walking sailor once, at the world anchor before the local transforms.
+   const sailor=c=>c[1]==='roles1'&&c[6]===512&&c[7]===0;
+   const crew=deck.filter((c,i)=>c[0]==='img'&&/^roles[123]$/.test(c[1])&&c[8]===512&&c[9]===512&&deck[i-1]?.[0]!=='cut')
+    .map(c=>({x:c[2]+c[4]/2,y:c[3]+c[5],w:c[4],h:c[5],sixth:sailor(c)}));
+   assert.equal(crew.filter(c=>!c.sixth).length,5);
+   const pivot=deck.findIndex(c=>c[0]==='move');
+   if(g.stride74?.sailor&&elapsed>0&&elapsed<680){
+    assert(pivot>=0&&!crew.some(c=>c.sixth));
+    const [,x,y]=deck[pivot],scale=deck[pivot+1];
+    assert.equal(y,454);assert.equal(scale[0],'scale');
+    const h=scale[2]*g.walkAtlas74.sailor74.height;
+    assert(h>0&&scale[1]===scale[2]);
+    assert(deck.some((c,i)=>c[0]==='img'&&sailor(c)&&deck[i-1][0]==='cut'));
+    assert(deck.filter(c=>c[0]==='cut').length>=5,'missing articulated step');
+    crew.push({x,y,w:h,h,sixth:true});
+   }else assert.equal(pivot,-1);
+   assert.equal(crew.length,elapsed?6:5);
+   assert.equal(new Set(crew.map(c=>c.x)).size,crew.length,'crew stacked at the same position');
+   assert(crew.every(c=>c.x-c.w/2>=boat[2]&&c.x+c.w/2<=boat[2]+boat[4]&&c.y-c.h>=boat[3]&&c.y<=boat[3]+boat[5]));
+   assert(!point('mast-man'),'sailor interactive before end of dialogue');
+   const man=crew.find(c=>c.sixth);
+   if(!man)return null;
+   const offset=man.x-mast;
+   assert(Math.abs(offset-55*g.cueEase(elapsed,0,680))<1e-8,'wrong distance from mast');
+   return offset;
   }
   assert.equal(sixth(),null);g.advance(false);assert.equal(sixth(),null);
   g.advance(false);for(let n=0;n<4;n++)g.tick(g.T+80);
-  const mid=sixth();assert(mid>0&&mid<55);resume();assert.equal(sixth(),mid);
+  const mid=sixth(320);assert(mid>0&&mid<55);resume();assert.equal(sixth(320),mid);
   for(let n=0;n<6;n++)g.tick(g.T+80);
-  assert.equal(sixth(),55);g.advance(false);
+  assert.equal(sixth(800),55);g.advance(false);
   assert(g.hits(815,427).some(q=>q.id==='mast-man'));
   assert(!g.hits(765,427).some(q=>q.id==='mast-man'));
   trigger('mast-man');complete();assert(g.U.talk);

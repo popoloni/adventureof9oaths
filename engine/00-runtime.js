@@ -250,7 +250,12 @@ function tick(t){
     // END stride
     if(Math.abs(dx)>3)S.facing=dx<0?-1:1;
     if(r>delta){
+      // BEGIN atlas
+      S.x+=dx*delta/r; if(Math.abs(leg.x-S.x)<.001)S.x=leg.x; S.y=Math.max(floorY(S.x),S.y+dy*delta/r);
+      if(stride74.contact(U.distance,delta))soundCue('step');
+      // ELSE atlas
       S.x+=dx*delta/r; if(Math.abs(leg.x-S.x)<.001)S.x=leg.x; S.y=Math.max(floorY(S.x),S.y+dy*delta/r);if(Math.floor((U.distance+delta)/153)>Math.floor(U.distance/153))soundCue('step');
+      // END atlas
       U.distance+=delta;
       if(T-(U.lastStepSave||0)>=400){U.lastStepSave=T;save();}
     }else{

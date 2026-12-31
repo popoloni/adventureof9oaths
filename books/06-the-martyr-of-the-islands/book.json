@@ -13,6 +13,7 @@
     "actroles2",
     "actroles3",
     "age6",
+    "einar",
     "mantelli72",
     "mood6",
     "moodroles2",
@@ -33,6 +34,7 @@
     "age6",
     "archivio",
     "cortile",
+    "einar",
     "marea",
     "mood6",
     "moodroles2",
@@ -64,5 +66,7 @@
     "THE MARTYR",
     "OF THE ISLANDS"
   ],
-  "revision": "7.4"
+  "revision": "7.4",
+  "stride": true,
+  "walkAtlas74": true
 }

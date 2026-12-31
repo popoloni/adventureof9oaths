@@ -16,6 +16,7 @@
     "actroles4",
     "adulti",
     "age4",
+    "einar",
     "mood4",
     "moodadulti",
     "moodroles1",
@@ -42,6 +43,7 @@
     "camera",
     "cofano72",
     "cortile",
+    "einar",
     "mood4",
     "moodadulti",
     "moodroles1",
@@ -72,5 +74,7 @@
     "THE MAP",
     "BEYOND THE SEA"
   ],
-  "revision": "7.4"
+  "revision": "7.4",
+  "stride": true,
+  "walkAtlas74": true
 }

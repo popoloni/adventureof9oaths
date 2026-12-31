@@ -126,6 +126,12 @@ function arrivingBoat(){
             ['roles2',512,512,107],['roles2',1024,512,163],['roles1',512,0,55*shifted]];
   crew.forEach(function(a,i){
     if(i===5&&shifted<=0)return;
+    // BEGIN atlas
+    if(i===5&&shifted<1){
+      stride74.sailor(x+a[3],y-10,shifted);
+      return;
+    }
+    // END atlas
     var ht=i===5?116:108;
     draw('img',a[0],x+a[3]-ht/2,y-126,ht,ht,a[1],a[2],512,512);
   });

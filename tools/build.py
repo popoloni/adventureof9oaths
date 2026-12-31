@@ -20,6 +20,10 @@ def walk_profiles(engine,meta,cast):
             raise ValueError(f"{path}: duplicated walk profile")
         table.update(entries)
     result={}
+    if meta["volume"]==7:
+        # The sixth man emerging from the mast borrows a crew illustration.
+        # He is not Shen, even though he uses a tile from book IV.
+        cast={**cast,"sailor74":["roles1",512,0,512,512]}
     for actor,(sheet,x,y,w,h,*_) in cast.items():
         col,row=int((x+w/2)//512),int((y+h/2)//(768 if sheet=="ospiti" else 512))
         key=f"{sheet}:{col}:{row}"

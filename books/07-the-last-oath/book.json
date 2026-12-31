@@ -15,6 +15,7 @@
     "actroles3",
     "actroles4",
     "age7",
+    "einar",
     "mood7",
     "moodroles1",
     "moodroles2",
@@ -41,6 +42,7 @@
     "camera",
     "cofano72",
     "cortile",
+    "einar",
     "focolare",
     "mood7",
     "moodroles1",
@@ -76,5 +78,7 @@
     "THE LAST",
     "OATH"
   ],
-  "revision": "7.4"
+  "revision": "7.4",
+  "stride": true,
+  "walkAtlas74": true
 }
