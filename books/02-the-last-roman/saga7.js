@@ -6,7 +6,7 @@
   function person(id,x,y,h,dir,reach){actBody(id,x,y,h,dir,0,false,false,actorSeed(id),!!reach);}
   function vista(room){
     draw('save');draw('clip',56,251,860,412,16);
-    draw('move',-10,81);draw('scale',.66,.66);drawRoom(room);
+    draw('move',-10,81);draw('scale',.66,.66);if(/744$/.test(room))scenePic(room);else drawRoom(room);
   }
   function card(x,y,w,title,note,chosen){
     box(x,y,w,106,13,chosen?'#183d42':deep,chosen?aqua:bronze,3);
@@ -132,10 +132,10 @@
   // Keep the entire knife scene in XV. The next morning belongs to the opening of XVI.
 
   var clasp={
-    room:'archivio',question:t('Lucius mi mostra la fibbia. Sento ancora dolore dietro l’occhio.','Lucius shows me the buckle. The pain behind my eye is still there.'),
+    room:'archivio744',question:t('Lucius mi mostra la fibbia. Sento ancora dolore dietro l’occhio.','Lucius shows me the buckle. The pain behind my eye is still there.'),
     focusCount:2,
     draw:function(p,b){
-      vista('archivio');person('lucius',530,843,437,1,p.focus<0);person('einar',p.focus===0?1083:984,845,403,-1,false);
+      vista('archivio744');person('lucius',927,862,437,-1,p.focus<0);person('einar',p.focus===0?415:582,867,403,1,false);
       if(p.focus<0)draw('img','oggetti',714,591,113,99,737,751,338,296);
       if(p.focus===1)icon('panno',749,681,148);
       draw('restore');
@@ -157,7 +157,7 @@
     question:t('Lucius si ferma sul gradino alto. Come posso arrivare alla torre con lui?','Lucius stops at the high step. How can we reach the tower together?'),
     focusCount:3,
     draw:function(p,b){
-      vista('luogo6d');
+      vista('torre744');
       person('sigurd',p.focus===2?859:1107,812,409,-1,p.focus===2);
       person('lucius',p.focus<1?398:592,812,442,1,p.focus===2);
       if(p.focus===2)icon('chiave',722,606,106);
@@ -188,9 +188,9 @@
     focusCount:3,sites:1,
     draw:function(p,b){
       var home=p.focus===2;
-      vista(home?'stalle':'luogo6d');
-      person(home?'einar':'lucius',home?679:517,815,390,1);
-      person('sigurd',p.focus<0?805:1083,819,410,-1);
+      vista(home?'pozzo744':'torre744');
+      person(home?'einar':'lucius',home?408:517,815,390,1);
+      person('sigurd',home?751:p.focus<0?805:1066,819,410,-1);
       // The wooden bucket is in the painting beside Einar. Leave it visible.
       draw('restore');
       button(b,'backstep',t('Ripensa al rifiuto','Consider the refusal'),0,p.focus===0);

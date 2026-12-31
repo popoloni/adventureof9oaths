@@ -87,6 +87,7 @@
   route.sites[1][0]='Il passaggio~The passage';
   route.sites[4][3]='Svan aspetta la mia risposta. Ho confrontato le prue con la fascia di alghe?~Svan is waiting for my answer. Have I compared the bows with the band of weed?';
   route.sites[3][3]='Prima mi parla di suo genero. Poi mi indica il varco dietro al banco. Anche con la bassa marea, lì il fondale regge.~First he tells me about his son-in-law. Then he points to the gap behind the shoal. There is enough depth there even at low tide.';
+  route.answers[0]='Dalla stessa imboccatura da cui siamo entrati.~Back through the harbour entrance we used.';
   route.result='Ho indicato a Svan il varco dietro il banco scuro. Ora salgo sulla nave a strisce.~I showed Svan the gap behind the dark shoal. Time to board the ship with the striped sail.';
   function oldMan(){
     peopleSprite(['actadulti',629,521,236,501],fisher[0],fisher[1],369,1,0,false,false,0,false,'stand');

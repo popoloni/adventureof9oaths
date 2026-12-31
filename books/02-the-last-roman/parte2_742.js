@@ -213,7 +213,7 @@
       person('einar',873,844,454,-1,true);icon('carta',742,608,119);
     });
     if(key==='c11s0'&&n>=2&&n<=4)return tableau(function(){
-      draw('img','archivio',0,0,1500,750,622,252,558,279);
+      draw('img','archivio744',0,0,1500,750,0,82,900,450);
       box(0,0,1500,750,0,'#11090361');
       icon('fuoco',179,513,270);
       [538,1054].forEach(function(x,j){
