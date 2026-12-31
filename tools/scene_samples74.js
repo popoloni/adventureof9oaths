@@ -7,7 +7,7 @@ const assert=require('node:assert/strict');
 const [traces,dist,dest,...volumes]=process.argv.slice(2);
 assert(traces&&dist&&dest);
 const plans={
-  2:process.env.ROMANO742?['c00s2:1','c00s5','c02s5','c12s2:7','c14s4:3','c19s3']:process.env.ROMANO741?['c00s0','c00s2:1','c00s3:1','c00s5','c00s5:6','c00s5:7']:['c01s3:1','c03s2','c06s3','c14s3','c11s5','c13s4'],
+  2:process.env.ROMANO743?['c00s0','c00s5','c01s0','c01s3','c02:3','c02s0']:process.env.ROMANO742?['c00s2:1','c00s5','c02s5','c12s2:7','c14s4:3','c19s3']:process.env.ROMANO741?['c00s0','c00s2:1','c00s3:1','c00s5','c00s5:6','c00s5:7']:['c01s3:1','c03s2','c06s3','c14s3','c11s5','c13s4'],
   3:['c03s3','c06s1','c18s4:1','c10s5:1','c13s4:1','c15s2'],
   4:['c00s1','c07s4','c09s3','c10s3','c11s4:2','c13s4:1'],
   5:['c02s1','c04s4','c09s3','c10s3:1','c15s4:1','c18s0:1'],
@@ -25,8 +25,8 @@ for(const pkg of fs.readdirSync(dist).filter(f=>f.endsWith('.swiftpm')).sort()){
   const samples=new Map(),slots=new Map(),id=v+lang+'0';let auto='';
   const g=vm.createContext({
    persist(s){auto=s;const d=g.U.talk;
-     if(d&&d.step74){
-      const k=d.step74+(d.index?':'+d.index:'');
+     if(d&&(d.step74||d.storyKey6)){
+      const k=(d.step74||d.storyKey6)+(d.index?':'+d.index:'');
       if(!samples.has(k))samples.set(k,s);
      }
      return true;},
@@ -51,10 +51,10 @@ for(const pkg of fs.readdirSync(dist).filter(f=>f.endsWith('.swiftpm')).sort()){
    for(let n=0;n<+index;n++){player.advance(false);player.frame(750+n*350);}
    raw=player.save();
    assert(player.boot(raw));player.play();player.frame(750);
-   assert.equal(player.U.talk.step74,action);
+   assert.equal(player.U.talk.step74||player.U.talk.storyKey6,action);
    assert.equal(player.U.talk.index,+index);
    const report=player.reviewDiary73.context(null,player.commands);
-   assert(report.body.includes(meta.revision+' / 0'+v+' / '+player.S.id+' / '+action+' / '+(+index+1)),report.body);
+   assert(report.body.includes(meta.revision+' / 0'+v+' / '+player.S.id+(action===player.S.id?'':' / '+action)+' / '+(+index+1)),report.body);
    if(player.S.id==='c00'){
      // In a guided prologue the bottom quarter belongs to the subtitle.
      // Both a floating hint and the tutorial skip button would cover it.
