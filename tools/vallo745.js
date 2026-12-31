@@ -8,10 +8,13 @@ const res=path.resolve(__dirname,'../dist/UltimoRomano.swiftpm/Resources');
 const code=new vm.Script(fs.readFileSync(path.join(res,'gioco.js'),'utf8'));
 const capture=process.env.VALLO_CAPTURE,frames={},meta={};
 const inserts={
- 'c10-0':'cappucci','c11-0':'accesso','c12s4-5':'fossato','c12s4-6':'fossato','c12s4-7':'fossato',
- 'c13s5-3':'lettera','c13s5-4':'lettera','c13s5-5':'piega','c16s0-1':'torre',
+ 'c10-0':'cappucci','c10-2':'pane','c11-0':'accesso','c11s0-5':'trave','c11s5-2':'pagine',
+ 'c12s4-5':'fossato','c12s4-6':'fossato','c12s4-7':'fossato',
+ 'c13s5-3':'lettera','c13s5-4':'lettera','c13s5-5':'piega',
+ 'c16-0':'fibbia','c16s0-0':'avvolge','c16s0-1':'torre',
  'c16x0-0':'sosta','c16s2-0':'offerta','c16s2-1':'offerta','c16s2-2':'offerta',
- 'c18s4-6':'mara','c18s4-7':'mara','c18s4-8':'svan',
+ 'c16s3-0':'rifiuto','c16s3-1':'rifiuto','c18s3-2':'yrsa',
+ 'c18s4-6':'mara','c18s4-7':'mara','c18s4-8':'svan','c18s5-0':'saluto',
  'c19s1-0':'argento','c19s1-1':'consegna','c19s1-2':'marinaio','c19s1-3':'einar',
  'c19s1-5':'scalo','c19s4-1':'glossa'
 };
@@ -82,9 +85,21 @@ for(const lang of ['it','en']){
    assert(!g.at(...xy),k+' blocked by a control');
    assert(g.hits(...xy).some(p=>p.id===q.id),k+' miss at '+xy);
    if(samples[k])assert.equal(g.hits(...xy).length,1,k+' overlapping hit');
+   if(k==='c10s4'||k==='c10s5'){
+     // Correction 69 keeps both splash centres from 7.4.4. Only the
+     // top of the stream should move, down to the underside of the eave.
+     const drops=g.commands.filter(c=>c[0]==='poly'&&c[3]==='#e1f4ffce');
+     const ripples=g.commands.filter(c=>c[0]==='oval'&&c[6]==='#e1f4ffac');
+     assert.equal(drops.length,5);assert.equal(ripples.length,2);
+     assert(drops.every(c=>c[1][0]===1010&&c[1][1]>=338));
+     assert(Math.min(...drops.map(c=>c[1][1]))<358);
+     assert(ripples.every(c=>c[1]===1010&&c[2]===(k==='c10s4'?804:702)));
+   }
    if(k==='c11s0'){
      const p=group.find(p=>p.actor==='lucius');assert(p.mx>400&&p.foot>857,k+' on lectern');
    }
+   if(k==='c11s4')assert(Math.abs(q.mx-g.S.x)>260,'hidden parchment recipient');
+   if(k==='c12s4')assert(Math.abs(q.mx-g.S.x)>280,'hands cross the other face');
    if(k==='c16s1'||k==='c16s4')assert(has('riposo_f745'),k);
    if(k==='c16s2'||k==='c16s3'){
      assert(has('seduto_f745'),k);assert(1196-g.S.x>=360,k+' Sigurd too close');

@@ -101,7 +101,9 @@ for(const lang of ['it','en'])for(const assist of ['adventure','classic','story'
   assert(!g.hits(1022,570).length);tap(1022,570);assert(!g.U.talk&&!g.U.walk);
   tap(826,685);assert(g.has(piece)&&!g.U.walk);
   speech('pedone_v745','stalla744');
-  paint('stalla744');assert(!g.hits(1042,411).length);
+  assert(paint('stalla744').includes('pedone_v745'));
+  assert.match(g.fieldNotes6()[0].body,/Tre incisioni|Three cuts/);
+  assert(!g.hits(1042,411).length);
   if(route!=='direct'){
     walk('c07x0',767,346);speech('bosco_v745');
     assert(g.has(piece)&&!g.f('c07s1'));
@@ -113,6 +115,12 @@ for(const lang of ['it','en'])for(const assist of ['adventure','classic','story'
   if(explore){button('explore6');assert(at(0));reload();assert.equal(g.U.selected,piece);}
   walk('c07s1',1345,505,explore);speech('base_v745');
   assert(g.has(piece)&&!g.has(slip));paint('base_v745');
+  if(route==='visit'){
+    equip(piece);tap(859,900);arrive();reload();
+    assert(g.onGround(piece)&&!g.has(piece));
+    assert.equal(paint('base_v745').filter(k=>k==='pedone_v745').length,1);
+    const pos=g.onGround(piece);tap(pos.x,pos.y);arrive();assert(g.has(piece));
+  }
   if(explore){button('explore6');assert(at(0));reload();}
   walk('c07s2',1358,500,explore);speech('messaggio_v745','stalla744');
   assert(g.has(piece)&&g.has(slip));assert(!paint('stalla744').includes('base_v745'));

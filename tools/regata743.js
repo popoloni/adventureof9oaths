@@ -42,7 +42,18 @@ for(const lang of ['it','en'])for(const assist of ['adventure','classic','story'
   assert(g.f('c01s1'));speak();paint('regata743');
   tap(871,580);button('pick:'+g.currentStep().right);assert(g.f('c01s2'));speak();
   tap(810,212);assert(g.f('c01s3'));paint('vittoria743');reload();paint('vittoria743');
+  button('next');paint('ormeggio_i745');reload();paint('ormeggio_i745');
+  for(let i=2;i<8;i++){button('next');paint(i<6?'conti_i745':'sguardo_i745');assert.equal(g.U.talk.index,i);}
+  button('next');paint('pontile72');
   speak();paint('pontile72');
+  // A visit to the shed before meeting the messenger must not refer
+  // to his arrival, even on a second look from the notebook.
+  const house=g.expeditions6.areas.find(a=>a.id==='casa');
+  for(const key of ['description7','returned']){
+    const text=house[key](3,1);
+    assert.doesNotMatch(text,/corriere|courier|messo|messenger/i);
+    assert.match(text,/remi.*oars/);
+  }
   // Only Einar and Sigurd stay on the landing. The rest of the crew
   // must not overlap the pier or remain as invisible dialogue targets.
   assert.deepEqual(Array.from(g.places().filter(q=>q.actor),q=>q.actor),['sigurd']);

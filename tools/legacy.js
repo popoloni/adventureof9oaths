@@ -24,6 +24,14 @@ for(const pkg of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  // Derive the expected changes from a fresh Beta 2 save, not the loaded game.
  // The rest of the diary, conversation and chapter snapshots must match.
  const volume=g.book.volume;
+ let unsupported=0;
+ let control;
+ if(volume===1 && process.env.MAREE_CONTROL){
+   const code=read(path.join(process.env.MAREE_CONTROL,file));
+   assert(code===read(path.join('dist',file)),'Book I changed; re-evaluate the Beta 2 migration');
+   control=vm.createContext({persist:()=>assert.fail('control overwrote a Beta 2 save')});
+   vm.runInContext(code,control);
+ }
  const retiredStep={3:'c15s3',6:'c10s3',7:'c12s1'}[volume];
  function expectedState(raw){
    const q=JSON.parse(raw);
@@ -71,7 +79,19 @@ for(const pkg of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  }
  function sample(){
    const raw=old.save(),status=old.U;
-   assert(g.boot(raw),pkg+' '+old.S.id+' '+g.loadIssue);g.play();loads++;
+   const accepted=g.boot(raw);
+   if(control){
+     assert.equal(accepted,control.boot(raw),pkg+' migration changed at '+old.S.id);
+     if(!accepted){
+       assert.equal(g.loadIssue,'Riferimento Beta 2 sconosciuto. Copia conservata.');
+       assert.equal(g.loadIssue,control.loadIssue);
+       assert.equal(writes,0,'legacy rejection overwrote the original');
+       const r=JSON.parse(raw).resume,ref=r?.walk||r?.reach||r?.choice?.source;
+       console.warn('::warning::Book I unchanged since 7.4, unsupported Beta 2 save:',old.S.id,ref?.id||r?.selected);
+       unsupported++;return;
+     }
+   }
+   assert(accepted,pkg+' '+old.S.id+' '+g.loadIssue);g.play();loads++;
    const expected=expectedState(raw);
    for(const k of ['id','flags','bag','log','memory','talk'])
      assert.equal(JSON.stringify(g.S[k]),JSON.stringify(expected[k]),pkg+" "+old.S.id+" "+k);
@@ -129,7 +149,10 @@ for(const pkg of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  done();sample();assert(g.S.won);
  const corrupt=JSON.parse(slots[1]);corrupt.resume={scene:corrupt.id,walk:{x:405,y:881,id:'missing-reference'}};corrupt.talk=null;
  assert(!g.boot(JSON.stringify(corrupt)));assert(g.S.won);
- assert.equal(retired,pkg==='Maree.swiftpm'?29:retiredStep?1:0);
- console.log('PASS',pkg,{loads,choices,ground,retired});
+ if(control&&unsupported){
+   assert(loads>0&&g.S.won);
+   console.warn('::warning::Maree 7.4 compared with frozen 7.4, rejected:',unsupported,'retired interactions:',retired);
+ }else assert.equal(retired,pkg==='Maree.swiftpm'?29:retiredStep?1:0);
+ console.log(unsupported?'BASELINE':'PASS',pkg,{loads,choices,ground,retired,unsupported});
 }
 assert.deepEqual(tested.sort(),selected.length?selected.sort():[1,2,3,4,5,6,7]);

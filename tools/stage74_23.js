@@ -84,8 +84,8 @@ for(const volume of [2,3])for(const lang of ['it','en'])for(const cup of [false,
       assert.deepEqual(centres('tools',324,539),splinter?[[1210,608]]:[]);
     }
     start(1);before(3);hit(3);shot('race','vittoria743');
-    next();shot('quay','sbarco744');finish();shot('ashore');visit('casa',0);
-    hit(4);next();next();shot('haldor','famiglia74',631);
+    next();shot('quay','ormeggio_i745');next();shot('accounts','conti_i745');finish();shot('ashore');visit('casa',0);
+    hit(4);next();next();shot('haldor','sguardo_i745',0);
     start(3);visit('casa',3);before(2);
     pebbles('table',[[1190,551],[1333,603],[1407,623]],false);
     assert.deepEqual(Array.from(g.hits(935,802),q=>q.id),['c03s2']);
@@ -108,7 +108,7 @@ for(const volume of [2,3])for(const lang of ['it','en'])for(const cup of [false,
       assert.equal(g.has('itemc06s1'),!paid);
     }
     if(cup){assert(g.exploreOpen6());cart(false);g.exploreTap6('x6exit');}
-    hit(2);next();shot('silver','romano74',4);finish();
+    hit(2);next();shot('silver','monete_v745');finish();
     const afterPayment=g.save();
     assert(g.exploreOpen6());load();assert.equal(g.S.explore6.paths.caithness.at,5);
     assert.match(inspect(),/pronta|ready/);
@@ -116,14 +116,14 @@ for(const volume of [2,3])for(const lang of ['it','en'])for(const cup of [false,
     g.exploreTap6('x6exit');
     if(!cup)load(afterPayment); // First visit after treatment.
     assert(!g.places().some(p=>p.id==='c06s4'));
-    hit(3);shot('splint','romano74',631);next();shot('letter','famiglia74',4);
+    hit(3);shot('splint','stecca_v745');next();shot('letter','famiglia74',4);
     finish();assert(g.exploreOpen6());load();
     assert.match(inspect(),/fissata|bound to/);
     if(!cup)cart(true);
     load();assert.match(JSON.stringify(g.fieldNotes6()),/ha fasciato|bandaged/);
     g.exploreTap6('x6exit');assert(!g.has('itemc06s1'));
     assert(g.places().some(p=>p.id==='c06s4'));hit(4);
-    start(7);before(3);hit(3);shot('ash','piena74');
+    start(7);before(3);hit(3);shot('ash','fuoco_v745');
     const piece='itemc07s0',alias='itemc14s3';
     assert(g.has(piece)&&!g.has('itemc07s2'));
     assert.match(g.fieldNotes6()[0].body,/bruciato|burned/);
@@ -145,7 +145,7 @@ for(const volume of [2,3])for(const lang of ['it','en'])for(const cup of [false,
     const stones=Array.from({length:11},(_,i)=>[487+51*i,627+i%2*4]);
     assert.deepEqual(centres('tools',928,323),stones);
     assert(centres('oggetti',740,12).some(([x,y])=>x===1154&&y===594));
-    hit(3);assert(shot('bone','fidchell74').some(op=>op[6]===34),'piece base');
+    hit(3);shot('bone','base_v745');next();shot('sheath','guaina745');next();shot('marks','pedone_v745');finish();shot('without-pocket','banco744');
     assert.deepEqual(centres('tools',928,323),stones);
     assert(!centres('oggetti',740,12).some(([x,y])=>x===1154&&y===594));
     assert(g.has(piece)&&!g.has(alias));finish();

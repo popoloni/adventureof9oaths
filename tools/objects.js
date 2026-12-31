@@ -15,10 +15,10 @@ const solveBoard = require('./puzzle-route.js');
 // Physical samples within each painted item (1500 x 1000). Independent
 // of the hitboxes, so a misplaced hotspot will fail even on the right set.
 const illustratedII = {
-  c07s0: ['oste744', [[1023,525],[1026,573],[1030,608]]],
+  c07s0: ['scacchiera_v745', [[826,641],[818,682],[834,728]]],
   c11s3: ['allagato744', [[1191,439],[1246,419],[1306,426]]],
   c14s1: ['banco744', [[146,730],[205,692],[267,731]]],
-  c15s3: ['reliquie744', [[1092,411],[1159,454],[1217,509]]],
+  c15s3: ['reliquie745', [[1092,411],[1159,454],[1217,509]]],
   c18s0: ['magazzino744', [[702,346],[722,387],[746,408]]],
   c18s1: ['magazzino744', [[869,573],[933,612],[984,650]]]
 };

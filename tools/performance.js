@@ -28,9 +28,10 @@ function dimensions(file){
 // The 7.4 direction changes the live shot, not the album entry. Lock
 // every override to the corresponding line, including all three witnesses.
 const staged74={
- '2 c16s2':['offerta744'],
- '2 c08s4':[null,null,null,null,['luogo6a','act2','adulti','age2'],
-    ['rifugio744','actadulti','act2','act2','age2'],'luoghi742'],
+ '2 c16s2':Array(3).fill('offerta_f745'),
+ '2 c16s3':Array(2).fill('rifiuto_f745'),
+ '2 c08s3':['varco745','cintura745','ordine745'],
+ '2 c08s4':['lotta745','addio745',null,'dolore745','dolore745','luttoCasa745',['guaina745','pedone_v745']],
  '2 c13s3':['famiglia74','famiglia74'],
  '2 c13s4':['famiglia74','romano74','romano74'],
  '3 c15s2':['patto74','lembo74'],
@@ -134,7 +135,8 @@ for(const folder of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
    // The steward and the family are painted in the near foreground.
    // Aila and Sigurd share that scale, rather than the old distant road.
    const farm=book===2&&id==='c06';
-   const scale=office?front>=604&&front<=640:farm?front>=720&&front<=756:front<540;
+   const sceneBand=book===2&&{c09:[510,546],c14:[602,612],c15:[520,601],c18:[552,608],c19:[609,618]}[id];
+   const scale=sceneBand?front>=sceneBand[0]&&front<=sceneBand[1]:office?front>=604&&front<=640:farm?front>=720&&front<=756:front<540;
    if(farm){
      const reference=who==='sigurd'?607:575;
      assert.equal(back,reference,where+' road horizon');
@@ -170,16 +172,15 @@ for(const folder of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
     continue;
    }
    if(merchant){
-    // The full painting includes the merchant and the ivory piece in
-    // his palm. A second merchant, shadow or floating piece is a defect.
+    // The piece sits on the board, away from the merchant’s hand.
     const piece=places.find(q=>q.id==='c07s0');
-    assert(piece?.overlay72&&g.hits(1022,570).some(q=>q.id===piece.id),where+' missing hand');
+    assert(piece?.overlay72&&g.hits(826,685).some(q=>q.id===piece.id),where+' missing piece');
     assert.equal(group.length,0);
     g.paint();
     const images=g.commands.filter(op=>op[0]==='img');
-    assert.deepEqual(Array.from(images,op=>op[1]),['oste744','oggetti']);
+    assert.deepEqual(Array.from(images,op=>op[1]),['scacchiera_v745','pedone_v745','oggetti']);
     assert.deepEqual(Array.from(images[0].slice(2)),[0,0,1500,1000]);
-    assert.deepEqual(Array.from(images[1].slice(6)),[740,12,328,347],where+' only inventory bag');
+    assert.deepEqual(Array.from(images[2].slice(6)),[740,12,328,347],where+' only inventory bag');
     assert(!g.commands.some(op=>op[0]==='oval'&&op[5]==='#030d17a6'),where+' feet on table');
     samples++;
     continue;

@@ -29,7 +29,7 @@ const romanSets={
  c12:['appunti744',[164,825],[835,764]],
  c13:['sigilli744',[558,767],[1066,632]],
  c14:['banco744',[768,662],[216,725]],
- c15:['reliquie744',[614,819],[1147,669]],
+ c15:['reliquie745',[614,819],[1147,669]],
  c16:['archivio744',[186,724],[1237,783]],
  c17:['aldred744',[170,902],[1163,557]],
  c18:['magazzino744',[1316,808],[722,431]],
@@ -43,8 +43,8 @@ const nextViews={
  c05s3:'sosta744',c05s4:'incontro744',c06s3:'muirenn744',c06s4:'lettera744',
  c08s1:'croce744',c08s2:'bivio744',c08s3:'varco744',c08s4:'luogo6a',
  c09s1:'rovine744',c09s2:'angolo744',c10s4:'corte744',c11s1:'allagato744',
- c13s3:'pozzo744',c13s5:'sigilli744',c15s3:'reliquie744',c16s1:'torre744',
- c17s4:'archivio744',c18s4:'torre744',c18s5:'corte744',c19s2:'scalo744',c19s4:'carta744'
+ c13s3:'pozzo744',c13s5:'sigilli744',c15s3:'reliquie745',c16s1:'torre744',
+ c17s4:'archivio744',c18s4:'torre744',c18s5:'corte744',c19s2:'scalo_f745',c19s4:'carta744'
 };
 for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  const g=vm.createContext({persist:()=>true});
@@ -118,12 +118,12 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
      return;
    }
    if(g.book.volume===2&&g.S.id==='c07'){
-     // Looking at the merchant's outstretched hand is a close-up.
+     // Looking at the merchant’s playing board is a close-up.
      // Take the piece and run all the walking checks inside the stable.
      g.paint();
-     assert(g.commands.some(c=>c[0]==='img'&&c[1]==='oste744'));
-     const [q]=g.hits(1022,570);
-     assert(q?.id==='c07s0'&&q.overlay72&&!g.hits(841,730).length);
+     assert(g.commands.some(c=>c[0]==='img'&&c[1]==='scacchiera_v745'));
+     const [q]=g.hits(826,685);
+     assert(q?.id==='c07s0'&&q.overlay72&&!g.hits(1022,570).length);
      g.go(q);assert(!g.U.walk&&!g.U.reach&&g.has('itemc07s0'));
      g.advance(true);reload();
      assert.equal(g.currentStep().flag,'c07s1');

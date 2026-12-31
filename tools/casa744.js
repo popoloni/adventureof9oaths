@@ -84,6 +84,10 @@ for(const lang of ['it','en'])for(const assist of ['adventure','classic','story'
     button('x6dismiss');tap(1340,659);button('x6yes');assert(routeNow().solved);
     button('x6dismiss');button('x6to:1');button('x6exit');
   }
+  if(route==='direct'){
+    walk('wheel745',1400,603);speech('carro744');
+    assert(!g.f('c06s1')&&!g.f('c06s2'));
+  }
   walk('c06x0',166,431);speech('fattoria744','muro744','muro744');
   const purse=g.resumeSpot('c06s1');
   assert(Math.abs(purse.mx-g.S.x)<86&&g.S.y-purse.my>229);

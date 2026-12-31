@@ -2,7 +2,7 @@ name: Test the seven games
 on:
   workflow_dispatch:
   push:
-    branches: [main, feature/roadmap-beta5, feature/beta7-3-review, feature/beta7-4-4-serie-iii-vii]
+    branches: [main, feature/roadmap-beta5, feature/beta7-3-review, feature/beta7-4-5-romano-ii]
   pull_request:
 permissions:
   contents: read
@@ -20,6 +20,12 @@ jobs:
           persist-credentials: false
           path: reference
           ref: f47f62c44176e81d2ad5afe10b422dab8317ba22
+      - name: Retrieve pre-update games for real 7.4 saves
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          path: before744
+          ref: ef28ead227c93ab5964b207205a3b8760fefeb76
       - name: Build and verify independent projects
         run: |
           python3 tools/build.py all
@@ -27,16 +33,13 @@ jobs:
           python3 tools/isolation.py
           python3 tools/test_logic.py
           python3 tools/package_beta7.py --built
-          (cd dist/saga-beta7-4-4 && cmp SHA256SUMS ../../tools/beta744_all_sha256.txt && sha256sum --strict -c SHA256SUMS)
+          (cd dist/saga-beta7-4 && cmp SHA256SUMS ../../tools/beta74_release_sha256.txt && sha256sum --strict -c SHA256SUMS)
           python3 reference/tools/build.py all
-          # On this delivery branch check the five updated volumes from
-          # Beta 2. Keep the full seven-book gate on PR, main and dispatch.
-          if [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF_NAME" = feature/beta7-4-4-serie-iii-vii ]; then
-            echo "::warning::Unchanged Book I rejects a Beta 2 partenza checkpoint. See run 53008160786. Do not promise Beta 2 migration for Book I."
-            node tools/legacy.js reference/dist 3 4 5 6 7
-          else
-            node tools/legacy.js reference/dist
-          fi
+          python3 before744/tools/build.py all
+          # Preserve the full Beta 2 matrix, including the unchanged first
+          # volume. Rejecting a save is allowed only if the frozen control
+          # rejects that same input, keeps the original and has identical JS.
+          MAREE_CONTROL=before744/dist node tools/legacy.js reference/dist
           python3 tools/devtools/build.py
           node tools/devtools/test.js
           for game in dist/*.swiftpm; do
@@ -54,7 +57,7 @@ jobs:
             node books/01-house-of-tides/qa/$name.js dist/Maree.swiftpm/Resources/gioco.js
           done
           python3 tools/test_apple_launch.py
-          for name in stride74 stride_saga74 stanza74 romano742_panels regata743 casa744 esplora744 mare744 terzo744 quarto744 quinto744; do
+          for name in inizio745 viaggio745 yrsa745 vallo745 stride74 stride_saga74 stanza74 romano742_panels regata743 casa744 esplora744 mare744 terzo744 quarto744 quinto744; do
             node "tools/$name.js"
           done
           node tools/prologo741.js dist
@@ -89,7 +92,7 @@ jobs:
       - name: Replay 28 bilingual paths from the archives in JavaScriptCore
         run: |
           mkdir -p "$RUNNER_TEMP/extracted"
-          for file in dist/saga-beta7-4-4/*.zip; do
+          for file in dist/saga-beta7-4/*.zip; do
             unzip -oq "$file" -d "$RUNNER_TEMP/extracted"
           done
           test "$(find "$RUNNER_TEMP/traces" -name '*.json' | wc -l)" -eq 28
@@ -100,19 +103,26 @@ jobs:
           node tools/review_seeds73.js "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted" --check
           node tools/review_continuity73.js "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted" --english
           python3 tools/jsc_routes.py "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted"
-      - name: Retrieve pre-update games for real 7.4 saves
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        with:
-          persist-credentials: false
-          path: before744
-          ref: ef28ead227c93ab5964b207205a3b8760fefeb76
       - name: Reopen 7.4 journeys in the new packages, including overlapping choices
         run: |
           export TRACES="$RUNNER_TEMP/oldtraces"
           mkdir -p "$TRACES"
-          (cd before744 && python3 tools/build.py all && node tools/touch-series.js 3 4 5 6 7)
-          for pkg in Maree UltimoRomano; do diff -qr "before744/dist/$pkg.swiftpm" "dist/$pkg.swiftpm"; done
+          (cd before744 && node tools/touch-series.js 3 4 5 6 7)
+          diff -qr before744/dist/Maree.swiftpm dist/Maree.swiftpm
           node tools/upgrade74.js before744/dist "$TRACES" "$RUNNER_TEMP/extracted" 3 4 5 6 7 --from74
+      - name: Retrieve the shipped II 7.4.4 and compare all six frozen games
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          path: before745
+          ref: f002e453b995dd2757c59ad9d1455cd524a4facc
+      - name: Resume actual II 7.4.4 saves and verify the other six packages
+        run: |
+          export TRACES="$RUNNER_TEMP/romano744"
+          mkdir -p "$TRACES"
+          (cd before745 && python3 tools/build.py 02-the-last-roman && node tools/touch-series.js 2)
+          diff <(grep -v '  02_' before745/tools/beta744_all_sha256.txt) <(grep -v '  02_' tools/beta74_release_sha256.txt)
+          node tools/upgrade74.js before745/dist "$TRACES" "$RUNNER_TEMP/extracted" 2 --from744
   webkit:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
@@ -150,7 +160,7 @@ jobs:
         run: |
           python3 tools/build.py all
           python3 tools/package_beta7.py --built
-          (cd dist/saga-beta7-4-4 && cmp SHA256SUMS ../../tools/beta744_all_sha256.txt && sha256sum --strict -c SHA256SUMS)
+          (cd dist/saga-beta7-4 && cmp SHA256SUMS ../../tools/beta74_release_sha256.txt && sha256sum --strict -c SHA256SUMS)
           export TRACES="$RUNNER_TEMP/traces"
           mkdir -p "$TRACES"
           node books/01-house-of-tides/qa/touch.js
@@ -158,12 +168,12 @@ jobs:
       - name: Replay 28 bilingual paths from the archives in WebKit
         run: |
           mkdir -p "$RUNNER_TEMP/extracted"
-          for file in dist/saga-beta7-4-4/*.zip; do
+          for file in dist/saga-beta7-4/*.zip; do
             unzip -oq "$file" -d "$RUNNER_TEMP/extracted"
           done
           test "$(find "$RUNNER_TEMP/traces" -name '*.json' | wc -l)" -eq 28
           python3 tools/web_routes.py "$RUNNER_TEMP/traces" --dist "$RUNNER_TEMP/extracted"
       - name: Rotate all 72 bilingual dialogue samples in WebKit
         run: |
-          ROMANO744=1 node tools/scene_samples74.js "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted" "$RUNNER_TEMP/samples"
+          ROMANO745=1 node tools/scene_samples74.js "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted" "$RUNNER_TEMP/samples"
           python3 tools/web_staging74.py "$RUNNER_TEMP/extracted" "$RUNNER_TEMP/samples"

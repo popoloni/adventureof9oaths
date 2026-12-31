@@ -6,7 +6,7 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const assert=require('node:assert/strict');
 const out=path.resolve(__dirname,'../dist');
-const routeChapters={2:[2,6,7,16,5],3:[2,10,13],4:[3,12,19],5:[13,4,18,19],6:[2,4,10,17],7:[9,11,13,14]};
+const routeChapters={2:[2,6,7,16,5,8],3:[2,10,13],4:[3,12,19],5:[13,4,18,19],6:[2,4,10,17],7:[9,11,13,14]};
 const counts={books:0,areas:0,sites:0,visits:0,taps:0,maps:0,restores:0,wrong:0,solved:0,follow:0,locks:0,shortcuts:0,feet:0};
 const newLocations=new Set();
 for(const pkg of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
@@ -197,7 +197,7 @@ for(const pkg of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
         [6,5,'lettera744',['c06s0','c06s1','c06s2','c06s3']],
         [10,4,'presidio744',['c10s0']],[11,5,'grata744'],[11,7,'archivio744'],
         [11,7,'allagato744',['c11s0','c11s1']],
-        [13,7,'sigilli744'],[14,4,'banco744'],[15,7,'reliquie744'],[17,4,'aldred744'],[18,7,'magazzino744']
+        [13,7,'sigilli744'],[14,4,'banco744'],[15,7,'reliquie745'],[17,4,'aldred744'],[18,7,'magazzino744']
       ]){
         const a=chapter(ch,flags);navigate(a,index);
         assert.equal(a.sites[index][1],key);
@@ -214,5 +214,5 @@ for(const pkg of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
   }
 }
 assert.equal(counts.books,6);assert(counts.follow>0);
-counts.newViews=newLocations.size;assert.equal(counts.newViews,139,[...newLocations].join(' '));
+counts.newViews=newLocations.size;assert.equal(counts.newViews,140,[...newLocations].join(' '));
 console.log('PASS exploration IT + EN',counts);

@@ -23,7 +23,7 @@ function checkDesk(g){
     c11:['archivio744',186,483,145],
     c12:['appunti744',837,556,145],
     c13:['sigilli744',833,631,145],
-    c15:['reliquie744',1149,453,145],
+    c15:['reliquie745',1149,453,145],
     c16:['archivio744',1155,618,145],
     c18:['magazzino744',722,388,145]
   };
@@ -50,7 +50,8 @@ function checkDesk(g){
   const clear=x=>assert(Math.abs(x-(desk?desk[1]:738))>=(desk?desk[3]:145),desc+' hides the drawing at '+x);
   clear(g.S.x);
   const height=g.actorHeight(g.heroId(),g.S.y);
-  assert(height>=400&&height<=510,desc+' wrong scale against the desk '+height);
+  const band=g.book.volume===2&&{c15:[498,539],c18:[507,568]}[g.S.id]||[400,510];
+  assert(height>=band[0]&&height<=band[1],desc+' wrong scale against the desk '+height);
   for(const q of g.places()){
     if(q.actor){
       clear(q.mx);

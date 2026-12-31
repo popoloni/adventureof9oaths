@@ -123,7 +123,7 @@ def exercise(browser, path, volume):
         with page.expect_download(timeout=10000) as download:
             tap("r73-export")
         file = download.value
-        revision = "7.4.4" if volume >= 2 else "7.4"
+        revision = "7.4.5" if volume == 2 else "7.4.4" if volume >= 3 else "7.4"
         tag = revision.replace(".", "_")
         assert re.fullmatch(rf"Giuramenti_{volume:02d}_Beta{tag}_\d{{8}}_\d{{6}}\.txt", file.suggested_filename)
         log = file.path().read_text(encoding="utf-8-sig")

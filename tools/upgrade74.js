@@ -1,10 +1,10 @@
 'use strict';
 // Use a frozen 7.2, 7.3 or 7.4.x build and its own touch traces. Never simulate old
 // saves by overwriting the version or injecting flags in a new game.
-// node tools/upgrade74.js <previous dist> <previous traces> <zip contents> [book...] [--from72 | --from74 | --from741 | --from742 | --from743]
+// node tools/upgrade74.js <previous dist> <previous traces> <zip contents> [book...] [--from72 | --from74 | --from741 | --from742 | --from743 | --from744]
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const assert=require('node:assert/strict');
-const versions=new Map([['--from72','7.2'],['--from74','7.4'],['--from741','7.4.1'],['--from742','7.4.2'],['--from743','7.4.3']]);
+const versions=new Map([['--from72','7.2'],['--from74','7.4'],['--from741','7.4.1'],['--from742','7.4.2'],['--from743','7.4.3'],['--from744','7.4.4']]);
 const args=process.argv.slice(2),source=args.filter(s=>versions.has(s));
 assert(source.length<=1,'Choose a single source build');
 const origin=versions.get(source[0])||'7.3';
@@ -57,8 +57,8 @@ for(const folder of fs.readdirSync(before).filter(f=>f.endsWith('.swiftpm')).sor
  if(!expected.includes(v))continue;
  assert.equal(probe.book.revision,origin);
  const candidate=load(after),g=vm.createContext({persist:()=>true});
- candidate.runInContext(g);assert.equal(g.book.revision,v>=2?'7.4.4':'7.4');assert.equal(g.book.id,probe.book.id);assert.equal(g.book.storage,probe.book.storage);
- const focused=v===2&&(origin==='7.4.2'||origin==='7.4.3');
+ candidate.runInContext(g);assert.equal(g.book.revision,v===2?'7.4.5':v>=3?'7.4.4':'7.4');assert.equal(g.book.id,probe.book.id);assert.equal(g.book.storage,probe.book.storage);
+ const focused=v===2&&['7.4.2','7.4.3','7.4.4'].includes(origin);
  for(const lang of ['it','en'])for(const guide of [0,1]){
   const id=v+lang+guide,slots=new Map(),records=new Map(),seen=new Set();let auto='';
   const a=vm.createContext({persist(s){

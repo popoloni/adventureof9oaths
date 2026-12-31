@@ -10,10 +10,10 @@
   // Egil's story belongs before breakfast. It no longer replays when
   // Fionn is looking out for someone at the stable door that evening.
   var intro=c.intro.split('|');
-  intro[0]='fionn>'+P('Prima di colazione Ketil ha raccontato a Yrsa di Egil, che perse due dita per una cima tagliata troppo presto. Lei ha ripetuto quel nome, senza farne una strofa.',
-    'Before breakfast Ketil told Yrsa about Egil, who lost two fingers to a rope cut too soon. She repeated his name without turning it into a verse.');
-  intro.splice(1,0,'fionn>'+P('«Sei la cosa peggiore che abbia fatto», le ha detto suo padre. Poi l’ha stretta così forte che lei ha smesso di scherzare.',
-    '“You’re the worst thing I’ve ever done,” her father told her. Then he hugged her so tight she stopped joking.'));
+  intro[0]='fionn>'+P('Dopo giorni di cammino ci fermiamo in una locanda. Prima di colazione Ketil racconta a Yrsa di Egil, che perse due dita per una cima tagliata troppo presto.',
+    'After days on the road we stop at an inn. Before breakfast Ketil tells Yrsa about Egil, who lost two fingers to a line cut too soon.');
+  intro.splice(1,0,'fionn>'+P('Yrsa ripete quel nome, senza farne una strofa. «Sei la cosa peggiore che abbia fatto», le dice suo padre. Poi la stringe così forte che lei smette di scherzare.',
+    'Yrsa repeats his name without turning it into a verse. “You’re the worst thing I’ve ever done,” her father says. Then he hugs her so tight she stops joking.'));
   intro.push('fionn>'+P('Alla quinta tappa, nella locanda, un mercante mi chiede se gioco ancora a fidchell. Spinge una pedina d’osso fuori dalla scacchiera, verso di me.',
     'At our fifth stop a merchant at the inn asks if I still play fidchell. He slides a bone piece off the board towards me.'));
   chapter.intro=c.intro=intro.join('|');
@@ -138,7 +138,8 @@
     oval(821,750,51,10,'#30160690');
     icon('osso745',826,685,131);
   }
-  function bench(){
+  function bench(loose){
+    if(loose)return icon(slip,1358,500,91);
     oval(1346,517,88,10,'#3923189c');
     cut('base_v745',hollow,317,293,1326,481,.272);
   }
@@ -152,7 +153,7 @@
     var o=ch===undefined?S.flags:(flags||{});
     if(!o.c07s0)return table();
     scenePic('stalla744');
-    if(o.c07s1&&!o.c07s2)bench();
+    if(o.c07s1&&!o.c07s2)bench(ch===undefined&&onGround(piece));
     else if(!o.c07s1&&(ch!==undefined||has(piece)))setPiece();
   };
   function frame(asset,offset,people,detail){
@@ -205,6 +206,12 @@
   // the gorge trial. The merchant stays in the inn, never in the stable.
   var route=expeditions6.areas.find(function(a){return a.id==='gola';});
   var desc=route.description7,oldPaint=route.paint;
+  route.wants=route.wants||{};
+  Object.defineProperty(route.wants,'fionn',{configurable:true,get:function(){
+    if(f('c07s2'))return expeditions6.people.fionn;
+    if(f('c07s0'))return 'Devo scoprire che cosa nasconde la pedina.~I need to find out what the piece conceals.';
+    return 'L’oste ha avvertito Svan. Posso controllare il sentiero lungo il torrente.~The innkeeper warned Svan. I can scout the path by the stream.';
+  }});
   route.description7=route.returned=function(i,ch,d){
     if(ch===7&&i===0&&!f('c07s0'))return 'Dalla stalla posso dare un’occhiata alla strada consigliata dall’oste. Il mercante mi aspetta nella locanda, al tavolo da gioco.~From the stable I can scout the innkeeper’s route. The merchant is waiting at the gaming table inside the inn.';
     if(ch===7&&i===0&&f('c07s0')&&!f('c07s1'))return 'Il banco sopra le braci è al riparo. Posso usare la pedina sul banco senza che mi vedano.~The bench above the embers is out of sight. I can use the piece there without anyone seeing.';
@@ -214,7 +221,7 @@
   route.paint=function(i,ch,d){
     if(oldPaint)oldPaint(i,ch,d);
     if(i===0&&ch===7){
-      if(f('c07s1')&&!f('c07s2'))bench();
+      if(f('c07s1')&&!f('c07s2'))bench(onGround(piece));
       if(!f('c07s1')&&has(piece))setPiece();
     }
   };

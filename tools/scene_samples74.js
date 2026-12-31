@@ -7,7 +7,7 @@ const assert=require('node:assert/strict');
 const [traces,dist,dest,...volumes]=process.argv.slice(2);
 assert(traces&&dist&&dest);
 const plans={
-  2:process.env.ROMANO744?['c04s3:9','c05s3:6','c06s2','c08s1','c11s5:1','c19s2']:process.env.ROMANO743?['c00s0','c00s5','c01s0','c01s3','c02:3','c02s0']:process.env.ROMANO742?['c00s2:1','c00s5','c02s5','c12s2:7','c14s4:3','c19s3']:process.env.ROMANO741?['c00s0','c00s2:1','c00s3:1','c00s5','c00s5:6','c00s5:7']:['c01s3:1','c03s2','c06s3','c14s3','c11s5','c13s4'],
+  2:process.env.ROMANO745?['c07s0','c08s0:2','c08s4:4','c09s5:0','c14s3:2','c15s5:1']:process.env.ROMANO744?['c04s3:9','c05s3:6','c06s2','c08s1','c11s5:1','c19s2']:process.env.ROMANO743?['c00s0','c00s5','c01s0','c01s3','c02:3','c02s0']:process.env.ROMANO742?['c00s2:1','c00s5','c02s5','c12s2:7','c14s4:3','c19s3']:process.env.ROMANO741?['c00s0','c00s2:1','c00s3:1','c00s5','c00s5:6','c00s5:7']:['c01s3:1','c03s2','c06s3','c14s3','c11s5','c13s4'],
   3:['c03s3','c06s1','c18s4:1','c10s5:1','c13s4:1','c15s2'],
   4:['c00s1','c07s4','c09s3','c10s3','c11s4:2','c13s4:1'],
   5:['c02s1','c04s4','c09s3','c10s3:1','c15s4:1','c18s0:1'],

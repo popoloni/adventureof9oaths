@@ -42,7 +42,7 @@ for(const folder of fs.readdirSync(path.join(before,'dist')).filter(f=>f.endsWit
  const g=vm.createContext({persist:()=>true});
  vm.runInContext(read(path.join(after,file)),g);
  assert.equal(g.book.volume,volume);
- assert.equal(g.book.revision,volume===2?'7.4.4':'7.4');
+ assert.equal(g.book.revision,volume===2?'7.4.5':'7.4');
  assert.equal(g.book.storage,m.storage);
  runs.set(volume,g);
 }

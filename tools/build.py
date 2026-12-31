@@ -142,7 +142,8 @@ def build(volume,originals=None):
         sources.append(engine/"stride"/"ensemble.js")
     if meta.get("revision") in ("7.3","7.4","7.4.1","7.4.2","7.4.3","7.4.4","7.4.5"):
         payload["reviewSeeds73"]=data(src/"review73.json")
-        if meta["volume"] == 2 and meta["revision"] in ("7.4.1","7.4.2","7.4.3","7.4.4","7.4.5"):
+        # 7.4.5 records the prologue after all book-specific dialogue edits.
+        if meta["volume"] == 2 and meta["revision"] in ("7.4.1","7.4.2","7.4.3","7.4.4"):
             prologue_review(payload)
         sources.extend([engine/"compatibility"/"review-seeds73.js",
                         engine/"review"/"diary73.js",engine/"review"/"review73.js"])

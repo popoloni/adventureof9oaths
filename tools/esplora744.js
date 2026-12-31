@@ -94,12 +94,12 @@ for(const lang of ['it','en']){
   walk(1);walk(3);inspect(3,'croce744',1124,337);
   walk(4);solve(false);inspect(4,'luogo6b',1118,586);
   walk(5);inspect(5,'varco744',989,455);
-  open(8);tap('x6to:0');assert.equal(state().at,1);
+  open(8);assert.equal(g.walkingAtlas6.area().id,'fuga');walk(0);inspect(0,'quercia745',328,367);walk(1);
   function advanceMap(flag,site){
     tap('x6exit');g.S.flags[flag]=true;g.settleFeet(false);
     tap('explore6');assert.equal(state().at,site,flag);
   }
-  tap('x6dismiss');advanceMap('c08s0',3);advanceMap('c08s1',1);advanceMap('c08s2',5);
+  advanceMap('c08s0',3);advanceMap('c08s1',1);advanceMap('c08s2',5);
   open(9);inspect(3,'cenere744',735,592);
   advanceMap('c09s0',0);inspect(0,'rovine744',860,578);
   advanceMap('c09s1',1);walk(2);inspect(2,'canale744',836,637);
@@ -118,7 +118,7 @@ for(const lang of ['it','en']){
   open(13);inspect(7,'sigilli744',888,631);
   advanceMap('c13s2',6);inspect(6,'pozzo744',1170,637);advanceMap('c13s4',7);
   open(14);inspect(4,'banco744',733,643);
-  open(15);inspect(7,'reliquie744',671,545);
+  open(15);inspect(7,'reliquie745',671,545);
   open(16);inspect(7,'archivio744',206,510);advanceMap('c16s0',8);inspect(8,'torre744',615,511);
   open(17);inspect(4,'aldred744',1152,514);
   open(18);inspect(7,'magazzino744',732,380);

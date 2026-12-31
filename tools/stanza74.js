@@ -81,7 +81,7 @@ for(const lang of ['it','en'])for(const assist of ['adventure','classic','story'
     assert(g.commands.some(c=>c[0]==='img'&&c[1]===sheet),sheet+' missing at '+text);
     return text;
   }
-  for(const [i,sheet] of ['archivio','archivio','arrivo743','caduta743','scena6_0','scena6_0','cortile','cortile'].entries()){
+  for(const [i,sheet] of ['archivio','archivio','arrivo743','caduta743','scena6_0','scena6_0','consegna_i745','cortile'].entries()){
     assert.equal(g.U.talk.index,i);
     if(reverse)reload();
     scene(sheet);
@@ -112,15 +112,15 @@ for(const lang of ['it','en'])for(const assist of ['adventure','classic','story'
   trial('ok');assert.equal(g.S.trials6.c02s0.choice,reverse?1:0);
   assert.match(scene('indizi743'),lang==='it'?/Eco della fibbia/:/Buckle Echo/);
   assert.equal(g.commands.filter(q=>q[0]==='img'&&q[1]==='indizi743').length,3);
-  trial('p1');trial('p2');locked();trial('p0');trial('ok');
+  trial('p1');trial('p2');locked();trial('p0');scene('guanto_i745');reload();trial('ok');
   assert.match(scene('stalla743'),lang==='it'?/ferri/:/horseshoes/);
-  trial('left');locked();tap(1040,560);trial('right');locked();
+  trial('left');locked();tap(1040,560);scene('redini_i745');reload();trial('right');locked();
   assert.match(draw(),lang==='it'?/morde/:/bites/);reload();
   tap(1290,475);reload();
-  assert.match(scene('indizi743'),lang==='it'?/consumato/:/worn thin/);
-  assert(g.commands.some(q=>q[0]==='img'&&q[1]==='indizi743'&&q[6]===605&&q[7]===605));
+  scene('muso_i745');assert.match(scene('zoccolo_i745'),lang==='it'?/consumato/:/worn thin/);
+  assert(g.commands.some(q=>q[0]==='img'&&q[1]==='zoccolo_i745'&&q[6]===150&&q[7]===0));
   if(reverse)tap(198,466);else tap(1199,930);
-  speak();step(1);
+  scene('cera_i745');reload();speak();step(1);
   assert(g.S.explore6.paths.casa.solved);
   assert.equal(g.S.explore6.paths.casa.at,4);
   assert.match(g.fieldNotes6()[0].body,lang==='it'?/viaggio lungo/:/long journey/);
@@ -152,10 +152,12 @@ for(const lang of ['it','en'])for(const assist of ['adventure','classic','story'
     reload();button('x6exit');assert.equal(g.U.selected,needle);
     tap(1335,500);
   }
-  finish();assert(!g.has(needle));speak();step(4);
+  finish();assert(!g.has(needle));scene('orlo_i745');reload();speak();step(4);
   draw();assert(g.commands.some(c=>c[0]==='img'&&c[1]==='tools'&&c[6]===62&&c[7]===107));
-  use(1110,645,'aila');speak();step(5);
-  use(reverse?272:187,reverse?493:439,'c02s5');speak();
+  use(1110,645,'aila');scene('lettura_i745');
+  for(let i=0;i<5;i++)button('next');
+  scene('copie_i745');reload();speak();step(5);
+  use(reverse?272:187,reverse?493:439,'c02s5');scene('copia_i745');speak();
   assert.equal(g.S.id,'c03');
   // The next visit is the sealed arch by the chapel. Neither the hem,
   // the needle nor the investigation button may survive the transition.

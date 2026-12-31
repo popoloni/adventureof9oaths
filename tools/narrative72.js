@@ -52,7 +52,7 @@ for(const [v,name] of Object.entries(packages)){
    // No optional evidence or local quiz. Both representations must expose
    // the same branches, including the bridge retreat and the closed stable.
    tap('explore6');
-   const d=()=>g.S.explore6.paths.gola;
+   const d=()=>g.S.explore6.paths.fuga;
    for(const k of [3,1,2,1,3,4,5]){
     tap('x6to:'+k);assert.equal(d().at,k);reload();
    }

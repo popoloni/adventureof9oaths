@@ -11,7 +11,7 @@ const res=path.join(dist,'UltimoRomano.swiftpm','Resources');
 const source=fs.readFileSync(path.join(res,'gioco.js'),'utf8');
 const html=fs.readFileSync(path.join(dist,'02_UltimoRomano.html'),'utf8');
 assert(html.includes(source.trim()),'offline HTML and Swift must contain the same game');
-for(const name of [...'abcdefghi'].map(k=>'vallo741'+k).concat('world0')){
+for(const name of [...'abcdefghi'].map(k=>'vallo741'+k).concat('world0','varco_i745','lampada_i745','nodo_i745','cortina_i745')){
   const image=fs.readFileSync(path.join(res,name+'.webp'));
   assert.equal(image.toString('ascii',8,12),'WEBP',name);
   assert(html.includes('"'+name+'":"'+image.toString('base64')+'"'),'missing or different HTML image '+name);
@@ -23,7 +23,7 @@ function play(lang,guided){
   const g=vm.createContext({persist(s){auto=s;return true;}});
   game.runInContext(g);
   assert.equal(g.book.volume,2);
-  assert.equal(g.book.revision,'7.4.4');
+  assert.equal(g.book.revision,'7.4.5');
   const steps=g.storyData[0].steps;
   function tap(x,y){
     g.event('down',1,x,y,g.T+1);g.event('up',1,x,y,g.T+45);
@@ -64,12 +64,12 @@ function play(lang,guided){
     // Exact order detects later scenes leaking into the current frame.
     const visible=[];
     for(const c of g.commands){
-      if(c[0]!=='img'||!/^(world0|vallo741[a-i])$/.test(c[1]))continue;
+      if(c[0]!=='img'||!/^(world0|vallo741[a-i]|[a-z]+_i745)$/.test(c[1]))continue;
       assert(c[4]>0&&c[5]>0,'empty illustration '+c[1]);
       if(!visible.includes(c[1]))visible.push(c[1]);
     }
-    assert.deepEqual(visible,Array.from(expected,k=>k==='0'?'world0':'vallo741'+k),where);
-    if(['i','b','bf','d'].includes(expected)){
+    assert.deepEqual(visible,expected==='lampada_i745'?['vallo741b',expected]:expected.endsWith('_i745')?[expected]:Array.from(expected,k=>k==='0'?'world0':'vallo741'+k),where);
+    if(['i','b','bf','d','lampada_i745'].includes(expected)){
       // Each carving has a local origin, scale and rotation. Count origins,
       // not strokes: the eighth mark has two strokes, each with a shadow.
       const positions=[],cmd=g.commands;
@@ -141,10 +141,10 @@ function play(lang,guided){
   speech(undefined,['a']);
   staging(true);
   room(0,'a');touch('c00x0');speech('c00x0',['a','a']);
-  room(0,'a');touch('c00s0');speech('c00s0',['e','e','e','i']);
+  room(0,'a');touch('c00s0');speech('c00s0',['e','e','e','varco_i745']);
   room(1,'i');touch('c00s1');assert(g.has(lamp));speech('c00s1',['b','b']);
   room(2,'b');select(lamp);touch('c00s2','lamp');assert(!g.has(lamp));
-  speech('c00s2',['bf','bf','bf']);
+  speech('c00s2',['lampada_i745','bf','bf']);
   const q=steps[3];
   for(const answer of [1-q.right,q.right]){
     room(3,'b');touch('decimus');
@@ -169,7 +169,7 @@ function play(lang,guided){
     assert(words().includes(g.tr(steps[5].goal)),'missing beam instruction');
   }else select(rope);
   touch('c00s5','line');assert(g.f('c00s5')&&!g.has(rope));
-  speech('c00s5',['g','g','g','g','g','g','d','h','0']);
+  speech('c00s5',['g','nodo_i745','nodo_i745','nodo_i745','g','g','d','h','cortina_i745']);
   assert.equal(g.S.id,'c01');assert.equal(g.heroId(),'einar');
   assert.equal(g.U.talk.index,0);assert(!g.has(rope));
   console.log('PASS prologue',lang,guided?'guided tap':'manual rope',{loads,taps});
