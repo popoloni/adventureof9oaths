@@ -32,13 +32,25 @@ for(const pkg of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
         const room=a.room?.(i,g.page().ch,site)||a.sites[i][1];
         if(g.episodeFloors?.[room]||g.expeditions6.views[room]){
           const shadow=g.commands.find(op=>op[0]==='oval'&&op[5]==='#030d17a6');
-          // Only the two close-ups of Domnall's ledger and the cart wheel
-          // deliberately fill the screen. Aila is looking straight at them.
+          // A reconstruction fills the screen. Do not lay a walking player
+          // across either a close-up or a scene illustrated at another scale.
           if(v===2&&a.id==='caithness'&&(i===2||i===4)){
             assert.equal(room,'carro744');
             assert(!shadow&&a.reconstruction(g.page().ch),at+' missing close-up');
             assert(g.commands.some(op=>op[0]==='img'&&op[1]===room&&op[4]===1500&&op[5]===1000&&op[8]>0&&op[8]<900));
             return;
+          }
+          if(v===5){
+            const insert=a.id==='voci'&&i===6&&g.page().ch>=13?'vicolo744':
+              a.id==='voci'&&i===0&&g.f('c15s4')?'incendio744':
+              a.id==='flotta'&&i===(g.f('c18s0')?4:5)?'ragazzi744':null;
+            if(insert){
+              assert.equal(room,insert);
+              assert(!shadow&&a.reconstruction(g.page().ch),at+' missing reconstruction '+insert);
+              assert(g.commands.some(op=>op[0]==='img'&&op[1]===room&&op[4]===1500&&op[5]===1000));
+              newLocations.add(v+'/'+room);
+              return;
+            }
           }
           assert(shadow,at+' no foot contact');
           const y=shadow[2]+2;
@@ -202,5 +214,5 @@ for(const pkg of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
   }
 }
 assert.equal(counts.books,6);assert(counts.follow>0);
-counts.newViews=newLocations.size;assert.equal(counts.newViews,59,[...newLocations].join(' '));
+counts.newViews=newLocations.size;assert.equal(counts.newViews,139,[...newLocations].join(' '));
 console.log('PASS exploration IT + EN',counts);

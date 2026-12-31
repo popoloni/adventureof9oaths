@@ -1,0 +1,92 @@
+// III · The notebook, the active objective and an unequipped tap all refer
+// to the same physical object. Names and recipe ids survive older saves.
+;(function(){
+  var clues={
+    c00s1:['Sul leggio a destra, sopra la copia di riferimento.','On the lectern to the right, on top of the reference copy.'],
+    c00s2:['Ora posso leggere la pagina che il pane copriva.','I can read the page the bread was covering now.'],
+    c00s3:['Il rocchetto rosso è nell’angolo del dettaglio delle copie.','The red spool is in the corner of the close view of the copies.'],
+    c00s4:['Scegli il filo nella borsa e tendilo sulle pagine a destra.','Select the thread in the bag and stretch it over the pages on the right.','Misura lo spazio fra le clausole','Measure the space between clauses'],
+    c01s0:['Tocca la punta rocciosa a sinistra della Casa, oltre la prua.','Touch the rocky point just left of the House beyond the bow.'],
+    c01s1:['Prendi il remo di governo, inclinato sulla destra. Basta un tocco.','Take the steering oar leaning on the right. One tap is enough.','Correggi la rotta al timone','Correct the course at the helm'],
+    c01s3:['Sigurd aspetta nella seconda barca, a sinistra.','Sigurd waits in the second boat on the left.'],
+    c02s0:['La lastra è sul tavolo a destra. Guarda i tratti più sottili.','The slab is on the table to the right. Look for the thinner strokes.'],
+    c02s2:['Tocca una volta la lastra incisa, poi esamina le tre tracce dell’Eco.','Tap the carved slab once. Examine the three traces in the Echo.','Ascolta l’Eco della lastra','Listen to the Echo of the slab'],
+    c02s3:['La coppa d’acqua è sul lato destro della lastra.','The cup of water is on the right of the slab.'],
+    c02s4:['Scegli l’acqua nella borsa e portala a Otryg, accanto al tavolo.','Choose the water in your bag and take it to Otryg beside the table.','Verifica i solchi con Otryg','Test the grooves with Otryg'],
+    c02s5:['Ora puoi riferire ad Aila quello che hai verificato.','Tell Aila what you have been able to check.','Rispondi ad Aila','Answer Aila'],
+    c03s1:['Guarda le spire di corda sopra i sacchi a destra.','Look at the coiled rope over the sacks on the right.'],
+    c03s3:['Esamina la toppa nel dettaglio della vela.','Inspect the patch in the close view of the sail.'],
+    c03s4:['Sul pontile, sotto i sacchi, c’è la tavoletta del conto.','The accounts tablet is on the quay below the sacks.'],
+    c04s0:['Recupera il foglio presso il seggio, a destra del focolare.','Retrieve the page by the seat to the right of the hearth.'],
+    c04s1:['Scegli la testimonianza nella borsa e mostrala a Sigurd, a sinistra.','Select the testimony in your bag and show it to Sigurd on the left.','Mostra il foglio a Sigurd','Show Sigurd the page'],
+    c04s3:['Prendi il sigillo a destra del foglio.','Take the seal to the right of the sheet.'],
+    c04s4:['Dalla borsa applica il sigillo alla copia vicino al seggio.','From the bag apply the seal to the copy beside the seat.','Sigilla la copia datata','Seal the dated copy'],
+    c04s5:['I dodici giorni sono passati. Rompi la cera sulla lettera.','Twelve days have passed. Break the wax on the letter.'],
+    c05s2:['Sul banco dei conti, vicino alla bilancia, c’è una mezza moneta.','A half coin lies by the scales on the accounts desk.'],
+    c05s3:['Raccogli lo stilo accanto ai conti.','Pick up the stylus beside the accounts.'],
+    c05s4:['Scegli lo stilo nella borsa. Tocca la pagina aperta a sinistra della bilancia.','Choose the stylus in the bag. Touch the open page to the left of the scales.','Scrivi l’impegno per Aila','Write your pledge to Aila'],
+    c06s0:['Raccogli la pedina bianca davanti alle lettere, nel riquadro a destra.','Take the white piece in front of the letters in the panel on the right.'],
+    c06s1:['Scegli la pedina e tocca la cucitura sul fondo della sacca, a sinistra delle lettere.','Select the piece and tap the seam on the pouch to the left of the letters.','Confronta pedina e sacca','Compare the piece and pouch'],
+    c06s2:['Le lettere sigillate sono fra la sacca e la pianta.','The sealed letters lie between the pouch and the plan.'],
+    c06s3:['Osserva il disegno all’estrema destra del riquadro.','Look at the drawing at the far right of the panel.'],
+    c07s3:['Il dado è sul baule, accanto alla borsa aperta.','The die lies on the chest next to the open bag.'],
+    c07s4:['Scegli il dado nella tua borsa e riponilo nella sacca aperta sul baule.','Select the die in your inventory and pack it in the open bag on the chest.','Metti il dado nella sacca','Pack the die'],
+    c07s5:['Esci dalla porta aperta in fondo al dormitorio. La sala è oltre il cortile.','Leave through the open door at the end of the dormitory. The hall is across the yard.'],
+    c08s0:['Apri i rotoli sigillati sul tavolo del consiglio.','Open the sealed rolls on the council table.'],
+    c08s2:['La tavoletta è sul tavolo dei patti, a destra.','The tablet is on the table to the right of the agreements.'],
+    c08s3:['Prendi la tavoletta dalla borsa e mostrala a Runa, a sinistra.','Take the tablet from your bag and show it to Runa on the left.','Sottoponi la pena a Runa','Show the sentence to Runa'],
+    c09s0:['Cerca il foglio accanto alla candela sul tavolo a destra.','Find the page beside the candle on the right-hand table.'],
+    c09s1:['Il carbone è all’estremità destra del tavolo.','The charcoal lies at the right end of the table.'],
+    c09s3:['Scegli il conteggio nella borsa e applicalo alla tabella sul leggio centrale.','Select the corrected count and apply it to the table of bearings on the centre lectern.','Decifra le direzioni di Astrid','Decode Astrid’s bearings'],
+    c09s4:['Guarda la carta sul leggio. In Esplora puoi confrontare i due corsi d’acqua.','Inspect the chart on the lectern. Explore lets you compare the two waterways.'],
+    c10s0:['Ai piedi del pilastro inciso, a sinistra dell’ingresso.','At the foot of the carved pillar to the left of the entrance.'],
+    c10s1:['Scegli la corda nella borsa e tocca i Marchi sul pilastro sinistro.','Choose the rope in your bag and touch the Marks on the left pillar.','Misura le tre sequenze','Measure the three sequences'],
+    c10s3:['Segui la traccia pallida sul pavimento sotto la lampada.','Follow the pale mark on the floor beneath the lamp.'],
+    c10s4:['Il panno è sul bordo di pietra sotto la nicchia.','The cloth is on the stone ledge under the recess.'],
+    c10s5:['Scegli il panno e tocca le due tavolette nella nicchia a destra.','Choose the cloth and touch the two boards in the right-hand recess.','Proteggi le tavolette','Protect the boards'],
+    c11s0:['Il fascicolo asciutto è sul leggio centrale.','The dry bundle is on the central lectern.'],
+    c11s1:['Prendi il foglio dal leggio, sotto gli scaffali.','Take the sheet from the lectern below the shelves.'],
+    c11s2:['Scegli la trascrizione. Confrontala con il libro sul tavolo a destra.','Select the transcript. Compare it with the book on the right-hand table.','Confronta la versione della Casa','Compare the House version'],
+    c12s0:['Leggi il foglio sulla scrivania a destra del letto.','Read the order on the desk to the right of the bed.'],
+    c12s1:['Dalla borsa mostra l’ordine a Haldor, accanto al letto.','From your bag, show the order to Haldor beside the bed.','Mostra l’ordine a Haldor','Show Haldor the order'],
+    c12s2:['Confronta le date nel registro aperto sulla scrivania.','Compare the dates in the ledger now open on the desk.'],
+    c12s4:['Segui con lo sguardo la porta che Sigurd ha controllato. Ricostruisci la notte della fuga.','Look at the door Sigurd checked. Reconstruct the night of the escape.'],
+    c13s0:['Entra nel deposito a destra del mercato, dietro le grandi vele appese.','Enter the loft on the right of the market, behind the hanging sails.'],
+    c13s3:['Recupera la lista dal tavolo sotto lo scudo.','Recover the list from the desk under the shield.'],
+    c13s4:['Seleziona la lista nella borsa. Sali sulla nave a destra, toccando lo scafo o la passerella.','Select the list in your bag. Board the ship on the right by touching its hull or gangplank.','Porta la lista a bordo','Take the list aboard'],
+    c14s1:['Raccogli il carbone sul barile davanti alla tettoia.','Pick up the charcoal on the barrel in front of the shed.'],
+    c14s2:['Prendi il carbone dalla borsa e traccia il percorso sulla tavoletta, sul barile.','Take the charcoal from your bag and draw the route on the tablet on the barrel.','Disegna la via di fuga','Draw the escape route'],
+    c14s3:['La leva è inclinata contro il barile ai piedi della scala.','The bar leans on the barrel at the foot of the stairs.'],
+    c14s4:['Scegli la leva nella borsa e forza la porta chiusa a destra.','Choose the bar in your bag and force the closed door to the right.','Apri la porta bassa','Open the low door'],
+    c14s5:['Halli è ai piedi della scala, a sinistra del passaggio.','Halli is at the foot of the stairs to the left of the opening.'],
+    c15s1:['Tocca le barche nel porto in fiamme. Confronta segnali e presìdi prima di dare l’ordine.','Tap the boats in the burning harbour. Compare signals and posts before giving the order.'],
+    c15s4:['Raggiungi la donna che aspetta sulla destra, fra le rovine.','Go to the woman waiting on the right among the ruins.'],
+    c15s5:['Prendi la tavoletta dal registro sul molo, a destra.','Take the tablet from the ledger on the right of the quay.'],
+    c16s0:['Raccogli il rocchetto rosso sul tavolo annerito, a destra.','Take the red spool on the blackened table to the right.'],
+    c16s1:['Scegli la lana e tocca le copie sul tavolo.','Select the wool and touch the copies on the table.','Collega le copie','Link the copies'],
+    c16s2:['Esamina la prima colonna, quella del Vallo.','Examine the first column, from the Wall.'],
+    c16s3:['Segui il filo dalla Camera fino alla versione della Casa sulla destra.','Follow the thread from the Chamber to the House version on the right.'],
+    c17s0:['Recupera i fogli dal leggio a destra dell’assemblea.','Take the pages from the lectern to the right of the assembly.'],
+    c17s1:['Dalla borsa consegna a Einar le prove sulla clausola.','Give Einar the evidence for the clause from your bag.','Consegna le prove a Einar','Give Einar the evidence'],
+    c17s2:['Prendi dal leggio i nomi da tenere separati.','Take the names to be kept separate from the lectern.'],
+    c17s3:['Scegli i nomi e affidali a Lucius, in abito scuro.','Select the names and entrust them to Lucius, in dark robes.','Affida i nomi a Lucius','Entrust the names to Lucius'],
+    c17s4:['Tocca il foglio accanto alla pietra sul leggio.','Touch the page beside the stone on the lectern.'],
+    c18s0:['Prendi la corda dal baule aperto a sinistra.','Take the line from the open chest to the left.'],
+    c18s1:['Scegli la corda nella borsa. Tocca una delle due finestre nella nuova parete.','Select the rope in your bag. Touch either window in the new wall.','Misura le finestre','Measure the windows'],
+    c18s3:['La tavoletta di Aila è sulla coperta nell’angolo sinistro.','Aila’s tablet is on the blanket in the left corner.'],
+    c18s4:['Guarda la nave con la vela verde che lascia il porto.','Look at the ship with the green sail leaving the harbour.'],
+    c19s2:['Sfila la pagina dal pacco legato sul tavolo a destra.','Slip the page out of the tied parcel on the right-hand table.'],
+    c19s3:['Scegli la pagina dalla borsa e segui la rotta sulla carta a destra.','Choose the page in your bag and follow the route on the map on the right.','Ricostruisci la rotta','Reconstruct the route'],
+    c19s4:['Segui la rotta fino al bordo destro della carta.','Follow the route all the way to the right edge of the chart.']
+  };
+  storyData.forEach(function(c){
+    c.steps.forEach(function(a,i){
+      var v=clues[a.flag];if(!v)return;
+      a.hint=casePhrase(v[0],v[1]);
+      if(v[2])a.goal=casePhrase(v[2],v[3]);
+      scenes[c.id].tasks[i]=[a.flag,a.goal,a.hint];
+    });
+  });
+  var fallback=actionPrompt;
+  actionPrompt=function(a){return a&&a.need&&a.hint?a.hint:fallback(a);};
+})();

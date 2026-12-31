@@ -5,7 +5,8 @@
   pages:[{
    question:t('Il fumo e il sangue li ricordo già. Come posso proteggere il ricordo di quella notte?','I remember the smoke and blood already. How can I keep that memory safe?'),
    focusCount:2,draw:function(p,button){
-    icon('legno',448,449,337);
+    draw('save');draw('clip',70,249,543,414,16);
+    draw('img','approdo744',70,249,543,414,0,94,340,259);draw('restore');
     button('beam0',caseL('Cerca conferma nel legno','Seek confirmation in the wood'),991,375,661,p.focus===0);
     button('beam1',caseL('Abbassa la mano','Lower your hand'),991,523,661,p.focus===1);
    },
@@ -13,7 +14,7 @@
    ready:function(p){return p.focus===1;},
    caption:function(p){
     return p.focus===0?t('Riconoscerei il fumo anche se non fosse rimasto nulla in questa trave. A cosa mi servirebbe?','I would recognise smoke even if this beam held nothing. How could that help?'):
-      p.focus===1?t('Posso registrare il ricordo come mio. Svan mi sta porgendo il carbone.','I can record it as my own memory. Svan is holding out the charcoal.'):
+      p.focus===1?t('Posso registrare il ricordo come mio. Svan ha lasciato il carbone sul banco.','I can record it as my own memory. Svan left the charcoal on the desk.'):
         t('Conosco questa trave da prima che bruciasse.','I knew this beam before it burned.');
    },
    hints:[t('Pensa a ciò che conoscevi prima di sbarcare.','Think about what you knew before landing.'),t('Per verificare serve una fonte diversa.','You need a different source to verify this.'),t('Abbassa la mano. Conserva il ricordo.','Lower your hand. Keep the memory.')],confirm:t('Torna da Svan','Return to Svan')

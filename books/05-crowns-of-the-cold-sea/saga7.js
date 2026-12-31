@@ -20,17 +20,17 @@
 
  // A refrain loses its qualification. The comparison can start on either side.
  board('c05s3',t('Le parole fuori dalla sala','Beyond the hall'),voice,{
-   question:t('Ascolta entrambe le versioni. Che cosa manca in cortile?','Hear both versions. What has gone missing in the yard?'),
+   question:t('Come cambia il ritratto di Sigurd nel canto del cortile?','How does the yard’s version change the way Sigurd sounds?'),
    sites:2,focusCount:4,
    draw:function(p,b){
-     stage(p.focus===1?'cortile':'sala','yrsa');draw('restore');
+     stage(p.focus===1?'cortile':'canto744','yrsa');draw('restore');
      if(p.seen&1)banner(459,298,766,l('Tavola  ·  Sigurd sa il prezzo del giorno dopo.','Table  ·  Sigurd knows the price of the day after.'));
      if(p.seen&2)banner(459,611,766,l('Cortile  ·  Leif sa il volto, Sigurd il prezzo.','Yard  ·  Leif knows the face, Sigurd the price.'));
      choice(b,'table',t('Alla tavola','At the table'),0,p.focus===0);
      choice(b,'yard',t('Esci in cortile','Out to the yard'),1,p.focus===1);
      if(p.seen===3){
-       choice(b,'face',t('«Il volto»','“The face”'),2,p.focus===2);
-       choice(b,'margin',t('«Del giorno dopo»','“Of the day after”'),3,p.focus===3);
+       choice(b,'face',t('Sembra più generoso','He seems more generous'),2,p.focus===2);
+       choice(b,'margin',t('Sembra fare solo i conti','He just counts the cost'),3,p.focus===3);
      }
    },
    tap:function(p,id){
@@ -39,10 +39,10 @@
      p.focus=n;if(n<2)p.seen|=1<<n;
    },
    ready:function(p){return p.seen===3&&p.focus>=2;},
-   check:function(p){if(p.focus===2)return t('Il volto si sente ancora fuori. Cosa dicevo del prezzo?','The face is still there outside. What did I sing about the price?');},
-   caption:function(p){return p.focus===3?t('Senza quelle parole pare che Sigurd pensi solo al denaro.','Without those words Sigurd seems to care only about money.'):t('Yrsa • Con il carbone posso segnare sul margine la parte perduta.','Yrsa • I can mark the lost words in charcoal in the margin.');},
-   confirm:t('Segna sul margine','Mark the margin'),
-   hints:[t('Le due voci si alternano fuori.','Two voices alternate outside.'),t('Quale verso ha perso il futuro?','Which line lost its future?'),t('Segna «del giorno dopo».','Mark “of the day after”.')]
+   check:function(p){if(p.focus===2)return t('Leif ricorda il volto. A Sigurd, in cortile, cosa resta?','Leif remembers the face. What is left for Sigurd in the yard?');},
+   caption:function(p){return p.focus===3?t('Resta il prezzo. Sulla tavoletta posso ricostruire il verso intero.','Only the cost is left. I can restore the full verse on the tablet.'):t('Yrsa • Con il carbone posso segnare sul margine la parte perduta.','Yrsa • I can mark the lost words in charcoal in the margin.');},
+   confirm:t('Prendi il carbone','Take the charcoal'),
+   hints:[t('Le due voci si alternano fuori.','Two voices alternate outside.'),t('Fuori si canta ancora il prezzo, ma di che cosa?','Outside they still sing about the cost, but of what?'),t('A Sigurd è rimasto solo il conto.','All Sigurd has left is the bill.')]
  });
 
  // Sideways parallax in the merchant's glass. Recognition requires neither
@@ -52,19 +52,19 @@
    focusCount:4,
    draw:function(p,b){
      var side=p.focus>0,bag=p.focus>1,scar=p.focus===3;
-     stage('luogo6a');
+     stage('stoffe744');
      // A change in the viewing angle reveals the alley in the polished
      // glass. Retain the same door jamb as the reference for both shots.
      box(184,210,1132,530,16,'#391e10c2','#371807',6);
      box(198,203,1104,509,12,'#825033','#d6ab67',7);
      box(215,218,1070,477,6,'#281e15','#52311e',7);
      draw('save');draw('clip',229,232,1042,448,5);
-     draw('img','luogo6b',229,232,1042,448,side?240:58,113,515,222);
+     draw('img','vicoloMercato744',229,232,1042,448,side?160:0,158,620,267);
      if(bag){
        oval(893,650,72,14,'#170e0a93');
        actBody('astrid',893,650,359,-1,0,false,false,actorSeed('astrid'),false);
      }
-     icon('sacca',side?774:1139,bag?537:490,136);
+     icon('borselloV',side?774:1139,bag?537:490,136);
      box(229,232,1042,448,3,'#26738a29');
      poly([240,232,495,232,791,680,616,680],'#dcf7ff1a');
      line([914,232,1197,680],'#ffffff23',6);
@@ -142,8 +142,9 @@
      var k=p.focus<0?p.choice:p.focus;
      if(k===3)plateV74(3,56,251,810,408);
      else{
-       stage(['focolare','ovest','porto'][k],'einar');
-       icon('lettera',843,663,156);
+       stage(['halla744','luogo6b','approdo744'][k]);
+       actBody('einar',k===0?1023:511,836,455,k===0?-1:1,0,false,false,actorSeed('einar'),false);
+       icon('lettera',k===0?915:621,609,114);
        draw('restore');
      }
      var names=[t('Famiglia','Family'),t('Cantiere','Shipyard'),t('Rematori','Rowers')];
@@ -184,7 +185,7 @@
    draw:function(p,b){
      if(p.focus>0)draw('img','scena6_3',57,251,812,406);
      else if(p.focus===0){
-       stage('luogo6b','einar');draw('restore');
+       stage('ingrid744','einar');draw('restore');
      }else draw('img','scena6_2',56,251,810,408,587,295,434,217);
      choice(b,'street',t('Segui la strada','Follow the road'),0,p.focus===0);
      if(p.focus>=0)choice(b,'door',t('Bussa da Ingrid','Knock at Ingrid’s'),1,p.focus===1);
