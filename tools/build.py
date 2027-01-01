@@ -84,6 +84,11 @@ def build(volume,originals=None):
             text = re.sub(r"(?ms)^ *// BEGIN romano745\n.*?^ *// END romano745\n", "", text)
         if p.suffix == ".swift" and meta.get("volume") != 5:
             text = re.sub(r"(?ms)^ *// BEGIN counters744\n.*?^ *// END counters744\n", "", text)
+        if "// BEGIN editor746" in text:
+            def choose_editor(match):
+                current, _, original = match[1].partition("        // ELSE editor746\n")
+                return current if volume == "02-the-last-roman" else original
+            text = re.sub(r"(?ms)^ *// BEGIN editor746\n(.*?)^ *// END editor746\n", choose_editor, text)
         if "// BEGIN stride" in text:
             def choose_stride(match):
                 active, _, classic = match[1].partition("    // ELSE stride\n")
@@ -151,14 +156,14 @@ def build(volume,originals=None):
             raise ValueError(f"{volume}: missing walk assets or polygon renderer")
         payload["walkAtlas74"]=walk_profiles(engine,meta,payload["cast"])
         sources.append(engine/"stride"/"ensemble.js")
-    if meta.get("revision") in ("7.3","7.4","7.4.1","7.4.2","7.4.3","7.4.4","7.4.5"):
+    if meta.get("revision") in ("7.3","7.4","7.4.1","7.4.2","7.4.3","7.4.4","7.4.5","7.4.6"):
         payload["reviewSeeds73"]=data(src/"review73.json")
         # 7.4.5 records the prologue after all book-specific dialogue edits.
         if meta["volume"] == 2 and meta["revision"] in ("7.4.1","7.4.2","7.4.3","7.4.4"):
             prologue_review(payload)
         sources.extend([engine/"compatibility"/"review-seeds73.js",
                         engine/"review"/"diary73.js",engine/"review"/"review73.js"])
-        if meta.get("series") and meta["revision"] in ("7.4","7.4.1","7.4.2","7.4.3","7.4.4","7.4.5"):
+        if meta.get("series") and meta["revision"] in ("7.4","7.4.1","7.4.2","7.4.3","7.4.4","7.4.5","7.4.6"):
             sources.append(engine/"review"/"episode74.js")
     game="".join("var "+k+"="+json.dumps(v,ensure_ascii=False)+";\n" for k,v in payload.items())
     for p in sources:

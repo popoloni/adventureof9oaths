@@ -92,6 +92,7 @@ function play(source, files, volume, lang, guided) {
       if (guided) button('next');
       else twoFingers(true);
       assert(g.U.talk !== d || d.index > j, 'Dialogue did not advance');
+      require('./puzzle-route.js').funeral(g,button);
     }
   }
   function arrive() {

@@ -77,7 +77,7 @@ for(const pkg of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
     function chapter(c,flags=[]){
       at=v+'/'+lang+'/'+c;
       g.boot('');g.S.lang=lang;g.play();g.enter('c'+String(c).padStart(2,'0'));
-      if(g.U.talk)g.advance(true);
+      if(g.U.talk)g.advance(true);require('./puzzle-route.js').funeral(g);
       if(v===2&&c===5){
         // The channel is open only during the stop. Reach the helm first.
         for(const step of g.episode().steps.slice(0,3)){

@@ -2,12 +2,12 @@
 // Production sources and packages contain no diagnostic or scripting interface.
 import UIKit
 
-private func verify(_ value: Bool, _ why: String) throws {
+func verify(_ value: Bool, _ why: String) throws {
     if !value { throw NSError(domain: "AppleProbe", code: 1, userInfo: [NSLocalizedDescriptionKey: why]) }
 }
 
 @MainActor
-private extension Motore {
+extension Motore {
     func evaluate(_ expression: String) throws -> JSValue {
         guard let result = contesto?.evaluateScript(expression), problema == nil else {
             throw NSError(domain: "AppleProbe", code: 2,
@@ -338,6 +338,11 @@ enum AppleProbe {
                 report["restored74"] = saves.count
                 try progress("12 bilingual story cues and review controls passed")
             }
+            #if QA_EDITOR746
+            try progress("Checking native editor, built-in keys, save and reload")
+            try await Palcoscenico.probeEditor746()
+            report["editor746"] = true
+            #endif
             report["additional"] = extraCount
             report["scenes"] = count
             report["ok"] = true

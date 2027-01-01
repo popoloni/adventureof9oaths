@@ -20,7 +20,7 @@ var trialRoutes6={
  '2/c08s1':'p0 p1 p2 ok turn turn ok',
  '2/c08s2':'go3 go4 go5 ok',
  '2/c08s3':'out guide hold cross ok',
- '2/c09s0':'strings ok p2 p1 p0 ok',
+ '2/c09s0':'p2 p1 p0 ok',
  '2/c09s5':'align dig ok',
  '2/c11s3':'parchment wood ok',
  '2/c12s4':'l0 r1 l1 r2 l2 r0 ok',
@@ -85,6 +85,22 @@ var trialRoutes6={
  '7/c17s5':'cargo keys loseA ok',
  '7/c19s3':'look ok'
 };
+// The opening of Book II, chapter 9 now pauses at the grave. It takes
+// a separate world interaction to open the hearth Echo on the next day.
+function playFuneral746(g,button){
+  if(g.book.volume!==2 || g.S.id!=='c09' || g.U.panel!=='trial6' ||
+     g.U.trial6!=='c09s0' || g.S.trials6.c09s0.index!==0)return false;
+  const press=button||function(id){
+    g.paint();
+    const t=g.targets.find(q=>q.id===id);
+    if(!t)throw Error('Missing funeral control '+id);
+    g.click(id,t.x+t.w/2,t.y+t.h/2);
+  };
+  press('t6:strings');press('t6:ok');
+  if(g.U.panel||!g.U.talk||g.f('c09s0'))throw Error('Expected the journey to the Wall');
+  if(!button)g.advance(true);
+  return true;
+}
 function solveTrial6(g,button){
   if(g.U.panel!=='trial6')return;
   var key=g.book.volume+'/'+g.U.trial6;
@@ -104,6 +120,7 @@ function solvePuzzleRoute(g,button){
 }
 if(typeof module!=='undefined'&&module.exports){
   module.exports=solvePuzzleRoute;
+  module.exports.funeral=playFuneral746;
   module.exports.routes=puzzleRoutes;
   module.exports.trials=trialRoutes6;
 }

@@ -139,7 +139,7 @@ for(const lang of ['it','en']){
  }
  assert.equal(illustrations,Object.keys(inserts).length);
  assert.equal(details,Object.keys(samples).length);
- console.log('II 7.4.5 Wall and ports',lang,{steps,details,loads,illustrations,taps});
+ console.log('II 7.4.6 Wall and ports',lang,{steps,details,loads,illustrations,taps});
 }
 if(capture){
  fs.writeFileSync(path.join(capture,'frames.json'),JSON.stringify(frames));

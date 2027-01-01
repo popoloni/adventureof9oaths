@@ -41,7 +41,7 @@ def audit(browser, options, volume, lang):
         taps, saves = 0, 0
         for flag, moves in paths[volume].items():
             trial = next(c for c in g.cases['trials'] if c['flag']==flag)
-            g.open(trial['raw'])
+            g.open(trial.get('funeral') or trial['raw'])
             restored = False
             for key in moves.split():
                 width,height = sizes[taps % len(sizes)]
@@ -53,6 +53,10 @@ def audit(browser, options, volume, lang):
                 g.tap('t6:'+key)
                 taps += 1
                 saved = g.state['boards'][flag]
+                if trial.get('funeral') and key=='ok' and not saved['done']:
+                    assert g.state['talk'] and saved['index']==1
+                    g.open(trial['raw'])
+                    continue
                 if not saved['open']:
                     assert saved['done'] and key=='ok'
                     continue

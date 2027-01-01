@@ -445,12 +445,18 @@ function run(script, assets, lang) {
       context = chapter.id;
       assert.equal(g.S.id, chapter.id);
       assert.equal(g.page().ch, index);
-      assert.equal(g.heroId(), chapter.hero);
+      const burial = g.book.volume === 2 && chapter.id === 'c09';
+      assert.equal(g.heroId(), burial ? 'yrsa' : chapter.hero);
       assert.equal(g.S.room, chapter.room);
       assert(g.S.memory[index] && g.S.seen[chapter.id]);
       assert(!g.S.won);
       assert.equal(g.S.bag.length, 0);
       readSpeech(chapter.intro);
+      if (burial) {
+        assert(require('./puzzle-route.js').funeral(g,button));
+        assert.equal(g.heroId(), chapter.hero);
+        readSpeech();
+      }
       idleMovement();
       gestures();
       button('book'); button('hint');

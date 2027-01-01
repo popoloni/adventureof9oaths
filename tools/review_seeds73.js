@@ -126,7 +126,7 @@ let scenes=0,books=0;
 for(const name of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm')).sort()){
   const source=read(path.join(dist,name,'Resources','gioco.js'));
   const {g,first,order}=record(source);
-  const derived=g.book.volume===2&&['7.4.1','7.4.2','7.4.3','7.4.4','7.4.5'].includes(g.book.revision);
+  const derived=g.book.volume===2&&['7.4.1','7.4.2','7.4.3','7.4.4','7.4.5','7.4.6'].includes(g.book.revision);
   const compiled=derived&&clone(g.reviewSeeds73);
   const data=encode(g,first,order);
   validate(g,first,order,data);

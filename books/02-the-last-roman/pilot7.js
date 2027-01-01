@@ -42,17 +42,21 @@
   trialDraw6=function(){
     var detail=fragments[U.trial6];
     if(U.panel!=='trial6'||!detail)return previousTrial();
-    var p=S.trials6[U.trial6];
-    if(p.index!==detail[0])return previousTrial();
+    var p=S.trials6[U.trial6],funeral=harp();
+    if(!funeral&&p.index!==detail[0])return previousTrial();
     var pages=trialsByStep6[U.trial6].pages,memory=pages[p.index],closeups=detail[2];
-    scenePic(detail[1]);box(0,0,1500,1000,0,'#051324c9');
+    scenePic(funeral?memory.room:detail[1]);box(0,0,1500,1000,0,'#051324c9');
     box(0,0,1500,150,0,night);
     emblem(85,77,90);
-    txt(l('ECO','ECHO')+'   /   '+(p.index+1)+' · '+pages.length,166,42,24,gold,'bold','left',930);
+    var title=funeral?trialText6(memory.label).toUpperCase():
+      U.trial6==='c09s0'?l('ECO · IL VALLO','ECHO · THE WALL'):
+      l('ECO','ECHO')+'   /   '+(p.index+1)+' · '+pages.length;
+    txt(title,166,42,24,gold,'bold','left',930);
     txt(trialText6(memory.title),166,99,48,cream,'book','left',1010);
     ribbon('t6:pause',l('Pausa','Pause'),1330,78,242,83);
     txt(trialText6(memory.question),750,199,32,cream,'bold','center',1360);
-    memory.points.forEach(function(q,i){
+    if(funeral)memory.draw(p,function(id,label,x,y,w){ribbon('t6:'+id,label,x,y,w,83);});
+    else memory.points.forEach(function(q,i){
       var cut=closeups[i],seen=!!(p.seen&(1<<i)),hot=p.focus===i;
       var x=48+478*i;
       draw('save');draw('clip',x,246,448,414,16);
@@ -66,13 +70,15 @@
       zone('t6:p'+i,x,246,448,414);
     });
     box(0,688,1500,312,0,night);line([65,689,1435,689],gold,2);
-    var words=U.trialMsg6?trialText6(U.trialMsg6):(p.focus<0?l('Tocca le tre immagini per ascoltare i ricordi.','Touch the three pictures to hear the memories.'):trialText6(memory.points[p.focus][4]));
+    var words=U.trialMsg6?trialText6(U.trialMsg6):funeral?trialText6(memory.caption(p)):
+      p.focus<0?l('Tocca le tre immagini per ascoltare i ricordi.','Touch the three pictures to hear the memories.'):trialText6(memory.points[p.focus][4]);
     var lines=wrap(words,78);
     lines.forEach(function(s,i){txt(s,750,760+36*(i-(lines.length-1)/2),31,U.trialMsg6?gold:cream,'normal','center',1350);});
     ribbon('t6:back',l('Torna','Back'),174,902,254,83);
     ribbon('t6:hint',l('Indizio','Hint')+'  '+p.help+'/3',475,902,294,83);
     ribbon('t6:reset',l('Riprova','Reset'),827,902,294,83);
-    if(p.seen===7)ribbon('t6:ok',trialText6(memory.confirm),1251,902,389,83,true);
+    if(funeral?memory.ready(p):p.seen===7)ribbon('t6:ok',trialText6(memory.confirm),1251,902,389,83,true);
+    else if(funeral)txt(l('In corso','In progress'),1251,902,33,blue,'book');
     else txt(memory.points.filter(function(q,i){return p.seen&(1<<i);}).length+' / 3',1251,902,35,blue,'book');
     return true;
   };
@@ -348,7 +354,7 @@
     draw('save');draw('clip',47,251,814,415,19);
     draw('img',p.focus===1?'ricordo745':'tomba745',47,251,814,415,0,p.focus===1?116:64,900,459);
     draw('restore');
-    tag(365,292,565,l('Ieri · La tomba di Ketil','Yesterday · Ketil’s grave'));
+    tag(365,292,565,l('La tomba di Ketil','Ketil’s grave'));
     // Index the same carved lyre before the hand, at silence, and wrapped.
     var frame=p.choice===0?1:p.choice===1?2:0;
     draw('save');draw('clip',899,252,557,313,20);
@@ -362,15 +368,19 @@
       button('wrap',l('Riponi l’arpa','Stow the harp'),1322,623,278);
     }
   }
-  storyData[9].intro=scenes.c09.intro='n>'+translated('Il giorno dopo la sepoltura raggiungiamo il Vallo. Oggi Yrsa porta alla cintura il coltello di suo padre.',
+  // Keep the 7.4.5 captions available when resuming an old Wall dialogue.
+  translated('Prima di toccarla ripenso a ieri. Alla tomba di Ketil.','Before touching it I think of yesterday. Of Ketil’s grave.');
+  var farewell=translated('L’ultima pietra è sulla tomba di Ketil. Gli uomini abbassano il capo. Yrsa stringe l’arpa.',
+    'The last stone is in place on Ketil’s grave. The men bow their heads. Yrsa clutches her harp.');
+  storyData[9].intro=scenes.c09.intro='n>'+farewell;
+  var wall='n>'+translated('Il giorno dopo la sepoltura raggiungiamo il Vallo. Oggi Yrsa porta alla cintura il coltello di suo padre.',
     'We reach the Wall the day after the burial. Today Yrsa wears her father’s knife at her belt.')+'|n>'+
     translated('Sotto il muschio Yrsa scopre nove incisioni. Aila le copia. Poco più in là c’è un’altra pietra, liscia, nel focolare.',
-      'Under the moss Yrsa finds nine carvings. Aila copies them. A little further on there’s another stone, smooth, in the hearth.')+'|n>'+
-    translated('Prima di toccarla ripenso a ieri. Alla tomba di Ketil.','Before touching it I think of yesterday. Of Ketil’s grave.');
+      'Under the moss Yrsa finds nine carvings. Aila copies them. A little further on there’s another stone, smooth, in the hearth.');
   var hearth=trialsByStep6.c09s0;
   hearth.choices=3;
   hearth.pages.unshift({
-    title:t('Nessun canto','No song'),label:t('Yrsa · Il ricordo di Einar','Yrsa · Einar’s memory'),
+    room:'tomba745',title:t('Nessun canto','No song'),label:t('Yrsa · Il funerale','Yrsa · The funeral'),
     question:t('Tutti aspettano che tu canti. Che cosa fai, Yrsa?','They are waiting for you to sing. What do you do, Yrsa?'),
     draw:burial,focusCount:2,
     tap:function(p,id){
@@ -380,26 +390,95 @@
     },
     reset:function(p){p.choice=-1;},
     caption:function(p){
-      if(p.choice<0)return account();
+      if(p.choice<0)return t('Yrsa • Papà, se comincio a cantare, gli altri si uniranno a me. Io vorrei sentire ancora la tua voce.',
+                              'Yrsa • Father, if I start singing, the others will join in. I wish I could hear your voice again.');
       if(p.choice===0)return t('Yrsa • Fermo le corde. «Lasciava metà della birra a chi aveva remato più di lui.» Aila mi prende la mano.',
                               'Yrsa • I still the strings. “He left half his beer for whoever rowed harder than him.” Aila takes my hand.');
-      if(p.focus<0)return t('Yrsa • Avvolgo l’arpa nella tela. Mi scivola il mio coltello. Papà mi aveva avvertita.',
-                           'Yrsa • I wrap the harp in cloth. My knife slips. Father warned me.');
+      if(p.focus<0)return t('Yrsa • Avvolgo l’arpa nella tela. Il coltello di papà mi scivola dalla cintura. A destra mi dà proprio fastidio.',
+                           'Yrsa • I wrap the harp in cloth. Father’s knife slips from my belt. It does get in the way on the right.');
       return t('Yrsa • A sinistra, come dicevi. «Russava. E litigava sulle cinture.» Aila mi prende la mano.','Yrsa • On the left, as you said. “He snored. And he argued about belts.” Aila takes my hand.');
     },
     ready:function(p){return p.focus>=0;},
-    confirm:t('Torna al Vallo','Back to the Wall'),
+    confirm:t('Al Vallo','To the Wall'),
     hints:[t('Yrsa vuole il silenzio.','Yrsa wants silence.'),
            t('Può appoggiare una mano sulle corde.','She can rest a hand on the strings.'),
            t('Oppure riponi l’arpa e fissa il coltello alla cintura.','Or put the harp away and fasten the knife to her belt.')]
   });
+  // The funeral and the hearth are separate encounters. Keep both cursor
+  // indices for compatibility with slots, chapter rewinds and partial Echoes.
+  function atGrave(){
+    return S.id==='c09'&&U.talk&&U.talk.lines[0][1]===farewell;
+  }
+  function harp(){
+    return U.trial6==='c09s0'&&S.trials6.c09s0.index===0;
+  }
+  var leaveLine=advance,begin=trialStart6,respond=trialTap6,resume=trialResume6;
+  advance=function(skip){
+    if(!atGrave())return leaveLine(skip);
+    // Both a tap and a two-finger skip finish the line, never Yrsa’s choice.
+    learned(skip?'skip':'dialogo');
+    U.talk=null;
+    begin(storyData[9].steps[0],'');
+  };
+  function prepareEcho(p,choice){
+    Object.assign(p,trialFresh6(),{index:1,choice:choice,open:false});
+  }
+  trialTap6=function(id,x,y){
+    if(U.panel!=='trial6'||!harp())return respond(id,x,y);
+    var p=S.trials6.c09s0;
+    if(id==='t6:back'){
+      // Re-read the line without appending duplicate entries to the log.
+      p.open=false;U.trial6='';U.trialMsg6=null;panel('');
+      U.talk={lines:lines(scenes.c09.intro),index:0,next:''};save();
+    }else if(id==='t6:ok'&&hearth.pages[0].ready(p)){
+      prepareEcho(p,p.choice);
+      U.trial6='';U.trialMsg6=null;panel('');
+      say(wall,'','c09wall');
+    }else return respond(id,x,y);
+    return true;
+  };
+  trialResume6=function(){
+    // A previous edition let the player close the harp while at the Wall.
+    // Resume an unfinished gesture without interrupting a move or a map.
+    var p=S.trials6&&S.trials6.c09s0;
+    if(S.id==='c09'&&p&&p.index===0&&p.choice>=0&&!p.open&&!U.panel&&!U.talk&&
+       !U.walk&&!U.reach&&!(S.explore6&&S.explore6.active))p.open=true;
+    resume();
+  };
+  trialStart6=function(step,item){
+    if(step.flag==='c09s0'&&!restoringChoice&&!f(step.flag)&&!item){
+      // Already at the Wall in an older save, possibly walking to the
+      // stone. Never trigger the harp there or fabricate a choice for Yrsa.
+      var all=S.trials6||(S.trials6={}),p=all.c09s0||(all.c09s0=trialFresh6());
+      if(p.index===0&&!p.done&&!harp())prepareEcho(p,p.focus>=0?p.choice:2);
+    }
+    return begin(step,item);
+  };
+  var farewellGoal=translated('Accompagna Yrsa nell’addio a Ketil','Stand by Yrsa as she says goodbye to Ketil');
+  var echoGoal=translated('Ascolta l’Eco del focolare','Listen to the Echo of the hearth');
+  var aim=task,caption=objective,actor=heroId;
+  task=function(){
+    if(atGrave()||harp())return ['c09s0',farewellGoal,trialText6(hearth.pages[0].hints[0])];
+    if(U.trial6==='c09s0')return ['c09s0',echoGoal,trialText6(hearth.pages[1].hints[0])];
+    return aim();
+  };
+  objective=function(){
+    return atGrave()||U.trial6==='c09s0'?tr(task()[1]):caption();
+  };
+  heroId=function(){return atGrave()||harp()?'yrsa':actor();};
   var notes=fieldNotes6;
   fieldNotes6=function(){
     var rows=notes(),d=S.trials6&&S.trials6.c09s0;
-    if(d&&d.index>0&&d.choice!==2)rows.unshift({
-      title:d.choice?l('Yrsa · Il coltello','Yrsa · The knife'):l('Yrsa · Le corde ferme','Yrsa · The silent strings'),
-      body:account()
-    });
+    if(d&&d.index>0&&d.choice!==2){
+      rows.unshift({title:l('Einar · La gola','Einar · The gorge'),body:account()});
+      rows.unshift({
+        title:d.choice?l('Yrsa · Il coltello','Yrsa · The knife'):l('Yrsa · Le corde ferme','Yrsa · The silent strings'),
+        body:d.choice?l('Ho riposto l’arpa e fissato il coltello di papà a sinistra, come diceva lui.',
+                        'I put the harp away and fastened Father’s knife on my left, just as he told me.'):
+                      l('Ho fermato le corde. Ho raccontato di quando papà divideva la birra con chi remava più di lui.',
+                        'I stilled the strings. I told them how Father shared his beer with whoever rowed harder than him.')
+      });
+    }
     return rows;
   };
 
@@ -408,6 +487,10 @@
   var previous=upgradeSave;
   upgradeSave=function(q){
     q=previous(q);
+    // Keep an old three-line introduction at the Wall on the same line
+    // and painting. Its last line pictured the grave as a memory.
+    if(q&&q.id==='c09'&&q.talk&&Array.isArray(q.talk.lines)&&q.talk.lines.length===3&&
+       q.talk.lines[0].join('>')===wall.split('|')[0])q.talk.step74='c09wall';
     if(!q||q.pilot7!==undefined)return q;
     function move(s){
       var p=s&&s.trials6&&s.trials6.c09s0;

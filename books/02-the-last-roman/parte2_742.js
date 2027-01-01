@@ -194,7 +194,7 @@
     if(key==='c08s4'&&n===6)return tableau(function(){
       draw('img','luoghi742',0,0,1500,750,0,580,768,384);
     });
-    if(key==='c09'&&n===1||key==='c09s1'&&n===4||key==='c09s3')return tableau(marks);
+    if(key==='c09wall'&&n===1||key==='c09s1'&&n===4||key==='c09s3')return tableau(marks);
     if(key==='c09x0')return tableau(function(){
       stage('rovine');person('yrsa',573,829,439,1);
       person('fionn',932,840,439,-1,n===1);

@@ -182,8 +182,10 @@
         if(j===6)return compare();
         break;
       case 'c09':
+        return show('tomba745',98);
+      case 'c09wall':
         if(j===0)return show('soglia745',112);
-        if(j===2)return show('tomba745',98);
+        if(j===2)return show('tomba745',98); // unfinished 7.4.5 flashback
         break;
       case 'c09x0':return show('veglia745',120);
       case 'c09s5':if(!j)return show('scavo745',88);break;

@@ -85,11 +85,13 @@ for(const lang of ['it','en'])for(const detour of [false,true]){
   g.advance(false);reload();assert.equal(g.U.talk.index,2);
   assert(g.commands.some(c=>c[1]==='scena6_2'));
   assert(g.S.album6.includes(2));g.advance(true);
-  assert.equal(g.S.id,'c09');g.advance(true);open(0);reload();
+  assert.equal(g.S.id,'c09');g.advance(true);reload();
   const branch=detour?/dardi|darts/:/ferito|wounded/;
-  assert.match(frame(),branch);
+  assert.match(frame(),lang==='it'?/Nessun canto/:/No song/);
   tap('strings reset');assert.equal(g.S.trials6.c09s0.choice,-1);
   if(detour)tap('wrap knife ok');else tap('strings ok');
+  assert(!g.f('c09s0')&&g.U.talk&&!g.U.panel);reload();
+  g.advance(true);open(0);assert.equal(g.S.trials6.c09s0.index,1);
   tap('p2');assert.equal(g.S.trials6.c09s0.seen,4);
   // A v6 save in the middle of the hearth Echo must retain its selection.
   const legacy=JSON.parse(g.save());
@@ -101,6 +103,6 @@ for(const lang of ['it','en'])for(const detour of [false,true]){
   assert.equal(migrated.trials6.c09s0.seen,4);assert.equal(migrated.trials6.c09s0.choice,2);
   tap('p1 p0 ok');assert(g.f('c09s0'));reload();
   assert.equal(g.S.trials6.c09s0.choice,detour?1:0);
-  assert.match(g.fieldNotes6()[0].body,branch);
+  assert(g.fieldNotes6().some(n=>branch.test(n.body)));
 }
 console.log('II-A · IT/EN · both paths, blockage, blade, farewell and v6 migration · '+loads+' reloads · '+touches+' touches');

@@ -61,6 +61,7 @@ jobs:
             node "tools/$name.js"
           done
           node tools/prologo741.js dist
+          node tools/funerale746.js dist
           node tools/stage74_23.js
           node tools/stage74_45.js
           node tools/stage74_67.js
@@ -123,9 +124,9 @@ jobs:
           mkdir -p "$TRACES"
           (cd before745 && python3 tools/build.py 02-the-last-roman && node tools/touch-series.js 2)
           # Only II changed in the original 7.4 release (b6a5f72).
-          # Passo iPad changed all seven archives, keeping their names.
+          # Volume II ships separately in 7.4.6. Check the six stable filenames.
           diff <(grep -v '  02_' before745/tools/beta744_all_sha256.txt) <(grep -v '  02_' tools/beta74_original_sha256.txt)
-          diff <(awk '{print $2}' tools/beta74_original_sha256.txt) <(awk '{print $2}' tools/beta74_release_sha256.txt)
+          diff <(awk '$2 !~ /^02_/ {print $2}' tools/beta74_original_sha256.txt) <(awk '$2 !~ /^02_/ {print $2}' tools/beta74_release_sha256.txt)
           node tools/upgrade74.js before745/dist "$TRACES" "$RUNNER_TEMP/extracted" 2 --from744
   webkit:
     runs-on: ubuntu-24.04

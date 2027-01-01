@@ -23,7 +23,7 @@ function play(lang,guided){
   const g=vm.createContext({persist(s){auto=s;return true;}});
   game.runInContext(g);
   assert.equal(g.book.volume,2);
-  assert.equal(g.book.revision,'7.4.5');
+  assert.equal(g.book.revision,'7.4.6');
   const steps=g.storyData[0].steps;
   function tap(x,y){
     g.event('down',1,x,y,g.T+1);g.event('up',1,x,y,g.T+45);

@@ -60,6 +60,7 @@ TEST = """
             while (U.talk) {
                 resume();
                 advance(false);
+                playFuneral746(globalThis);
             }
         }
         function actOn(id, target, item, answer, second) {

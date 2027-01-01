@@ -8,7 +8,7 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  vm.runInContext(fs.readFileSync('dist/'+folder+'/Resources/gioco.js','utf8'),g);
  function start(id){
   g.boot('');g.U.mode='play';g.S.guida=false;g.enter(id);
-  g.advance(true);g.tick(0);g.tick(250);
+  g.advance(true);require('./puzzle-route.js').funeral(g);g.tick(0);g.tick(250);
  }
  function resume(){
   const raw=g.save();assert(raw&&g.boot(raw),'valid snapshot');g.play();g.tick(0);

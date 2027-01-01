@@ -40,7 +40,7 @@ for(const lang of ['it','en']){
   }
   function chapter(c,flags=[]){
     g.boot('');g.S.lang=lang;g.play();g.enter('c'+String(c).padStart(2,'0'));
-    if(g.U.talk)g.advance(true);
+    if(g.U.talk)g.advance(true);require('./puzzle-route.js').funeral(g);
     for(const key of flags)g.S.flags[key]=true;
     if(flags.length)g.settleFeet(false);
     g.tick(600);

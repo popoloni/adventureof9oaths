@@ -21,7 +21,7 @@ const maree=('sveglia stivali cortile2 candela arco domanda v6capo canto riparaz
 const profiles=[[1000/30],[330],[330,250,375,375,250,300]];
 function begin(g,id,fast){
   assert(g.boot(''));g.play();g.enter(id);
-  if(g.U.talk)g.advance(true);
+  if(g.U.talk)g.advance(true);require('./puzzle-route.js').funeral(g);
   g.S.fast=fast;g.frame(1000);
   assert.equal(g.S.id,id);
   g.depart(g.S.x+(g.S.x>750?-468:468),g.S.y);

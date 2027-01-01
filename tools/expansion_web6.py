@@ -87,13 +87,20 @@ boot(''); play();
 for (const c of storyData) {
     if (S.id!==c.id) throw Error('chapter '+c.id);
     speech();
+    let funeral;
+    if (U.panel==='trial6' && U.trial6==='c09s0' && book.volume===2) {
+        funeral=raw;
+        click('t6:strings'); click('t6:ok');
+        if(!U.talk || U.panel || f('c09s0')) throw Error('missing Wall transition');
+        speech();
+    }
     const area = walkingAtlas6.area();
     if (!out.walk && area) {
         // Copy dynamic locations while their own chapter is still active.
         // Deferring access until JSON serialization would use epilogue flags.
         const sites=area.sites.map((row,i)=>{
             const site=Array.from(row);
-            if(['7.4.4','7.4.5'].includes(book.revision) && area.description7)
+            if(['7.4.4','7.4.5','7.4.6'].includes(book.revision) && area.description7)
                 site[3]=area.description7(i,page().ch)||site[3];
             return site;
         });
@@ -106,7 +113,7 @@ for (const c of storyData) {
             const flag = step.flag, spec = trialsByStep6[flag];
             const route = trialRoutes6[book.volume+'/'+flag].split(' ');
             const pages = spec.pages.map(p=>({title:p.title||spec.title, prompt:p.question}));
-            out.trials.push({raw,flag,pages,route});
+            out.trials.push({raw,flag,pages,route,funeral:flag==='c09s0'?funeral:null});
             route.forEach(id=>click('t6:'+id));
         }
         if (U.choices) decision(step.right);
@@ -270,7 +277,7 @@ class Probe:
                         expected = [(1, [0, 0, 1500, 750])]
                     elif index == 1:
                         assert not active and text == "Una lama lo raggiunge."
-                        assert any(op[0] == self.data["images"].index("addio745" if self.data["book"].get("revision") == "7.4.5" else "luogo6a") for op in self.state["painted"])
+                        assert any(op[0] == self.data["images"].index("addio745" if self.data["book"].get("revision") in ("7.4.5","7.4.6") else "luogo6a") for op in self.state["painted"])
                         self.visible(text if self.lang == "it" else self.cases["english"][text])
                         self.capture("strike")
                         self.open(self.saved(), resume=True)
@@ -279,7 +286,7 @@ class Probe:
                         assert active == [2]
                 book = self.data["book"]
                 custom = STAGED.get((book["volume"], speech["key"]), [])
-                shot = custom[index] if book.get("revision") in ("7.4","7.4.1","7.4.2","7.4.3","7.4.4","7.4.5") and index < len(custom) else None
+                shot = custom[index] if book.get("revision") in ("7.4","7.4.1","7.4.2","7.4.3","7.4.4","7.4.5","7.4.6") and index < len(custom) else None
                 if book["volume"] == 2 and book.get("revision") == "7.4.4":
                     # The close-up of the key opens the offer. The album
                     # still records the original full-size scene.
@@ -289,7 +296,7 @@ class Probe:
                         ("c08s4", 5): "rifugio744",
                         ("c08s4", 6): "luoghi742",
                     }.get((speech["key"], index), shot)
-                if book["volume"] == 2 and book.get("revision") == "7.4.5":
+                if book["volume"] == 2 and book.get("revision") in ("7.4.5","7.4.6"):
                     panels = {
                         "c08s3": ["varco745", "cintura745", "ordine745"],
                         "c08s4": ["lotta745", "addio745", None, "dolore745", "dolore745", "luttoCasa745", "guaina745"],
@@ -349,7 +356,7 @@ class Probe:
             assert [i for i, rect in self.images if rect[2:] == [256, 128]] == self.state["album"]
             self.visible(plate["title"])
             self.tap(f"view6:{j}")
-            if j == 4 and self.data["book"].get("revision") == "7.4.5":
+            if j == 4 and self.data["book"].get("revision") in ("7.4.5","7.4.6"):
                 assert self.data["book"]["volume"] == 2
                 assert not self.images
                 assert any(self.data["images"][op[0]] == "offerta_f745" and op[1:5] == [0, 0, 1500, 750]
@@ -366,14 +373,23 @@ class Probe:
         count = 0
         for trial in self.cases["trials"]:
             flag = trial["flag"]
-            self.open(trial["raw"])
             seen = set()
+            if trial.get("funeral"):
+                self.open(trial["funeral"])
+                self.visible(trial["pages"][0]["title"])
+                self.visible(trial["pages"][0]["prompt"])
+                self.capture("trial-c09s0-0")
+                self.tap("t6:hint", "t6:strings", "t6:ok")
+                assert self.state["talk"] and not self.state["panel"]
+                assert not self.state["boards"][flag]["done"]
+                seen.add(0)
+            self.open(trial["raw"])
             for step in trial["route"]:
                 assert self.state["panel"] == "trial6" and self.state["trial"] == flag
                 i = self.state["boards"][flag]["index"]
                 if i not in seen:
                     seen.add(i)
-                    if flag == "c02s0" and self.data["book"]["volume"] == 2 and self.data["book"].get("revision") in ("7.4.3", "7.4.4","7.4.5"):
+                    if flag == "c02s0" and self.data["book"]["volume"] == 2 and self.data["book"].get("revision") in ("7.4.3", "7.4.4","7.4.5","7.4.6"):
                         # The three custom screens use time and place headers
                         # with individual prompts for each phase.
                         heading, prompt = [
@@ -384,7 +400,7 @@ class Probe:
                             (["Stalle · I ferri del cavallo", "Stables · The horseshoes"],
                              ["Sigurd mi presta il guanto.", "Sigurd lends me his glove."])
                         ][i]
-                        if i == 2 and self.data["book"].get("revision") == "7.4.5":
+                        if i == 2 and self.data["book"].get("revision") in ("7.4.5","7.4.6"):
                             prompt = ["Se il messo è venuto da lontano, i ferri saranno consumati.", "If the messenger came a long way, the shoes will be worn."]
                         self.visible(heading)
                         self.visible(prompt)
@@ -449,7 +465,7 @@ class Probe:
         for self.lang in ("it", "en"):
             self.speeches()
             count = self.trials()
-            if book.get("revision") in ("7.4.4","7.4.5"):
+            if book.get("revision") in ("7.4.4","7.4.5","7.4.6"):
                 assert count == expected[book["volume"]], (book["volume"], self.lang, count)
             self.walk()
         return count
@@ -470,7 +486,7 @@ def run(browser, options, engine):
             screens = options.screens / engine / str(book) if options.screens else None
             probe = Probe(page, path, book, screens)
             if book == 2:
-                current_roman = probe.data["book"].get("revision") in ("7.4.3", "7.4.4","7.4.5")
+                current_roman = probe.data["book"].get("revision") in ("7.4.3", "7.4.4","7.4.5","7.4.6")
             count = probe.run()
             total += count
             print(f"PASS {engine} {path.name} IT/EN · 5 scene, {count} schermate di prova, "

@@ -236,6 +236,13 @@ private final class EditorCommento: UIViewController, UITextViewDelegate {
     private let testo = UITextView()
     private let conteggio = UILabel()
     private let salva = UIButton(type: .system)
+    // BEGIN editor746
+    private let tasti = UIStackView()
+    private let modo = UIButton(type: .system)
+    private var altezzaMassima: NSLayoutConstraint!
+    private var maiuscole = false
+    private var simboli = false
+    // END editor746
     private let oro = UIColor(red: 0.94, green: 0.78, blue: 0.51, alpha: 1)
     private let acqua = UIColor(red: 0.66, green: 0.86, blue: 0.84, alpha: 1)
     private let notte = UIColor(red: 0.03, green: 0.10, blue: 0.15, alpha: 1)
@@ -303,6 +310,31 @@ private final class EditorCommento: UIViewController, UITextViewDelegate {
         let barra = UIStackView(arrangedSubviews: [annulla, conteggio, salva])
         barra.spacing = 6
         let pannello = UIStackView(arrangedSubviews: [intestazione, scena, testo, barra])
+        // BEGIN editor746
+        let incollaConfig = UIPasteControl.Configuration()
+        incollaConfig.displayMode = .iconOnly
+        let incolla = UIPasteControl(configuration: incollaConfig)
+        incolla.target = testo
+        incolla.accessibilityIdentifier = "review746.paste"
+        barra.insertArrangedSubview(incolla, at: 1)
+        modo.accessibilityIdentifier = "review746.keyboard"
+        modo.setTitle(inglese ? "Keyboard" : "Tastiera", for: .normal)
+        modo.tintColor = oro
+        modo.titleLabel?.adjustsFontSizeToFitWidth = true
+        modo.addTarget(self, action: #selector(cambiaTastiera), for: .touchUpInside)
+        barra.insertArrangedSubview(modo, at: 2)
+        tasti.axis = .vertical
+        tasti.distribution = .fillEqually
+        tasti.spacing = 4
+        tasti.isHidden = true
+        pannello.insertArrangedSubview(tasti, at: 3)
+        altezzaMassima = pannello.heightAnchor.constraint(lessThanOrEqualToConstant: 420)
+        let righe = tasti.heightAnchor.constraint(equalToConstant: 188)
+        righe.priority = UILayoutPriority(800)
+        let minimo = testo.heightAnchor.constraint(greaterThanOrEqualToConstant: 64)
+        minimo.priority = UILayoutPriority(900)
+        NSLayoutConstraint.activate([righe, minimo, incolla.widthAnchor.constraint(equalToConstant: 44)])
+        // END editor746
         pannello.translatesAutoresizingMaskIntoConstraints = false
         pannello.axis = .vertical
         pannello.spacing = 10
@@ -330,7 +362,11 @@ private final class EditorCommento: UIViewController, UITextViewDelegate {
             pannello.centerXAnchor.constraint(equalTo: spazio.centerXAnchor),
             pannello.centerYAnchor.constraint(equalTo: spazio.centerYAnchor),
             pannello.widthAnchor.constraint(lessThanOrEqualToConstant: 624),
+        // BEGIN editor746
+            altezzaMassima,
+        // ELSE editor746
             pannello.heightAnchor.constraint(lessThanOrEqualToConstant: 420),
+        // END editor746
             pannello.widthAnchor.constraint(lessThanOrEqualTo: spazio.widthAnchor),
             pannello.heightAnchor.constraint(lessThanOrEqualTo: spazio.heightAnchor),
             barra.heightAnchor.constraint(equalToConstant: 44),
@@ -342,9 +378,77 @@ private final class EditorCommento: UIViewController, UITextViewDelegate {
 
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
+        // BEGIN editor746
+        // Playgrounds può completare il passaggio alla finestra del gioco
+        // dopo la presentazione della finestra modale.
+        DispatchQueue.main.async { [weak self] in
+            guard let self, self.view.window != nil, !self.isBeingDismissed else { return }
+            self.testo.becomeFirstResponder()
+        }
+        // ELSE editor746
         testo.becomeFirstResponder()
+        // END editor746
     }
 
+    // BEGIN editor746
+    // Il cursore può essere visibile anche senza tastiera software. I tasti
+    // qui sotto appartengono al pannello, indipendentemente da iPadOS.
+    @objc private func cambiaTastiera() {
+        let interna = tasti.isHidden
+        if interna && tasti.arrangedSubviews.isEmpty { preparaTasti() }
+        testo.unmarkText()
+        testo.inputView = interna ? UIView(frame: .zero) : nil
+        if testo.isFirstResponder { testo.reloadInputViews() }
+        else { testo.becomeFirstResponder() }
+        tasti.isHidden = !interna
+        altezzaMassima.constant = interna ? 612 : 420
+        modo.setTitle(interna ? (inglese ? "Hide" : "Nascondi") : (inglese ? "Keyboard" : "Tastiera"), for: .normal)
+        testo.scrollRangeToVisible(testo.selectedRange)
+    }
+
+    private func preparaTasti() {
+        tasti.arrangedSubviews.forEach { $0.removeFromSuperview() }
+        let lettere = simboli ? ["1234567890", "àèéìòù():", "⇧!?-/@;\"⌫"] : ["qwertyuiop", "asdfghjkl", "⇧zxcvbnm⌫"]
+        var righe = lettere.map { riga in riga.map { maiuscole ? $0.uppercased() : String($0) } }
+        righe.append([simboli ? "ABC" : "123", "'", inglese ? "Space" : "Spazio", ",", ".", "↵"])
+        for riga in righe {
+            let fila = UIStackView()
+            fila.spacing = 4
+            fila.distribution = .fillEqually
+            for carattere in riga {
+                let tasto = UIButton(type: .system)
+                tasto.setTitle(carattere, for: .normal)
+                tasto.accessibilityIdentifier = "review746.key." + carattere
+                if carattere == "⌫" { tasto.accessibilityLabel = inglese ? "Delete" : "Cancella" }
+                if carattere == "⇧" { tasto.accessibilityLabel = inglese ? "Shift" : "Maiuscole" }
+                if carattere == "↵" { tasto.accessibilityLabel = inglese ? "Return" : "A capo" }
+                tasto.titleLabel?.font = .systemFont(ofSize: 19, weight: .medium)
+                tasto.titleLabel?.adjustsFontSizeToFitWidth = true
+                tasto.tintColor = carattere == "⇧" && maiuscole ? oro : .white
+                tasto.backgroundColor = acqua.withAlphaComponent(0.15)
+                tasto.layer.cornerRadius = 6
+                tasto.addTarget(self, action: #selector(scrivi(_:)), for: .touchUpInside)
+                fila.addArrangedSubview(tasto)
+            }
+            tasti.addArrangedSubview(fila)
+        }
+    }
+
+    @objc private func scrivi(_ tasto: UIButton) {
+        guard let t = tasto.currentTitle else { return }
+        switch t {
+        case "⇧": maiuscole.toggle(); preparaTasti(); return
+        case "123", "ABC": simboli.toggle(); preparaTasti(); return
+        case "⌫": testo.deleteBackward()
+        case "↵": testo.insertText("\n")
+        case "Spazio", "Space": testo.insertText(" ")
+        default: testo.insertText(t)
+        }
+        textViewDidChange(testo)
+        testo.scrollRangeToVisible(testo.selectedRange)
+    }
+
+    // END editor746
     func textViewDidChange(_ textView: UITextView) {
         let n = textView.text.utf16.count
         conteggio.text = "\(n) / 5000"

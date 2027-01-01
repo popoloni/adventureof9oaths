@@ -19,7 +19,7 @@ for(const volume of [2,3])for(const lang of ['it','en'])for(const reverse of [fa
     }
     return g.commands.filter(c=>c[0]==='txt').map(c=>c[1]).join(' ');
   }
-  function page(i){if(g.U.talk)g.advance(true);g.enter('c'+String(i).padStart(2,'0'));if(g.U.talk)g.advance(true);}
+  function page(i){if(g.U.talk)g.advance(true);g.enter('c'+String(i).padStart(2,'0'));if(g.U.talk)g.advance(true);require('./puzzle-route.js').funeral(g);}
   function step(i){
     if(g.U.talk)g.advance(true);
     const s=g.episode().steps[i];assert(g.available(s),s.flag);

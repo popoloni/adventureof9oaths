@@ -78,7 +78,7 @@ function audit({game,volume},lang,[w,h]){
     press(t.x+t.w/2,t.y+t.h/2,id);
   }
   function read(){
-    for(let i=0;g.U.talk;i++){assert(i<60,g.S.id+' speech loop');tap('next');}
+    for(let i=0;g.U.talk;i++){assert(i<60,g.S.id+' speech loop');tap('next');solve.funeral(g,tap);}
   }
   function equip(item){
     if(!item||g.U.selected===item)return;

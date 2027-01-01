@@ -168,6 +168,7 @@ for(const name of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm'))){
    g.boot('');g.S.lang=lang;g.play();g.enter(id);
    for(const step of g.episode().steps){
     if(g.U.talk)g.advance(true);
+    require('./puzzle-route.js').funeral(g);
     assert.equal(g.S.id,id);
     if(step.pair)g.combine(step.pair[0],step.pair[1]);
     else g.performStep(step,step.need||'');

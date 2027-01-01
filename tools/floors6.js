@@ -51,7 +51,7 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  vm.runInContext(fs.readFileSync('dist/'+folder+'/Resources/gioco.js','utf8'),g);
  books.add(g.book.volume);
  const start=id=>{
-   g.boot('');g.U.mode='play';g.S.guida=false;g.enter(id);g.advance(true);g.tick(0);g.tick(225);
+   g.boot('');g.U.mode='play';g.S.guida=false;g.enter(id);g.advance(true);require('./puzzle-route.js').funeral(g);g.tick(0);g.tick(225);
  };
  const reload=()=>{const data=g.save();assert(g.boot(data));g.play();g.tick(0);};
  const inside=(a,x,y)=>x>=a.x-1e-6&&x<=a.x+a.w+1e-6&&y>=a.y-1e-6&&y<=a.y+a.h+1e-6;

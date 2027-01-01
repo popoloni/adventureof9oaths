@@ -11,7 +11,7 @@ from package_beta6 import ROOT, OUT, package
 DEST = OUT / 'saga-beta7-4'
 NAMES = [
     '01_La_Casa_delle_Maree_Beta7_4.zip',
-    '02_L_Ultimo_Romano_Beta7_4_5.zip',
+    '02_L_Ultimo_Romano_Beta7_4_6.zip',
     '03_Il_Nono_Giuramento_Beta7_4_4.zip',
     '04_La_Mappa_oltre_il_Mare_Beta7_4_4.zip',
     '05_Corone_del_Mare_Freddo_Beta7_4_4.zip',
@@ -87,6 +87,8 @@ durante una prova, tocca Indizio."""
 Tap Story to return to the scene. In the journal, open Trails &
 memories to review goals, clues and illustrations. If you get stuck
 on a puzzle, tap Hint."""
+    keyboard_it = "  Su iPad, se i tasti non compaiono, tocca Tastiera nella nota.\n" if n == 2 else ""
+    keyboard_en = "  On iPad, tap Keyboard in the editor if no keys appear.\n" if n == 2 else ""
     return f"""{book['name']}   /   {book['edition']}
 Enrico Papalini · I nove giuramenti · Volume {n} · Beta {book['revision']}
 
@@ -109,7 +111,7 @@ Tocca il capitolo desiderato, dal prologo all’epilogo.
 
 • Commenta apre una nota sulla scena. Indica punto permette prima
   di toccare un dettaglio. Salva il commento per aggiungerlo al log.
-• Titolo riapre l’indice. Riprendi torna alla prova in corso.
+{keyboard_it}• Titolo riapre l’indice. Riprendi torna alla prova in corso.
 • Esporta log prepara un file TXT con tutti i commenti del volume.
   Su iPad usa Salva su File. Nel browser controlla i download.
 • Disattiva ripristina la partita normale. Le partite di prova sono
@@ -151,7 +153,7 @@ and tap Enable debug. Choose any chapter from prologue to epilogue.
 
 • Comment pauses the scene. To flag a detail, tap Mark a spot and
   touch the detail. Save your comment to append it to the log.
-• Title returns to the index. Resume continues your test game.
+{keyboard_en}• Title returns to the index. Resume continues your test game.
 • Export log creates a TXT with all comments for this volume. Use
   Save to Files on iPad or check your browser downloads.
 • Disable restores your ordinary game. Test games are temporary.
@@ -182,7 +184,7 @@ def books():
         raise ValueError('Expected seven books')
     for n, (meta, name) in enumerate(zip(sources, NAMES), 1):
         book = json.loads(meta.read_bytes())
-        revision = '7.4.5' if n == 2 else '7.4.4' if n > 2 else '7.4'
+        revision = '7.4.6' if n == 2 else '7.4.4' if n > 2 else '7.4'
         if book.get('revision') != revision or (book['volume'], book['beta'], book['id']) != (n, 7, meta.parent.name):
             raise ValueError(f'Wrong book or edition in {meta}')
         yield n, meta.parent, name, book
@@ -210,14 +212,14 @@ def main():
     parser.add_argument('--built', action='store_true', help='Use a just completed tools/build.py all')
     scope = parser.add_mutually_exclusive_group()
     scope.add_argument('--maree', action='store_true', help='Build and package only the Volume I 7.4 candidate')
-    scope.add_argument('--romano', action='store_true', help='Build and package only Volume II 7.4.5')
+    scope.add_argument('--romano', action='store_true', help='Build and package only Volume II 7.4.6')
     args = parser.parse_args()
     releases = list(books())
     dest = DEST
     if args.maree:
         releases, dest = releases[:1], OUT / 'maree-beta7-4'
     elif args.romano:
-        releases, dest = releases[1:2], OUT / 'romano-beta7-4-5'
+        releases, dest = releases[1:2], OUT / 'romano-beta7-4-6'
     if not args.built:
         source = releases[0][1].name if len(releases) == 1 else 'all'
         subprocess.run([sys.executable, 'tools/build.py', source], cwd=ROOT, check=True)

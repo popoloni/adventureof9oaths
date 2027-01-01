@@ -84,7 +84,7 @@ function test(program, lang, assetsHere) {
     s.pair ? [c.id, '+', ...s.pair] : [c.id, s.id, s.need, s.kind === '=' ? s.right : null]
   )) : bookOne;
 
-  function done() {while (g.U.talk) g.advance(true);}
+  function done() {while (g.U.talk) {g.advance(true);solveBoard.funeral(g,button);}}
   function tap(x,y) {
     g.event('down', 1, x, y, g.T + 1);
     g.event('up', 1, x, y, g.T + 26);

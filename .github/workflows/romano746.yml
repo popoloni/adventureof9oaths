@@ -1,0 +1,147 @@
+name: L’ultimo romano · 7.4.6 · Funeral and iPad notes
+on:
+  push:
+    branches: [fix/romano-746-funerale-note]
+permissions:
+  contents: read
+concurrency:
+  group: romano746-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  apple:
+    name: iPad · ${{ matrix.phase }} · II
+    runs-on: macos-26-intel
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [scenes, simulator, device]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify the Volume II archive and compare its Playgrounds project
+        run: |
+          python3 tools/package_beta7.py --romano
+          cd dist/romano-beta7-4-6
+          grep '  02_' ../../tools/beta74_release_sha256.txt | shasum -a 256 -c -
+          unzip -oq 02_*.zip
+          diff -qr UltimoRomano.swiftpm ../UltimoRomano.swiftpm
+      - name: Compile the original project and boot an iPad for the simulator build
+        if: matrix.phase != 'scenes'
+        run: python3 tools/apple_package.py --romano --only ${{ matrix.phase }}
+      - name: Check chapter starts, walking, 12 saved scenes and review on iPad
+        if: matrix.phase == 'scenes'
+        run: |
+          python3 tools/test_apple_launch.py
+          export TRACES="$RUNNER_TEMP/traces"
+          export SAGA74_SAMPLES="$RUNNER_TEMP/samples"
+          mkdir -p "$TRACES"
+          node tools/prologo741.js dist/romano-beta7-4-6
+          node tools/funerale746.js dist/romano-beta7-4-6
+          node tools/touch-series.js 2
+          ROMANO745=1 node tools/scene_samples74.js "$TRACES" dist/romano-beta7-4-6 "$SAGA74_SAMPLES" 2
+          python3 tools/apple.py --romano --only simulator
+  routes:
+    name: WebKit · II · IT / EN
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify all seven digests and unpack the offline games for web_routes
+        run: |
+          python3 tools/package_beta7.py
+          cd dist/saga-beta7-4
+          sha256sum --strict -c ../../tools/beta74_release_sha256.txt
+          for file in *.zip; do unzip -oq "$file" '*.html'; done
+          unzip -oq 02_*.zip 'UltimoRomano.swiftpm/*'
+          diff -qr UltimoRomano.swiftpm ../UltimoRomano.swiftpm
+      - name: Retrieve the shipped Passo iPad edition for actual saves
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          path: before746
+          ref: 18890a41aca23c1e0d323c80219cabfbc1caafa8
+      - name: Check Volume II and record touch journeys
+        run: |
+          export TRACES="$RUNNER_TEMP/traces"
+          mkdir -p "$TRACES"
+          diff <(grep -v '  02_' before746/tools/beta74_release_sha256.txt) <(grep -v '  02_' tools/beta74_release_sha256.txt)
+          mkdir -p "$RUNNER_TEMP/old"
+          (cd before746 && python3 tools/build.py 02-the-last-roman && TRACES="$RUNNER_TEMP/old" node tools/touch-series.js 2)
+          node tools/funerale746.js dist/saga-beta7-4 before746/dist
+          node tools/upgrade74.js before746/dist "$RUNNER_TEMP/old" dist/saga-beta7-4 2 --from745
+          node tools/gorge7.js
+          node tools/prologo741.js dist/saga-beta7-4
+          for name in inizio745 viaggio745 yrsa745 vallo745; do node "tools/$name.js" dist/saga-beta7-4; done
+          node tools/stanza74.js dist/saga-beta7-4
+          node tools/romano742_panels.js dist/saga-beta7-4
+          node tools/stride74.js dist/saga-beta7-4
+          node tools/mare744.js dist/saga-beta7-4
+          node tools/casa744.js dist/saga-beta7-4
+          node tools/esplora744.js dist/saga-beta7-4
+          node tools/touch-series.js 2
+          node tools/racconto744.js "$TRACES" dist/saga-beta7-4
+          ROMANO745=1 node tools/scene_samples74.js "$TRACES" dist/saga-beta7-4 "$RUNNER_TEMP/samples" 2
+      - name: Replay Volume II in both languages, guided and unassisted
+        run: |
+          docker run --rm --shm-size=1g \
+            -v "$RUNNER_TEMP/traces:/traces:ro" \
+            -v "$PWD/dist/saga-beta7-4:/games:ro" \
+            -v "$PWD/tools:/qa:ro" \
+            mcr.microsoft.com/playwright/python:v1.66.1-noble \
+            bash -ec '
+              python -m pip install playwright==1.66.1
+              python /qa/web_routes.py /traces --dist /games --runs 2it0 2it1 2en0 2en1
+              python /qa/expansion_web6.py --dist /games --engine webkit --books 2
+              python /qa/pilot_web7.py --dist /games --engine webkit
+              python /qa/review_web73.py --dist /games
+            '
+
+  publish:
+    name: Publish and download the tested Volume II ZIP
+    needs: [apple, routes]
+    if: github.repository == 'popoloni/adventureof9oaths' && contains(github.event.head_commit.message, '[publish 746]')
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      TAG: v1.0.0-beta.7.4.6
+      ZIP: 02_L_Ultimo_Romano_Beta7_4_6.zip
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Reproduce the tested archive
+        run: |
+          set -euo pipefail
+          python3 tools/package_beta7.py --romano
+          cd dist/romano-beta7-4-6
+          grep '  02_' ../../tools/beta74_release_sha256.txt | cmp - SHA256SUMS
+          sha256sum --strict -c SHA256SUMS
+      - name: Create a distinct prerelease, verify target and compare both assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd dist/romano-beta7-4-6
+          if ! gh release view "$TAG" --json url; then
+            if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --silent; then
+              echo "::error::Existing tag without a release"
+              exit 1
+            fi
+            gh release create "$TAG" "$ZIP" SHA256SUMS --target "$GITHUB_SHA" --prerelease \
+              --title "L’ultimo romano · Volume II · Beta 7.4.6" --notes-file ../../BETA746.md
+          fi
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
+          gh release view "$TAG" --json assets,isDraft,isPrerelease,url > "$RUNNER_TEMP/release.json"
+          jq -e '(.isDraft == false) and .isPrerelease and (.assets | length == 2)' "$RUNNER_TEMP/release.json"
+          jq -r '.url, .assets[].url' "$RUNNER_TEMP/release.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          dest="$(mktemp -d)"
+          gh release download "$TAG" --dir "$dest" --pattern '*'
+          cmp SHA256SUMS "$dest/SHA256SUMS"
+          cmp "$ZIP" "$dest/$ZIP"
+          (cd "$dest" && sha256sum --strict -c SHA256SUMS)

@@ -94,6 +94,8 @@ def new_ipad(*, prefer_standard=False):
 
 def build(src, binary, sdk, arch, workspace):
     sources = []
+    probe_editor = sdk == "iphonesimulator" and src.stem == "UltimoRomano" and (
+        json.loads((src/"Resources"/"book.json").read_text()).get("revision") == "7.4.6")
     for path in sorted(src.glob("*.swift")):
         if path.name == "Package.swift":
             # AppleProductTypes is resolved by Playgrounds. Syntax-check
@@ -101,7 +103,12 @@ def build(src, binary, sdk, arch, workspace):
             if sdk == "iphoneos":
                 command("xcrun", "swiftc", "-parse", path)
             continue
-        if sdk == "iphonesimulator" and path.name in ("Motore.swift", "App.swift"):
+        if probe_editor and path.name == "Palcoscenico.swift":
+            text = path.read_text(encoding="utf-8")
+            text += "\n" + (ROOT/"tools"/"probe_editor746.swift").read_text(encoding="utf-8")
+            path = workspace/path.name
+            path.write_text(text, encoding="utf-8")
+        elif sdk == "iphonesimulator" and path.name in ("Motore.swift", "App.swift"):
             text = path.read_text(encoding="utf-8")
             if path.name == "Motore.swift":
                 text += "\n" + (ROOT/"tools"/"apple_probe.swift").read_text(encoding="utf-8")
@@ -118,7 +125,7 @@ def build(src, binary, sdk, arch, workspace):
     sdk_root = command("xcrun", "--sdk", sdk, "--show-sdk-path")
     command("xcrun", "--sdk", sdk, "swiftc", "-swift-version", "5", "-parse-as-library",
             "-sdk", sdk_root, "-target", target, "-module-name", "AppModule",
-            *sources, "-o", binary, timeout=300)
+            *(["-D", "QA_EDITOR746"] if probe_editor else []), *sources, "-o", binary, timeout=300)
     print("Linked", src.name, target, flush=True)
 
 
@@ -181,6 +188,8 @@ def test_one(device, info, app, ident, capture=None):
             raise RuntimeError(f"No iPad Simulator report from {name} after {stage}")
         result = json.loads(report.read_bytes())
         print(name, result, flush=True)
+        if info.get("volume") == 2 and info.get("revision") == "7.4.6" and not result.get("editor746"):
+            raise RuntimeError(f"Native comment editor check failed: {result}")
         if info.get("walkAtlas74") and result.get("walkFrames74") != (120 if capture else 60):
             raise RuntimeError(f"Missing native walking frames for {name}: {result}")
         if samples and info.get("series") and result.get("restored74") != 12:

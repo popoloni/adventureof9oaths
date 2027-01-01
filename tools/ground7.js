@@ -20,7 +20,7 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  }
  const seen=new Set();
  for(const id of g.buildList){
-  g.boot('');g.U.mode='play';g.enter(id);g.advance(true);
+  g.boot('');g.U.mode='play';g.enter(id);g.advance(true);require('./puzzle-route.js').funeral(g);
   // The race is a seated close-up. Leave 'nave' unvisited so the
   // full set-down/restore checks still run on the next walkable deck.
   if(g.book.volume===2&&id==='c01'&&!g.f('c01s3')){
