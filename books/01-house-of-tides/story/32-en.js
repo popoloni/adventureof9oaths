@@ -179,7 +179,7 @@ Object.assign(translations.en,{
   "La mano": "The hand",
   "La voce": "The voice",
   "Riparo dalla burrasca": "Shelter from the storm",
-  "Tocca la costa oltre la prua.": "Tap the coast beyond the bow.",
+  "Tocca la lingua di roccia a destra della prua.": "Tap the tongue of rock to the right of the bow.",
   "Non possiamo tenerli dietro ancora per molto.": "We can’t stay ahead of them much longer.",
   "Quattro, come alla conca. Quello di vedetta è al timone.": "Four, like at the hollow. The lookout is steering.",
   "Una barca dietro di noi. Non riesco a contarli.": "A boat behind us. I can’t count them.",

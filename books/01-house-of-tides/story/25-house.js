@@ -176,7 +176,25 @@ function map6(){
  txt(caseL('Vie vicine o già percorse. In oro, la meta da cui sei partito.','Connections and known paths. Gold marks your starting point.'),720,862,25,ink,'italic','center',1040);
 }
 var originalHouse6={places:casePlaces,valid:caseValid,task:task,hud:caseHUD,panel:casePanel,click:caseClick,enter:enter,objective:objective};
-casePlaces=function(){if(!touring6())return originalHouse6.places();homeData6();return true;};
+// Whoever belongs to the scene Einar has just left is still there. Register
+// that scene on an empty stage to read its cast, then leave those people out
+// of the room on the way. Setups only describe targets and have no effects.
+function awaiting75(){
+ if(!S.walk6||S.id==='sbarco')return [];
+ var visible=building,walk=S.walk6,room=S.room;
+ building=[];
+ try{
+  delete S.walk6;S.room=page().room;page().setup();
+  return building.filter(function(q){return q.actor;}).map(function(q){return q.actor;});
+ }finally{S.walk6=walk;S.room=room;building=visible;}
+}
+casePlaces=function(){
+ if(!touring6())return originalHouse6.places();
+ homeData6();
+ var busy=awaiting75();
+ if(busy.length)building=building.filter(function(q){return !busy.includes(q.actor);});
+ return true;
+};
 caseValid=function(q){
  if(!chestValid6(q))return false;
  if(!q.walk6)return originalHouse6.valid(q);

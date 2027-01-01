@@ -76,9 +76,23 @@ function islandDetailView74(){
    if(S.id==='i_affiora')draw('img','tempesta',0,0,1500,1000,0,144,756,504);
    else draw('img','isola74libera',0,0,1500,1000,640,148,837,558);
  }
- if(S.id==='tempesta'&&U.talk){
-   var first=U.talk.lines[0][1];
-   if(first.indexOf('Dalla seconda barca')===0&&U.talk.index<2)scenePic('isola74sbarco');
-   if(sceneCue()==='lancioIsola'&&U.talk.index===4)scenePic('isola74presa');
- }
+ var shot=islandPlate75();
+ // The third drawing covers the scene after the other details, in islandAfter6.
+ if(shot&&shot!=='arvid')scenePic(shot);
 }
+// The full-page drawings of chapter 13. Each one replaces the whole scene for
+// a few lines, with the faces in the upper third of the picture.
+function islandPlate75(){
+ if(S.id!=='tempesta'||!U.talk)return '';
+ if(sceneCue()==='spallaIsola')return 'arvid';
+ if(sceneCue()==='lancioIsola')return U.talk.index===4?'isola74presa':'';
+ return U.talk.lines[0][1].indexOf('Dalla seconda barca')===0&&U.talk.index<2?'isola74sbarco':'';
+}
+// Move the speech box below them, as the close-up rooms in book.json do.
+var boxAtTop75=speech;
+speech=function(){
+ if(!islandPlate75())return boxAtTop75();
+ var rooms=book.bottomDialogue;
+ try{book.bottomDialogue=rooms.concat(S.room);boxAtTop75();}
+ finally{book.bottomDialogue=rooms;}
+};

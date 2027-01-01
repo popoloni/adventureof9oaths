@@ -1,5 +1,7 @@
 # Adventure of the Nine Oaths · Beta 7.4 · Passo iPad
 
+**Volume I · Beta 7.5** · [Correzioni di continuità / Continuity fixes](BETA75.md)
+
 **[Volume II · Beta 7.4.6](https://github.com/popoloni/adventureof9oaths/releases/tag/v1.0.0-beta.7.4.6)** · [Funerale di Ketil e tastiera iPad / Ketil’s funeral and iPad keyboard](BETA746.md) · [Test](.github/workflows/romano746.yml)
 
 **[Raccolta precedente / Previous collection](https://github.com/popoloni/adventureof9oaths/releases/tag/v1.0.0-beta.7.4-passo-ipad)** · [I · 7.4](BETA74.md) · [II · 7.4.5](BETA745.md) · [III–VII · 7.4.4](BETA744_SERIE.md) · [Dodici schermate del II · spoiler](docs/Anteprima_Romano_745.jpg)
@@ -24,9 +26,9 @@ Seven standalone point-and-click games. Each book includes a prologue with an op
 
 ## Avvio / Start playing
 
-Per il solo volume II usa `python3 tools/package_beta7.py --romano`. Trovi lo ZIP 7.4.6 in `dist/romano-beta7-4-6/`. Per creare tutti i pacchetti usa `python3 tools/package_beta7.py`. I sette ZIP vengono scritti in `dist/saga-beta7-4/`. Per il solo volume I usa `--maree`.
+Per il solo volume II usa `python3 tools/package_beta7.py --romano`. Trovi lo ZIP 7.4.6 in `dist/romano-beta7-4-6/`. Per creare tutti i pacchetti usa `python3 tools/package_beta7.py`. I sette ZIP vengono scritti in `dist/saga-beta7-4/`. Per il solo volume I usa `--maree`. Trovi lo ZIP 7.5 in `dist/maree-beta7-5/`.
 
-For Book II alone, run `python3 tools/package_beta7.py --romano`. The 7.4.6 ZIP is in `dist/romano-beta7-4-6/`. Build all seven games with `python3 tools/package_beta7.py`. Find the ZIPs in `dist/saga-beta7-4/`. Add `--maree` to build only Book I.
+For Book II alone, run `python3 tools/package_beta7.py --romano`. The 7.4.6 ZIP is in `dist/romano-beta7-4-6/`. Build all seven games with `python3 tools/package_beta7.py`. Find the ZIPs in `dist/saga-beta7-4/`. Add `--maree` to build only Book I. The 7.5 ZIP is in `dist/maree-beta7-5/`.
 
 1. **ZIP** · Estrai l’archivio del volume scelto. Su iPad, toccalo nell’app File. / Extract the archive of your chosen volume. On iPad, tap it in Files.
 2. **iPadOS 17+** · Apri il progetto `.swiftpm` in Swift Playground e tocca ▶. Ruota l’iPad in orizzontale per ingrandire la scena. / Open the complete `.swiftpm` project in Swift Playground and tap ▶. Landscape gives you a larger play area.
@@ -126,7 +128,7 @@ python3 tools/isolation.py
 python3 tools/test_apple_launch.py
 node books/01-house-of-tides/qa/percorso.js
 node books/01-house-of-tides/qa/scelta.js
-for test in sea6 island6 pact6 house6 chest6; do
+for test in sea6 island6 pact6 house6 chest6 continuity75; do
   node "books/01-house-of-tides/qa/$test.js" dist/Maree.swiftpm/Resources/gioco.js
 done
 for test in inizio745 viaggio745 yrsa745 vallo745; do

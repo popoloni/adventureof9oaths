@@ -306,17 +306,22 @@ scene('notte17',17,'ala',684,'sigurd>Einar. Svegliati.|n>Sul davanzale c’era u
  ['p17Resa','Come ha fatto a tornare?','Interroga Sigurd o esamina il cofano.'],
  ['','Dove possiamo parlare?','Raggiungi gli altri al muro sul mare dalla porta a sinistra.']],function(){
  function ritrova(cassa){
-  mark('p17Resa');
+  // The parcel lies on the sill until Sigurd explains how it came back.
+  mark('p17Resa');give('fardello');
   say((cassa?'È il tuo cofano, Sigurd.':'Chi ha trovato il frammento?')+'|sigurd>Runa l’ha trovato nel mio cofano e mi ha detto di restituirtelo.|aila>L’ho messo io. Avrebbero guardato prima nel tuo.|E tu il secondo.|sigurd>Grazie.|yrsa>Ho una coperta. Venite.');
  }
  n('sigurd',953,771,function(){ritrova(false);});
  n('fionn',474,819,'fionn>Ho il pane. Non chiedete.');
  h('cofano','Cofano di Sigurd',1260,734,308,194,function(){ritrova(true);});
+ if(!f('p17Resa')){
+  h('davanzale','Frammento avvolto',1127,361,118,102,function(){ritrova(false);});
+  building[building.length-1].stance72=[798,836];
+ }
  h('porta','Muro sul mare',179,415,242,400,function(){
   if(!f('p17Resa'))return say('Prima voglio sapere chi l’ha trovato.');
   enter('patto');
  });
-},['sasso','fardello']);
+},['sasso']);
 scene('patto',17,'muro',508,'n>Fionn aveva portato pane. Yrsa una coperta. Aila una lampada schermata.|sigurd>Aila, se lo trovava mio padre, chi avrebbe risposto?|aila>Tu. E non te l’ho chiesto.|sigurd>Già.|aila>Allora cominciamo da questo.',[
  ['regola','Quando vale la pena rischiare?','Parla con uno dei quattro. Il modo in cui cominci cambia la discussione.'],
  ['p17Dado','Che cosa merita una promessa?','Guarda il dado che Fionn tiene in mano. Parlagli.'],

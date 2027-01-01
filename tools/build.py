@@ -156,7 +156,7 @@ def build(volume,originals=None):
             raise ValueError(f"{volume}: missing walk assets or polygon renderer")
         payload["walkAtlas74"]=walk_profiles(engine,meta,payload["cast"])
         sources.append(engine/"stride"/"ensemble.js")
-    if meta.get("revision") in ("7.3","7.4","7.4.1","7.4.2","7.4.3","7.4.4","7.4.5","7.4.6"):
+    if meta.get("revision") in ("7.3","7.4","7.4.1","7.4.2","7.4.3","7.4.4","7.4.5","7.4.6","7.5"):
         payload["reviewSeeds73"]=data(src/"review73.json")
         # 7.4.5 records the prologue after all book-specific dialogue edits.
         if meta["volume"] == 2 and meta["revision"] in ("7.4.1","7.4.2","7.4.3","7.4.4"):

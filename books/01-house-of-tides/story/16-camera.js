@@ -83,7 +83,8 @@ scene('camera',18,'camera',630,'n>Einar entrò per ultimo. Posò il lume sul bor
  ['patto','Rispetta il patto dei cinque','Parla con Aila prima di usare il frammento.'],
  ['eco','Confronta il metallo con le lettere','Seleziona il frammento avvolto e tocca le lettere per confrontarle.']],function(){
  n('fionn',115,818,'fionn>La porta è ancora aperta, ti aspetto qui.');
- n('yrsa',1369,858,'yrsa>Qui la voce sembra sparire dentro la pietra.');
+ // Keep the lamp on its ledge and all nine marks in plain view.
+ n('yrsa',414,872,'yrsa>Qui la voce sembra sparire dentro la pietra.');
  n('aila',264,836,function(){
    if(!f('nove'))return say('aila>Le parole non sono l’unica cosa che possiamo leggere.');
    if(f('patto'))return say('aila>Se arriva un Eco, non provare a restarci dentro.');
@@ -108,7 +109,7 @@ scene('camera',18,'camera',630,'n>Einar entrò per ultimo. Posò il lume sul bor
     if(!f('patto'))return say('Avevo promesso di parlarne con Aila prima.');
     say('n>Einar si spostò per far posto ad Aila. Appoggiò il palmo alla pietra, lontano dalle lettere. Teneva il frammento in mano.','eco18');
    },'fardello');
-   h('tagli','Marchi',815,517,831,108,function(){
+   h('tagli','Marchi',812,517,600,108,function(){
     ask('Cosa vedi sotto le lettere?',[
      ['Le firme di nove uomini.',answer('aila>Il nono è stato rifatto almeno due volte. Come fai a sapere che sono firme?')],
      ['Nove segni di profondità diversa.',earn('nove','aila>Non sono della stessa mano.|Ma sono nello stesso posto.|yrsa>Quindi qualcuno tornava.|aila>O persone diverse continuavano.',null,'ROMA NON REDIBIT. NOS MANEBIMUS. Nove segni, mani ignote.')]]);});

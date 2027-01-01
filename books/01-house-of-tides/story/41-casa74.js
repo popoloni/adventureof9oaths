@@ -19,6 +19,10 @@ Object.assign(translations.en,{
 });
 function casaBackdrop74(room){
  if(S.walk6)return room;
+ // Same hull, other weather. The room key stays, so saves are unaffected.
+ if(S.id==='i_mare')return 'scogli';
+ // Leif's repair happens in the yard, not out at sea.
+ if(S.id==='v8scafo')return 'porto';
  if(S.id==='domani'&&!f('nascosto'))return 'casa74floor';
  if(S.id==='vela'&&f('tesa6'))return 'casa74sail';
  if(S.id==='lampo3'){

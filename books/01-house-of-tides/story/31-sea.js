@@ -405,8 +405,10 @@ function seaAfter6(){
     var yy=y-42+j*17;
     line([403,yy,597,yy+4*Math.sin(j),727,yy+4,909,yy-3,1085,yy+3],j%2?'#5e352898':'#c7834587',2);
    }
+   // Clinker rivets with a worn, rounded head. Screws came much later.
    [426,1060].forEach(function(x){
-    oval(x,y,11,11,'#443933','#d9af72',2);line([x-7,y+3,x+7,y-3],'#a39476',3);
+    oval(x,y+2,13,12,'#2a1c1699');
+    oval(x,y,11,11,'#443933','#6e5a44',2);oval(x-3,y-4,3.5,3,'#a39476');
    });
    if(f('v8Tap'+i)){
     var end=i===1?10:29;

@@ -203,7 +203,7 @@ islandSite6('i_riparo','riparo',733,'fionn>Giù la testa. Dimmi quando ricompare
        return;
      }
      if(f('i_varco'))return say('fionn>Ora! Giù alla conca.');
-     ask(f('i_nascosto')?'La guardia si volta verso i gradoni.':'fionn>Fra i massi ci vedrà solo se si gira.',[
+     ask(f('i_nascosto')?'La guardia si volta verso i gradoni.':'Fra i massi ci vedrà solo se si gira.',[
        ['Corri lungo la cresta.',answer('Una testa spunta sulla spiaggia. Fionn mi tira giù prima che l’uomo alzi gli occhi.')],
        ['Scendi dietro i massi al cenno di Fionn.',function(){
          mark('i_varco');
@@ -302,7 +302,7 @@ scene('i_eco',12,'ecoisola',474,
 weather.i_eco={room:'ecoisola',echo:1};
 directionData.i_eco={mood:'dread',stage:'close'};
 scene('i_mare',13,'ponte',703,'n>Nella pioggia Einar perse il conto del tempo. Vide un’insenatura. Aila virò.',[
- ['','Riparo dalla burrasca','Tocca la costa oltre la prua.']
+ ['','Riparo dalla burrasca','Tocca la lingua di roccia a destra della prua.']
 ],function(){
   n('aila',932,752,'aila>Non possiamo tenerli dietro ancora per molto.');
   n('sigurd',1176,737,'sigurd>Non avvicinatevi.');
@@ -310,11 +310,14 @@ scene('i_mare',13,'ponte',703,'n>Nella pioggia Einar perse il conto del tempo. V
     say(f('i_guardia')?'fionn>Quattro, come alla conca. Quello di vedetta è al timone.':'fionn>Una barca dietro di noi. Non riesco a contarli.');
   });
   n('yrsa',509,762,'yrsa>Se la chiglia tocca, spingo col remo.');
-  h('cala','Insenatura',756,340,631,215,function(){
+  h('cala','Insenatura',1340,466,312,186,function(){
     say('sigurd>A terra. Se restiamo qui ci raggiungono in acqua.','i_cala');
   });
+  // Einar calls the inlet from his place at the oar.
+  building[building.length-1].overlay72=true;
 });
-weather.i_mare={room:'ponte',rain:3,wind:-3,sea:3,tone:'blue'};
+// The fog plate of chapter 6 under a storm wash. See casaBackdrop74.
+weather.i_mare={room:'ponte',rain:3,wind:-3,sea:3,tone:'night'};
 directionData.i_mare={stage:'crossing',mood:'alert'};
 // One beach and two optional close-ups. The 7.3 scene keys remain valid
 // for saved games and for the scene reviewer. Either clue may come first.
@@ -442,7 +445,7 @@ function islandBefore6(){
  islandGround74();
  // The first close-up stays on the hand and buckle. Only when Einar
  // goes back to Sigurd do we see the two friends in the same frame.
- if(S.id==='i_silenzio')draw('img','arvid',-884,-680,2488,1659);
+ if(S.id==='i_silenzio')draw('img','arvid',-884,-659,2488,1659);
  if(S.id==='i_conca'){
    if(!f('i_fuga')){
      [[291,706,56],[344,695,47],[390,688,38]].forEach(function(p){
@@ -483,7 +486,7 @@ function islandAfter6(){
  if(page().ch<11||page().ch>13)return;
  if(S.id==='i_mappa'){islandChart6();return;}
  islandDetailView74();
- if(S.id==='tempesta'&&sceneCue()==='spallaIsola')scenePic('arvid');
+ if(islandPlate75()==='arvid')scenePic('arvid');
  if(U.talk||U.choices)return;
  places().forEach(function(q){
    if(q.trail||q.id==='pianta')islandSign6(q.title,q.mx,q.my,q.w-4);
@@ -501,7 +504,9 @@ actorCues['1/trattaIsola']='trattaIsola';
    for(var side=0;side<2;side++)for(var i=0;i<6;i++){
      var angle=(i*2.39+side*1.6)+t*(.9+.3*cue.sea);
      var x=62+side*833+100*i+19*Math.cos(angle);
-     var y=435+((i*31+side*17)%94)+6*Math.sin(angle);
+     // On the fog plate only a narrow band of water shows between the
+     // horizon and the gunwale.
+     var y=(S.id==='i_mare'?523:435)+((i*31+side*17)%(S.id==='i_mare'?29:94))+6*Math.sin(angle);
      var width=15+cue.sea*4+10*Math.cos(angle);
      line([x-width,y+2,x-4,y-2,x+width,y+Math.sin(angle)*3],'#cff9ff69',2);
    }

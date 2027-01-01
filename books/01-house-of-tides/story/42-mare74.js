@@ -60,10 +60,12 @@ function mare74Letters(){
 // elsewhere continue to use their normal floor and camera.
 (function(){
  var height=actorHeight,shade=footShade72,block=blockActor,perform=performNPC;
- var walk=hero,settle=settleFeet,ground=floorY,areas=navigationMesh;
+ var walk=hero,settle=settleFeet,ground=floorY,areas=navigationMesh,approach=depart;
  function deck(){
-  return S.id==='v6capo'||S.id==='v6ritorno'||S.id==='i_imbarco'||S.id==='v6bianco';
+  return ['v6capo','v6bianco','v6parete','v6ritorno','i_imbarco','i_mare'].includes(S.id);
  }
+ // All five friends aboard, without Magnus at the helm.
+ function five(){return S.id==='i_imbarco'||S.id==='i_mare';}
  function chair(id){
   if(S.id==='canto'){
    if(id==='haldor')return [78,16,399,493];
@@ -111,15 +113,24 @@ function mare74Letters(){
   }
   if(spawn&&S.id==='v6riva'){S.y=539;S.facing=1;}
   if(spawn&&deck()){
-   S.x=S.id==='i_imbarco'?691:573;
+   S.x=five()?691:573;
    S.y=869;
   }
+ };
+ // Nobody pushes past the others in a small boat. Einar talks and looks out
+ // from the free planks amidships, clear of the coiled rope and the gunwale.
+ depart=function(x,y,obj,item){
+  if(deck()){
+   if(!obj||obj.placing||obj.loose)x=clamp(x,330,1105);
+   else x=five()?clamp(x,671,723):clamp(x,515,697);
+  }
+  approach(x,y,obj,item);
  };
  blockActor=function(q){
   if(deck()){
    // Feet belong on the planks in front of the rowing bench. The
    // helmsman and the bow stay clear of both crew formations.
-   var row=S.id==='i_imbarco'?{yrsa:328,fionn:508,aila:888,sigurd:1072}:
+   var row=five()?{yrsa:328,fionn:508,aila:888,sigurd:1072}:
     {magnus:353,sigurd:858,aila:1052};
    if(row[q.actor]){
     q.mx=row[q.actor];
@@ -165,10 +176,15 @@ function mare74Letters(){
  };
 })();
 
-// Translate only the renamed 7.3 reply. Keep the engine's exact check
-// of the full question, source, answer order and all remaining labels.
+// Translate only the renamed 7.3 reply and the 7.4 title that showed its
+// speaker tag. Keep the engine's exact check of the full question, source,
+// answer order and all remaining labels.
 (function(previous){
  restoreChoice=function(c){
+  if(S.id==='i_riparo'&&c&&c.title==='fionn>Fra i massi ci vedrà solo se si gira.'){
+   c=JSON.parse(JSON.stringify(c));
+   c.title='Fra i massi ci vedrà solo se si gira.';
+  }
   if(S.id==='ostaggio'&&c&&c.source&&c.source.id==='fionn'&&
     c.title==='Fionn nasconde il foglio sotto il pane.'&&Array.isArray(c.options)&&
     Array.isArray(c.options[0])&&c.options[0][0]==='Hai il plico a tre pieghe?'){
