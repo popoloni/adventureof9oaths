@@ -62,6 +62,45 @@ function group74(key,x,base,height){
  oval(x,base-8,width*.42,height*.036,'#150c1142');
  draw('img',a[0],x-width/2,base-height,width,height,a[1],a[2],a[3],a[4]);
 }
+// Five steps on the intact walkway. The foot on the planks stays at a
+// fixed world coordinate while the other clears them and swings forward.
+// The clock is the one saved with the shot, so pausing never skips a step.
+function crossSpan752(elapsed){
+ var t=clamp(elapsed/1600,0,1),step=5*(t-Math.sin(2*Math.PI*t)*.028);
+ var k=225/500,pitch=491/(5*k),x=602+step*pitch*k;
+ var hip=-211+9*Math.sin(Math.PI*step)*Math.sin(Math.PI*step);
+ function leg(offset){
+   var phase=(step+offset+.5)%2;
+   var u=Math.max(0,phase-1),lift=Math.sin(Math.PI*u);
+   var stride=phase<1?.5-phase:u-.5-Math.sin(2*Math.PI*u)/Math.PI;
+   var dx=pitch*stride,dy=-30-35*lift*lift;
+   var roll=.27*Math.sin(2*Math.PI*u)*lift;
+   // The knee is the forward intersection of the hip and ankle circles.
+   var rise=dy-hip,r=Math.hypot(dx,rise);
+   var along=(r*r+112*112-96*96)/(2*r),bend=Math.sqrt(Math.max(0,112*112-along*along));
+   var kneeX=(dx*along+rise*bend)/r,kneeY=hip+(rise*along-dx*bend)/r;
+   draw('save');draw('move',kneeX,kneeY);
+   draw('turn',-Math.atan2(kneeX,kneeY-hip));
+   draw('img','giovani',-31,-109,62,119,759,353,62,51);
+   draw('restore');
+   draw('save');draw('move',kneeX,kneeY);
+   draw('turn',.085-Math.atan2(dx-kneeX,dy-kneeY));
+   draw('img','giovani',-24,-5,57,108,763,389,57,89);
+   draw('restore');
+   draw('save');draw('move',dx,dy);draw('turn',roll);
+   draw('img','giovani',-21,-11,93,41,774,463,93,41);
+   draw('restore');
+ }
+ footShade72(x,449,105,225,false);
+ draw('save');draw('move',x,449);draw('scale',k,k);
+ leg(1);leg(0);
+ draw('move',0,hip);draw('turn',.044+.018*Math.sin(Math.PI*step));
+ draw('scale',-1,1);
+ // Follow the sloping gold hem without importing the upright trousers.
+ draw('img','giovani',-113,-290,228,337,637,0,228,337);
+ draw('img','giovani',-16,46,99,14,734,336,99,14);
+ draw('restore');
+}
 function drawPactProps74(){
  var d=U.talk;
  if(S.id==='cucina15'&&(!d||d.index===d.lines.length-1||!d.lines.some(function(l){return l[1]==='Runa stese sulla panca un mantello del medesimo colore.';}))){
@@ -77,6 +116,12 @@ function drawPactProps74(){
 }
 function stagePact74(list){
  var d=U.talk;
+ if(S.id==='nome'){
+   // The pair is one painting. Do not draw their standing sprites on
+   // top of it while choosing an account or replaying a line.
+   group74('together',562,902,272);
+   return list.filter(function(q){return q.actor&&q.actor!=='sigurd';});
+ }
  if(S.id==='rientro14'&&d&&d.p14Arm){
    group74('hand',1274,791,412);
    return list.filter(function(q){return q.actor!=='sigurd'&&q.actor!=='haldor';});
@@ -91,6 +136,11 @@ function stagePact74(list){
 }
 (function(){
  var block=blockActor,normal=performDirectedNPC,standing=actorHeight;
+ var leave=depart;
+ depart=function(x,y,obj,item){
+   if(S.id==='nome'&&!obj)return;
+   leave(x,y,obj,item);
+ };
  // Custom seated silhouettes use the same perspective and floor sorting
  // as all other actors. A paired shot replaces the second actor only on cue.
  actorHeight=function(who,y){
@@ -126,6 +176,7 @@ function stagePact74(list){
      if(q.actor==='leif'&&f('i_zio'))pose(945,795,163,275);
      q.overlay72=true;
    }
+   if(S.id==='nome'&&q.actor==='sigurd')pose(662,884,150,223);
    if(S.id==='corsa'&&q.actor==='halli'){pose(794,789,190,actorHeight(q.actor,789));q.stance72=[614,832];}
    if(S.id==='infermeria16'){
      if(q.actor==='halli'){pose(510,691,157,actorHeight(q.actor,691));q.stance72=[887,786];}

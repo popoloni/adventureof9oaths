@@ -1,11 +1,11 @@
-// Open every distinct autosave of complete 7.4 or 7.5 games in 7.5.1. The old
+// Open every distinct autosave of complete 7.4, 7.5 or 7.5.1 games in 7.5.2. The old
 // engine replays its own touch traces, so no save is edited or simulated here.
 //   node books/01-house-of-tides/qa/migrate75.js <old dist> <old traces> [new dist]
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const assert=require('node:assert/strict');
 const [before,traces,after='dist']=process.argv.slice(2);
-assert(before&&traces,'Supply a 7.4 or 7.5 build and its touch traces');
+assert(before&&traces,'Supply a 7.4, 7.5 or 7.5.1 build and its touch traces');
 const load=dir=>new vm.Script(fs.readFileSync(path.join(dir,'Maree.swiftpm','Resources','gioco.js'),'utf8'));
 const old=load(before),fresh=load(after),json=JSON.stringify;
 for(const lang of ['it','en'])for(const guide of [0,1]){
@@ -15,7 +15,7 @@ for(const lang of ['it','en'])for(const guide of [0,1]){
   if(t.started)records.set([t.id,t.talk?.lines[0][1],t.talk?.index,r.choice?.title,r.walk?.id,r.reach?.id,r.selected,json(t.bag),Object.keys(t.flags).length,t.won].join('|'),s);
   return true;
  }});
- old.runInContext(a);a.boot('');const from=a.book.revision;assert(['7.4','7.5'].includes(from),from);
+ old.runInContext(a);a.boot('');const from=a.book.revision;assert(['7.4','7.5','7.5.1'].includes(from),from);
  for(const e of JSON.parse(fs.readFileSync(path.join(traces,route+'.json')))){
   if(!e){assert(a.boot(raw));a.frame(0);}
   else if(e.length===3)a.frame(e[0]);
@@ -23,7 +23,7 @@ for(const lang of ['it','en'])for(const guide of [0,1]){
  }
  assert(a.S.won&&records.size>900,route+' '+records.size);
  const b=vm.createContext({persist:()=>true});
- fresh.runInContext(b);assert.equal(b.book.revision,'7.5.1');
+ fresh.runInContext(b);assert.equal(b.book.revision,'7.5.2');
  let questions=0,parcels=0,menus=0,reworded=0,lines=0;
  const now=text=>b.reworded75[text]||text;
  for(const [key,save] of records){

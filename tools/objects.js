@@ -357,6 +357,13 @@ function test(program, lang, assetsHere) {
           visible('cassa6',513,641,true);
         }
         if (choice!==null) {assert(g.U.choices); g.decision(choice);}
+        // Check the open sheet on the lectern after the reading shot.
+        // Even the last answer only puts it away after the fold.
+        if(scene==='scrivano'&&id==='pergamena'&&g.U.talk?.cue?.id?.startsWith('p19')){
+          check('rapporto','scene');
+          assert.equal(g.U.talk.cue.id,reading?'p19Read':'p19Fold');
+          done();
+        }
         if(reading){
           assert.equal(item,'rapporto');assert(g.f(reading));assert(!g.f('cancella'));
           check(item,'scene');visible(item,q.mx,q.my,true);

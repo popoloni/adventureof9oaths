@@ -139,9 +139,9 @@ scene('nome',18,'camera',501,function(){
   mark('p18Quinto');
   say('Einar. Ci sono anch’io.|sigurd>Quanti?|Cinque.|n>Il presente tornò. Sigurd lo tenne seduto.');
  }
- n('sigurd',1051,898,'sigurd>Prenditi il tempo che ti serve.');
+ n('sigurd',662,884,'sigurd>Prenditi il tempo che ti serve.');
  n('fionn',187,844,'fionn>Lascio spazio su tutte e due le righe.');
- n('aila',758,892,function(){
+ n('aila',1158,901,function(){
   if(!f('p18Quinto'))return ask('Il quinto nome',[
    ['Einar.',quinto],['Chiedi a Sigurd.',answer('sigurd>Sull’isola ti ho aiutato. Questa volta tocca a te.')] ]);
   ask('Che cosa deve scrivere Aila?',[
@@ -149,12 +149,14 @@ scene('nome',18,'camera',501,function(){
    ['Forse Lucius.',function(){scrivi18(true);}],
    ['Due parole. La prima manca. Poi «…luc…».',function(){scrivi18(false);}] ]);
  });
- n('yrsa',1294,882,'yrsa>Chi erano quelli che decisero di restare?|aila>Non lo sappiamo.');
+ n('yrsa',1354,880,'yrsa>Chi erano quelli che decisero di restare?|aila>Non lo sappiamo.');
  h('segni','Marchi',817,421,866,280,'La prima frase era una perdita. La seconda una decisione.');
- h('mano','Mano di Einar',514,870,231,141,function(){
+ h('mano','Mano di Einar',519,738,131,136,function(){
   if(f('p18Quinto'))return say('Siamo in cinque.');
   quinto();
  });
+ // After the Echo the group speaks within reach. Einar stays seated.
+ building.forEach(function(q){q.overlay72=true;});
 });
 function scrivi18(nome){
  mark('voce');
@@ -194,22 +196,24 @@ scene('scrivano',19,'archivio',398,'n>Quella notte Fionn aspettò che tutti dorm
  ['cancella','Rileggi il rapporto per tuo padre','Tocca la pergamena al centro del tavolo. Correggi ciò che non hai visto.'],
  ['madre','Apri la lettera di Brigid','Tocca la lettera con il sigillo a destra.'],
  ['parti','Scendi al porto','Esci dalla porta a sinistra.']],function(){
- pickup('cancella','rapporto',134,'pergamena','Rapporto per Niall',750,439,372,182,function(){
+ pickup('cancella','rapporto',172,'pergamena','Rapporto per Niall',747,425,207,131,function(){
   if(!f('p19Sigurd'))return ask('«Sigurd cerca l’approvazione dello jarl.»',[
-   ['Conservo la frase.',function(){mark('p19Sigurd');mark('p19Esposto');say('Sigurd farà quasi qualunque cosa per dimostrare di essere degno della posizione che dice di non volere.');}],
-   ['Correggo. Mio padre potrebbe servirsene.',earn('p19Sigurd','n>Cancellò la frase.|Sigurd è più difficile da leggere di quanto pensassimo.')] ]);
+   ['Conservo la frase.',function(){mark('p19Sigurd');mark('p19Esposto');say('Sigurd farà quasi qualunque cosa per dimostrare di essere degno della posizione che dice di non volere.','','p19Read');}],
+   ['Correggo. Mio padre potrebbe servirsene.',function(){mark('p19Sigurd');say('n>Cancellò la frase.|Sigurd è più difficile da leggere di quanto pensassimo.','','p19Read');}] ]);
   if(!f('p19Metallo'))return ask('«Einar custodisce ancora il frammento.»',[
-   ['Lo ha mostrato. Questo l’ho visto.',earn('p19Metallo','n>La punta della penna passò sopra «ancora». Il presente era già una supposizione.')],
+   ['Lo ha mostrato. Questo l’ho visto.',function(){mark('p19Metallo');say('n>La punta della penna passò sopra «ancora». Il presente era già una supposizione.','','p19Read');}],
    ['Scrivo dove lo tiene adesso.',answer('Ero con lui nella camera. Da allora ho visto soltanto la sua tunica.')],
-   ['Ometto il frammento.',function(){mark('p19Metallo');mark('p19Omette');say('n>L’inchiostro coprì una riga intera.');}] ]);
+   ['Ometto il frammento.',function(){mark('p19Metallo');mark('p19Omette');say('n>L’inchiostro coprì una riga intera.','','p19Read');}] ]);
   ask('«Haldor teme il nome Lucius.»',[
-    ['Lascialo. A Niall sarà utile.',function(){mark('p19Forza');give('rapporto');mark('cancella');say('Utile, certo. Ma ho visto la faccia di Runa. Non quella di Haldor.|n>Fionn lasciò la frase. La mano gli tremava.');}],
-    ['Cancella. Scrivi che Runa ha reagito al nome.',function(){give('rapporto');mark('cancella');say((f('p18Lacuna')?'Il suono è incompleto. Il nome è un confronto.':'È stato percepito un nome che potrebbe essere Lucius.')+'|Runa reagisce al nome Lucius e sembra conoscerlo.|n>Più preciso. Meno potente. Fionn si sentì stranamente meglio.');}] ]);});
+    ['Lascialo. A Niall sarà utile.',function(){mark('p19Forza');say('Utile, certo. Ma ho visto la faccia di Runa. Non quella di Haldor.|n>Fionn lasciò la frase. La mano gli tremava.','','p19Fold');}],
+    ['Cancella. Scrivi che Runa ha reagito al nome.',function(){say((f('p18Lacuna')?'Il suono è incompleto. Il nome è un confronto.':'È stato percepito un nome che potrebbe essere Lucius.')+'|Runa reagisce al nome Lucius e sembra conoscerlo.|n>Più preciso. Meno potente. Fionn si sentì stranamente meglio.','','p19Fold');}] ]);});
+ if(building.length&&building[building.length-1].id==='pergamena')building[building.length-1].stance72=[559,772];
  pickup('madre','lettera',95,'lettera','Lettera di Brigid',1331,522,240,143,function(){
   if(!f('cancella'))return say('Sono due giorni che la tengo chiusa. Prima finisco il rapporto per mio padre.');
   mark('madre');give('lettera');say('brigid>Mangi abbastanza?|brigid>La finestra della stanza di tua sorella perde ancora. Tuo zio sostiene di poterla riparare e questo significa che probabilmente dovremo ricostruire l’intera parete.|brigid>Non devi diventare utile a tutti per meritare di tornare a casa.|n>Fionn cominciò la risposta. Le raccontò di Einar, che vomitava su ogni nave e continuava comunque a salirci.|Credo di avere amici.|n>Rimase a guardare la frase. Poi aggiunse…|Non dirlo a padre.|n>Accostò un angolo del rapporto alla candela. La fiamma prese. Niente rapporto. Niente tradimento.|n>Ma se suo padre avesse deciso che apparteneva ormai alle Orcadi, chi avrebbe protetto un ostaggio?|n>Fionn spense la fiamma. Il bordo del rapporto rimase nero. Una cicatrice.');});
  h('porta','Verso il porto',191,437,247,503,function(){
   if(!f('madre')||!f('cancella'))return say('Devo ancora finire con le lettere.');
+  packForExit();
   say('n>Sulla via del porto incontrò Aila.|Se una persona ti dice una cosa vera perché vuole farti fare qualcosa di sbagliato, la verità resta vera?|aila>Sì.|Speravo che l’intenzione cambiasse la materia.|aila>Non cambia il fatto.|Cosa cambia?|aila>La responsabilità di chi parla. E quella di chi ascolta.','occidente');});
 },[]);
 scene('occidente',19,'ovest',753,'n>Due fogli. Due rotte. Due versioni di lui.|Un uomo sulla prima nave conosce il segnale di Niall. L’altra trasporta lana e vino.',[

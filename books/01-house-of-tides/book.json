@@ -19,7 +19,8 @@
     "moodadulti",
     "moodgiovani",
     "oggetti",
-    "ospiti"
+    "ospiti",
+    "tools"
   ],
   "music": "maree",
   "closeups": [
@@ -83,8 +84,9 @@
     "sala",
     "stalle",
     "stanza",
+    "tools",
     "vecchia"
   ],
   "beta": 7,
-  "revision": "7.5.1"
+  "revision": "7.5.2"
 }

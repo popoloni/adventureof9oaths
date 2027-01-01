@@ -152,14 +152,6 @@ function pact6Paint(){
   box(0,0,1500,1000,0,'#1b26403b');
   if(f('p18Dolore'))box(0,0,1500,1000,0,'#611d1c37');
  }
- if(id==='nome'){
-  // The four upright shadows are joined by a shorter one, Einar seated.
-  [361,517,691,874,1021].forEach(function(x,j){
-   var y=j===2?461:274+26*Math.sin(j),w=j===2?88:68;
-   oval(x,y,38,47,'#1817255e');
-   poly([x-32,y+39,x-65,y+57,x-w,619,x+w,619,x+54,y+57,x+32,y+39],'#1817255e');
-  });
- }
  if(id==='uscita18'){
   poly([493,675,499,408,509,347,537,297,577,247,632,217,698,197,753,193,835,209,883,239,911,284,932,355,941,428,942,675],'#0b1118','#141113',8);
   // Window into the same stairwell as the collapse, without the falling
@@ -177,8 +169,4 @@ function pact6Paint(){
   for(var k0=0;k0<5;k0++)line([928-k0*3,415,928-k0*3,723-k0*3],'#0b111859',5);
  }
  if(id==='conti18')icon('rapporto',751,431,119);
- if(id==='scrivano'&&!f('cancella')){
-  if(f('p19Sigurd'))line([727,436,792,430],'#552f24',3);
-  if(f('p19Metallo'))line([723,451,788,446],'#552f24',f('p19Omette')?10:3);
- }
 }

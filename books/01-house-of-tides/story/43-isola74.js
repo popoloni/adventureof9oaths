@@ -96,3 +96,85 @@ speech=function(){
  try{book.bottomDialogue=rooms.concat(S.room);boxAtTop75();}
  finally{book.bottomDialogue=rooms;}
 };
+
+// Chapter 13 · After Arvid falls, the three friends brace the boat.
+// The saved decision to take Sigurd's shoulder is the cut to all five
+// aboard. While the exchange is still playing keep its close-up intact.
+Object.assign(translations.en,{
+ 'Tocca il fianco rosso della barca, sotto i remi.':'Tap the red side of the boat below the oars.',
+ 'Guarda la schiuma. Torna indietro fra le rocce.':'Watch the foam. It comes back between the rocks.',
+ 'Ho il remo. La prua è ancora legata.':'I’ve got the oar. The bow is still tied.',
+ 'Einar, manca Sigurd!':'Einar, we’re missing Sigurd!',
+ 'Tengo la poppa. Sciogli quel nodo!':'I’ve got the stern. Undo that knot!',
+ 'Tengo io la barca. Va’ da lui.':'I’ll hold the boat. Go to him.',
+ 'Aspetto il tuo segnale.':'I’m waiting for your signal.',
+ 'Siamo in cinque. Ho contato due volte.':'There are five of us. I counted twice.',
+ 'Ora! Tutti ai remi!':'Now! Everyone row!',
+ 'Sigurd era salito per ultimo. Nel passargli il remo, Einar si era accorto di piangere.':'Sigurd had been the last aboard. As he handed him the oar, Einar had realised he was crying.'
+});
+function aboard752(){
+ return S.id==='tempesta'&&f('i_lascia')&&sceneCue()!=='spallaIsola';
+}
+function beachCast752(){
+ var aboard=aboard752();
+ n('yrsa',100,577,function(){
+   say(aboard?'yrsa>Aspetto il tuo segnale.':f('i_cima')?'yrsa>Einar, manca Sigurd!':'yrsa>Ho il remo. La prua è ancora legata.');
+ });
+ n('fionn',226,577,function(){
+   say(aboard?'fionn>Siamo in cinque. Ho contato due volte.':f('i_cima')?'fionn>Tengo io la barca. Va’ da lui.':'fionn>Tengo la poppa. Sciogli quel nodo!');
+ });
+ // Centres and visible extents, in the same 1500 × 1000 space as the
+ // paintings. Do not retain shore targets over a person's face at sea.
+ var deck={yrsa:[155,474,216,330],fionn:[338,453,145,320],aila:[518,471,186,319],
+           sigurd:[714,470,200,310],barca:[491,747,742,156],canale:[1245,520,263,485]};
+ var beach={yrsa:[100,435,110,156],fionn:[226,441,115,157],aila:[352,418,114,155],
+            sigurd:[1122,657,191,209],rocce:[220,265,321,121],barca:[215,560,322,76]};
+ if(aboard)building=building.filter(function(q){return !!deck[q.id];});
+ building.forEach(function(q){
+   var r=(aboard?deck:beach)[q.id];if(!r)return;
+   q.mx=r[0];q.my=r[1];q.w=r[2];q.h=r[3];q.x=q.mx-q.w/2;q.y=q.my-q.h/2;
+   if(aboard)q.overlay72=true;
+   else if(q.id==='sigurd')q.stance72=[937,781];
+   else q.stance72=[479,704];
+   if(q.actor){
+     q.beach752=true;
+     q.foot=aboard?q.y+q.h:q.id==='sigurd'?768:577;
+     q.ht=q.h;
+   }
+ });
+}
+(function(block,perform,room,walk,leave){
+ blockActor=function(q){
+   if(!q.beach752)return block(q);
+   q.baseX=q.mx;q.baseY=q.foot;q.walking=false;
+   q.direction=1;q.gait=0;q.seed=actorSeed(q.actor);
+ };
+ performNPC=function(q){
+   if(!q.beach752)return perform(q);
+   if(q.actor==='sigurd'){
+     oval(q.mx,q.foot-9,102,15,'#110e0ba8');
+     draw('img','sigurd752',q.mx-216,q.foot-206,330,220);
+     return;
+   }
+   // The painted gunwale hides the lower bodies, while the stern,
+   // the red hull, and the bowline remain separate clickable areas.
+   draw('save');draw('clip',q.mx-62,311,124,q.y+q.h-311,0);
+   actBody(q.actor,q.mx,q.foot,q.actor==='aila'?235:222,1,0,false,false,q.seed,false);
+   draw('restore');
+ };
+ scenery=function(){
+   if(!aboard752())return room();
+   scenePic('canale752');
+   // The open water now lies to the right of the bow. Keep the existing
+   // reversible wash there and the fine rain in front of the five rowers.
+   draw('save');draw('clip',1125,314,271,369,0);
+   draw('move',508,10);draw('scale',.82,1);atmosphere(false);draw('restore');
+   atmosphere(true);
+ };
+ // This is a seated close-up within the same chapter, not a second beach.
+ depart=function(x,y,obj,item){
+   if(!aboard752())return walk(x,y,obj,item);
+   if(obj)act(obj,item);
+ };
+ canLeave=function(x,y){return !aboard752()&&leave(x,y);};
+})(blockActor,performNPC,scenery,depart,canLeave);

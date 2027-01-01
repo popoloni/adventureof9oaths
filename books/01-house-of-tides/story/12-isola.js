@@ -147,7 +147,7 @@ scene('tempesta',13,'tempesta',763,
     ['i_cima','Libera la prua','La cima passa attorno al sasso tra la barca rossa e il mare. Tocca il nodo.'],
     ['i_lascia','Siamo tutti a bordo?','Torna alla barca. C’è ancora un posto vuoto. Cerca Sigurd e toccagli la spalla.'],
     ['i_onda','Leggi il canale','Tocca la schiuma tra le rocce. Lascia che l’onda di ritorno faccia girare lo scafo.'],
-    ['','Riparti con tutti e cinque','Tocca la barca rossa a sinistra, ora che la prua si sta sollevando.']
+    ['','Riparti con tutti e cinque','Tocca il fianco rosso della barca, sotto i remi.']
   ],function(){
     h('inseguitori',f('i_lancio')?'Barca degli inseguitori':'L’uomo con la cicatrice',f('i_domanda')?1372:1313,528,248,337,function(){
       if(f('i_lancio'))return say('L’uomo con la cicatrice grida un nome. Non riesco a sentirlo.');
@@ -176,6 +176,7 @@ scene('tempesta',13,'tempesta',763,
     },'esca');
     n('aila',1050,776,function(){
       if(!f('i_lancio'))return say('aila>Se attaccano, vai verso le rocce.|n>Alla cintura Einar sentì il peso dell’involto di prova. Il falso tesoro di Fionn.');
+      if(f('i_lascia'))return say('aila>Guarda la schiuma. Torna indietro fra le rocce.');
       if(f('i_cima'))return say('aila>Io e Fionn solleviamo la poppa. Yrsa, usa il remo come leva!');
       // The thought comes once. After that Aila says what has to be done.
       if(f('i_fibbia')&&!f('i_scusa')){
@@ -197,6 +198,7 @@ scene('tempesta',13,'tempesta',763,
       ask('Ha ancora la mano sull’elsa.',[
         ['Portiamo la spada a tuo padre.',answer('sigurd>Mio padre…|n>Le dita di Sigurd si strinsero ancora di più.')],
         ['Prendilo per la spalla.',function(){
+          packForExit();
           mark('i_lascia','Sigurd ha lasciato la spada nell’insenatura.');mark('i_spalla');
           say('Lascia.|sigurd>Mio padre…|Sigurd. Lascia.|n>Le dita si aprirono. Per il primo passo Einar lo trascinò. Il secondo Sigurd lo fece da solo.','','spallaIsola');
         }]
@@ -205,11 +207,13 @@ scene('tempesta',13,'tempesta',763,
     h('canale','Canale scuro',850,458,284,190,function(){
       if(f('i_lascia')&&!f('i_spalla'))mark('i_spalla');
       if(!f('i_lascia'))return say('La schiuma corre verso riva e si ritira. La barca ci passa appena.');
-      if(f('i_onda'))return say('Ora! Tutti sulla barca!');
+      if(f('i_onda'))return say('Ora! Tutti ai remi!');
       ask('La schiuma torna verso di noi.',[
         ['Spingi dritto contro l’onda.',answer('yrsa>La chiglia raschia il fondo!|aila>Lascia che l’acqua ci sollevi.')],
         ['Poppa alla roccia. Lascia girare.',earn('i_onda','Aspettate… Ora!|n>La prua si sollevò. La risacca prese la chiglia e girò la barca verso il largo.')]
       ]);
+      // Anchor the question in the wash beside the oars, below the faces.
+      U.choices.anchor=[1190,747];
     });
     h('barca','La nostra barca',212,525,317,135,function(){
       if(!f('i_lancio'))return say('Serve un varco fra gli uomini e la barca.');
@@ -219,7 +223,8 @@ scene('tempesta',13,'tempesta',763,
         return say('n>Quattro alla barca. Il posto di Sigurd era vuoto.|Leif mi ha chiesto di riportarglielo.');
       }
       if(!f('i_onda'))return say('Dobbiamo farla girare. Guarda la schiuma in mezzo al canale.');
-      say('n>Sigurd salì per ultimo. Einar gli passò un remo. Soltanto allora si accorse di piangere.|aila>Il frammento è asciutto. Lo rivuoi?|Tienilo tu. Ma voglio che lo sappiamo tutti.|n>Corressero la rotta a nord. Due luci si mossero sotto la costa.|sigurd>Non so se il sangue è mio.|Sigurd. Guardami.|Sono qui.|sigurd>Lo vedo.','rientro14');
+      say('n>Sigurd era salito per ultimo. Nel passargli il remo, Einar si era accorto di piangere.|aila>Il frammento è asciutto. Lo rivuoi?|Tienilo tu. Ma voglio che lo sappiamo tutti.|n>Corressero la rotta a nord. Due luci si mossero sotto la costa.|sigurd>Non so se il sangue è mio.|Sigurd. Guardami.|Sono qui.|sigurd>Lo vedo.','rientro14');
     });
+    if(f('i_lancio')&&sceneCue()!=='lancioIsola')beachCast752();
   });
 

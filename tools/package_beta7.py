@@ -10,7 +10,7 @@ from package_beta6 import ROOT, OUT, package
 
 DEST = OUT / 'saga-beta7-4'
 NAMES = [
-    '01_La_Casa_delle_Maree_Beta7_5_1.zip',
+    '01_La_Casa_delle_Maree_Beta7_5_2.zip',
     '02_L_Ultimo_Romano_Beta7_4_6.zip',
     '03_Il_Nono_Giuramento_Beta7_4_4.zip',
     '04_La_Mappa_oltre_il_Mare_Beta7_4_4.zip',
@@ -184,7 +184,7 @@ def books():
         raise ValueError('Expected seven books')
     for n, (meta, name) in enumerate(zip(sources, NAMES), 1):
         book = json.loads(meta.read_bytes())
-        revision = {1: '7.5.1', 2: '7.4.6'}.get(n, '7.4.4')
+        revision = {1: '7.5.2', 2: '7.4.6'}.get(n, '7.4.4')
         if book.get('revision') != revision or (book['volume'], book['beta'], book['id']) != (n, 7, meta.parent.name):
             raise ValueError(f'Wrong book or edition in {meta}')
         yield n, meta.parent, name, book
@@ -211,13 +211,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--built', action='store_true', help='Use a just completed tools/build.py all')
     scope = parser.add_mutually_exclusive_group()
-    scope.add_argument('--maree', action='store_true', help='Build and package only Volume I 7.5.1')
+    scope.add_argument('--maree', action='store_true', help='Build and package only Volume I 7.5.2')
     scope.add_argument('--romano', action='store_true', help='Build and package only Volume II 7.4.6')
     args = parser.parse_args()
     releases = list(books())
     dest = DEST
     if args.maree:
-        releases, dest = releases[:1], OUT / 'maree-beta7-5-1'
+        releases, dest = releases[:1], OUT / 'maree-beta7-5-2'
     elif args.romano:
         releases, dest = releases[1:2], OUT / 'romano-beta7-4-6'
     if not args.built:

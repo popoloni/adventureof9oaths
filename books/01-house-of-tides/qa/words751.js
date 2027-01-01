@@ -25,7 +25,7 @@ const asked=[
 ];
 for(const lang of ['it','en']){
  const g=vm.createContext({persist:()=>true});script.runInContext(g);g.boot('');
- assert.equal(g.book.revision,'7.5.1');
+ assert.equal(g.book.revision,'7.5.2');
  const english=g.translations.en;
  const drain=()=>{while(g.U.talk)g.advance(true);};
  const lines=()=>(g.U.talk?g.U.talk.lines:[]).map(l=>l[0]+'>'+l[1]);

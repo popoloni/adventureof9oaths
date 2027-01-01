@@ -10,7 +10,7 @@ const script=new vm.Script(source);
 assert(!/\bask\((?:[^,[]*[?:])?\s*'[a-z]+>/.test(source),'speaker tag in a question title');
 for(const lang of ['it','en']){
  const g=vm.createContext({persist:()=>true});script.runInContext(g);g.boot('');
- assert.equal(g.book.revision,'7.5.1');
+ assert.equal(g.book.revision,'7.5.2');
  const drain=()=>{while(g.U.talk)g.advance(true);};
  const spot=key=>g.places().find(p=>p.id===key);
  const img=key=>g.commands.filter(c=>c[0]==='img'&&c[1]===key);

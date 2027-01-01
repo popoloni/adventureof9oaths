@@ -191,6 +191,8 @@
    witnesses.forEach(function(w,j){
      extra(w[0],w[3],350+j*400,186,356,function(){
        if(f('v7'+w[0])){S.flags.v7Eye=w[0];return say(w[1]+'>'+w[5]);}
+       // Keep the witness cards above the three possible positions.
+       U.anchor=[750,550];
        ask(w[4],spots.map(function(name,i){return [name,function(){
          S.flags.v7Eye=w[0];
          if(i!==w[2]){
@@ -335,36 +337,53 @@
      for(var z=0;z<3;z++)line([1005+z*104,736,1029+z*104,726,1053+z*104,736,1077+z*104,726,1101+z*104,736],'#277b86',4);
      if(f('v7Outside')||f('v7Displaced'))line([1007,522,1103,522,1201,515,1291,530],'#a14420',9);
    }
+   // During a line, leave room for the translated speech and its shadow.
+   // The smaller witness strip keeps the map at y=385 in view. As soon
+   // as input resumes, the buttons are back on their original hit areas.
+   var evidenceTop=139;
+   if(d&&(S.id==='deposizioni15'||S.id==='pace'||S.id==='consiglio15')){
+     evidenceTop=33+Math.max(164,76+43*wrap(tr(d.lines[i][1]),55).length)+16;
+   }
    if(S.id==='deposizioni15'&&f('p15Vista')){
+     var paperY=d?evidenceTop+51:226;
      [506,994].forEach(function(px,j){
-       box(px-212,175,424,102,13,sea,gold,2);
-       icon(j?'lettera':'rapporto',px-145,226,88);
-       txt(j?'Pergamena bagnata':'Conti',px+41,226,27,cream,'book','center',296);
+       box(px-212,paperY-51,424,102,13,sea,gold,2);
+       icon(j?'lettera':'rapporto',px-145,paperY,88);
+       txt(j?'Pergamena bagnata':'Conti',px+41,paperY,27,cream,'book','center',296);
      });
    }
    if(S.id==='deposizioni15'&&!f('p15Vista')){
-     box(154,139,1192,180,16,sea,gold,2);
+     var eyeY=evidenceTop+(d?86:131),radius=d?24:35;
+     box(154,evidenceTop,1192,d?118:180,16,sea,gold,2);
      var x=[238,657,1057],labels=[L('Rocce','Rocks'),L('Prua','Bow'),L('Sentiero','Path')];
      var hot=witnesses.find(function(w){return f('v7Eye')===w[0];});
      for(var j=0;j<3;j++){
        var w=witnesses[j];
-       plate(350+j*400,186,356,w[3],!!f('v7'+w[0]));
-       txt(labels[j],x[j]+62,270,25,cream,'book','left',188);
-       oval(x[j],270,35,35,'#164158',teal,2);
+       if(d)txt(w[3],350+j*400,evidenceTop+32,27,f('v7'+w[0])?teal:cream,'bold','center',345);
+       else plate(350+j*400,186,356,w[3],!!f('v7'+w[0]));
+       txt(labels[j],x[j]+62,eyeY,25,cream,'book','left',188);
+       oval(x[j],eyeY,radius,radius,'#164158',teal,2);
      }
-     witnesses.forEach(function(w){if(f('v7'+w[0]))cameo(w[1],x[w[2]],270,70);});
+     witnesses.forEach(function(w){if(f('v7'+w[0]))cameo(w[1],x[w[2]],eyeY,2*radius);});
      if(hot){
        var misplaced=!f('v7'+hot[0])&&f('v7Misplaced');
        var bx=x[misplaced?misplaced-1:hot[2]];
        var point=inletPoints72[misplaced?misplaced-1:hot[2]];
-       line([bx,309,point[0],351,point[0],point[1]-14],misplaced?'#fc8870':sand,3);
-       if(misplaced)line([bx-21,249,bx+21,291,bx,270,bx-21,291,bx+21,249],'#ef7252',8);
+       line([bx,eyeY+radius+4,point[0],Math.max(351,eyeY+radius+11),point[0],point[1]-14],misplaced?'#fc8870':sand,3);
+       if(misplaced)line([bx-18,eyeY-18,bx+18,eyeY+18,bx,eyeY,bx-18,eyeY+18,bx+18,eyeY-18],'#ef7252',8);
        else oval(point[0],point[1],14,12,null,'#81371c',3);
      }
    }
    if((S.id==='pace'||S.id==='consiglio15')&&f('costo')&&!f('pace')){
-     plate(745,222,336,'Le tre date',!!f('v7Dates'));
-     if(f('v7Dates'))plate(750,317,988,L('Contratto    →    Morte di Arvid    →    Compenso','Contract    →    Arvid’s death    →    Compensation'),true);
+     var dateY=d?evidenceTop+36:222;
+     var timeline=L('Contratto    →    Morte di Arvid    →    Compenso','Contract    →    Arvid’s death    →    Compensation');
+     if(d&&f('v7Dates')){
+       plate(270,dateY,294,'Le tre date',true);
+       plate(907,dateY,932,timeline,true);
+     }else{
+       plate(745,dateY,336,'Le tre date',!!f('v7Dates'));
+       if(f('v7Dates'))plate(750,317,988,timeline,true);
+     }
    }
    if(S.id==='prima16'&&d&&d.next==='corsa'){
      // Freeze the same deck on the three lines. The feet are on the
@@ -376,8 +395,9 @@
      if(stage<2)intactSpan72(true);
 
      var elapsed=(U.perform||0)-(d.crossingAt74||0);
-     var progress=stage||S.still6?1:cueEase(elapsed,0,1330);
-     actBody('sigurd',602+491*progress,449,225,stage?-1:1,progress*17,progress<1,false,actorSeed('sigurd'),false);
+     if(stage||S.still6||elapsed>=1600)
+       actBody('sigurd',1093,449,225,stage?-1:1,0,false,false,actorSeed('sigurd'),false);
+     else crossSpan752(elapsed);
      if(stage===2){
        // The loose plank drops under him. His boots pass through the
        // opening while the front edge of the deck stays in front of them.
