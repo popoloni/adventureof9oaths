@@ -126,4 +126,4 @@ for(const lang of ['it','en']){
   assert.deepEqual([...pictures].filter(k=>!drawn.has(k)),[],'unused III artwork');
 }
 assert.equal(stats.actions,228);
-console.log('PASS III 7.4.4 • IT + EN',pictures.size,'new assets',stats);
+console.log('PASS III 7.5 • IT + EN',pictures.size,'new assets',stats);

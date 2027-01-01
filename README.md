@@ -1,4 +1,6 @@
-# Adventure of the Nine Oaths · Beta 7.4 · Passo iPad
+# Adventure of the Nine Oaths · I nove giuramenti
+
+**Volume III · Beta 7.5** · [Il nono giuramento · 19 interventi / The Ninth Oath · 19 changes](BETA75_III.md)
 
 **Volume I · Beta 7.5.2** · [La tempesta, il patto e la lettera di Fionn](BETA752.md) · [7.5.1 · Revisione dei testi / Text revision](BETA751.md) · [7.5 · Correzioni di continuità / Continuity fixes](BETA75.md)
 
@@ -26,7 +28,7 @@ Seven standalone point-and-click games. Each book includes a prologue with an op
 
 ## Avvio / Start playing
 
-Per il solo volume II usa `python3 tools/package_beta7.py --romano`. Trovi lo ZIP 7.4.6 in `dist/romano-beta7-4-6/`. Per creare tutti i pacchetti usa `python3 tools/package_beta7.py`. I sette ZIP vengono scritti in `dist/saga-beta7-4/`. Per il solo volume I usa `--maree`. Trovi lo ZIP 7.5.2 in `dist/maree-beta7-5-2/`.
+Per il volume III usa `python3 tools/package_beta7.py --nono`. Trovi lo ZIP 7.5 in `dist/nono-beta7-5/`. Per il solo volume II usa `python3 tools/package_beta7.py --romano`. Trovi lo ZIP 7.4.6 in `dist/romano-beta7-4-6/`. Per creare tutti i pacchetti usa `python3 tools/package_beta7.py`. I sette ZIP vengono scritti in `dist/saga-beta7-4/`. Per il solo volume I usa `--maree`. Trovi lo ZIP 7.5.2 in `dist/maree-beta7-5-2/`.
 
 For Book II alone, run `python3 tools/package_beta7.py --romano`. The 7.4.6 ZIP is in `dist/romano-beta7-4-6/`. Build all seven games with `python3 tools/package_beta7.py`. Find the ZIPs in `dist/saga-beta7-4/`. Add `--maree` to build only Book I. The 7.5.2 ZIP is in `dist/maree-beta7-5-2/`.
 

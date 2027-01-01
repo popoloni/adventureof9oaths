@@ -1,10 +1,10 @@
 // Generate independent review starts from successful, unassisted touch routes.
-//   node tools/review_seeds73.js TRACES [dist] [--check]
+//   node tools/review_seeds73.js TRACES [dist] [--check] [--nono]
 // --check compares the committed data, tests decoding and leaves it untouched.
 'use strict';
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const assert=require('node:assert/strict');
-const [traces,dist='dist']=process.argv.slice(2).filter(a=>a!=='--check');
+const [traces,dist='dist']=process.argv.slice(2).filter(a=>a!=='--check'&&a!=='--nono');
 assert(traces,'Supply the touch traces directory');
 const check=process.argv.includes('--check');
 const decoder=fs.readFileSync('engine/compatibility/review-seeds73.js','utf8');
@@ -122,8 +122,10 @@ function validate(g,first,order,data){
   }
 }
 
+const nono=process.argv.includes('--nono');
 let scenes=0,books=0;
 for(const name of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm')).sort()){
+  if(nono&&name!=='NonoGiuramento.swiftpm')continue;
   const source=read(path.join(dist,name,'Resources','gioco.js'));
   const {g,first,order}=record(source);
   const derived=g.book.volume===2&&['7.4.1','7.4.2','7.4.3','7.4.4','7.4.5','7.4.6'].includes(g.book.revision);
@@ -139,5 +141,5 @@ for(const name of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm')).sort())
   console.log(file,order.length,'scenes,',Buffer.byteLength(out),'bytes');
   scenes+=order.length;books++;
 }
-assert.equal(books,7);assert.equal(scenes,227);
+assert.equal(books,nono?1:7);assert.equal(scenes,nono?20:227);
 console.log('PASS',scenes,'review starts in Italian and English');

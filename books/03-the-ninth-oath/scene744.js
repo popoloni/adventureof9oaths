@@ -29,27 +29,27 @@
   // Entrance, actors keyed by name, min/max X and ground line.
   var sets={
     scriptorio744:[541,{edwin:355,mara:925},140,1328,858],
-    lezioni744:[646,{halli:952},492,1142,817],
+    lezioni744:[616,{halli:953},492,1142,817],
     protocollo744:[547,{aila:313,otryg:954},154,1383,863],
     reggenza744:[552,{runa:265,einar:996,fionn:985},144,1352,835],
     westray744:[661,{einar:896},154,1367,833],
     sala:[680,{aila:895,sigurd:287,yrsa:375,einar:1155},140,1373,826],
-    conti744:[452,{niall:671,runa:894},184,1360,852],
+    conti744:[651,{niall:356,runa:948},184,1360,852],
     stanza:[618,{einar:144,yrsa:359,aila:850},133,1392,833],
-    camerata744:[798,{},390,1019,861],
+    camerata744:[697,{},566,1019,861],
     archivio:[523,{aila:266,einar:292,sigurd:974,runa:1227},155,1392,852],
     nicchia744:[572,{aila:343,yrsa:1103},135,1370,841],
-    malattia744:[738,{haldor:451},197,1384,838],
+    malattia744:[861,{haldor:482},197,1384,838],
     mercato744:[588,{},322,1387,829],
     luogo6d:[708,{torlak:967},148,1320,849],
     deposito744:[627,{},155,1327,844],
     dublino744:[601,{},272,1391,834],
     incendio744:[591,{sigurd:797,halli:1046,yrsa:1320},180,1375,851],
-    chiusa744:[632,{yrsa:916},332,1358,855],
-    libera744:[633,{yrsa:916},332,1358,855],
-    porta74:[700,{yrsa:943,halli:369},167,1392,835],
+    chiusa744:[541,{yrsa:871},332,1358,855],
+    libera744:[541,{yrsa:871},332,1358,855],
+    porta74:[708,{yrsa:1110,halli:369},167,1392,915],
     vedetta744:[790,{einar:549,aila:1036},195,1380,821],
-    lembo74:[892,{einar:618,aila:1130},503,1371,887],
+    lembo74:[846,{einar:559,aila:1142},503,1371,915],
     alba744:[587,{},188,794,852],
     verbale744:[590,{einar:875},165,1343,847],
     rogo744:[539,{lucius:331,fionn:741,yrsa:146},139,1395,865],
@@ -69,12 +69,12 @@
     c02s3:[1392,504,155,134],c02x0:[1085,511,128,102],
     c03x0:[605,458,144,177],c03s1:[1303,480,341,248],c03s3:[926,216,301,136],
     c03s4:[1252,636,200,132],
-    c04x0:[497,434,169,237],c04s0:[1240,544,196,166],c04s3:[1340,558,134,135],
+    c04x0:[465,447,206,282],c04s0:[1240,544,196,166],c04s3:[1340,558,134,135],
     c04s4:[1193,530,151,166],c04s5:[1193,530,211,194],
     c05x0:[184,329,197,247],c05s2:[1314,468,216,156],
     c05s3:[1302,459,192,132],c05s4:[1151,444,219,129],
-    c06s0:[1285,533,160,169],c06s1:[1087,518,188,196],
-    c06s2:[1231,392,214,178],c06s3:[1388,449,161,231],
+    c06s0:[1285,545,144,141],c06s1:[1057,433,171,242],
+    c06s2:[1233,388,170,174],c06s3:[1398,404,138,181],
     c07x0:[527,511,119,135],c07s3:[1392,531,136,137],c07s4:[1297,456,210,226],
     c07s5:[993,414,229,374],
     c08x0:[1167,461,162,138],c08s0:[1411,490,171,150],c08s2:[1398,445,152,149],
@@ -125,7 +125,7 @@
     oldSettle(spawn);
     if(!spawn||!S||!scenes[S.id])return;
     var p=currentSet();if(!p)return;
-    S.x=p[0];S.y=915;S.facing=S.x>790?-1:1;
+    S.x=p[0];S.y=passage75[here()]?935:915;S.facing=S.x>790?-1:1;
   };
   var oldMark=mark;
   mark=function(flag,memo){
@@ -134,12 +134,23 @@
     if(here()!==before||['c02s1','c04s2','c05s3','c06s0','c07s4','c09s3','c11s0','c15s4','c16s1','c19s2'].includes(flag))
       settleFeet(true);
   };
+  // Use the jarl's older face for dialogue in the sickroom too.
+  var previousFace75=faceState;
+  faceState=function(id){
+    if(id==='haldor'&&S&&S.id==='c12'&&U.talk&&!U.panel)return ['giuramento75',319,118,392];
+    return previousFace75(id);
+  };
+  // The stair riser ends at 900. On both sides of the fire the boots
+  // belong to the same strip of planking in front of it and of the jamb.
+  var passage75={porta74:{halli:929,yrsa:922},lembo74:{einar:924,aila:931}};
   var oldSize=actorHeight;
   actorHeight=function(id,y,room){
     // Tovi's mother is painted in the near foreground. Keep Sigurd on
     // the same plane. Atlas visits retain their own perspective.
     if(S&&S.id==='c15'&&!room&&f('c15s3')&&!f('c15s4'))
       return 502+(y-735)*.84;
+    if(S&&S.id==='c12'&&!room&&id==='einar')return 578+(y-838)*.71;
+    if(S&&S.id==='c07'&&!room&&id==='fionn'&&f('c07s2'))return 537+(y-861)*.78;
     return oldSize(id,y,room);
   };
   function setup(){
@@ -154,7 +165,12 @@
       var x=set[1][id],active=c.steps.find(function(a){return a.actor===id&&available(a);});
       var step=active||c.extras.find(function(a){return a.actor===id;});
       var act=interactable(names[id],step,!!active);
-      if(id==='sigurd'&&key==='lezioni744'){
+      if(id==='haldor'&&key==='malattia744'){
+        // His hands and cloak touch the coverlet. The painted figure stays
+        // seated, with the original public id for resumed walks and orders.
+        h(id,names[id],483,451,316,474,act,active?active.need:'');
+        building[building.length-1].stance72=[829,876];
+      }else if(id==='sigurd'&&key==='lezioni744'){
         h(id,names[id],271,374,143,242,act);building[building.length-1].stance72=[566,868];
       }else{
         if(id==='edwin'&&f('c00s0'))x=null;
@@ -163,12 +179,16 @@
           if(id==='runa')x=f('c11s2')?1210:null;
         }
         if(!x&&!pending(id,names[id])&&!active)return;
-        n(id,x||205,set[4]+24+(i%3)*16,act,active?active.need:'');
+        var floor=passage75[key];
+        n(id,x||205,floor&&floor[id]||set[4]+24+(i%3)*16,act,active?active.need:'');
       }
       var q=building[building.length-1];q.dialogue=step;
       if(S.room==='archivio')q.stance72=[set[0],897];
+      if(key==='lezioni744'&&id==='halli')q.stance72=[636,909];
+      if(key==='conti744')q.stance72=[set[0],915];
       if(S.id==='c04')q.stance72=[655,912];
       if(S.id==='c14'&&id==='sigurd')q.stance72=[327,922];
+      if(passage75[key])q.stance72=[set[0],935];
     });
     c.steps.concat(c.extras).forEach(function(a){
       var p=points[a.flag],live=a.kind==='*'||a.kind==='?'||available(a);
@@ -178,7 +198,11 @@
       q.stance72=[p[0]+(p[0]>810?-205:205),904];
       var place={c04s0:1098,c04s3:1098,c04s4:666,c14s1:345,c14s2:328,c15s1:337,c18s0:442};
       if(place[a.flag])q.stance72=[place[a.flag],904];
+      if(S.id==='c06')q.stance72=[633,912];
+      if(key==='lezioni744')q.stance72=[a.flag==='c01s1'?1142:626,910];
+      if(key==='conti744')q.stance72=[a.flag==='c05x0'?set[0]:1219,918];
       if(S.room==='archivio')q.stance72=[set[0],899];
+      if(S.id==='c12'&&a.flag==='c12s4')q.stance72=[867,891];
     });
   }
   storyData.forEach(function(c){scenes[c.id].setup=setup;});
@@ -272,7 +296,7 @@
         else if(!o.c05s3)at('c05s3',null,112);
         break;
       case 6:
-        inset('lettere',1014,314,441);
+        inset('lettere',973,297,492);
         if(!o.c06s0)at('c06s0',null,119);
         break;
       case 7:
@@ -334,9 +358,14 @@
   // A logical room may now be outdoors, in a different building or on
   // another coast. Keep the two atmosphere passes local to the depicted set.
   atmosphere=function(front){
-    var room=here();
+    var room=here(),clock=(S.still6?4000:U.perform||0)*.001;
+    // The detailed table now covers the lamp. Only the light it casts
+    // on the back wall is visible beside the close-up.
+    if(S.id==='c06'){
+      if(!front)glow(847,515,93);
+      return;
+    }
     if(room===S.room)return oldAtmosphere(front);
-    var clock=(S.still6?4000:U.perform||0)*.001;
     function dust(x,y,w,h,ash){
       for(var i=1;i<=8;i++){
         var t=i*45+clock*(.12+i*.02);

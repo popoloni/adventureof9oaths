@@ -89,6 +89,11 @@ for(const folder of fs.readdirSync(before).filter(f=>f.endsWith('.swiftpm')).sor
         assert(g.f('c08s3')&&!g.f('c08s4'));
         assert.equal(g.U.choices.title,step.question);
         assert.equal(json(g.U.choices.options),json(step.options.map((o,i)=>[o,String(i)])));
+      }else if(v===3&&t.id==='c09'&&t.resume.choice.title==='Quale tumulo segni?'){
+        const step=g.storyData[9].steps[4];
+        assert(g.f('c09s3')&&!g.f('c09s4'));
+        assert.equal(g.U.choices.title,step.question);
+        assert.equal(json(g.U.choices.options),json(step.options.map((o,i)=>[o,String(i)])));
       }else{
         assert.equal(json(g.U.choices.options),json(t.resume.choice.options),id+' changed options');
         assert.equal(g.U.choices.title,t.resume.choice.title,id+' changed title');

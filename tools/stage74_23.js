@@ -160,7 +160,7 @@ for(const volume of [2,3])for(const lang of ['it','en'])for(const cup of [false,
     start(6);before(1);hit(1);assert.equal(shot('seam','fidchell74',34).length,2);
     assert(g.has('itemc06s0'));assert.match(JSON.stringify(g.fieldNotes6()),/Non provano|do not prove/);
     start(7);before(5);hit(5,cup?'cup ok':'alone ok');
-    shot('cup',cup?'promessa74':undefined);
+    shot('departure',cup?'soglia75':'cortile');
     start(10);before(5);hit(5,false);tap('cover trace unfold');assert(!g.f('c10s5'));
     tap('cover ok');shot('shadow','promessa74',4);next();shot('sigurd','patto74',631);
     start(13);before(4);shot('dublin');assert(g.has('itemc13s3'));

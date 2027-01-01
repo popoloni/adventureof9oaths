@@ -33,8 +33,8 @@
     'Next morning I give Aila the page. Before I can speak, a guard calls us. They have stopped a captain.');
   append(7,2,'Nessuno mi chiede di restare. Torno al dormitorio a preparare la borsa.',
     'Nobody asks me to stay. I go back to the dormitory to pack.');
-  append(7,4,'Dalla porta vedo il cortile. Dall’altra parte c’è la sala. Yrsa è ancora a tavola.',
-    'I can see the yard through the doorway. The hall is across it. Yrsa is still at the table.');
+  append(7,4,'Dalla porta vedo Yrsa scendere i gradini della sala. Si ferma in cortile.',
+    'From the doorway I see Yrsa coming down the hall steps. She stops in the yard.');
   intro(8,'Fionn deve rispondere di ciò che ha fatto. Runa ci aspetta nella sala del consiglio con i vecchi patti.',
     'Fionn must answer for what he did. Runa is waiting in the council chamber with the old agreements.');
   intro(9,'Mentre Fionn è lontano, all’archivio della Casa riapriamo gli appunti di Astrid.',
@@ -119,26 +119,39 @@
     if(k==='c06'&&j===1)return castAt('stanza',[['einar',250,885,393,1],['sigurd',546,907,417,1],['fionn',894,891,401,-1],['aila',1137,895,396,-1]]);
     if(k==='c06s5'&&j===2)return castAt('sala',[['yrsa',235,891,413,1],['einar',845,875,401,-1],['aila',1100,900,413,-1],['fionn',1335,887,393,-1]]);
     if(k==='c07s2'&&j<2)return castAt('sala',[['aila',328,904,402,1],['fionn',766,913,402,-1],['einar',1044,880,397,-1],['yrsa',1320,864,378,-1]]);
-    if(k==='c07s5'&&S.trials6&&S.trials6.c07s5&&S.trials6.c07s5.focus===1)return castAt('cortile',[['fionn',422,905,389,1],['yrsa',1029,892,379,-1]]);
+    if(k==='c07s5'&&S.trials6&&S.trials6.c07s5){
+      if(S.trials6.c07s5.focus===1)return castAt('cortile',[['fionn',422,905,479,1],['yrsa',1029,892,459,-1]]);
+      draw('img','soglia75',0,0,1500,750);
+      box(0,750,1500,250,0,'#071926');box(0,750,1500,3,0,gold);return true;
+    }
     if(k==='c09s3')return plate(j===2?'orcadi':'direzioni');
     if(k==='c09s5'&&j>0)return j===1?castAt('porto',[['svan',306,872,417,1],['einar',572,899,422,1],['aila',917,894,403,-1],['yrsa',1195,882,398,-1]]):plate('sbarco');
     if(k==='c10')return plate(j?'calcare':'crocevia',41);
     if(k==='c10s5'&&j===4)return plate('sbarco');
-    if(k==='c11s4')return castAt('malattia744',[['haldor',433,866,416,1],['sigurd',841,904,435,-1]]);
+    if(k==='c11s4'){
+      // Keep both faces and the parchment above the two-line caption.
+      box(0,0,1500,1000,0,'#071926');
+      draw('img','giuramento75',0,0,1500,750,0,26,1536,768);
+      box(0,750,1500,3,0,gold);return true;
+    }
     if(k==='c13s0')return castAt('luogo6d',[['fionn',465,915,418,1],['torlak',994,902,461,-1]]);
     if(k==='c13s2')return plate(j?'deposito':'retro');
     if(k==='c13s3'&&!j)return plate('deposito');
-    if(k==='c14')return castAt('incendio744',[['runa',489,913,448,1],['einar',792,906,415,-1],['sigurd',1046,885,410,-1]]);
+    if(k==='c14'){
+      if(!j)return plate('incendio',23);
+      if(j===1)return plate('assalto',65);
+      return castAt('incendio744',[['runa',431,916,536,1],['einar',757,919,515,-1],['sigurd',1100,901,522,-1]]);
+    }
     if(k==='c14s0'&&j<2)return castAt('nord744',[['leif',921,897,424,-1],['sigurd',561,919,418,1]]);
-    if(k==='c14s4'&&j===2)return castAt('porta74',[['yrsa',759,892,405,-1],['halli',382,898,280,1]]);
+    if(k==='c14s4'&&j===2)return castAt('porta74',[['yrsa',1073,921,501,-1],['halli',382,926,365,1]]);
     if(k==='c14s4'&&j===3)return plate('botte');
     if(k==='c14s5')return plate('vedetta',12);
     if(k==='c15s3')return j?plate('verbale'):plate('uscita');
     if(k==='c15s4'&&j===3)return plate('verbale');
     if(k==='c18')return plate(j?'nastro':'ricostruzione');
-    if(k==='c18s3'&&!j)return castAt('ricostruzione744',[['aila',610,918,419,1],['einar',932,886,403,-1]]);
-    if(k==='c18s3'&&j===2)return castAt('irlandese744',[['fionn',330,923,402,-1],['einar',642,906,413,1],['sigurd',875,909,430,-1]]);
-    if(k==='c18s4'&&j===2)return castAt('irlandese744',[['einar',539,904,411,1],['sigurd',892,896,429,-1]]);
+    if(k==='c18s3'&&!j)return castAt('ricostruzione744',[['aila',537,932,592,1],['einar',996,917,579,-1]]);
+    if(k==='c18s3'&&j===2)return castAt('irlandese744',[['fionn',297,927,508,-1],['einar',658,916,506,1],['sigurd',1042,918,536,-1]]);
+    if(k==='c18s4'&&j===2)return castAt('irlandese744',[['einar',519,927,509,1],['sigurd',957,917,526,-1]]);
     return drawBefore();
   };
 })();
