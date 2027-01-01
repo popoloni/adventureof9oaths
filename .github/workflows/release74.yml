@@ -1,4 +1,4 @@
-name: Publish and verify the seven Beta 7.4 archives
+name: Publish and verify Beta 7.4 · Passo iPad
 on:
   workflow_dispatch:
   push:
@@ -18,7 +18,7 @@ jobs:
     permissions:
       contents: write
     env:
-      TAG: v1.0.0-beta.7.4
+      TAG: v1.0.0-beta.7.4-passo-ipad
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
@@ -43,7 +43,7 @@ jobs:
               exit 1
             fi
             gh release create "$TAG" dist/saga-beta7-4/*.zip dist/saga-beta7-4/SHA256SUMS \
-              --target "$GITHUB_SHA" --prerelease --title "I nove giuramenti · Beta 7.4" --notes-file RELEASE74.md
+              --target "$GITHUB_SHA" --prerelease --title "I nove giuramenti · Beta 7.4 · Passo iPad" --notes-file RELEASE74.md
           fi
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
       - name: Download the published assets and compare the seven ZIPs byte for byte

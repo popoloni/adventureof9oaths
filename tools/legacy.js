@@ -28,7 +28,11 @@ for(const pkg of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  let control;
  if(volume===1 && process.env.MAREE_CONTROL){
    const code=read(path.join(process.env.MAREE_CONTROL,file));
-   assert(code===read(path.join('dist',file)),'Book I changed; re-evaluate the Beta 2 migration');
+   // The two approved engines differ only in delayed-frame handling.
+   // Re-evaluate the migration matrix if either side changes.
+   const sha256=text=>require('node:crypto').createHash('sha256').update(text).digest('hex');
+   assert.equal(sha256(code),'2819db503a6bcf2563e62ed1e0bd246061a282a1428a9a3641f8e582c7f91ba5','Book I control');
+   assert.equal(sha256(read(path.join('dist',file))),'1afc95345e294ab137a99a0d825550eff99a333919e8318ce611701eb79844e5','Book I Passo iPad');
    control=vm.createContext({persist:()=>assert.fail('control overwrote a Beta 2 save')});
    vm.runInContext(code,control);
  }
@@ -87,7 +91,7 @@ for(const pkg of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
        assert.equal(g.loadIssue,control.loadIssue);
        assert.equal(writes,0,'legacy rejection overwrote the original');
        const r=JSON.parse(raw).resume,ref=r?.walk||r?.reach||r?.choice?.source;
-       console.warn('::warning::Book I unchanged since 7.4, unsupported Beta 2 save:',old.S.id,ref?.id||r?.selected);
+       console.warn('::warning::Book I, Beta 2 save also unsupported by original 7.4:',old.S.id,ref?.id||r?.selected);
        unsupported++;return;
      }
    }

@@ -2,7 +2,7 @@
 
 Questa revisione riguarda soltanto il volume II. Il [piano](PIANO_ROMANO_745.md) parte da 96 schede cumulative. Le prime 42 risalgono a versioni anteriori alla 7.4.4. Ho ricontrollato anche quelle perché un cambio di fondale o di inquadratura può spostare un bersaglio già corretto. Le altre 54 riguardano la partita completata sulla 7.4.4.
 
-[Archivio originale della release 7.4](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4/02_L_Ultimo_Romano_Beta7_4_5.zip) · [Dodici schermate, con anticipazioni](docs/Anteprima_Romano_745.jpg) · [Verifiche iPad e WebKit](https://github.com/popoloni/adventureof9oaths/actions/runs/53018287441)
+[Scarica il II · Passo iPad](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4-passo-ipad/02_L_Ultimo_Romano_Beta7_4_5.zip) · [Archivio originale della release 7.4](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4/02_L_Ultimo_Romano_Beta7_4_5.zip) · [Dodici schermate, con anticipazioni](docs/Anteprima_Romano_745.jpg) · [Verifiche iPad e WebKit](https://github.com/popoloni/adventureof9oaths/actions/runs/53018287441)
 
 ## Revisione Passo iPad
 

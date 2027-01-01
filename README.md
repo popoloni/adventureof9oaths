@@ -1,6 +1,10 @@
-# Adventure of the Nine Oaths · Beta 7.4
+# Adventure of the Nine Oaths · Beta 7.4 · Passo iPad
 
-**[Scarica i sette giochi / Download the seven games](https://github.com/popoloni/adventureof9oaths/releases/tag/v1.0.0-beta.7.4)** · [I · 7.4](BETA74.md) · [II · 7.4.5](BETA745.md) · [III–VII · 7.4.4](BETA744_SERIE.md) · [Dodici schermate del II · spoiler](docs/Anteprima_Romano_745.jpg)
+**[Scarica i sette giochi / Download the seven games](https://github.com/popoloni/adventureof9oaths/releases/tag/v1.0.0-beta.7.4-passo-ipad)** · [I · 7.4](BETA74.md) · [II · 7.4.5](BETA745.md) · [III–VII · 7.4.4](BETA744_SERIE.md) · [Dodici schermate del II · spoiler](docs/Anteprima_Romano_745.jpg)
+
+**Passo iPad** · Tutti e sette i giochi recuperano il tempo di camminata quando un fotogramma tarda ad arrivare. Nei volumi II–VII i personaggi camminano il 25% più velocemente in Storia ed Esplora. Nel prologo del IV, Lin Yue e Shen sono più grandi e i punti attivi seguono le nuove posizioni. / All seven games compensate for delayed frames while walking. Books II–VII also increase walking speed by 25% in Story and Explore. Book IV adjusts character scale and touch targets in the prologue.
+
+[Dettagli e misure / Timing tests](BETA74_SERIE.md#passo-ipad--seconda-verifica-sui-sette-volumi) · [Test iPad e WebKit / iPad and WebKit checks](https://github.com/popoloni/adventureof9oaths/actions/runs/53061959401) · [Prima edizione 7.4 / Previous release](https://github.com/popoloni/adventureof9oaths/releases/tag/v1.0.0-beta.7.4) · [SHA-256 precedenti / Previous checksums](tools/beta74_original_sha256.txt)
 
 [III–VII · Scene e verifiche 7.4.4](BETA744_SERIE.md) · [Dieci scene](docs/Anteprima_III_VII_Beta7_4_4.jpg) · [II · L’ultimo romano · 7.4.4](BETA744.md) · [II · 7.4.3](BETA743.md) · [II · 7.4.2](BETA742.md) · [III–VII · Il passo dei personaggi](BETA74_SERIE.md#il-passo-dei-personaggi) · [II–VII · 36 sequenze e prove su iPad](BETA74_SERIE.md) · [I · 41 schede](BETA74.md) · [SHA-256 dei sette ZIP](tools/beta74_release_sha256.txt) · [Piano originale](docs/PIANO_74_II_VII.md)
 
@@ -29,13 +33,13 @@ For Book II alone, run `python3 tools/package_beta7.py --romano`. The 7.4.5 ZIP 
 
 | Book | Titolo | Title | Swift Playground | Offline browser | File Beta 7.4 |
 | --- | --- | --- | --- | --- | --- |
-| 01 | [La Casa delle Maree](books/01-house-of-tides) | The House of Tides | `Maree.swiftpm` | `La_Casa_delle_Maree.html` | [01_La_Casa_delle_Maree_Beta7_4.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4/01_La_Casa_delle_Maree_Beta7_4.zip) |
-| 02 | [L’ultimo romano](books/02-the-last-roman) | The Last Roman | `UltimoRomano.swiftpm` | `02_UltimoRomano.html` | [02_L_Ultimo_Romano_Beta7_4_5.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4/02_L_Ultimo_Romano_Beta7_4_5.zip) |
-| 03 | [Il nono giuramento](books/03-the-ninth-oath) | The Ninth Oath | `NonoGiuramento.swiftpm` | `03_NonoGiuramento.html` | [03_Il_Nono_Giuramento_Beta7_4_4.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4/03_Il_Nono_Giuramento_Beta7_4_4.zip) |
-| 04 | [La mappa oltre il mare](books/04-the-map-beyond-the-sea) | The Map Beyond the Sea | `MappaOltreIlMare.swiftpm` | `04_MappaOltreIlMare.html` | [04_La_Mappa_oltre_il_Mare_Beta7_4_4.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4/04_La_Mappa_oltre_il_Mare_Beta7_4_4.zip) |
-| 05 | [Corone del mare freddo](books/05-crowns-of-the-cold-sea) | Crowns of the Cold Sea | `CoroneDelMareFreddo.swiftpm` | `05_CoroneDelMareFreddo.html` | [05_Corone_del_Mare_Freddo_Beta7_4_4.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4/05_Corone_del_Mare_Freddo_Beta7_4_4.zip) |
-| 06 | [Il martire delle isole](books/06-the-martyr-of-the-islands) | The Martyr of the Islands | `MartireDelleIsole.swiftpm` | `06_MartireDelleIsole.html` | [06_Il_Martire_delle_Isole_Beta7_4_4.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4/06_Il_Martire_delle_Isole_Beta7_4_4.zip) |
-| 07 | [L’ultimo giuramento](books/07-the-last-oath) | The Last Oath | `UltimoGiuramento.swiftpm` | `07_UltimoGiuramento.html` | [07_L_Ultimo_Giuramento_Beta7_4_4.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4/07_L_Ultimo_Giuramento_Beta7_4_4.zip) |
+| 01 | [La Casa delle Maree](books/01-house-of-tides) | The House of Tides | `Maree.swiftpm` | `La_Casa_delle_Maree.html` | [01_La_Casa_delle_Maree_Beta7_4.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4-passo-ipad/01_La_Casa_delle_Maree_Beta7_4.zip) |
+| 02 | [L’ultimo romano](books/02-the-last-roman) | The Last Roman | `UltimoRomano.swiftpm` | `02_UltimoRomano.html` | [02_L_Ultimo_Romano_Beta7_4_5.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4-passo-ipad/02_L_Ultimo_Romano_Beta7_4_5.zip) |
+| 03 | [Il nono giuramento](books/03-the-ninth-oath) | The Ninth Oath | `NonoGiuramento.swiftpm` | `03_NonoGiuramento.html` | [03_Il_Nono_Giuramento_Beta7_4_4.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4-passo-ipad/03_Il_Nono_Giuramento_Beta7_4_4.zip) |
+| 04 | [La mappa oltre il mare](books/04-the-map-beyond-the-sea) | The Map Beyond the Sea | `MappaOltreIlMare.swiftpm` | `04_MappaOltreIlMare.html` | [04_La_Mappa_oltre_il_Mare_Beta7_4_4.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4-passo-ipad/04_La_Mappa_oltre_il_Mare_Beta7_4_4.zip) |
+| 05 | [Corone del mare freddo](books/05-crowns-of-the-cold-sea) | Crowns of the Cold Sea | `CoroneDelMareFreddo.swiftpm` | `05_CoroneDelMareFreddo.html` | [05_Corone_del_Mare_Freddo_Beta7_4_4.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4-passo-ipad/05_Corone_del_Mare_Freddo_Beta7_4_4.zip) |
+| 06 | [Il martire delle isole](books/06-the-martyr-of-the-islands) | The Martyr of the Islands | `MartireDelleIsole.swiftpm` | `06_MartireDelleIsole.html` | [06_Il_Martire_delle_Isole_Beta7_4_4.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4-passo-ipad/06_Il_Martire_delle_Isole_Beta7_4_4.zip) |
+| 07 | [L’ultimo giuramento](books/07-the-last-oath) | The Last Oath | `UltimoGiuramento.swiftpm` | `07_UltimoGiuramento.html` | [07_L_Ultimo_Giuramento_Beta7_4_4.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4-passo-ipad/07_L_Ultimo_Giuramento_Beta7_4_4.zip) |
 
 ![The islands in Book I](books/01-house-of-tides/assets/titolo.webp)
 
@@ -60,7 +64,7 @@ For Book II alone, run `python3 tools/package_beta7.py --romano`. The 7.4.5 ZIP 
 
 **II · 7.4.5** · La ricognizione di Fionn e la fuga di Einar hanno prove separate. Il comando **Borsa · Storia** apre l’inventario della partita. Consulta le [modifiche per scena](BETA745.md) per riprovare l’imboscata e la prova dell’Eco. / Fionn’s scouting and Einar’s escape track separate evidence. **Bag · Story** opens the game inventory.
 
-**7.4 · II–VII** · Sei sequenze per libro seguono il gesto, le parole e lo stato degli oggetti. Il debug conserva nel log anche l’azione e il numero della battuta quando disponibili. Il volume I mantiene lo stesso ZIP della prima 7.4. / Six sequences per book now follow the dialogue and the state of the scene. When available, review logs include the action and current line. The original Book I 7.4 archive is unchanged.
+**7.4 · II–VII** · Sei sequenze per libro seguono il gesto, le parole e lo stato degli oggetti. Il debug conserva nel log anche l’azione e il numero della battuta quando disponibili. / Six sequences per book now follow the dialogue and the state of the scene. When available, review logs include the action and current line.
 
 **Partita normale** · Le nuove partite cominciano dal prologo in tutti e sette i volumi. In II e III puoi riprendere una partita della 7.1 o raggiungere le prove della gola e della Casa seguendo il racconto. Da **Pausa → Movimento** puoi attivare **Moto ridotto** per togliere la camminata animata e ridurre gli effetti ambientali. La velocità del passo ha un comando separato.
 
@@ -84,7 +88,7 @@ Il volume I mantiene il limite della 7.4 originale. Cinque stati della Beta 2 al
 
 ## Build from source
 
-Use `main` or check out `v1.0.0-beta.7.4` to reproduce this release. From the repository root, use Python 3.10+ and Node.js. The standard build needs no third-party packages. Open the generated files in `dist/` as described above.
+Use `main` or check out `v1.0.0-beta.7.4-passo-ipad` to reproduce this release. From the repository root, use Python 3.10+ and Node.js. The standard build needs no third-party packages. Open the generated files in `dist/` as described above.
 
 ```sh
 python3 tools/build.py all
@@ -136,6 +140,7 @@ for test in ground7 continuity7 gorge7 house7 tides7 echoes1 saga23 saga4 saga56
   node "tools/$test.js"
 done
 node tools/motion.js
+node tools/pace_ipad74.js
 node tools/web_clock.js
 node tools/navigation.js
 node tools/objects.js

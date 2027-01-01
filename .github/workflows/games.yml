@@ -36,9 +36,9 @@ jobs:
           (cd dist/saga-beta7-4 && cmp SHA256SUMS ../../tools/beta74_release_sha256.txt && sha256sum --strict -c SHA256SUMS)
           python3 reference/tools/build.py all
           python3 before744/tools/build.py all
-          # Preserve the full Beta 2 matrix, including the unchanged first
-          # volume. Rejecting a save is allowed only if the frozen control
-          # rejects that same input, keeps the original and has identical JS.
+          # Preserve the Beta 2 matrix. Only Book I's clock changed.
+          # Check both JS versions and compare every migration with the
+          # original 7.4 control, including rejected saves.
           MAREE_CONTROL=before744/dist node tools/legacy.js reference/dist
           python3 tools/devtools/build.py
           node tools/devtools/test.js
@@ -57,7 +57,7 @@ jobs:
             node books/01-house-of-tides/qa/$name.js dist/Maree.swiftpm/Resources/gioco.js
           done
           python3 tools/test_apple_launch.py
-          for name in inizio745 viaggio745 yrsa745 vallo745 stride74 stride_saga74 stanza74 romano742_panels regata743 casa744 esplora744 mare744 terzo744 quarto744 quinto744; do
+          for name in inizio745 viaggio745 yrsa745 vallo745 stride74 stride_saga74 pace_ipad74 stanza74 romano742_panels regata743 casa744 esplora744 mare744 terzo744 quarto744 quinto744; do
             node "tools/$name.js"
           done
           node tools/prologo741.js dist
@@ -108,20 +108,24 @@ jobs:
           export TRACES="$RUNNER_TEMP/oldtraces"
           mkdir -p "$TRACES"
           (cd before744 && node tools/touch-series.js 3 4 5 6 7)
-          diff -qr before744/dist/Maree.swiftpm dist/Maree.swiftpm
+          # legacy.js pins both versions of Resources/gioco.js.
+          diff -qr -x gioco.js before744/dist/Maree.swiftpm dist/Maree.swiftpm
           node tools/upgrade74.js before744/dist "$TRACES" "$RUNNER_TEMP/extracted" 3 4 5 6 7 --from74
-      - name: Retrieve the shipped II 7.4.4 and compare all six frozen games
+      - name: Retrieve the shipped II 7.4.4 for migration checks
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
           path: before745
           ref: f002e453b995dd2757c59ad9d1455cd524a4facc
-      - name: Resume actual II 7.4.4 saves and verify the other six packages
+      - name: Resume actual II 7.4.4 saves and verify the release history
         run: |
           export TRACES="$RUNNER_TEMP/romano744"
           mkdir -p "$TRACES"
           (cd before745 && python3 tools/build.py 02-the-last-roman && node tools/touch-series.js 2)
-          diff <(grep -v '  02_' before745/tools/beta744_all_sha256.txt) <(grep -v '  02_' tools/beta74_release_sha256.txt)
+          # Only II changed in the original 7.4 release (b6a5f72).
+          # Passo iPad changed all seven archives, keeping their names.
+          diff <(grep -v '  02_' before745/tools/beta744_all_sha256.txt) <(grep -v '  02_' tools/beta74_original_sha256.txt)
+          diff <(awk '{print $2}' tools/beta74_original_sha256.txt) <(awk '{print $2}' tools/beta74_release_sha256.txt)
           node tools/upgrade74.js before745/dist "$TRACES" "$RUNNER_TEMP/extracted" 2 --from744
   webkit:
     runs-on: ubuntu-24.04
