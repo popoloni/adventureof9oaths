@@ -1,6 +1,6 @@
 # Il nono giuramento · Beta 7.5
 
-La revisione riguarda il volume III in italiano e inglese. I numeri seguono l’ordine dei 19 commenti sulla 7.4.4. Per rivedere le scene, tieni premuto il medaglione del titolo per due secondi, rilascia e scegli **Attiva debug**.
+Il medaglione riproduce il nodo con il numero IX della copertina. La revisione riguarda il volume III in italiano e inglese. I numeri seguono l’ordine dei 19 commenti sulla 7.4.4. Per rivedere le scene, tieni premuto il medaglione del titolo per due secondi, rilascia e scegli **Attiva debug**.
 
 | Note | Capitoli | Cosa verificare |
 |---|---|---|

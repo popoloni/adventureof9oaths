@@ -1,5 +1,6 @@
 // III, 7.5. Keep the same character sheet in play, the dialogue medallion
 // and the cast directory. The atlas is a single 512 px cell.
+var backgroundCast75;
 ;(function(){
   var merchant=['niall75',125,4,236,506],face=['niall75',214,2,100];
   cast.niall=merchant;
@@ -54,12 +55,8 @@
     actBody('edwin',x,y,h,1,(466*u+471*v)/49,true,false,actorSeed('edwin'),false);
     draw('restore');
   }
-  var light=atmosphere;
-  atmosphere=function(front){
-    light(front);
-    if(front)return;
+  backgroundCast75=function(){
     if(S.id==='c04')actBody('yrsa',423,625,288,1,0,false,false,actorSeed('yrsa'),false);
     if(S.id==='c00'&&f('c00s0'))edwin();
   };
-  atmosphere.cueFor=light.cueFor;
 })();

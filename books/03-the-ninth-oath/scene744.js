@@ -428,7 +428,7 @@
   };
   atmosphere.cueFor=oldAtmosphere.cueFor;
   function paintSet(){
-    drawRoom(S.room);atmosphere(false);
+    drawRoom(S.room);atmosphere(false);backgroundCast75();
     var p=places(),cast=p.filter(function(q){return q.actor;});
     if(U.walk)oval(U.walk.x,U.walk.y,21,10,null,'#ffecbbb3',3);
     cast.push({foot:S.y});orientCast(cast);maskFurniture(cast);atmosphere(true);
