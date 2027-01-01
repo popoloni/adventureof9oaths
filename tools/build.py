@@ -82,6 +82,8 @@ def build(volume,originals=None):
         # the transparent body-part cache introduced by the Roman edition.
         if not meta.get("stride") and p.suffix == ".swift":
             text = re.sub(r"(?ms)^ *// BEGIN romano745\n.*?^ *// END romano745\n", "", text)
+        if p.suffix == ".swift" and meta.get("volume") != 5:
+            text = re.sub(r"(?ms)^ *// BEGIN counters744\n.*?^ *// END counters744\n", "", text)
         if "// BEGIN stride" in text:
             def choose_stride(match):
                 active, _, classic = match[1].partition("    // ELSE stride\n")

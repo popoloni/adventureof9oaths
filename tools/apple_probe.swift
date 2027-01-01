@@ -41,7 +41,8 @@ private extension Motore {
     }
 
     // Report simulated game time, not the wall time of a CI machine.
-    func timedWalk(to x: Int, y: Int, interval: Double, with renderer: Disegnatore) throws -> Int {
+    func timedWalk(to x: Int, y: Int, interval: Double, with renderer: Disegnatore,
+                   progress: (String) throws -> Void) throws -> Int {
         let start = try evaluate("T").toDouble()
         _ = try evaluate("depart(\(x),\(y))")
         let direct = try evaluate("U.walk.x===\(x) && U.walk.y===\(y) && !U.walk.via?.length")
@@ -50,6 +51,11 @@ private extension Motore {
         for i in 1...Int(limit / interval) {
             let elapsed = Double(i) * interval
             try autoreleasepool { try drawFrame(start + elapsed, with: renderer) }
+            // The simulator watchdog tracks completed renders. Keep its
+            // inactivity deadline independent of the speed of the CI host.
+            if i == 1 || i.isMultiple(of: 10) {
+                try progress("Walk to \(x), interval \(Int(interval)) ms, rendered frame \(i)")
+            }
             if try evaluate("!U.walk").toBool() {
                 let arrived = try evaluate("S.x===\(x) && S.y===\(y) && !U.reach").toBool()
                 try verify(arrived && elapsed >= 1050, "Incorrect walking arrival at \(elapsed) ms")
@@ -181,10 +187,11 @@ enum AppleProbe {
             report["walkRoute"] = [[x,y],[x+468,y]]
             let prefix = volume == 2 ? "courtyard" : "walk"
             for interval in [1000.0 / 30, 330.0] {
-                let outward = try resumed.timedWalk(to: x + 468, y: y, interval: interval, with: graphics)
+                let outward = try resumed.timedWalk(to: x + 468, y: y, interval: interval, with: graphics, progress: progress)
                 graphics.svuotaImmagini()
-                let back = try resumed.timedWalk(to: x, y: y, interval: interval, with: graphics)
+                let back = try resumed.timedWalk(to: x, y: y, interval: interval, with: graphics, progress: progress)
                 report[prefix + (interval == 330 ? "DelayedMs" : "30HzMs")] = [outward, back]
+                try progress("Both walks at \(Int(interval)) ms completed in \(outward) and \(back) game ms")
                 await Task.yield()
             }
             // Exercise the native renderer with each cutaway, local map entry and

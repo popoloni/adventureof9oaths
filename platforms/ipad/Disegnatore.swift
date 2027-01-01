@@ -143,6 +143,23 @@ final class Disegnatore {
             return nil
         }
         let immagine = UIImage(cgImage: ritaglio)
+        // BEGIN counters744
+        // In the storehouse a single WebP crop appears up to 25 times per
+        // walk frame. A subimage can still reference the encoded atlas.
+        // Rasterize the small crop once, in source pixels, then reuse it
+        // with each counter's original scale, rotation and draw order.
+        if nome == "utensili744", (ritagli[nome]?.count ?? 0) < 16 {
+            let formato = UIGraphicsImageRendererFormat()
+            formato.scale = 1
+            formato.opaque = false
+            formato.preferredRange = .standard
+            let cella = UIGraphicsImageRenderer(size: zona.size, format: formato).image { _ in
+                immagine.draw(at: .zero)
+            }
+            ritagli[nome, default: [:]][indice] = cella
+            return cella
+        }
+        // END counters744
         let limite = fogli.contains(nome) ? 64 : 16
         if (ritagli[nome]?.count ?? 0) < limite {
             ritagli[nome, default: [:]][indice] = immagine

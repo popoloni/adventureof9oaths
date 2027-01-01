@@ -226,6 +226,8 @@ Si tratta di tempi del gioco con intervalli simulati. Il primo volume mantiene l
 
 Nel prologo del IV, Lin Yue e Shen sono proporzionati al braciere e allo scrittoio. La ciotola, il foglio e il punto di conversazione seguono l’inquadratura. Terminata la copia, Yue si volta verso Shen. Le due illustrazioni a pieno schermo sono invariate.
 
+Nel capitolo 2 del V il banco ha due gruppi di otto e diciassette tessere. Il renderer iPad prepara una volta sola il ritaglio dal foglio degli oggetti e lo riutilizza nelle 25 posizioni. Il controllo registra il fotogramma raggiunto durante le camminate lunghe e mantiene le stesse soglie di arrivo per tutti i libri.
+
 Per verificare le copie dopo l’estrazione, conserva le cartelle dei progetti in una directory comune. Il test di cadenza copre 140 capitoli, due velocità e tre frequenze di aggiornamento. La prova iPad attraversa la scena in entrambe le direzioni svuotando la cache prima del ritorno. Per ripetere i controlli locali dalla radice del repository usa i seguenti comandi.
 
 ```sh
