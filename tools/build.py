@@ -108,7 +108,7 @@ def build(volume,originals=None):
                 text=text.replace("  // @stride "+name+"\n",read(engine/"stride"/(name+".js")))
         # Book III paints its routing board with the same input controls as
         # the standard puzzle. Keep earlier standalone releases byte-stable.
-        if meta["volume"] == 3 and p.name == "15-puzzles.js":
+        if meta.get("volume") == 3 and p.name == "15-puzzles.js":
             hook = "var result=board.draw();"
             if text.count(hook) != 1:
                 raise ValueError("Missing puzzle renderer hook")
