@@ -147,7 +147,8 @@ function homeData6(){
     say(f('paura')?'Misuro fino al fianco della porta. Questa misura esterna è più lunga di tre passi.':'Su questo lato le dita di molti hanno lucidato la pietra.');
    });
  }else if(key==='muro'){
-   h('orizzonte','Orizzonte',856,411,842,339,late?'Dove prima cercavo un segno ora conto gli amici.':'Cinque posti e una sola vista sul mare.');
+   if(S.id==='cortile14')h('coperta','Coperta',720,591,425,252,'Sabbia e paglia. Ha cercato un po’ di acqua pulita.');
+   h('orizzonte','Orizzonte',856,371,842,169,late?'Dove prima cercavo un segno ora conto gli amici.':'Cinque posti e una sola vista sul mare.');
  }else if(key==='rimessa'){
    n('leif',755,759,late?'leif>La barca ha ancora acqua sul fondo. Avete portato a casa mezzo mare.':'leif>Tieni d’occhio la costa anche quando pensi di conoscerla.');
  }else if(key==='salita')h('promontorio','Promontorio',517,321,353,226,'Dalla salita la baia ha un profilo diverso.');

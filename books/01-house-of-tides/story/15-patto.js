@@ -39,7 +39,7 @@ scene('cortile14',14,'cortile',530,'voce>Yrsa! Cantaci del figlio dello jarl!|n>
 });
 scene('muro14',14,'muro',478,'n>Una coperta umida. La sua. E nessuno al muro.',[
  ['','Una traccia sul muro','Segui la traccia a sinistra, verso le stalle.']],function(){
- h('coperta','Coperta',746,543,462,165,'Sabbia e paglia. Ha cercato un po’ di acqua pulita.');
+ h('coperta','Coperta',720,591,425,252,'Sabbia e paglia. Ha cercato un po’ di acqua pulita.');
  h('ritorno','Cortile',1250,547,385,264,function(){enter('cortile14');});
  h('stalle','Stalle',221,556,360,342,function(){enter('lutto');});
 });

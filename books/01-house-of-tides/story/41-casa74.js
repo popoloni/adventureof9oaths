@@ -17,7 +17,23 @@ Object.assign(translations.en,{
  'Einar entrò per ultimo.':'Einar was the last to enter.',
  'Runa posò sul tavolo il chiodo, il cuoio e il segno copiato da Aila.':'Runa laid the nail, the leather and Aila’s copy of the mark on the table.'
 });
+// The same physical wall has different props on different visits. Do not
+// change the room id: saves, navigation and the map keep using 'muro'.
+function seaWall752(id){
+ if(id==='patto'||id==='fratelli17')return 'muro';
+ if(id==='muro14'||id==='cortile14')return 'muroUmido752';
+ if(id==='notte17')return 'muroNotte752';
+ return 'muroGiorno752';
+}
+// Slot thumbnails have to follow the saved scene, even from the title.
+var readHouseSlot752=slotRead;
+slotRead=function(index){
+ var slot=readHouseSlot752(index);
+ if(slot&&slot.room==='muro')slot.room=seaWall752(JSON.parse(slot.raw).id);
+ return slot;
+};
 function casaBackdrop74(room){
+ if(room==='muro')return seaWall752(S.id);
  if(S.walk6)return room;
  // Same hull, other weather. The room key stays, so saves are unaffected.
  if(S.id==='i_mare')return 'scogli';
