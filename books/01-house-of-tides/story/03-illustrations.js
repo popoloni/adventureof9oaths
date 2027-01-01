@@ -20,12 +20,12 @@ function cover(){
  scenePic('titolo');rain(45,.44);
  for(var i=0;i<16;i++)box(0,0,333+i*33,1000,0,'#02122509');
  var x=326;
- txt('I   N O V E   G I U R A M E N T I',x,116,24,gold,'book','center',496);
- line([112,168,250,168],'#dab572',2);line([402,168,540,168],'#dab572',2);emblem(x,168,80);
+ txt('I   N O V E   G I U R A M E N T I',x,76,24,gold,'book','center',496);
+ line([112,168,250,168],'#dab572',2);line([402,168,540,168],'#dab572',2);emblem(x,168,112);
  var title=['LA CASA','DELLE MAREE'];
- title.forEach(function(a,j){var size=j?82:104,yy=269+97*j;txt(a,x+3,yy+4,size,'#0a1c30','book','center',565);txt(a,x,yy,size,j?gold:cream,'book','center',565);});
+ title.forEach(function(a,j){var size=j?82:104,yy=279+95*j;txt(a,x+3,yy+4,size,'#0a1c30','book','center',565);txt(a,x,yy,size,j?gold:cream,'book','center',565);});
  txt('Enrico Papalini',x,464,38,cream,'italic');
- txt('V O L .   I     /     B E T A   7 . 5 . 1',x,525,21,gold,'bold');
+ txt('V O L .   I     /     B E T A   '+book.revision.split('').join(' '),x,525,21,gold,'bold');
  ribbon('play',S.won?tr('Rivedi il finale'):S.started?tr('Continua'):tr('Inizia'),x,616,402,90,true);
  if(S.started){ribbon('chapters',tr('Capitoli'),x,723,397,76);ribbon('help',tr('Comandi'),x-103,825,195,72);ribbon('reset',tr('Ricomincia'),x+103,825,195,72);}
  else ribbon('help',tr('Comandi'),x,730,331,76);

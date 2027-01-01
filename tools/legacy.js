@@ -33,7 +33,7 @@ for(const pkg of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
    // either side changes.
    const sha256=text=>require('node:crypto').createHash('sha256').update(text).digest('hex');
    assert.equal(sha256(code),'2819db503a6bcf2563e62ed1e0bd246061a282a1428a9a3641f8e582c7f91ba5','Book I control');
-   assert.equal(sha256(read(path.join('dist',file))),'32bd6c57a1efc5d66e0e3c9f53e046b09c92a9acda03e20049154533cd20f025','Book I 7.5.2');
+   assert.equal(sha256(read(path.join('dist',file))),'0dcb862b3bf6bc0b58771ab8fce3230bfa0e21f9abe69eaace9e50dd938d9f93','Book I 7.5.2');
    control=vm.createContext({persist:()=>assert.fail('control overwrote a Beta 2 save')});
    vm.runInContext(code,control);
  }

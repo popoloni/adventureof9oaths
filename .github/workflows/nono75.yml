@@ -1,0 +1,79 @@
+name: Il nono giuramento · 7.5 · Seven cover emblems
+on:
+  push:
+    branches: [feature/simboli-copertine]
+permissions:
+  contents: read
+concurrency:
+  group: nono75-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  apple:
+    name: iPad · ${{ matrix.phase }} · III
+    runs-on: macos-26-intel
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        phase: [scenes, simulator, device]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify the Volume III archive and compare its Playgrounds project
+        run: |
+          python3 tools/package_beta7.py --nono
+          cd dist/nono-beta7-5
+          grep '  03_' ../../tools/beta74_release_sha256.txt | shasum -a 256 -c -
+          unzip -oq 03_*.zip
+          diff -qr NonoGiuramento.swiftpm ../NonoGiuramento.swiftpm
+      - name: Compile the original project and boot an iPad for the simulator build
+        if: matrix.phase != 'scenes'
+        run: python3 tools/apple_package.py --nono --only ${{ matrix.phase }}
+      - name: Check chapter starts, walking, 12 saved scenes and review on iPad
+        if: matrix.phase == 'scenes'
+        run: |
+          python3 tools/test_apple_launch.py
+          export TRACES="$RUNNER_TEMP/traces"
+          export SAGA74_SAMPLES="$RUNNER_TEMP/samples"
+          mkdir -p "$TRACES"
+          node tools/touch-series.js 3
+          node tools/scene_samples74.js "$TRACES" dist/nono-beta7-5 "$SAGA74_SAMPLES" 3
+          python3 tools/apple.py --nono --only simulator
+
+  covers:
+    name: Seven offline ZIPs · WebKit and Volume III saves
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Fetch the unmodified Volume III 7.4.4 for save compatibility
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          path: before
+          ref: 4399793bd3ce0528593d866faaa209cdf6834525
+      - name: Verify the seven archives and recover actual 7.4.4 saves
+        run: |
+          python3 tools/test_volumes.py
+          python3 tools/package_beta7.py
+          python3 tools/isolation.py
+          mkdir -p "$RUNNER_TEMP/extracted" "$RUNNER_TEMP/old" "$RUNNER_TEMP/traces"
+          (cd dist/saga-beta7-4 && sha256sum --strict -c ../../tools/beta74_release_sha256.txt)
+          for file in dist/saga-beta7-4/*.zip; do unzip -oq "$file" -d "$RUNNER_TEMP/extracted"; done
+          (cd before && python3 tools/build.py 03-the-ninth-oath && TRACES="$RUNNER_TEMP/old" node tools/touch-series.js 3)
+          node tools/upgrade74.js before/dist "$RUNNER_TEMP/old" "$RUNNER_TEMP/extracted" 3 --from744
+          for test in books/03-the-ninth-oath/qa/*.js; do node "$test"; done
+          node tools/terzo744.js
+          TRACES="$RUNNER_TEMP/traces" node tools/touch-series.js 3
+          node tools/review_seeds73.js "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted" --nono --check
+      - name: Test emblems and play through Volume III from the extracted ZIPs
+        run: |
+          python3 -m venv "$RUNNER_TEMP/qa"
+          source "$RUNNER_TEMP/qa/bin/activate"
+          pip install playwright
+          playwright install --with-deps webkit
+          python3 tools/cover_web.py "$RUNNER_TEMP/extracted" --out "$RUNNER_TEMP/covers"
+          python3 tools/web_routes.py "$RUNNER_TEMP/traces" --dist "$RUNNER_TEMP/extracted" --runs 3it0 3it1 3en0 3en1

@@ -1,5 +1,7 @@
 # Adventure of the Nine Oaths · I nove giuramenti
 
+**[I sette medaglioni delle copertine / Seven cover emblems](SIMBOLI.md)** · [Verifiche / Checks](.github/workflows/nono75.yml)
+
 **Volume III · Beta 7.5** · [Il nono giuramento · 19 interventi / The Ninth Oath · 19 changes](BETA75_III.md)
 
 **Volume I · Beta 7.5.2** · [La tempesta, il patto e la lettera di Fionn](BETA752.md) · [7.5.1 · Revisione dei testi / Text revision](BETA751.md) · [7.5 · Correzioni di continuità / Continuity fixes](BETA75.md)

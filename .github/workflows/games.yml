@@ -111,8 +111,8 @@ jobs:
           mkdir -p "$TRACES"
           (cd before744 && node tools/touch-series.js 3 4 5 6 7)
           # legacy.js pins both versions of Resources/gioco.js. The manifest
-          # differs only in its revision. Artwork and Swift code are the same.
-          diff -qr -x gioco.js -x book.json before744/dist/Maree.swiftpm dist/Maree.swiftpm
+          # differs only in its revision. The new emblem is verified separately in WebKit.
+          diff -qr -x gioco.js -x book.json -x emblema.webp before744/dist/Maree.swiftpm dist/Maree.swiftpm
           diff <(grep -v '"revision"' before744/dist/Maree.swiftpm/Resources/book.json) <(grep -v '"revision"' dist/Maree.swiftpm/Resources/book.json)
           node tools/upgrade74.js before744/dist "$TRACES" "$RUNNER_TEMP/extracted" 3 4 5 6 7 --from74
       - name: Retrieve the shipped II 7.4.4 for migration checks
@@ -144,6 +144,7 @@ jobs:
           docker run --rm --shm-size=1g -v "$PWD:/repo:ro" -w /repo \
             mcr.microsoft.com/playwright/python:v1.66.1-noble bash -ec '
               python -m pip install playwright==1.66.1
+              python tools/cover_web.py dist --out /tmp/cover-tests
               python tools/review_web73.py
               python books/01-house-of-tides/qa/webkit.py
               python books/01-house-of-tides/qa/websave.py

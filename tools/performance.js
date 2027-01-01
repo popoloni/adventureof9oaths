@@ -106,16 +106,29 @@ for(const folder of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
  }
  const sheets=new Map();
  for(const [name,player] of Object.entries(g.players)){
+  // Niall has one new, book-local portrait. Do not silently substitute
+  // Lucius's shared mood sheets when a line changes tone.
+  const merchant75=book===3&&name==='niall';
   for(const field of ['still','steady','sad','warm']){
    assert(player[field],name+' missing '+field+' '+folder);
    const [key,x,y,w,h=w]=player[field];
-   assert(g.book.sheets.includes(key)&&g.book.assets.includes(key),key);
+   if(merchant75){
+    const crop=field==='still'?[125,4,236,506]:[214,2,100];
+    assert.deepEqual(Array.from(player[field]),['niall75',...crop]);
+    assert.notEqual(key,g.players.lucius[field][0]);
+   }else assert(g.book.sheets.includes(key)&&g.book.assets.includes(key),key);
    if(!sheets.has(key))sheets.set(key,dimensions(path.join(dir,key+'.webp')));
    const [W,H]=sheets.get(key);
    assert(x>=0&&y>=0&&w>85&&h>85&&x+w<=W&&y+h<=H,JSON.stringify([folder,name,field,player[field],W,H]));
   }
-  assert.notDeepEqual(player.sad,player.warm);
-  assert.notEqual(player.still[0],g.cast[name]?.[0]);
+  if(merchant75){
+   assert.deepEqual(sheets.get('niall75'),[512,512]);
+   assert.deepEqual(g.cast.niall,player.still);
+   assert.equal(g.walkAtlas74.niall.sheet,'niall75');
+  }else{
+   assert.notDeepEqual(player.sad,player.warm);
+   assert.notEqual(player.still[0],g.cast[name]?.[0]);
+  }
  }
  for(const id of g.buildList){
   g.boot('');g.U.mode='play';g.enter(id);g.U.talk=null;g.S.talk=null;g.U.entered=-2000;
@@ -135,7 +148,8 @@ for(const folder of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
    // The steward and the family are painted in the near foreground.
    // Aila and Sigurd share that scale, rather than the old distant road.
    const farm=book===2&&id==='c06';
-   const sceneBand=book===2&&{c09:[510,546],c14:[602,612],c15:[520,601],c18:[552,608],c19:[609,618]}[id];
+   const sceneBand=book===2?{c09:[510,546],c14:[602,612],c15:[520,601],c18:[552,608],c19:[609,618]}[id]:
+     book===3&&who==='einar'&&{c01:[611,612],c12:[650,651]}[id];
    const scale=sceneBand?front>=sceneBand[0]&&front<=sceneBand[1]:office?front>=604&&front<=640:farm?front>=720&&front<=756:front<540;
    if(farm){
      const reference=who==='sigurd'?607:575;
@@ -185,13 +199,18 @@ for(const folder of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
     samples++;
     continue;
    }
+   const together=book===1&&id==='nome';
    for(const q of group){
-    assert.equal(q.ht,g.actorHeight(q.actor,q.foot),where);
+    if(together&&q.actor==='sigurd')assert.deepEqual([q.mx,q.foot,q.w,q.ht],[662,884,150,223]);
+    else assert.equal(q.ht,g.actorHeight(q.actor,q.foot),where);
     assert(Math.abs(q.my+q.ht*.52-q.foot)<1e-6);
     assert(g.hits(q.mx,q.my).some(p=>p.id===q.id),where);
     assert(q.foot<990&&q.foot-q.ht>110,where);
    }
-   const layout=[...group,{mx:g.S.x,foot:g.S.y,actor:hero}];
+   // The seated pair is painted together. Check the joint crop and both
+   // occupants below, and retain all three standing actors in depth checks.
+   const layout=together?group.filter(q=>q.actor!=='sigurd'):[...group,{mx:g.S.x,foot:g.S.y,actor:hero}];
+   if(book===3&&id==='c04')layout.push({actor:'yrsa',mx:423,foot:625});
    for(const q of places.filter(q=>q.entry?.take||q.pickup)){
     for(const a of layout){
      if(Math.abs(q.mx-a.mx)<75&&q.my<=a.foot&&q.my>a.foot-235)
@@ -199,6 +218,25 @@ for(const folder of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
     }
    }
    g.paint();
+   if(together){
+    assert.equal(hero,'einar');
+    assert(group.some(q=>q.actor==='sigurd'));
+    assert.equal(layout.length,3,where);
+    const pair=g.commands.filter(op=>op[0]==='img'&&op[1]==='actors74');
+    assert.equal(pair.length,1,where);
+    const [, ,x,y,w,h,...crop]=pair[0];
+    assert.deepEqual(crop,[800,110,670,418]);
+    assert.deepEqual([x+w/2,y+h,h],[562,902,272]);
+    for(const a of [g.S.x,662])assert(a>x&&a<x+w,where+' seated pair');
+   }
+   if(book===3&&id==='c04'){
+    assert(g.commands.some(op=>op[0]==='img'&&op[5]===288&&
+      JSON.stringify(op.slice(6))===JSON.stringify(g.players.yrsa.still.slice(1))),where+' Yrsa by the harp');
+   }
+   if(book===3&&id==='c12'){
+    assert(g.commands.some(op=>op[0]==='img'&&op[1]==='malattia744'),where);
+    assert(!group.some(q=>q.actor==='haldor')&&g.hits(482,289).some(q=>q.id==='haldor'),where+' seated Haldor');
+   }
    const depth=g.commands.filter(op=>op[0]==='move'&&layout.some(p=>p.mx===op[1]&&p.foot===op[2])).map(op=>op[2]);
    if(g.book.closeups.includes(g.S.room)||book===1&&id==='reperti5'){
     // The evidence board is a close-up inside the otherwise walkable archive.
