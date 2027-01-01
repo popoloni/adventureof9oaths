@@ -100,7 +100,7 @@ for (const c of storyData) {
         // Deferring access until JSON serialization would use epilogue flags.
         const sites=area.sites.map((row,i)=>{
             const site=Array.from(row);
-            if(['7.4.4','7.4.5','7.4.6'].includes(book.revision) && area.description7)
+            if(['7.4.4','7.4.5','7.4.6','7.5'].includes(book.revision) && area.description7)
                 site[3]=area.description7(i,page().ch)||site[3];
             return site;
         });
@@ -286,7 +286,7 @@ class Probe:
                         assert active == [2]
                 book = self.data["book"]
                 custom = STAGED.get((book["volume"], speech["key"]), [])
-                shot = custom[index] if book.get("revision") in ("7.4","7.4.1","7.4.2","7.4.3","7.4.4","7.4.5","7.4.6") and index < len(custom) else None
+                shot = custom[index] if book.get("revision") in ("7.4","7.4.1","7.4.2","7.4.3","7.4.4","7.4.5","7.4.6","7.5") and index < len(custom) else None
                 if book["volume"] == 2 and book.get("revision") == "7.4.4":
                     # The close-up of the key opens the offer. The album
                     # still records the original full-size scene.
@@ -465,7 +465,7 @@ class Probe:
         for self.lang in ("it", "en"):
             self.speeches()
             count = self.trials()
-            if book.get("revision") in ("7.4.4","7.4.5","7.4.6"):
+            if book.get("revision") in ("7.4.4","7.4.5","7.4.6","7.5"):
                 assert count == expected[book["volume"]], (book["volume"], self.lang, count)
             self.walk()
         return count

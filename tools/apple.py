@@ -290,6 +290,7 @@ def main():
     subset = parser.add_mutually_exclusive_group()
     subset.add_argument("--sequels", action="store_true", help="Run only volumes II to VII")
     subset.add_argument("--pilots", action="store_true", help="Run only volumes II and III")
+    subset.add_argument("--nono", action="store_true", help="Run only Volume III")
     subset.add_argument("--romano", action="store_true", help="Run only Volume II")
     args = parser.parse_args()
     if args.capture and (args.only == "device" or (args.capture/"ipad").exists()):
@@ -303,6 +304,8 @@ def main():
         manifests = manifests[1:]
     if args.pilots:
         manifests = manifests[1:3]
+    if args.nono:
+        manifests = manifests[2:3]
     if args.romano:
         manifests = manifests[1:2]
     print(command("xcodebuild", "-version"), flush=True)

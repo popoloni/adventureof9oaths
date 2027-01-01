@@ -8,7 +8,7 @@ for(const folder of fs.readdirSync(root).filter(f=>f.endsWith('.swiftpm'))){
  const dir=path.join(root,folder,'Resources'),g=vm.createContext({persist:()=>true});
  vm.runInContext(fs.readFileSync(path.join(dir,'gioco.js'),'utf8'),g);
  const meta=JSON.parse(fs.readFileSync(path.join(dir,'book.json'),'utf8'));
- assert.equal(meta.revision,meta.volume===2?'7.4.6':meta.volume>=3?'7.4.4':'7.5.2');
+ assert.equal(meta.revision,meta.volume===2?'7.4.6':meta.volume===3?'7.5':meta.volume>=4?'7.4.4':'7.5.2');
  g.boot('');g.play();books.add(meta.volume);
  const images=key=>g.commands.filter(c=>c[0]==='img'&&c[1]===key);
  function render(fn){

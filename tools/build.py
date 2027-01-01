@@ -106,6 +106,13 @@ def build(volume,originals=None):
             # to preserve the approved volume II byte for byte.
             for name in ("travel","joints","pace"):
                 text=text.replace("  // @stride "+name+"\n",read(engine/"stride"/(name+".js")))
+        # Book III paints its routing board with the same input controls as
+        # the standard puzzle. Keep earlier standalone releases byte-stable.
+        if meta["volume"] == 3 and p.name == "15-puzzles.js":
+            hook = "var result=board.draw();"
+            if text.count(hook) != 1:
+                raise ValueError("Missing puzzle renderer hook")
+            text = text.replace(hook, "var result=board.draw({button:button,source:source,sink:sink,feedback:feedback});")
         return text
     keys=[data(p)["storage"] for p in (ROOT/"books").glob("*/book.json")]
     if len(set(keys))!=len(keys):
@@ -137,7 +144,7 @@ def build(volume,originals=None):
     if meta.get('series'):
         sources=sorted(engine.glob("*.js"))+sorted((engine/"episodes").glob("*.js"))
         # Pilot sequences extend the existing trial and exploration registrations.
-        tail=sorted(src.glob("parte*_742.js")) + sorted(src.glob("*743.js")) + sorted(src.glob("*744.js")) + sorted(src.glob("*745*.js"))
+        tail=sorted(src.glob("parte*_742.js")) + sorted(src.glob("*743.js")) + sorted(src.glob("*744.js")) + sorted(src.glob("*745*.js")) + sorted(src.glob("*75.js"))
         sources.extend(sorted((p for p in src.glob("*.js") if p.name!="stage74.js" and p not in tail),
                               key=lambda p:(p.name=="saga7.js",p.name=="pilot7.js",p.name)))
         if meta["volume"] in (3,6,7):
@@ -163,7 +170,7 @@ def build(volume,originals=None):
             prologue_review(payload)
         sources.extend([engine/"compatibility"/"review-seeds73.js",
                         engine/"review"/"diary73.js",engine/"review"/"review73.js"])
-        if meta.get("series") and meta["revision"] in ("7.4","7.4.1","7.4.2","7.4.3","7.4.4","7.4.5","7.4.6"):
+        if meta.get("series") and meta["revision"] in ("7.4","7.4.1","7.4.2","7.4.3","7.4.4","7.4.5","7.4.6","7.5"):
             sources.append(engine/"review"/"episode74.js")
     game="".join("var "+k+"="+json.dumps(v,ensure_ascii=False)+";\n" for k,v in payload.items())
     for p in sources:
