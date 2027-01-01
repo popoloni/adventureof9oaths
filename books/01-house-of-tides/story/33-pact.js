@@ -91,7 +91,16 @@ function pact6Paint(){
   draw('img','passerella',-15,-7,30,14,529,451,45,19);
   draw('restore');
  }
- if(id==='notte17')icon('fardello',1092,385,78);
+ if(id==='notte17'){
+  // The dormitory is painted by day. Under two washes the shaft from the
+  // window reads as moonlight. The parcel rests on the sill between them.
+  box(0,0,1500,1000,0,'#0a123080');
+  if(!f('p17Resa')){
+   oval(1129,397,37,5,'#0b0d1aa0');
+   icon('fardello',1127,361,76);
+  }
+  box(0,0,1500,1000,0,'#0a123061');
+ }
  if(id==='patto'){
   // Reuse the four actual tokens from the oath illustration. The next
   // frame shows these very same details as Einar places the fifth token.

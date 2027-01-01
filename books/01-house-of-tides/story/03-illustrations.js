@@ -25,7 +25,7 @@ function cover(){
  var title=['LA CASA','DELLE MAREE'];
  title.forEach(function(a,j){var size=j?82:104,yy=269+97*j;txt(a,x+3,yy+4,size,'#0a1c30','book','center',565);txt(a,x,yy,size,j?gold:cream,'book','center',565);});
  txt('Enrico Papalini',x,464,38,cream,'italic');
- txt('V O L .   I     /     B E T A   7 . 4',x,525,21,gold,'bold');
+ txt('V O L .   I     /     B E T A   7 . 5 . 1',x,525,21,gold,'bold');
  ribbon('play',S.won?tr('Rivedi il finale'):S.started?tr('Continua'):tr('Inizia'),x,616,402,90,true);
  if(S.started){ribbon('chapters',tr('Capitoli'),x,723,397,76);ribbon('help',tr('Comandi'),x-103,825,195,72);ribbon('reset',tr('Ricomincia'),x+103,825,195,72);}
  else ribbon('help',tr('Comandi'),x,730,331,76);
@@ -57,7 +57,7 @@ function inscription(){
  for(var j=0;j<3;j++){
    var lit=all||((U.light>>j)&1);
    draw('save');draw('clip',369+j*291,210,292,358,0);
-   draw('alpha',lit?1:.095);
+   draw('alpha',lit?1:.28);
    ['ROMA NON REDIBIT.','NOS MANEBIMUS.'].forEach(function(phrase,i){
     var y=301+95*i;txt(phrase,809,y+3,73,'#ffd598c5','book','center',819);
     txt(phrase,808,y,73,'#281908','book','center',819);

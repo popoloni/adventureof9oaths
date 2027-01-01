@@ -1,12 +1,12 @@
 // The island plates are local to book I. Keep the 7.3 room keys, exits and
 // checkpoint identities so an existing save can resume during an expedition.
 Object.assign(translations.en,{
- 'Cerca la lana dietro la rimessa e un sasso sul molo. Uniscili nella sacca.':'Find the wool behind the shed and a stone on the pier. Combine them in the bag.',
+ 'Cerca la lana dietro la rimessa e un sasso sul molo. Uniscili nella sacca.':'Find the wool behind the boathouse and a stone on the quay. Combine them in the bag.',
  'Parla in privato con Leif':'Talk to Leif in private',
- 'Dietro la rimessa, di’ a Leif come pensate di tornare tutti e cinque.':'Behind the shed, tell Leif how the five of you plan to return together.',
+ 'Dietro la rimessa, di’ a Leif come pensate di tornare tutti e cinque.':'Behind the boathouse, tell Leif how the five of you plan to return together.',
  'Torna alle reti. Tocca la barca rossa ormeggiata a sinistra.':'Go back to the nets. Tap the red boat moored on the left.',
  'Il cesto della lana è sul retro, dove si rammendano le reti.':'The wool basket is round the back, where they mend the nets.',
- 'Prima devo parlare con Leif. Mi aspetta dietro la rimessa.':'I need to talk to Leif first. He’s waiting behind the shed.',
+ 'Prima devo parlare con Leif. Mi aspetta dietro la rimessa.':'I need to talk to Leif first. He’s waiting behind the boathouse.',
  'Lo avvolgo nella lana. Pesa come il mio. Da dieci passi non li distingueranno.':'I’ll wrap it in the wool. It weighs as much as mine. At ten paces they won’t tell them apart.',
  'Una pezza di lana. Ci posso avvolgere un sasso della stessa misura del frammento.':'A scrap of wool. I can wrap it round a stone the size of the fragment.',
  'Vista dalla cappella':'View from the chapel',
@@ -76,9 +76,23 @@ function islandDetailView74(){
    if(S.id==='i_affiora')draw('img','tempesta',0,0,1500,1000,0,144,756,504);
    else draw('img','isola74libera',0,0,1500,1000,640,148,837,558);
  }
- if(S.id==='tempesta'&&U.talk){
-   var first=U.talk.lines[0][1];
-   if(first.indexOf('Dalla seconda barca')===0&&U.talk.index<2)scenePic('isola74sbarco');
-   if(sceneCue()==='lancioIsola'&&U.talk.index===4)scenePic('isola74presa');
- }
+ var shot=islandPlate75();
+ // The third drawing covers the scene after the other details, in islandAfter6.
+ if(shot&&shot!=='arvid')scenePic(shot);
 }
+// The full-page drawings of chapter 13. Each one replaces the whole scene for
+// a few lines, with the faces in the upper third of the picture.
+function islandPlate75(){
+ if(S.id!=='tempesta'||!U.talk)return '';
+ if(sceneCue()==='spallaIsola')return 'arvid';
+ if(sceneCue()==='lancioIsola')return U.talk.index===4?'isola74presa':'';
+ return U.talk.lines[0][1].indexOf('Dalla seconda barca')===0&&U.talk.index<2?'isola74sbarco':'';
+}
+// Move the speech box below them, as the close-up rooms in book.json do.
+var boxAtTop75=speech;
+speech=function(){
+ if(!islandPlate75())return boxAtTop75();
+ var rooms=book.bottomDialogue;
+ try{book.bottomDialogue=rooms.concat(S.room);boxAtTop75();}
+ finally{book.bottomDialogue=rooms;}
+};

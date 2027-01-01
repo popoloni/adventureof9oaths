@@ -36,7 +36,7 @@ jobs:
           (cd dist/saga-beta7-4 && cmp SHA256SUMS ../../tools/beta74_release_sha256.txt && sha256sum --strict -c SHA256SUMS)
           python3 reference/tools/build.py all
           python3 before744/tools/build.py all
-          # Preserve the Beta 2 matrix. Only Book I's clock changed.
+          # Preserve the Beta 2 matrix across the changes to Book I in 7.5 and 7.5.1.
           # Check both JS versions and compare every migration with the
           # original 7.4 control, including rejected saves.
           MAREE_CONTROL=before744/dist node tools/legacy.js reference/dist
@@ -53,7 +53,7 @@ jobs:
           node books/01-house-of-tides/qa/percorso.js
           node books/01-house-of-tides/qa/scelta.js
           node books/01-house-of-tides/qa/touch.js
-          for name in sea6 island6 pact6 house6 chest6; do
+          for name in sea6 island6 pact6 house6 chest6 continuity75 words751; do
             node books/01-house-of-tides/qa/$name.js dist/Maree.swiftpm/Resources/gioco.js
           done
           python3 tools/test_apple_launch.py
@@ -109,8 +109,10 @@ jobs:
           export TRACES="$RUNNER_TEMP/oldtraces"
           mkdir -p "$TRACES"
           (cd before744 && node tools/touch-series.js 3 4 5 6 7)
-          # legacy.js pins both versions of Resources/gioco.js.
-          diff -qr -x gioco.js before744/dist/Maree.swiftpm dist/Maree.swiftpm
+          # legacy.js pins both versions of Resources/gioco.js. The manifest
+          # differs only in its revision. Artwork and Swift code are the same.
+          diff -qr -x gioco.js -x book.json before744/dist/Maree.swiftpm dist/Maree.swiftpm
+          diff <(grep -v '"revision"' before744/dist/Maree.swiftpm/Resources/book.json) <(grep -v '"revision"' dist/Maree.swiftpm/Resources/book.json)
           node tools/upgrade74.js before744/dist "$TRACES" "$RUNNER_TEMP/extracted" 3 4 5 6 7 --from74
       - name: Retrieve the shipped II 7.4.4 for migration checks
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -124,9 +126,9 @@ jobs:
           mkdir -p "$TRACES"
           (cd before745 && python3 tools/build.py 02-the-last-roman && node tools/touch-series.js 2)
           # Only II changed in the original 7.4 release (b6a5f72).
-          # Volume II ships separately in 7.4.6. Check the six stable filenames.
+          # Volumes I (7.5.1) and II (7.4.6) ship separately. Check the five stable filenames.
           diff <(grep -v '  02_' before745/tools/beta744_all_sha256.txt) <(grep -v '  02_' tools/beta74_original_sha256.txt)
-          diff <(awk '$2 !~ /^02_/ {print $2}' tools/beta74_original_sha256.txt) <(awk '$2 !~ /^02_/ {print $2}' tools/beta74_release_sha256.txt)
+          diff <(awk '$2 !~ /^0[12]_/ {print $2}' tools/beta74_original_sha256.txt) <(awk '$2 !~ /^0[12]_/ {print $2}' tools/beta74_release_sha256.txt)
           node tools/upgrade74.js before745/dist "$TRACES" "$RUNNER_TEMP/extracted" 2 --from744
   webkit:
     runs-on: ubuntu-24.04

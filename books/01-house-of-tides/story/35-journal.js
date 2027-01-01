@@ -42,7 +42,7 @@
  evidence('costo',['Il compenso','Testimonianza · Consiglio','Arvid lascia due bambini.','Haldor ha disposto un doppio compenso tramite Eirik.','È una decisione successiva alla morte.'],
  ['Compensation','Witness · Council','Arvid left two children.','Haldor ordered double compensation through Eirik.','A decision taken after the death.'],['haldor','leif','runa']);
  evidence('p16Debito',['Il silenzio di Halli','Testimonianza · Infermeria','La passerella era bagnata.','Il padre di Halli ha un debito con lo jarl.','Perché avrebbe paura di accusare Sigurd?'],
- ['Halli’s silence','Witness · Sickroom','The gangway was wet.','Halli’s father owes the jarl money.','Why might he fear accusing Sigurd?'],['halli','sigurd']);
+ ['Halli’s silence','Witness · Sickroom','The walkway was wet.','Halli’s father owes the jarl a ship.','Why might he fear accusing Sigurd?'],['halli','sigurd']);
  evidence('regola',['Il patto dei cinque','Accordo · Muro','Prima dichiaro cosa mi aspetto.','Se rischiamo, nessuno va da solo.','Racconto subito ciò che ho percepito. Le ipotesi vengono dopo.'],
  ['Our oath','Agreement · Sea wall','First I say what I expect.','If there is danger, no one goes alone.','I tell what I sensed at once. Guesses come later.'],['sigurd','yrsa','aila','fionn']);
  evidence('spessore',['Il conto del muratore','Documento · Camera','Una corda con i nodi conferma lo scarto.','Settant’anni fa tre uomini chiusero un passaggio.','Dobbiamo trovare il tratto cavo.'],
@@ -83,7 +83,7 @@
   'p6rotta/v7Hall':['La strofa sposta la risata. Prima è tornata visibile la baia. Poi Sigurd ha riso.','The song moves the laugh. First the bay came into view, and then Sigurd laughed.'],
   'v6Laugh/v7Hall':['Yrsa ne fa una sfida al vento. Sigurd ha riso quando la paura era già passata.','Yrsa makes it sound like defiance. Sigurd laughed when the fear had passed.'],
   'i_confronto/i_nicchia':['Il bordo è compatibile. Rimane da spiegare come la lana sia finita nel muro norreno.','The edging matches. How the wool reached the Norse wall remains open.'],
-  'i_qui/i_taglio':['La postura dell’Eco suggerisce dove mettere il lume. Il bordo pulito si vede anche adesso.','The posture suggested a lantern angle. The clean edge is visible now.'],
+  'i_qui/i_taglio':['La postura dell’Eco suggerisce dove mettere il lume. Il bordo pulito si vede anche adesso.','The Echo’s posture showed where to hold the lamp. The clean edge is visible now.'],
   'costo/mandato':['Eirik paga dopo la morte di Arvid. I contratti da soli non dimostrano un ordine di Haldor.','Eirik pays after Arvid’s death. Contracts alone cannot establish an order from Haldor.'],
   'i_morto/mandato':['Il capitano poteva incaricare Arvid. Chi gli ha dato il nome di Einar?','The captain could have hired Arvid. Who gave him Einar’s name?'],
   'misura6/spessore':['Tre passi, due metodi di misura. Il conto antico spiega perché il vuoto è rimasto.','Three paces, two methods. An old bill explains why the space remained.'],

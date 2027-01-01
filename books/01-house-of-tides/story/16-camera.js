@@ -83,7 +83,8 @@ scene('camera',18,'camera',630,'n>Einar entrò per ultimo. Posò il lume sul bor
  ['patto','Rispetta il patto dei cinque','Parla con Aila prima di usare il frammento.'],
  ['eco','Confronta il metallo con le lettere','Seleziona il frammento avvolto e tocca le lettere per confrontarle.']],function(){
  n('fionn',115,818,'fionn>La porta è ancora aperta, ti aspetto qui.');
- n('yrsa',1369,858,'yrsa>Qui la voce sembra sparire dentro la pietra.');
+ // Keep the lamp on its ledge and all nine marks in plain view.
+ n('yrsa',414,872,'yrsa>Qui la voce sembra sparire dentro la pietra.');
  n('aila',264,836,function(){
    if(!f('nove'))return say('aila>Le parole non sono l’unica cosa che possiamo leggere.');
    if(f('patto'))return say('aila>Se arriva un Eco, non provare a restarci dentro.');
@@ -108,7 +109,7 @@ scene('camera',18,'camera',630,'n>Einar entrò per ultimo. Posò il lume sul bor
     if(!f('patto'))return say('Avevo promesso di parlarne con Aila prima.');
     say('n>Einar si spostò per far posto ad Aila. Appoggiò il palmo alla pietra, lontano dalle lettere. Teneva il frammento in mano.','eco18');
    },'fardello');
-   h('tagli','Marchi',815,517,831,108,function(){
+   h('tagli','Marchi',812,517,600,108,function(){
     ask('Cosa vedi sotto le lettere?',[
      ['Le firme di nove uomini.',answer('aila>Il nono è stato rifatto almeno due volte. Come fai a sapere che sono firme?')],
      ['Nove segni di profondità diversa.',earn('nove','aila>Non sono della stessa mano.|Ma sono nello stesso posto.|yrsa>Quindi qualcuno tornava.|aila>O persone diverse continuavano.',null,'ROMA NON REDIBIT. NOS MANEBIMUS. Nove segni, mani ignote.')]]);});
@@ -159,7 +160,7 @@ function scrivi18(nome){
  mark('voce');
  if(nome)mark('p18Lucius','Forse Lucius. Forse una parola che gli somiglia.');
  else mark('p18Lacuna','Trascrizione lasciata incompleta. Il nome di Runa è un confronto possibile.');
- say(nome?'yrsa>Forse?|Potrebbe essere stata un’altra parola.|aila>Allora scriviamo “forse Lucius”.':'n>Aila lasciò uno spazio. Avvicinò alla parola incompleta un vecchio foglio con il nome scritto da Runa.','uscita18');
+ say(nome?'yrsa>Forse?|Potrebbe essere stata un’altra parola.|aila>Allora scriviamo «forse Lucius».':'n>Aila lasciò uno spazio. Avvicinò alla parola incompleta un vecchio foglio con il nome scritto da Runa.','uscita18');
 }
 scene('uscita18',18,'stanza',608,'n>Il passaggio era ancora aperto. Ad aspettarli c’era Runa, sola.',[
  ['','Che cosa sa Runa?','Mostra a Runa la trascrizione. Puoi ammettere ciò che speravi di sentire.']],function(){
@@ -168,11 +169,11 @@ scene('uscita18',18,'stanza',608,'n>Il passaggio era ancora aperto. Ad aspettarl
  n('runa',1084,770,function(){
   if(!f('p18Pallore')){
    mark('p18Pallore');
-   return say((f('p18Lacuna')?'Qui manca una parola. Il tuo nome, Lucius, comincia così.':'Potrebbe essere Lucius.')+'|n>Runa diventò pallida. Questa volta tutti lo videro.|runa>Chi ti ha detto quel nome?');
+   return say((f('p18Lacuna')?'Qui manca una parola. Il nome che mi avevi detto tu, Lucius, comincia così.':'Potrebbe essere Lucius.')+'|n>Runa diventò pallida. Questa volta tutti lo videro.|runa>Chi ti ha detto quel nome?');
   }
   ask('Il taccuino è ancora aperto.',[
    ['Lo ha detto la voce. Lo giuro.',answer('aila>Sulla prima riga c’è quello che ti aspettavi. Poi quello che hai sentito. Rileggile.')],
-   [f('p18Nome')?'Lo avevi detto tu. Speravo che tornasse.':f('p18Madre')?'Speravo di sentire mia madre.':'Quel nome è tuo. Ho sentito solo una parte.',function(){
+   [f('p18Nome')?'Lo avevi detto tu. Speravo che tornasse.':f('p18Madre')?'Speravo di sentire mia madre.':'Quel nome viene da te. Ho sentito solo una parte.',function(){
     mark('p18Runa');
     say((f('p15Astrid')?'runa>Ricordi la lana? Questa volta mi stai facendo vedere la cucitura.|':'')+'runa>Vieni nella stanza dei conti. Ti mostro dove cercava Astrid.','conti18');
    }] ]);
@@ -223,7 +224,7 @@ scene('occidente',19,'ovest',753,'n>Due fogli. Due rotte. Due versioni di lui.|U
 
  },'rapporto');
  h('ocra','Nave della lana',1189,403,539,546,function(k){
-   if(f('brigid'))return say('Quella parola non aveva bisogno di codice.');
+   if(f('brigid'))return say('La lettera è già in una sacca cerata.');
    if(!k)return say('Lana. Vino. Tre passeggeri che discutono già sul prezzo del viaggio.');
    if(!f('padre'))return say('Prima la nave che salpa per prima. Quella di Niall.');
    drop(k);mark('brigid');say('A Brigid, moglie di Niall.|voce>Tua madre?|Sì.|n>Quella parola non aveva bisogno di codice.');

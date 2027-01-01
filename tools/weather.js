@@ -33,12 +33,12 @@ function validate(commands,context){
   maxBytes=Math.max(maxBytes,Buffer.byteLength(json(commands)));
   total+=commands.length;frames++;
 }
-function deckWater(commands,ref){
+function deckWater(commands,ref,[top,bottom]){
   // Only the two exposed bands of water may carry crests, behind the crew.
   const crests=commands.filter(op=>op[0]==='poly'&&op[3]==='#cff9ff69').map(op=>op[1]);
   assert.equal(crests.length,12,ref+' wave count');
   for(const [lo,hi] of [[0,630],[830,1500]]){
-    const side=crests.filter(points=>points.length===6&&points.every((n,i)=>i%2?n>=425&&n<=538:n>=lo&&n<=hi));
+    const side=crests.filter(points=>points.length===6&&points.every((n,i)=>i%2?n>=top&&n<=bottom:n>=lo&&n<=hi));
     assert.equal(side.length,6,ref+' waves outside water '+lo);
   }
   return json(crests);
@@ -159,7 +159,9 @@ for(const dir of fs.readdirSync(path.join(root,'books')).filter(k=>/^0[1-7]-/.te
         g.U.perform=clock;
         const ops=draw();
         validate(ops,ref);
-        if(first&&(id==='i_imbarco'||id==='i_mare'))waves.add(deckWater(ops.slice(0,backgroundEnd),ref));
+        // The storm uses the fog plate, whose horizon lies lower.
+        if(first&&(id==='i_imbarco'||id==='i_mare'))
+          waves.add(deckWater(ops.slice(0,backgroundEnd),ref,id==='i_mare'?[512,562]:[425,538]));
         samples.push(json(ops));
       }
       if(waves.size)assert.equal(waves.size,clocks.length,ref+' static crests');

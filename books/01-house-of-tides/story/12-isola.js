@@ -25,7 +25,7 @@ scene('partenza',11,'porto',562,
         ['Perché vieni davvero?',answer('sigurd>Voglio sapere cosa mio padre non sta dicendo.|Non per me, allora.|sigurd>Anche.')]
       ]);
     });
-    n('yrsa',1324,761,'yrsa>Ho dormito sulle reti. Indovinate chi mi ha svegliata?');
+    n('yrsa',1324,761,'yrsa>Io voglio andare.|aila>Perché?|yrsa>Perché ho portato io la storia.|aila>Non è una ragione migliore di quella di Einar.|yrsa>Non ho detto che lo è.');
     n('aila',1137,739,function(){
       say(f('i_lana')?'aila>Ho preso anche una seconda striscia di lana. La prima potrebbe bagnarsi.|fionn>Se restiamo là un anno, siamo pronti.|aila>Se restiamo là un anno, siamo morti.':'aila>Il cesto della lana è sul retro, dove si rammendano le reti.');
     });
@@ -57,7 +57,11 @@ scene('sotto',12,'sotto',620,
   ],function(){
     if(!f('i_eco'))islandPaths6();
     else if(!f('i_origine'))islandMap6(); // A Beta 5 save already inside the tomb.
-    n('fionn',416,725,'fionn>Mi piace troppo parlare.');
+    n('fionn',416,725,function(){
+      say(f('i_gancio')?'n>Fionn aprì la bocca. «Non dirlo», sussurrarono in tre.':
+        f('i_eco')?'fionn>Se continui a fare così, morirò io.|Non stare dietro di me.|fionn>È una stanza piccola.|Trova una soluzione.':
+        'fionn>È confortante che anche le rocce abbiano discussioni familiari.');
+    });
     n('yrsa',1019,728,function(){
       say(f('i_eco')?'yrsa>Stavo soltanto ridendo. Hai sentito anche tu la seconda voce?':'yrsa>Avvicinati alla parete. Senti come torna indietro ogni parola?');
     });
@@ -173,7 +177,12 @@ scene('tempesta',13,'tempesta',763,
     n('aila',1050,776,function(){
       if(!f('i_lancio'))return say('aila>Se attaccano, vai verso le rocce.|n>Alla cintura Einar sentì il peso dell’involto di prova. Il falso tesoro di Fionn.');
       if(f('i_cima'))return say('aila>Io e Fionn solleviamo la poppa. Yrsa, usa il remo come leva!');
-      say(f('i_fibbia')?'Non avrei dovuto.|n>Per un istante Einar aveva pensato al morto soltanto come a un modo per avere una risposta.':'aila>La barca ha la prua legata!');
+      // The thought comes once. After that Aila says what has to be done.
+      if(f('i_fibbia')&&!f('i_scusa')){
+        mark('i_scusa');
+        return say('Non avrei dovuto.|n>Per un istante Einar aveva pensato al morto soltanto come a un modo per avere una risposta.');
+      }
+      say('aila>La barca ha la prua legata!');
     });
     if(!f('i_cima'))h('cima','Cima di prua',631,546,174,139,function(){
       if(!f('i_lancio'))return say('Se corro verso la cima, quello col coltello mi arriva addosso.');

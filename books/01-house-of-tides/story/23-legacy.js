@@ -19,3 +19,17 @@ upgradeSave=function(data){
  delete original.resume;
  return legacyUpgrade6(original);
 };
+// Up to 7.4 chapter 17 opened with the parcel both on the sill and in the
+// bag. Keep the one on the sill. Sigurd hands it over as in a new game.
+var parcelUpgrade75=upgradeSave;
+upgradeSave=function(data){
+ var q=parcelUpgrade75(data);
+ if(!q||q.id!=='notte17'||!q.flags||q.flags.p17Resa)return q;
+ function keep(list,key){return Array.isArray(list)?list.filter(function(a){return (key?a&&a.key:a)!=='fardello';}):list;}
+ q.bag=keep(q.bag);q.newItems=keep(q.newItems);
+ if(q.loose)q.loose=keep(q.loose,true);
+ if(q.walk6&&caseDict(q.walk6.stored))Object.values(q.walk6.stored).forEach(function(place){
+  if(place)place.loose=keep(place.loose,true);
+ });
+ return q;
+};

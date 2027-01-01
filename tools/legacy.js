@@ -28,17 +28,20 @@ for(const pkg of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  let control;
  if(volume===1 && process.env.MAREE_CONTROL){
    const code=read(path.join(process.env.MAREE_CONTROL,file));
-   // The two approved engines differ only in delayed-frame handling.
-   // Re-evaluate the migration matrix if either side changes.
+   // Between the two approved engines Book I gained the delayed-frame clock
+   // and the corrections of 7.5 and 7.5.1. Re-evaluate the migration matrix if
+   // either side changes.
    const sha256=text=>require('node:crypto').createHash('sha256').update(text).digest('hex');
    assert.equal(sha256(code),'2819db503a6bcf2563e62ed1e0bd246061a282a1428a9a3641f8e582c7f91ba5','Book I control');
-   assert.equal(sha256(read(path.join('dist',file))),'1afc95345e294ab137a99a0d825550eff99a333919e8318ce611701eb79844e5','Book I Passo iPad');
+   assert.equal(sha256(read(path.join('dist',file))),'32cae327ba881ee51649055a4ac82be9d61f5252dfd54d9b5826265531224ff5','Book I 7.5.1');
    control=vm.createContext({persist:()=>assert.fail('control overwrote a Beta 2 save')});
    vm.runInContext(code,control);
  }
  const retiredStep={3:'c15s3',6:'c10s3',7:'c12s1'}[volume];
  function expectedState(raw){
    const q=JSON.parse(raw);
+   // Since 7.5 the parcel waits on the sill, not in the bag as well.
+   if(volume===1&&q.id==='notte17'&&!q.flags.p17Resa)q.bag=q.bag.filter(k=>k!=='fardello');
    const count='Si imbarcarono in sessantaquattro.';
    const waiting='Sessanta persone a bordo. Quattro aspettano ancora sul pontile.';
    const aboard='Sbarcarono due casse. Salirono gli ultimi quattro. Sessantaquattro a bordo.';
@@ -172,7 +175,7 @@ for(const pkg of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  assert(!g.boot(JSON.stringify(corrupt)));assert(g.S.won);
  if(control&&unsupported){
    assert.equal(unsupported,5);assert.equal(retired,29);assert.equal(loads,456);assert(g.S.won);
-   console.warn('::warning::Maree 7.4 compared with frozen 7.4, rejected:',unsupported,'retired interactions:',retired);
+   console.warn('::warning::Maree 7.5.1 compared with frozen 7.4, rejected:',unsupported,'retired interactions:',retired);
  }else assert.equal(retired,pkg==='Maree.swiftpm'?29:retiredStep?1:0);
  console.log(unsupported?'BASELINE':'PASS',pkg,{loads,choices,ground,retired,unsupported});
 }

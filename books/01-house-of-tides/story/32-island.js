@@ -97,7 +97,8 @@ function islandWool6(x){
  n('aila',x,777,function(k){
    if(f('i_fuga'))return say('aila>I sassi sono spariti. Niente via bassa.');
    if(f('i_bordo'))return say('aila>Ho avvolto la lana in un panno pulito. Ora è al sicuro.');
-   if(!f('i_nicchia'))return say('aila>Il tumulo era già antico quando Roma governava la Britannia. Prima guardiamo fuori.');
+   if(!f('i_nicchia'))return say(S.id==='i_cappella'?'Stiamo guardando da mezz’ora.|aila>No. Tu stai aspettando di entrare da mezz’ora.':
+     'aila>Il tumulo era già antico quando Roma governava la Britannia. Prima guardiamo fuori.');
    if(!k)return say('aila>Fammi vedere il filo azzurro. Lascia che sia io a tenere la stoffa.');
    ask('Come riconoscere il mantello?',[
      ['Toccherò la lana. Voglio rivederla.',function(){
@@ -151,7 +152,7 @@ islandSite6('i_muro','nicchia',628,'yrsa>Tra quelle pietre sottili ce n’è una
  function(){
    islandWool6(1097);
    n('yrsa',440,820,function(){
-     if(!f('i_nicchia'))return say('yrsa>Tra quelle pietre sottili ce n’è una quadrata. Sembra un tappo.');
+     if(!f('i_nicchia'))return say('yrsa>Quella quadrata. Se non la sposti tu, lo faccio io.');
      say('Qui qualcuno stendeva la lana, riparava le reti. Qualcuno viveva qui.|Se pensiamo che tutto servisse al mistero, trasformiamo ogni ciotola in una prova.|aila>Stai davvero migliorando.|fionn>Fermatelo.');
    });
    pickup('i_nicchia','filo',59,'nicchia','Lastra del muro basso',632,420,236,190,function(){
@@ -203,15 +204,15 @@ islandSite6('i_riparo','riparo',733,'fionn>Giù la testa. Dimmi quando ricompare
        return;
      }
      if(f('i_varco'))return say('fionn>Ora! Giù alla conca.');
-     ask(f('i_nascosto')?'La guardia si volta verso i gradoni.':'fionn>Fra i massi ci vedrà solo se si gira.',[
-       ['Corri lungo la cresta.',answer('Una testa spunta sulla spiaggia. Fionn mi tira giù prima che l’uomo alzi gli occhi.')],
+     ask(f('i_nascosto')?'La guardia si volta verso i gradoni.':'Fra i massi ci vedrà solo se si gira.',[
+       ['Corri lungo la cresta.',answer('n>Una testa spuntò sulla spiaggia. Fionn tirò giù Einar prima che l’uomo alzasse gli occhi.')],
        ['Scendi dietro i massi al cenno di Fionn.',function(){
          mark('i_varco');
          if(f('i_nascosto')){
            mark('i_guardia','Il quarto uomo sorvegliava lo scafo. Gli altri erano saliti verso la camera.');
            return say('fionn>Tre in alto. Il quarto sorveglia lo scafo. Adesso!');
          }
-         say('n>Fionn ci guidò uno per volta. Al mio turno il sentiero era già vuoto.');
+         say('n>Fionn li guidò uno per volta. Quando toccò a Einar, il sentiero era già vuoto.');
        }]
      ]);
    });
@@ -219,7 +220,7 @@ islandSite6('i_riparo','riparo',733,'fionn>Giù la testa. Dimmi quando ricompare
      say(f('i_fuga')?'Un uomo guarda in alto a ogni richiamo dei compagni.':'Vedo la barca. Se mi abbasso di un palmo, la perdo di vista.');
    });
  });
-islandSite6('i_gradoni','gradoni',744,'n>Gli uccelli salirono insieme. Per un momento il mare si aprì sotto i nostri piedi.',
+islandSite6('i_gradoni','gradoni',744,'n>Gli uccelli salirono insieme. Per un momento il mare si aprì sotto i loro piedi.',
  function(){
    n('fionn',399,757,'fionn>Il riparo è subito sotto di noi. Segui i gradini che scendono.');
    h('solco','Solco chiaro',913,510,349,195,function(){
@@ -232,7 +233,7 @@ islandSite6('i_gradoni','gradoni',744,'n>Gli uccelli salirono insieme. Per un mo
      say('Tre punti bianchi alla conca. La via bassa è ancora asciutta.|fionn>Più fuori. Quella vela scura è più vicina di prima.');
    });
  });
-islandSite6('i_soglia','soglia',724,'n>Fra le zolle si apriva un passaggio. All’interno non si sentivano più gli uccelli.',
+islandSite6('i_soglia','soglia',724,'n>Fra le zolle si apriva un passaggio. Ne usciva un’aria fredda, che sapeva di terra e di pietra.',
  function(){
    n('aila',355,750,function(){
      if(f('i_fuga'))return say('aila>La via bassa è sommersa. Ai gradoni o alla cappella, poi al riparo.');
@@ -256,7 +257,7 @@ scene('i_costa',11,'pietre',685,'',scenes.partenza.tasks,function(){
   n('yrsa',960,749,function(){
     if(f('i_ascolto'))return say('yrsa>Due viaggi, una traversata. Tutti guardano la barca. Io ascolto il molo.');
     mark('i_ascolto','Yrsa ha sentito parlare di due viaggi di Astrid. Olaf ne ammette uno.');
-    say('yrsa>Tu conti i viaggi di tua madre. Io conto quelli che mancano prima che si accorgano della nostra assenza.');
+    say('yrsa>Tu conti i viaggi di tua madre. Io conto quanti possiamo farne noi prima che qualcuno si accorga che manchiamo.');
   });
   h('vento','Cresta delle onde',279,387,342,216,'Le creste si spezzano verso est. Al ritorno ci sarà mare di traverso.');
 });
@@ -281,9 +282,9 @@ scene('i_imbarco',11,'ponte',744,'sigurd>Se uno di noi vuole tornare, torniamo t
  ['','Cinque remi, cinque voci','Raggiungi la prua per salpare.']
 ],function(){
   n('yrsa',301,832,'yrsa>La prossima canzone comincia con cinque. Davvero.');
-  n('fionn',504,835,'fionn>Quattro giorni a pulire reti. A testa. Spero ti piaccia il pesce.');
+  n('fionn',504,835,'fionn>Ho preso decisioni peggiori con meno motivi.');
   n('aila',963,836,'aila>Al primo cambio del vento, torniamo.');
-  n('sigurd',1158,832,'sigurd>Se uno di noi vuole tornare, torniamo tutti.');
+  n('sigurd',1158,832,'sigurd>Se il tempo cambia, torno anche se tu resti seduto sulle pietre.|Non mi lasceresti.|sigurd>Ti carico sulla barca.');
   h('prua','Prua',743,475,205,209,function(){
     mark('i_cinque');say('n>La costa si abbassò fino a diventare una striscia di terra dietro la schiena di Fionn.','isola');
   });
@@ -302,19 +303,22 @@ scene('i_eco',12,'ecoisola',474,
 weather.i_eco={room:'ecoisola',echo:1};
 directionData.i_eco={mood:'dread',stage:'close'};
 scene('i_mare',13,'ponte',703,'n>Nella pioggia Einar perse il conto del tempo. Vide un’insenatura. Aila virò.',[
- ['','Riparo dalla burrasca','Tocca la costa oltre la prua.']
+ ['','Riparo dalla burrasca','Tocca la lingua di roccia a destra della prua.']
 ],function(){
   n('aila',932,752,'aila>Non possiamo tenerli dietro ancora per molto.');
-  n('sigurd',1176,737,'sigurd>Non avvicinatevi.');
+  n('sigurd',1176,737,'sigurd>Ci stanno tagliando.|aila>Se continuiamo così ci incontrano prima della costa.');
   n('fionn',307,753,function(){
     say(f('i_guardia')?'fionn>Quattro, come alla conca. Quello di vedetta è al timone.':'fionn>Una barca dietro di noi. Non riesco a contarli.');
   });
   n('yrsa',509,762,'yrsa>Se la chiglia tocca, spingo col remo.');
-  h('cala','Insenatura',756,340,631,215,function(){
+  h('cala','Insenatura',1340,466,312,186,function(){
     say('sigurd>A terra. Se restiamo qui ci raggiungono in acqua.','i_cala');
   });
+  // Einar calls the inlet from his place at the oar.
+  building[building.length-1].overlay72=true;
 });
-weather.i_mare={room:'ponte',rain:3,wind:-3,sea:3,tone:'blue'};
+// The fog plate of chapter 6 under a storm wash. See casaBackdrop74.
+weather.i_mare={room:'ponte',rain:3,wind:-3,sea:3,tone:'night'};
 directionData.i_mare={stage:'crossing',mood:'alert'};
 // One beach and two optional close-ups. The 7.3 scene keys remain valid
 // for saved games and for the scene reviewer. Either clue may come first.
@@ -442,7 +446,7 @@ function islandBefore6(){
  islandGround74();
  // The first close-up stays on the hand and buckle. Only when Einar
  // goes back to Sigurd do we see the two friends in the same frame.
- if(S.id==='i_silenzio')draw('img','arvid',-884,-680,2488,1659);
+ if(S.id==='i_silenzio')draw('img','arvid',-884,-659,2488,1659);
  if(S.id==='i_conca'){
    if(!f('i_fuga')){
      [[291,706,56],[344,695,47],[390,688,38]].forEach(function(p){
@@ -483,7 +487,7 @@ function islandAfter6(){
  if(page().ch<11||page().ch>13)return;
  if(S.id==='i_mappa'){islandChart6();return;}
  islandDetailView74();
- if(S.id==='tempesta'&&sceneCue()==='spallaIsola')scenePic('arvid');
+ if(islandPlate75()==='arvid')scenePic('arvid');
  if(U.talk||U.choices)return;
  places().forEach(function(q){
    if(q.trail||q.id==='pianta')islandSign6(q.title,q.mx,q.my,q.w-4);
@@ -501,7 +505,9 @@ actorCues['1/trattaIsola']='trattaIsola';
    for(var side=0;side<2;side++)for(var i=0;i<6;i++){
      var angle=(i*2.39+side*1.6)+t*(.9+.3*cue.sea);
      var x=62+side*833+100*i+19*Math.cos(angle);
-     var y=435+((i*31+side*17)%94)+6*Math.sin(angle);
+     // On the fog plate only a narrow band of water shows between the
+     // horizon and the gunwale.
+     var y=(S.id==='i_mare'?523:435)+((i*31+side*17)%(S.id==='i_mare'?29:94))+6*Math.sin(angle);
      var width=15+cue.sea*4+10*Math.cos(angle);
      line([x-width,y+2,x-4,y-2,x+width,y+Math.sin(angle)*3],'#cff9ff69',2);
    }
