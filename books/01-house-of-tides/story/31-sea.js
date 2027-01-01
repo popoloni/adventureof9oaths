@@ -11,8 +11,8 @@ function seaPaths6(paths){
   building[building.length-1].seaPath=true;
  });
 }
-function seaCrew6(orders,observation){
- n('magnus',376,803,'magnus>Se vedo le alghe troppo da vicino, intervengo. Fino ad allora, siete voi a governare.');
+function seaCrew6(orders,observation,master){
+ n('magnus',376,803,master||'magnus>Se vedo le alghe troppo da vicino, intervengo. Fino ad allora, siete voi a governare.');
  n('sigurd',948,803,observation);
  n('aila',1208,801,orders);
 }
@@ -67,7 +67,7 @@ scene('v6bianco',6,'ponte',700,function(){return 'n>La costa svanì. Per un mome
    ['Tieni così.',order(0)],
    ['Rallenta. Fammi ascoltare.',answer(seaWind6())]]);
  }
- seaCrew6(orders,function(){say(seaWind6());});
+ seaCrew6(orders,function(){say(seaWind6());},'sigurd>Dobbiamo tornare?|magnus>Decidete voi.');
  h('lana','Lana sullo strallo',757,305,420,210,function(){say(seaWind6());});
  h('voce','Una voce nel bianco',301,302,307,187,function(){
   ask('«Da questa parte!»',[['Seguiamo la voce.',earn('v6Voice','n>La voce si allontanò. Il vento non era cambiato.|sigurd>E se l’altra barca stesse seguendo noi?')],['Restiamo qui.',null]]);
@@ -98,7 +98,8 @@ scene('v6parete',6,'scogli',719,'n>Gabbiani immobili a sinistra. Oltre le grida,
   if(p!==3)return say(p===1?'sigurd>La baia ci scivola a sinistra!|magnus>Rimetto la prua sul riferimento. Guarda la crepa prima di riprovare.':'aila>Così aggiungo la forza dei remi alla corrente.|magnus>Indietro. Le rocce a est non perdonano.');
   say('sigurd>Se ci schiantiamo, ti odio.|Anche se non ci schiantiamo.|sigurd>Vero.','v6baia');
  }
- seaCrew6(sail,'sigurd>Prima i due fratelli di roccia. Poi la riva color rame. Quella bassa.');
+ seaCrew6(sail,'sigurd>Prima i due fratelli di roccia. Poi la riva color rame. Quella bassa.',
+  'magnus>Bene.|Bene cosa?|magnus>Continua.');
  h('varco','Profilo basso',1275,386,311,150,earn('v6Gap','Rame sulla battigia e la punta spezzata subito dopo. È qui.|aila>Nella foschia perdiamo il fondo. Disegna la rotta che vuoi prendere.'));
  h('gemelli','Tra gli scogli gemelli',278,295,371,210,'Vedo due punte. In mezzo, solo schiuma. La sabbia era più avanti.');
  seaPaths6([['crepa','Osserva la parete',check],['traccia','Traccia la rotta',plot],['ordini','Via, Aila!',sail]]);
@@ -174,7 +175,7 @@ scene('v6ritorno',6,'ponte',599,function(){return f('v6High')?'aila>Riconosci la
    ['Ripeti la rotta di andata.',answer('aila>Con la corrente rovesciata? Finiremmo in mare aperto. Guarda il tetto.')]
   ]);
  }
- seaCrew6(steer,state);
+ seaCrew6(steer,state,'Stai usando lui come segnale.|sigurd>Le persone sono più facili delle coste.|magnus>Vi sento.|sigurd>Era voluto.');
  seaPaths6([['osserva','Allineamento',answer(state)],['ordini','Ordini ad Aila',steer]]);
 });
 scene('v6porto',6,'porto',594,'torsten>Ultimi. Perché avete perso tanto tempo?',[['','Quanto è costato il ritorno?','Rispondi a Torsten sul molo.']],function(){

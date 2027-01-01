@@ -28,7 +28,7 @@ scene('lampo3',3,'ecostipite',600,'eco>Un passo. Un altro. Poi il silenzio.',[
  ['','Un taglio di luce','Porta la torcia a sinistra o a destra. Da che lato si vede il taglio?']],function(){
  function flash(side){
   if(side)mark('segno6','Una torcia a destra. Nel corridoio la stessa pietra è annerita.');
-  say(side?'La luce da destra. Segnala, Aila.|aila>Ti sei fermato a metà di una parola.':'Chi era?|aila>Qui ci siamo solo noi. Lascia il viso in bianco.','chiave3');
+  say(side?'La luce viene da destra. Segna qui, Aila.|aila>Ti sei fermato a metà di una parola.':'Chi era?|aila>Qui ci siamo solo noi. Lascia il viso in bianco.','chiave3');
  }
  h('ombra',caseL('Torcia a sinistra','Torch on the left'),420,504,816,681,function(){flash(false);});
  h('torcia',caseL('Torcia a destra','Torch on the right'),1143,492,557,665,function(){flash(true);});

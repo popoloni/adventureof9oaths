@@ -97,7 +97,8 @@ function islandWool6(x){
  n('aila',x,777,function(k){
    if(f('i_fuga'))return say('aila>I sassi sono spariti. Niente via bassa.');
    if(f('i_bordo'))return say('aila>Ho avvolto la lana in un panno pulito. Ora è al sicuro.');
-   if(!f('i_nicchia'))return say('aila>Il tumulo era già antico quando Roma governava la Britannia. Prima guardiamo fuori.');
+   if(!f('i_nicchia'))return say(S.id==='i_cappella'?'Stiamo guardando da mezz’ora.|aila>No. Tu stai aspettando di entrare da mezz’ora.':
+     'aila>Il tumulo era già antico quando Roma governava la Britannia. Prima guardiamo fuori.');
    if(!k)return say('aila>Fammi vedere il filo azzurro. Lascia che sia io a tenere la stoffa.');
    ask('Come riconoscere il mantello?',[
      ['Toccherò la lana. Voglio rivederla.',function(){
@@ -151,7 +152,7 @@ islandSite6('i_muro','nicchia',628,'yrsa>Tra quelle pietre sottili ce n’è una
  function(){
    islandWool6(1097);
    n('yrsa',440,820,function(){
-     if(!f('i_nicchia'))return say('yrsa>Tra quelle pietre sottili ce n’è una quadrata. Sembra un tappo.');
+     if(!f('i_nicchia'))return say('yrsa>Quella quadrata. Se non la sposti tu, lo faccio io.');
      say('Qui qualcuno stendeva la lana, riparava le reti. Qualcuno viveva qui.|Se pensiamo che tutto servisse al mistero, trasformiamo ogni ciotola in una prova.|aila>Stai davvero migliorando.|fionn>Fermatelo.');
    });
    pickup('i_nicchia','filo',59,'nicchia','Lastra del muro basso',632,420,236,190,function(){
@@ -204,14 +205,14 @@ islandSite6('i_riparo','riparo',733,'fionn>Giù la testa. Dimmi quando ricompare
      }
      if(f('i_varco'))return say('fionn>Ora! Giù alla conca.');
      ask(f('i_nascosto')?'La guardia si volta verso i gradoni.':'Fra i massi ci vedrà solo se si gira.',[
-       ['Corri lungo la cresta.',answer('Una testa spunta sulla spiaggia. Fionn mi tira giù prima che l’uomo alzi gli occhi.')],
+       ['Corri lungo la cresta.',answer('n>Una testa spuntò sulla spiaggia. Fionn tirò giù Einar prima che l’uomo alzasse gli occhi.')],
        ['Scendi dietro i massi al cenno di Fionn.',function(){
          mark('i_varco');
          if(f('i_nascosto')){
            mark('i_guardia','Il quarto uomo sorvegliava lo scafo. Gli altri erano saliti verso la camera.');
            return say('fionn>Tre in alto. Il quarto sorveglia lo scafo. Adesso!');
          }
-         say('n>Fionn ci guidò uno per volta. Al mio turno il sentiero era già vuoto.');
+         say('n>Fionn li guidò uno per volta. Quando toccò a Einar, il sentiero era già vuoto.');
        }]
      ]);
    });
@@ -219,7 +220,7 @@ islandSite6('i_riparo','riparo',733,'fionn>Giù la testa. Dimmi quando ricompare
      say(f('i_fuga')?'Un uomo guarda in alto a ogni richiamo dei compagni.':'Vedo la barca. Se mi abbasso di un palmo, la perdo di vista.');
    });
  });
-islandSite6('i_gradoni','gradoni',744,'n>Gli uccelli salirono insieme. Per un momento il mare si aprì sotto i nostri piedi.',
+islandSite6('i_gradoni','gradoni',744,'n>Gli uccelli salirono insieme. Per un momento il mare si aprì sotto i loro piedi.',
  function(){
    n('fionn',399,757,'fionn>Il riparo è subito sotto di noi. Segui i gradini che scendono.');
    h('solco','Solco chiaro',913,510,349,195,function(){
@@ -232,7 +233,7 @@ islandSite6('i_gradoni','gradoni',744,'n>Gli uccelli salirono insieme. Per un mo
      say('Tre punti bianchi alla conca. La via bassa è ancora asciutta.|fionn>Più fuori. Quella vela scura è più vicina di prima.');
    });
  });
-islandSite6('i_soglia','soglia',724,'n>Fra le zolle si apriva un passaggio. All’interno non si sentivano più gli uccelli.',
+islandSite6('i_soglia','soglia',724,'n>Fra le zolle si apriva un passaggio. Ne usciva un’aria fredda, che sapeva di terra e di pietra.',
  function(){
    n('aila',355,750,function(){
      if(f('i_fuga'))return say('aila>La via bassa è sommersa. Ai gradoni o alla cappella, poi al riparo.');
@@ -256,7 +257,7 @@ scene('i_costa',11,'pietre',685,'',scenes.partenza.tasks,function(){
   n('yrsa',960,749,function(){
     if(f('i_ascolto'))return say('yrsa>Due viaggi, una traversata. Tutti guardano la barca. Io ascolto il molo.');
     mark('i_ascolto','Yrsa ha sentito parlare di due viaggi di Astrid. Olaf ne ammette uno.');
-    say('yrsa>Tu conti i viaggi di tua madre. Io conto quelli che mancano prima che si accorgano della nostra assenza.');
+    say('yrsa>Tu conti i viaggi di tua madre. Io conto quanti possiamo farne noi prima che qualcuno si accorga che manchiamo.');
   });
   h('vento','Cresta delle onde',279,387,342,216,'Le creste si spezzano verso est. Al ritorno ci sarà mare di traverso.');
 });
@@ -281,9 +282,9 @@ scene('i_imbarco',11,'ponte',744,'sigurd>Se uno di noi vuole tornare, torniamo t
  ['','Cinque remi, cinque voci','Raggiungi la prua per salpare.']
 ],function(){
   n('yrsa',301,832,'yrsa>La prossima canzone comincia con cinque. Davvero.');
-  n('fionn',504,835,'fionn>Quattro giorni a pulire reti. A testa. Spero ti piaccia il pesce.');
+  n('fionn',504,835,'fionn>Ho preso decisioni peggiori con meno motivi.');
   n('aila',963,836,'aila>Al primo cambio del vento, torniamo.');
-  n('sigurd',1158,832,'sigurd>Se uno di noi vuole tornare, torniamo tutti.');
+  n('sigurd',1158,832,'sigurd>Se il tempo cambia, torno anche se tu resti seduto sulle pietre.|Non mi lasceresti.|sigurd>Ti carico sulla barca.');
   h('prua','Prua',743,475,205,209,function(){
     mark('i_cinque');say('n>La costa si abbassò fino a diventare una striscia di terra dietro la schiena di Fionn.','isola');
   });
@@ -305,7 +306,7 @@ scene('i_mare',13,'ponte',703,'n>Nella pioggia Einar perse il conto del tempo. V
  ['','Riparo dalla burrasca','Tocca la lingua di roccia a destra della prua.']
 ],function(){
   n('aila',932,752,'aila>Non possiamo tenerli dietro ancora per molto.');
-  n('sigurd',1176,737,'sigurd>Non avvicinatevi.');
+  n('sigurd',1176,737,'sigurd>Ci stanno tagliando.|aila>Se continuiamo così ci incontrano prima della costa.');
   n('fionn',307,753,function(){
     say(f('i_guardia')?'fionn>Quattro, come alla conca. Quello di vedetta è al timone.':'fionn>Una barca dietro di noi. Non riesco a contarli.');
   });

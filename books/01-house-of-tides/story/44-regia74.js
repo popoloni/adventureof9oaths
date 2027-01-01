@@ -12,7 +12,7 @@ Object.assign(translations.en,{
  'Osserva chi lo guarda. Tocca Sigurd per seguirlo.':'See who is watching. Tap Sigurd to follow him.',
  'Haldor posò la cassa. Guardava suo figlio.':'Haldor put the crate down. He was watching his son.',
  'Chiedilo a Halli, seduto sul letto.':'Ask Halli, sitting on the bed.',
- 'La mattina della gara':'The morning of the race',
+ 'La mattina della gara':'The morning of the contest',
  'Nel ricordo di Sigurd':'As Sigurd remembers it'
 });
 function firstLine74(){return U.talk&&U.talk.lines[0][1]||'';}

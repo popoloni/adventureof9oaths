@@ -14,7 +14,7 @@ var house6={
  archivio:['archivio','Archivio','Archive',531,325],
  muro:['muro','Muro sul mare','Sea wall',831,793],
  baie:['riparo','Tre baie','Three bays',1077,191],
- nord:['pozze','Pozze a nord','Rock pools',294,727]
+ nord:['pozze','Pozze di marea','Rock pools',294,727]
 };
 var paths6=['porto salita rimessa porto','rimessa deposito cortile salita','cortile stalle baie','cortile sala cucine salita','cortile ala corridoio archivio cortile','ala sala','porto muro','ala nord cucine'];
 var entrances6={sbarco:'porto',vela:'rimessa',scorte:'porto',candela:'archivio',chiave:'cortile',orzo:'deposito',domanda:'archivio',canto:'sala',riparazione:'rimessa',carte:'archivio',ostaggio:'sala',lutto:'stalle',cortile14:'cortile',pace:'sala',cucina15:'cucine',corsa:'rimessa',prima16:'deposito',parapetto16:'rimessa',notte17:'ala',patto:'muro',uscita18:'cortile'};
@@ -97,7 +97,7 @@ function homeData6(){
    if(!f('accolto6')){
     mark('accolto6');return say('runa>Einar, figlio di Astrid. Prendi la cassa. Ala ovest.|Come mi hai riconosciuto?|runa>Hai guardato tutte le donne che scendevano dalla nave prima di guardare me.');
    }
-   if(!hold&&!f('letto6')&&chestAt6()!=='porto'){chestMove6('porto');return say('runa>Il facchino l’ha riportata qui. L’ultima volta te la porti tu.');}
+   if(!hold&&!f('letto6')&&chestAt6()!=='porto'){chestMove6('porto');return say('runa>Il facchino l’ha riportata qui. Questa volta te la porti tu.');}
    say('runa>Per il cortile prendi la salita. Se piove, passa dalla rimessa e dal magazzino.');
   });
   n('aila',315,754,function(){
@@ -238,11 +238,11 @@ scene('cena6',1,'sala',506,
  'n>Una scodella per ciascuno. Nessuno si sedette.|sigurd>Aspetta.|runa>Io no. La zuppa si fredda.',
  [['cenno6','Chi può sedersi?','Osserva Haldor sul seggio. Poi parla con Sigurd.'],
   ['','Il posto di Sigurd','Tocca Sigurd a destra.']],function(){
- n('runa',307,753,'runa>Domani dopo il remo, da me. Voglio sapere una cosa su Astrid.');
+ n('runa',307,753,'runa>In questa Casa mangerete lo stesso pane, farete gli stessi turni e verrete puniti per le stesse stupidaggini.');
  n('haldor',765,716,earn('cenno6','haldor>Fate posto al figlio di Astrid.|n>Solo allora Sigurd si sedette.'));
  n('sigurd',1075,746,function(){
   if(!f('cenno6'))return say('sigurd>Aspetta che ci guardi.');
-  say('Mangiate sempre quando ve lo dice lui?|sigurd>Io sì.|runa>Einar, domani dopo il remo vieni a trovarmi. Si tratta di tua madre.','vela');
+  say('Mangiate sempre quando ve lo dice lui?|sigurd>Io sempre.|runa>Einar, domani dopo il remo vieni a trovarmi. Si tratta di tua madre.','vela');
  });
  n('yrsa',1302,756,'yrsa>Se provi a contare i posti mentre mangiamo finisci sempre col perdere il tuo.');
 });

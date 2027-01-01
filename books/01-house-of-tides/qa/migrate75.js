@@ -1,11 +1,11 @@
-// Open every distinct autosave of complete 7.4 games in 7.5. The old engine
-// replays its own touch traces, so no save is edited or simulated here.
-//   node books/01-house-of-tides/qa/migrate75.js <7.4 dist> <7.4 traces> [7.5 dist]
+// Open every distinct autosave of complete 7.4 or 7.5 games in 7.5.1. The old
+// engine replays its own touch traces, so no save is edited or simulated here.
+//   node books/01-house-of-tides/qa/migrate75.js <old dist> <old traces> [new dist]
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const assert=require('node:assert/strict');
 const [before,traces,after='dist']=process.argv.slice(2);
-assert(before&&traces,'Supply a 7.4 build and its touch traces');
+assert(before&&traces,'Supply a 7.4 or 7.5 build and its touch traces');
 const load=dir=>new vm.Script(fs.readFileSync(path.join(dir,'Maree.swiftpm','Resources','gioco.js'),'utf8'));
 const old=load(before),fresh=load(after),json=JSON.stringify;
 for(const lang of ['it','en'])for(const guide of [0,1]){
@@ -15,7 +15,7 @@ for(const lang of ['it','en'])for(const guide of [0,1]){
   if(t.started)records.set([t.id,t.talk?.lines[0][1],t.talk?.index,r.choice?.title,r.walk?.id,r.reach?.id,r.selected,json(t.bag),Object.keys(t.flags).length,t.won].join('|'),s);
   return true;
  }});
- old.runInContext(a);a.boot('');assert.equal(a.book.revision,'7.4');
+ old.runInContext(a);a.boot('');const from=a.book.revision;assert(['7.4','7.5'].includes(from),from);
  for(const e of JSON.parse(fs.readFileSync(path.join(traces,route+'.json')))){
   if(!e){assert(a.boot(raw));a.frame(0);}
   else if(e.length===3)a.frame(e[0]);
@@ -23,8 +23,9 @@ for(const lang of ['it','en'])for(const guide of [0,1]){
  }
  assert(a.S.won&&records.size>900,route+' '+records.size);
  const b=vm.createContext({persist:()=>true});
- fresh.runInContext(b);assert.equal(b.book.revision,'7.5');
- let questions=0,parcels=0,menus=0;
+ fresh.runInContext(b);assert.equal(b.book.revision,'7.5.1');
+ let questions=0,parcels=0,menus=0,reworded=0,lines=0;
+ const now=text=>b.reworded75[text]||text;
  for(const [key,save] of records){
   const t=JSON.parse(save);
   assert(b.boot(save),key+' '+b.loadIssue);
@@ -33,18 +34,25 @@ for(const lang of ['it','en'])for(const guide of [0,1]){
   assert.equal(json(b.S.bag),json(waiting?t.bag.filter(x=>x!=='fardello'):t.bag),key+' bag');
   if(waiting)parcels++;
   b.play();b.frame(311);
+  // Whatever the old edition wrote in the log or left on screen still reads.
+  if(lang==='en')for(const line of [...t.log,...(t.talk?.lines||[])]){
+   const text=line[1]??line;
+   if(/\p{L}{3}/u.test(text)){lines++;assert(b.translations.en[text],'no English: '+text);}
+  }
   if(t.resume?.choice&&!t.talk){
    // A menu between two overlapping targets closes if they no longer overlap.
    if(!b.U.choices&&t.resume.choice.source.kind==='objects'){
     menus++;assert(b.hits(...t.resume.choice.anchor).length<2,key);
    }else{
     questions++;assert(b.U.choices,key+' lost its question');
-    assert.equal(b.U.choices.title,t.resume.choice.title.replace(/^fionn>/,''));
-    assert.equal(json(b.U.choices.options),json(t.resume.choice.options));
+    const c=t.resume.choice,options=c.options.map(o=>[now(o[0]),...o.slice(1)]);
+    assert.equal(b.U.choices.title,now(c.title));
+    assert.equal(json(b.U.choices.options),json(options));
+    if(now(c.title)!==c.title||json(options)!==json(c.options))reworded++;
    }
   }
   assert(b.boot(b.save()));assert.equal(b.S.id,t.id);
  }
  assert(parcels>0);
- console.log('PASS',route,records.size,'saves from 7.4,',questions,'open questions,',parcels,'with the parcel back on the sill,',menus,'menu no longer needed');
+ console.log('PASS',route,records.size,'saves from '+from+',',questions,'open questions,',reworded,'reworded,',parcels,'with the parcel back on the sill,',menus,'menu no longer needed,',lines,'old lines in English');
 }

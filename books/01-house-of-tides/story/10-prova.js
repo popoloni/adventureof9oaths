@@ -101,7 +101,10 @@ scene('riparazione',8,'porto',750,function(){
   if(f('p8segno'))return say('Stamattina, alla cappella, ho mostrato a Leif un disegno dei Marchi. Tengo ancora il frammento avvolto qui sul petto.');
   if(f('p8asse'))return say('leif>Non tutto ciò che non vedi è un segreto. A volte devi solo sapere dove battere.|Hai preparato questa frase?|leif>No.|Peccato. Era quasi buona.');
   say('leif>Batti sulle assi con qualcosa di duro. Il legno buono risponde secco. Quello marcio inghiotte il colpo.');},'fardello');
- n('aila',156,733,'aila>Se quel segno era qui prima dell’asse, servirebbe la barca a cui apparteneva prima.');
+ n('aila',156,733,function(){
+  // The mark comes to light only with the rotten plank.
+  say(f('p8asse')?'aila>Se il segno è più vecchio dell’asse, bisognerebbe trovare la barca a cui apparteneva prima.':'aila>Metà di queste assi è più giovane della barca.');
+ });
  n('yrsa',330,739,'yrsa>Leif dice che non si canta mentre si ascolta il legno. Ha provato a dirmelo cantando.');
  n('fionn',1373,772,'fionn>Se volete una seconda opinione, vi dirò quello che ha detto Aila. Di solito funziona.');
  n('sigurd',511,749,function(){
@@ -195,7 +198,7 @@ scene('ostaggio',10,'sala',551,'n>Donnchad portò dall’Irlanda due plichi. Uno
  if(seaFionn6())n('fionn',355,743,function(){
   ask('Fionn nasconde il foglio sotto il pane.',[
    ['Hai il plico piegato in tre?',answer('fionn>Ti sembra piegato in tre? Guarda il ginocchio dello jarl. O le mani di Runa.')],
-   ['Conosco quel sigillo. Puoi tenerla.',function(){
+   ['Conosco quel sigillo. Tieni pure la lettera.',function(){
     mark('v10Respect');mark('p10fuori');
     say(f('p10runa')?'Runa ti ha guardato.|fionn>Runa guarda tutti.|Non così.|n>Fionn uscì prima che finisse la cena. Lasciò il pane sul tavolo.':'fionn>Da quando ti fidi di me?|Da quando hai smesso di mangiare il mio pane.|n>Fionn uscì dalla sala. Lasciò sul tavolo anche il suo.');
    }],

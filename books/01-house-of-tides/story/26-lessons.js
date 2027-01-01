@@ -34,7 +34,7 @@ replace6('vela','cima',function(){
  say(f('tesa6')?'La vela si tende. La pezza scura è immobile. Sento uno schiocco.':'La cima si allenta. Il filo torna ad appoggiarsi sulla tela.');
 });
 replace6('vela','vela',function(){
- if(!f('tesa6'))return say('Una cucitura scura e un rinforzo più chiaro. Senza vento tutto sembra a posto.|aila>Posso tenerti la cima.');
+ if(!f('tesa6'))return say('Una cucitura scura intorno a un rinforzo. Senza vento tutto sembra a posto.|aila>Posso tenerti la cima.');
  mark('schiocco');say('La tela si apre di un dito proprio accanto al rinforzo.|aila>Allenta di nuovo la cima. Vedi come si nasconde il filo?');
 });
 replace6('vela','sigurd',function(){
@@ -65,7 +65,7 @@ scene('colpo2',2,'colpo',500,'',[
   mark('ferita6');say('aila>Premi.|Perché tutti qui mi dicono cosa fare?|aila>Perché continui a sanguinare sulle cose che dobbiamo pulire.','lavatoio');
  });
 });
-scene('lavatoio',2,'ferita',572,'sigurd>Io...',[
+scene('lavatoio',2,'ferita',572,'sigurd>Io…',[
  ['','Aspettare o interromperlo?','Tocca la mano aperta di Sigurd o la spada caduta.']],function(){
  function listen(wait){
   if(wait)mark('attesa6');else mark('interrotto6');

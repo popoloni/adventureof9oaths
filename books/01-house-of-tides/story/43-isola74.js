@@ -1,12 +1,12 @@
 // The island plates are local to book I. Keep the 7.3 room keys, exits and
 // checkpoint identities so an existing save can resume during an expedition.
 Object.assign(translations.en,{
- 'Cerca la lana dietro la rimessa e un sasso sul molo. Uniscili nella sacca.':'Find the wool behind the shed and a stone on the pier. Combine them in the bag.',
+ 'Cerca la lana dietro la rimessa e un sasso sul molo. Uniscili nella sacca.':'Find the wool behind the boathouse and a stone on the quay. Combine them in the bag.',
  'Parla in privato con Leif':'Talk to Leif in private',
- 'Dietro la rimessa, di’ a Leif come pensate di tornare tutti e cinque.':'Behind the shed, tell Leif how the five of you plan to return together.',
+ 'Dietro la rimessa, di’ a Leif come pensate di tornare tutti e cinque.':'Behind the boathouse, tell Leif how the five of you plan to return together.',
  'Torna alle reti. Tocca la barca rossa ormeggiata a sinistra.':'Go back to the nets. Tap the red boat moored on the left.',
  'Il cesto della lana è sul retro, dove si rammendano le reti.':'The wool basket is round the back, where they mend the nets.',
- 'Prima devo parlare con Leif. Mi aspetta dietro la rimessa.':'I need to talk to Leif first. He’s waiting behind the shed.',
+ 'Prima devo parlare con Leif. Mi aspetta dietro la rimessa.':'I need to talk to Leif first. He’s waiting behind the boathouse.',
  'Lo avvolgo nella lana. Pesa come il mio. Da dieci passi non li distingueranno.':'I’ll wrap it in the wool. It weighs as much as mine. At ten paces they won’t tell them apart.',
  'Una pezza di lana. Ci posso avvolgere un sasso della stessa misura del frammento.':'A scrap of wool. I can wrap it round a stone the size of the fragment.',
  'Vista dalla cappella':'View from the chapel',

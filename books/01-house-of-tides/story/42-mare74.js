@@ -176,15 +176,10 @@ function mare74Letters(){
  };
 })();
 
-// Translate only the renamed 7.3 reply and the 7.4 title that showed its
-// speaker tag. Keep the engine's exact check of the full question, source,
-// answer order and all remaining labels.
+// Translate only the renamed 7.3 reply. Keep the engine's exact check
+// of the full question, source, answer order and all remaining labels.
 (function(previous){
  restoreChoice=function(c){
-  if(S.id==='i_riparo'&&c&&c.title==='fionn>Fra i massi ci vedrà solo se si gira.'){
-   c=JSON.parse(JSON.stringify(c));
-   c.title='Fra i massi ci vedrà solo se si gira.';
-  }
   if(S.id==='ostaggio'&&c&&c.source&&c.source.id==='fionn'&&
     c.title==='Fionn nasconde il foglio sotto il pane.'&&Array.isArray(c.options)&&
     Array.isArray(c.options[0])&&c.options[0][0]==='Hai il plico a tre pieghe?'){

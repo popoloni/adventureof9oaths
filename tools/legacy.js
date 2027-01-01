@@ -29,11 +29,11 @@ for(const pkg of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  if(volume===1 && process.env.MAREE_CONTROL){
    const code=read(path.join(process.env.MAREE_CONTROL,file));
    // Between the two approved engines Book I gained the delayed-frame clock
-   // and the continuity fixes of 7.5. Re-evaluate the migration matrix if
+   // and the corrections of 7.5 and 7.5.1. Re-evaluate the migration matrix if
    // either side changes.
    const sha256=text=>require('node:crypto').createHash('sha256').update(text).digest('hex');
    assert.equal(sha256(code),'2819db503a6bcf2563e62ed1e0bd246061a282a1428a9a3641f8e582c7f91ba5','Book I control');
-   assert.equal(sha256(read(path.join('dist',file))),'93f3ad81e46663be4156e3394baf15befa4d452bc2484a5d5ef9cfde020c0ba6','Book I 7.5');
+   assert.equal(sha256(read(path.join('dist',file))),'32cae327ba881ee51649055a4ac82be9d61f5252dfd54d9b5826265531224ff5','Book I 7.5.1');
    control=vm.createContext({persist:()=>assert.fail('control overwrote a Beta 2 save')});
    vm.runInContext(code,control);
  }
@@ -175,7 +175,7 @@ for(const pkg of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  assert(!g.boot(JSON.stringify(corrupt)));assert(g.S.won);
  if(control&&unsupported){
    assert.equal(unsupported,5);assert.equal(retired,29);assert.equal(loads,456);assert(g.S.won);
-   console.warn('::warning::Maree 7.5 compared with frozen 7.4, rejected:',unsupported,'retired interactions:',retired);
+   console.warn('::warning::Maree 7.5.1 compared with frozen 7.4, rejected:',unsupported,'retired interactions:',retired);
  }else assert.equal(retired,pkg==='Maree.swiftpm'?29:retiredStep?1:0);
  console.log(unsupported?'BASELINE':'PASS',pkg,{loads,choices,ground,retired,unsupported});
 }

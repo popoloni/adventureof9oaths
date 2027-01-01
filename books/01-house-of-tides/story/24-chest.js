@@ -47,7 +47,7 @@ function chestSet6(p,bed){
    // The floor is a failed attempt, including a 7.3 walk restored in flight.
    if(!bed)return say('La tengo con me. Il mio letto è quello con la coperta rossa.');
    chestMove6(k);mark('letto6');
-   return say('Quella notte avrei dormito con i piedi sulla serratura.');
+   return say('n>Quella notte Einar dormì con i piedi sulla serratura.');
  }
  chestMove6(k,p);
  say('La lascio qui. Mi ricorderò la strada.');
