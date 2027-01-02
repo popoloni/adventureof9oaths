@@ -1,5 +1,7 @@
 # Adventure of the Nine Oaths · I nove giuramenti
 
+**[Beta 8 · Piano di evoluzione](docs/PIANO_BETA_8.md)** · Fasi 8.0–8.8, 24 aree, verifiche e registro dei lavori / Development plan and acceptance tests
+
 **[I sette medaglioni delle copertine / Seven cover emblems](SIMBOLI.md)** · [Verifiche / Checks](.github/workflows/nono75.yml)
 
 **Volume III · Beta 7.5** · [Il nono giuramento · 19 interventi / The Ninth Oath · 19 changes](BETA75_III.md)
