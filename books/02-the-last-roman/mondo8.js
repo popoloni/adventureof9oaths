@@ -287,7 +287,7 @@
       16:[7,8,8,8,8],17:[4,4,4,4,7,7],18:[7,7,7,7,8,4]},
     kinds:['room','detail','room','room','room','room','room','room','room'],
     source:{1:'hypothesis'},
-    enabled:function(ch){return ch!==9||heroId()!=='yrsa';},
+    enabled:function(ch){return ch!==14&&(ch!==9||heroId()!=='yrsa');},
     exits:{'01':[1149,604],'03':[629,410],
       '10':[178,340],'12':[1282,665],'14':[909,261],
       '21':[312,498],'25':[1162,746],

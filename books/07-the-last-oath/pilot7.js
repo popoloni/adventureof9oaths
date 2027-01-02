@@ -26,6 +26,9 @@
   load.after+='|n>'+aboard;
   var half=casePhrase('Sessantadue a bordo. Due persone aspettano ancora sul pontile.',
                       'Sixty-two aboard. Two people are still waiting on the jetty.');
+  // Keep the 7.x tally format in saves, separately from the spoken text.
+  boarding.memo=waiting;
+  boarding.tallies=[waiting,half,aboard];
   dock.tally=tally;
   function tally(state){
     if(!Array.isArray(state.notes)||!state.flags)return;

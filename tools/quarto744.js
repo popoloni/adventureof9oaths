@@ -130,7 +130,7 @@ for(const lang of ['it','en']){
          let n=0;
          require('./puzzle-route.js')(g,b=>{
            image('maps-'+n++,'carte_1');
-           assert(g.commands.some(c=>c[0]==='img'&&c[1]==='oggetti_0_744'),'missing painted spoons');
+           assert(g.commands.some(c=>c[0]==='img'&&c[1]==='oggetti_0_744'),'missing ruler');
            button(b);
          });
        }

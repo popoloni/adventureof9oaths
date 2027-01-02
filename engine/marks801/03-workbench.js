@@ -31,6 +31,18 @@
  M.define=define;
  M.desk={title:caption,text:feedback,button:button,hit:hit,piece:piece,paper:paper,
    chosen:inSet,count:count,flip:flip,local:local,rust:rust,ink:dark};
+ M.yueSheet=function(x,y,d){
+   var D=M.desk;
+   draw('save');draw('move',x,y);draw('scale',d/840,d/840);
+   poly([-421,-208,420,-208,420,148,342,172,278,149,191,202,99,174,3,200,-73,155,-151,193,-293,179,-420,209],'#e8cda3','#845b3b',3);
+   M.glyph(3,-290,-31,176,D.ink,13);
+   txt(L('Data della copia','Date of the copy'),-151,-113,36,D.ink,'book','left',430);
+   line([-148,-47,205,-47],'#816348',5);
+   for(var j=-147;j<202;j+=29)line([j,-29,j+14,-29],D.rust,4);
+   txt('?',280,-52,92,D.rust,'book');
+   line([-151,38,306,38],'#96734c',5);line([-151,103,103,103],'#96734c',5);
+   draw('restore');
+ };
  M.drawActivity=function(id,state){
    var a=works[id];if(!a)return false;
    box(0,0,1500,1000,0,'#061a28fa');

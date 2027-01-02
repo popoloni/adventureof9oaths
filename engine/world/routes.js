@@ -324,7 +324,15 @@ var world8=(function(){
   function intersects(q,p){
     return q.x<p.x+p.w&&q.x+q.w>p.x&&q.y<p.y+p.h&&q.y+q.h>p.y;
   }
+  function closeView(r){
+    // Leave the island chart, carved slab and other insert shots unobstructed.
+    // A movement through the graph always uses the wide shot on the way in.
+    // Lifolf is already painted into the exterior wall scene. It is still
+    // a wide street the player can cross while following the voices.
+    return !r.away&&typeof fixedShot744==='function'&&fixedShot744()&&stageName744()!=='fiato744';
+  }
   function makeControls(r){
+    // A close-up may still contain evidence under the inspection lens.
     var a=r.a,d=r.d,c=r.c,occupied=targets.slice(),result=[],j=d.at;
     var native=places();
     // Exit labels must not sit across a face. Hero and escort members are
@@ -340,10 +348,17 @@ var world8=(function(){
     if(c.protect)faces=faces.concat(c.protect(j,d,a)||[]);
     function pin(type,i,x,y,w,h){
       var opts=[[0,0],[0,-83],[0,83],[-98,0],[98,0],[-154,-82],[154,-82],[0,-164],[0,164]];
-      if(type==='go')for(var Y=230;Y<827;Y+=95)opts.push([x<750?121-x:1379-x,Y-y]);
+      // A street outside the field of view has a screen-edge tab at floor
+      // level. Never guess a door by putting a sign in the sky or the sea.
+      if(type==='edge')opts=[];
+      if(type!=='see')for(var Y=806;Y>=240;Y-=81){
+        opts.push([x<750?w/2-x:1500-w/2-x,Y-y]);
+        opts.push([x<750?1500-w/2-x:w/2-x,Y-y]);
+      }
       var best=Infinity,chosen;
       opts.forEach(function(dx,n){
-        var cx=clamp(x+dx[0],w/2+13,1487-w/2),cy=clamp(y+dx[1],198,810);
+        var tab=type==='edge'||type==='go'&&n>=9;
+        var cx=clamp(x+dx[0],w/2,1500-w/2),cy=clamp(y+dx[1],198,810);
         var q={x:cx-w/2,y:cy-h/2,w:w,h:h};
         var score=occupied.some(function(z){return intersects(q,z);})?1000000:0;
         native.forEach(function(p){
@@ -351,8 +366,8 @@ var world8=(function(){
           else if(intersects(q,p))score+=type==='go'?240:48;
         });
         if(faces.some(function(face){return intersects(q,face);}))score+=8000;
-        score+=Math.hypot(cx-x,cy-y)+n;
-        if(score<best){best=score;chosen={x:cx,y:cy,rect:q,type:type,i:i};}
+        score+=Math.hypot(cx-x,cy-y)+n+(tab&&cy<500?2200:0);
+        if(score<best){best=score;chosen={x:cx,y:cy,rect:q,type:type==='edge'?'go':type,i:i,tab:tab};}
       });
       if(best>=100000&&type==='see')return;
       occupied.push(chosen.rect);result.push(chosen);
@@ -367,14 +382,20 @@ var world8=(function(){
     }
     if(c.unified)a.sites.forEach(function(_,i){lens(i);});
     else{
-      var links=neighbours(r,j),left=links.filter(function(e){return e.to<j;}).length,l=0,b=0;
+      var links=closeView(r)?[]:neighbours(r,j),left=links.filter(function(e){return e.to<j;}).length,l=0,b=0;
       links.forEach(function(e){
         var i=e.to,backwards=i<j,num=backwards?left:links.length-left,index=backwards?l++:b++;
         var p=c.exits&&c.exits[''+j+i];
         if(typeof p==='function')p=p(i,d,a);
-        var x=backwards?123:1377,y=520+(index-(num-1)*.5)*149;
-        pin('go',i,p?p[0]:x,p?p[1]:y,211,79);
-        var hit=result[result.length-1];hit.why=e.why;hit.backwards=backwards;
+        // The same graph can represent several authored stages. A hand-
+        // placed door on one painting is not a door on another painting.
+        var painted=r.away||c.homeExits&&c.homeExits(j,i,d,a);
+        if(!painted)p=null;
+        if(Array.isArray(painted))p=painted;
+        var x=backwards?106:1394,y=806-index*81;
+        pin(p?'go':'edge',i,p?p[0]:x,p?p[1]:y,211,79);
+        var hit=result[result.length-1];hit.why=e.why;hit.backwards=hit.x<750;
+        if(!hit.tab&&p)hit.anchor=p;
       });
       lens(j);
     }
@@ -382,19 +403,26 @@ var world8=(function(){
   }
   function controls(r){
     var j=r.d.at, next=route(r,r.home,false);
+    if(!closeView(r)){
     var crowded=targets.some(function(q){return q.id==='case:latest';});
     var x=crowded?861:1149,w=crowded?200:366;
     box(x-w/2,31,w,86,17,shade,gold,2);
     icon('mappa',x-w/2+44,73,62);
     txt(crowded?L('Pianta','Map'):nameOf(r,j),x+27,74,29,cream,'book','center',w-94);
     zone('w8:map',x-w/2,27,w,96);
+    }
     var all=makeControls(r);
     all.forEach(function(q){
       var i=q.i,p=q.rect,x=q.x,y=q.y,known=r.d.seen.includes(i);
       if(q.type==='go'){
         var lit=next&&i===next[1]&&S.assist!=='classic'&&(S.guida||U.reveal>T||S.assist==='story');
         var edge=q.why?'#d18b67':lit?gold:'#a9c5bf',dir=q.backwards?-1:1;
-        box(p.x,p.y+9,p.w,p.h-18,22,lit?'#173d43f2':'#071e2adf',edge,lit?3:1.6);
+        if(q.anchor&&!inside(p,q.anchor[0],q.anchor[1])){
+          line([x,y,q.anchor[0],q.anchor[1]],edge,2);
+          oval(q.anchor[0],q.anchor[1],5,5,edge);
+        }
+        var over=q.tab?21:0;
+        box(p.x-(q.backwards?over:0),p.y+9,p.w+over,p.h-18,22,lit?'#173d43f2':'#071e2adf',edge,lit?3:1.6);
         if(q.why)icon('chiave',x+dir*76,y,38);
         else line([x+dir*70,y-12,x+dir*83,y,x+dir*70,y+12],edge,4);
         txt(nameOf(r,i),x-dir*16,y+1,25,lit?gold:cream,'bold','center',144);

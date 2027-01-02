@@ -3,10 +3,24 @@
 ;(function(){
   var L=caseL,prior=trialGlyph6;
   function sheet(key){return trialsByStep6[key].pages[0];}
+  function ninth(x,y,d,fine,wet){
+    marks801.glyph(9,x+2,y+4,d,fine?'#efc892':'#9d744f',d*(fine?.048:.105));
+    marks801.glyph(9,x,y,d,fine?'#593d29':'#150e0b',d*(fine?.037:.096));
+    if(wet)marks801.glyph(9,x,y,d,fine?'#8eb6bf':'#35647a',d*(fine?.016:.068));
+  }
+  function stoneField(x,y,w,h){
+    // Use the uncut stone between the two samples as the bed of the cut.
+    draw('img','incisioni744',x,y,w,h,425,42,90,405);
+  }
   function art(name,x,y,w,h,top){
     draw('save');draw('clip',x,y,w,h,12);
     var sw=Math.min(900,600*w/h),sh=sw*h/w;
-    draw('img',name+'744',x,y,w,h,(900-sw)/2,Math.min(top,600-sh),sw,sh);
+    if(name==='incisioni'){
+      stoneField(x,y,w,h);
+      ninth(x+.21*w,y+.44*h,h*.72,false);
+      ninth(x+.78*w,y+.44*h,h*.72,true);
+      draw('img','incisioni744',x+.31*w,y+.76*h,w*.4,h*.19,266,468,575,104);
+    }else draw('img',name+'744',x,y,w,h,(900-sw)/2,Math.min(top,600-sh),sw,sh);
     draw('restore');box(x,y,w,h,12,null,gold,2);
   }
   function echo(key,name,coords,top){
@@ -22,7 +36,11 @@
     if(name.indexOf('lensIII')!==0)return prior(name,x,y,r,stroke);
     var i=Number(name.slice(-1)),stone=U.trial6==='c02s2',cx=(stone?[206,451,702]:[109,356,813])[i];
     draw('save');draw('clip',x-r,y-r,2*r,2*r,r);
-    draw('img',(stone?'incisioni':'ecorosso')+'744',x-r,y-r,2*r,2*r,cx-71,stone?127:230+i*34,142,142);
+    if(stone){
+      stoneField(x-r,y-r,2*r,2*r);
+      if(i!==1)ninth(x,y,r*1.94,i===2);
+      else draw('img','incisioni744',x-r,y-r*.56,2*r,1.12*r,263,446,202,116);
+    }else draw('img','ecorosso744',x-r,y-r,2*r,2*r,cx-71,230+i*34,142,142);
     draw('restore');
   };
   function choice(b,k,it,en,line,state){b(k,[it,en],1183,312+141*line,473,state);}
@@ -36,7 +54,8 @@
     if(p.seen){
       box(373,269,527,376,12,'#17445742');
       draw('save');draw('clip',611,375,262,183,12);
-      draw('img','incisioni744',611,375,262,183,p.focus===1?466:67,220,305,213);
+      stoneField(611,375,262,183);
+      ninth(742,464,187,p.focus===1,true);
       draw('restore');
       box(611,375,262,183,12,null,gold,2);
       if(p.focus===1)draw('img','incisioni744',582,503,275,45,272,477,568,93);

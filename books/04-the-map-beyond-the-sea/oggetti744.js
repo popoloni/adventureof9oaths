@@ -14,7 +14,6 @@
  }
  prop('carboneIV',0,[21,151,35,135,110,86,119,90,121,110,54,176,35,183,25,177]);
  prop('pesoIV',0,[148,113,155,96,178,81,186,72,206,70,220,83,234,91,251,109,245,162,232,178,203,186,177,181,155,170]);
- prop('cucchiaiIV',0,[278,68,281,49,294,37,310,36,322,46,325,76,315,95,314,178,332,105,334,70,346,56,362,54,373,66,375,84,352,121,345,203,338,217,329,218,324,213,322,188,317,211,307,218,299,214,297,120,278,85]);
  prop('martelloIV',1,[50,68,62,41,115,58,125,75,116,102,92,95,49,212,37,222,16,217,13,207,67,86,50,78]);
  prop('tavolettaIV',1,[137,61,208,60,277,56,284,72,288,191,281,202,213,205,130,198]);
  prop('stiloIV',1,[299,209,363,61,375,46,384,49,381,67,314,190]);
@@ -26,10 +25,11 @@
  prop('telaIV',3,[282,55,368,52,393,182,378,201,285,203,277,190]);
  var ids={
     itemc01s1:'telaIV',itemc01s2:'telaIV',itemc03s3:'carboneIV',itemc04s1:'pesoIV',
-    itemc08s2:'cucchiaiIV',itemc10s1:'letteraIV',itemc11s0:'tavolettaIV',itemc11s1:'stiloIV',itemc11s2:'tavolettaIV',
+    itemc08s2:'righelloIV',itemc10s1:'letteraIV',itemc11s0:'tavolettaIV',itemc11s1:'stiloIV',itemc11s2:'tavolettaIV',
     itemc13s3:'martelloIV',itemc15s0:'filoIV',itemc16s0:'letteraIV',itemc18s1:'cartaIV'
  };
  icon=function(k,x,y,w){
+   if((ids[k]||k)==='righelloIV'){rulerIV(x,y,w,w*.28);return;}
    var a=inventory[ids[k]||k];if(!a)return oldIcon(k,x,y,w);
    draw('save');draw('cut',a.points.map(function(v,j){return (j%2?y:x)+v*w;}));
    var r=a.crop,s=w/Math.max(r[3],r[4]);
@@ -67,7 +67,7 @@
      break;
     case 'mercanti_3':
      // The observed shape is copied, the source stays on the lectern.
-     if(o.c06s1)draw('img','carte_2_744',640,543,251,125,71,83,731,339);
+     if(o.c06s1)draw('img','carte_2_744',131,392,165,102,71,83,731,339);
      if(o.c06s2)draw('img','carte_0_744',919,534,400,151,52,46,791,466);
      break;
     case 'studio_0':
@@ -80,7 +80,7 @@
     case 'studio_1':
      loose('c08s0',104);loose('c08s2',111);
      if(o.c08s1)icon('lama',1399,415,94);
-     if(o.c08s3)icon('cucchiaiIV',1111,491,113);
+     if(o.c08s3)icon('righelloIV',1111,491,113);
      break;
     case 'studio_2':
      icon('fibbiaIV',1085,511,90);loose('c09s1',114);
@@ -101,7 +101,7 @@
      break;
     case 'prove_0':
      // Only a length of thread is taken, the spool stays on the desk.
-     if(o.c15s1)draw('img','carte_3_744',1091,253,343,236,143,29,701,475);
+     // The thread now follows the intersections painted on the drawing board.
      break;
     case 'prove_1':
      if(o.c16s0)icon(o.c16s1?'cartaIV':'letteraIV',246,504,135);

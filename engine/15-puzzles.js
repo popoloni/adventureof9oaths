@@ -43,7 +43,7 @@ function puzzleDrag(from,to,gesture){fieldwork.drag(from,to,gesture);}
 var fieldwork=(function(){
   var sea='#164553',pale='#fff3d4',rust='#94391e',green='#125447',water='#86babc';
   var controls={},P,D,board;
-  var towns=[330,613,877,1060],spoonSpan=towns[1]-towns[0];
+  var towns=[330,613,877,1060],rulerSpan=towns[1]-towns[0];
   function l(it,en){return S.lang==='en'?en:it;}
   function register(key,volume,scene,spot,title,drawBoard,allowed,rule){
     puzzleBoards[key]={
@@ -100,7 +100,7 @@ var fieldwork=(function(){
     P.done=true;close();act(target,item);
   }
   // A pair can be lifted by either handle or in the middle. Honour both the
-  // fingertip and the actual left spoon at release, exactly as in the preview.
+  // fingertip and the actual left end at release, exactly as in the preview.
   function pairPosition(h,underFinger){
     var left=towns[0]+h.x-h.x0,top=399+h.y-h.y0;
     var aligned=underFinger==='pz:town2'||at(left,top)==='pz:town2';
@@ -128,11 +128,10 @@ var fieldwork=(function(){
       if(c&&c.kind==='source'){
         if(hand.start==='pz:pair'){
           var pair=pairPosition(hand,at(hand.x,hand.y)),left=pair.x,top=pair.y;
-          spoon(left,top);spoon(left+spoonSpan,top);
-          line([left,top+92,left+spoonSpan,top+92],ink,5);
+          measure(left,top);
           return;
         }
-        if(/^pz:spoon/.test(hand.start)){spoon(hand.x,hand.y);return;}
+        if(/^pz:spoon/.test(hand.start)){peg(hand.x,hand.y);return;}
         if(hand.start==='pz:boat'){boat(hand.x,hand.y);return;}
         if(hand.start==='pz:copy'){impression(hand.x,hand.y,true,true);return;}
         line([c.cx,c.cy,hand.x,hand.y],'#6b4525a1',4);
@@ -338,26 +337,25 @@ var fieldwork=(function(){
       l('Due M segnano i porti. Il tratto di carbone va verso la stella polare.','The two Ms mark ports. The charcoal line points towards the North Star.')];
   }
   register('cipher',3,'c09','c09s3',['Il cifrario di Astrid','Astrid’s cipher'],cipher,{count:3,north:1,site:1});
-  function spoon(x,y){
-    line([x+3,y+8,x+3,y+102],'#55341e',13);
-    line([x,y+8,x,y+98],'#c4853a',11);
-    oval(x,y,21,30,'#d7a364','#6c4026',3);
-    oval(x,y-2,14,20,'#955626','#eabc85',2);
+  // The two brass sliders keep the old control IDs so that an interrupted
+  // measurement still works. They share one rigid ruler, including its flaw.
+  function peg(x,y){
+    poly([x,y-10,x+14,y+16,x+9,y+51,x-9,y+51,x-14,y+16],'#d99b42','#543012',3);
+    oval(x,y+21,6,6,'#71431d','#ffe492',2);
+  }
+  function measure(left,top){
+    rulerIV(left+rulerSpan/2,top+71,rulerSpan+48,79);
+    peg(left,top+6);peg(left+rulerSpan,top+6);
   }
   function maps(){
     var cities=towns,full=D.a!==undefined&&D.b!==undefined;
-    var span=spoonSpan,distance=cities[3]-cities[2];
-    caption(!full?l('Posa un cucchiaio su ciascuna città della prima carta.','Put a spoon on each town on the first map.'):
-      D.transfer?l('Guarda dove cade il secondo cucchiaio. Che cosa cambia?','Look where the second spoon falls. What has changed?'):
-      l('Sposta la coppia sulla città A del secondo foglio.','Move the pair onto town A on the second sheet.'),'');
+    var span=rulerSpan;
+    caption(!full?l('Segna A e B sul primo foglio con i due cursori del righello.','Set the two sliders of the ruler on towns A and B on sheet I.'):
+      D.transfer?l('Le carte hanno scale diverse. Possiamo fidarci delle tacche?','The maps have different scales. Can we trust the divisions?'):
+      l('Sposta il righello su A del secondo foglio.','Move the ruler to A on the second sheet.'),'');
     for(var i=0;i<2;i++){
       var x=i?778:213;
-      box(x,291,509,256,11,'#e2cb94','#80522f',3);
-      poly([x+3,463,x+60,491,x+114,478,x+202,516,x+315,508,x+372,493,x+422,452,x+454,483,x+505,435,x+505,542,x+3,542],water);
-      for(var j=0;j<4;j++){
-        var peak=x+232+j*39;
-        line([peak-21,335,peak,312-j%2*14,peak+23,335],'#92795e',4);
-      }
+      chartIV(x,291,509,256,i);
       tag(i?'II':'I',x+44,326,68,rust);
       line([cities[i*2],399,cities[i*2+1],399],'#864529',5);
       [0,1].forEach(function(n){
@@ -370,7 +368,7 @@ var fieldwork=(function(){
             D.transfer=1;return;
           }
           if(idx>1){feedback('Prima prendi la misura sul foglio I.','Measure sheet I first.');return;}
-          if(idx===D.a||idx===D.b){feedback('Una città per cucchiaio.','One town per spoon.');return;}
+          if(idx===D.a||idx===D.b){feedback('Un cursore per città.','Set one slider per town.');return;}
           if(id==='spoon0')D.a=idx;
           else if(id==='spoon1')D.b=idx;
         });
@@ -380,28 +378,27 @@ var fieldwork=(function(){
       [D.a,D.b].forEach(function(at,j){
         if(at===undefined){
           var start=470+j*558;
-          spoon(start,585);source('spoon'+j,l('Cucchiaio','Spoon'),start,615,155,140);
-        }else spoon(cities[at],399);
+          peg(start,595);source('spoon'+j,l('Cursore','Slider'),start,615,155,140);
+        }else peg(cities[at],399);
       });
-      tag(l('Trascina o usa due tocchi','Drag or use two taps'),750,613,365,green);
+      rulerIV(750,615,352,78);
     }else{
       var left=cities[D.transfer?2:0];
-      spoon(left,399);spoon(left+span,399);
-      line([left,491,left+span,491],ink,4);
+      measure(left,399);
       if(!D.transfer){
-        source('pair',l('Coppia','Pair'),left+span/2,448,span+116,143);
-        tag(l('La distanza fra i cucchiai resta fissa.','The distance between the spoons stays fixed.'),750,618,860,green);
+        source('pair',l('Righello','Ruler'),left+span/2,448,span+116,143);
+        tag(l('Sposta il righello senza muovere i cursori.','Keep the sliders fixed as you move the ruler.'),750,618,860,green);
       }else{
-        line([cities[3],467,left+span,467],rust,7);
-        button('same',l('Stessa scala','Same scale'),512,616,412,function(){D.choice=0;});
-        button('scale',l('Scala diversa','Different scale'),989,616,412,function(){D.choice=1;},D.choice===1);
+        line([cities[3],413,cities[3],428,left+span,428],rust,5);
+        button('same',l('Intervalli uguali','Even spacing'),512,616,412,function(){D.choice=0;},D.choice===0);
+        button('scale',l('Intervalli irregolari','Uneven spacing'),989,616,412,function(){D.choice=1;},D.choice===1);
       }
     }
-    var ok=D.transfer&&D.choice===Number(span!==distance);
-    return [ok,ok?l('Le città sono le stesse. Cambia la distanza sulla carta.','Same towns, different distances on paper.'):
-      D.choice===0?l('Se fosse la stessa, anche la seconda punta coinciderebbe.','If the scale matched, the other tip would line up too.'):
-      D.transfer?l('La prima punta coincide con A. La seconda supera B.','The first tip lines up with A. The other reaches past B.'):
-      l('Due città su entrambi i fogli. La strada unisce A e B.','Both sheets show the same towns. The road links A and B.')];
+    var ok=D.transfer&&D.choice===1;
+    return [ok,ok?l('Una tacca è fuori posto. I cursori, invece, conservano la distanza esatta.','One notch is out of place. The sliders preserve the exact distance.'):
+      D.choice===0?l('Confronta lo spazio prima e dopo la tacca centrale.','Compare the gaps before and after the middle notch.'):
+      D.transfer?l('Il cursore supera B. Ora guarda le due tacche ai lati di quella centrale.','The slider goes past B. Compare the notches either side of the middle one.'):
+      l('Trascina o tocca prima il cursore e poi la città.','Drag or tap the slider and then the town.')];
   }
   register('maps',4,'c08','c08s3',['Le due carte di Yue','Yue’s two maps'],maps,{a:1,b:1,transfer:1,choice:1});
   function verse(){
@@ -549,9 +546,9 @@ function puzzleAdvice(level){
       ['Scegli 3, poi Nord. Tocca il segno e il tumulo sul calcare.','Choose 3, then North. Tap the marker and then the mound on limestone.']
     ],
     maps:[
-      ['I due cucchiai servono a conservare una distanza.','The two spoons hold a distance.'],
+      ['I due cursori fissano la distanza.','The two sliders hold a distance.'],
       ['Prendi la misura da A a B sul foglio I. Fai coincidere i due punti A.','Measure A to B on sheet I. Line up the two A marks.'],
-      ['Posa i cucchiai su A e B a sinistra. Tocca la coppia e poi A a destra. Scegli «Scala diversa».','Place the spoons on A and B on the left. Tap the pair, then A on the right. Choose “Different scale”.']
+      ['Tocca il righello e poi A a destra. La tacca centrale è spostata. Scegli «Intervalli irregolari».','Tap the ruler, then A on the right. The middle notch is off. Choose “Uneven spacing”.']
     ],
     verse:[
       ['Confronta quello che è rimasto nelle due versioni.','Compare what remains in both versions.'],

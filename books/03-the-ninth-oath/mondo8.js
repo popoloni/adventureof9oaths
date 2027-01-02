@@ -45,6 +45,8 @@
       if(ch===11)return 0;
       if(ch===16)return 1;
     },
+    // The outdoor assembly is not a room in the House.
+    enabled:function(ch){return ch!==17;},
     source:{5:'voice'},noShortcut:rescue,
     exits:{'01':[1333,471],'14':[1250,560],'12':[1363,316],'34':[1342,490],
       '36':[1361,302],'45':[1249,390],'47':[1350,660],'54':[134,446],

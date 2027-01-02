@@ -266,8 +266,7 @@
         break;
       case 1:otherBoat();break;
       case 2:
-        box(1019,323,452,277,8,ink,gold,2);
-        draw('img','solchi744',1024,328,442,267,0,45,685,500);
+        table801(2,o);
         if(!o.c02s3)at('c02s3',null,89);
         break;
       case 3:
@@ -297,7 +296,7 @@
         else if(!o.c05s3)at('c05s3',null,112);
         break;
       case 6:
-        inset('lettere',973,297,492);
+        table801(6,o);
         if(!o.c06s0)at('c06s0',null,119);
         break;
       case 7:
@@ -305,13 +304,13 @@
         else if(!o.c07s3)at('c07s3',null,79);
         break;
       case 8:
-        inset('custodia',1060,346,378);
+        table801(8,o);
         if(o.c08s0&&!o.c08s2)at('c08s2',null,107);
         break;
       case 9:
         if(!o.c09s0)at('c09s0',null,105);
         if(!o.c09s1)at('c09s1',null,93);
-        inset(o.c09s3?'orcadi':'direzioni',603,354,285);
+        table801(9,o);
         break;
       case 10:
         if(!o.c10s0)at('c10s0',null,109);
@@ -336,7 +335,7 @@
         break;
       case 15:if(o.c15s4)at('c15s5','board',147);break;
       case 16:
-        if(o.c16s1&&!o.c16s4)inset('fili',883,382,502);
+        table801(16,o);
         if(!o.c16s0)at('c16s0',null,100);
         break;
       case 17:

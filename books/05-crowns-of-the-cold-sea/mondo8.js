@@ -33,6 +33,11 @@
       return v[1];
     };
   }
+  var quay=voices.sites[0][0];
+  name(voices,0,function(){return S&&S.id==='c10'&&!f('c10s1')?'Sentiero sulla scogliera~Cliff path':quay;});
+  room(voices,function(i){
+    if(i===0&&S.id==='c10'&&!f('c10s1'))return [null,'costa744',697,537];
+  });
   name(voices,5,function(){return hall()?hall()[0]:'Archivio~Archive';});
   name(voices,8,function(){return S&&S.id==='c12'?'Cantiere della chiesa~Church works':'Cantiere~Shipyard';});
   room(voices,function(i){
@@ -56,7 +61,7 @@
     kinds:['room','room','detail','room','room','room','detail','room','room'],
     exits:{'01':[1081,463],'03':[265,481],'12':[218,438],'34':[322,410],'36':[1230,399],
       '45':[720,361],'47':[1316,399],'54':[244,417],'67':[1014,469],'78':[228,365],'87':[1285,427]},
-    enabled:function(c){return !(c===9&&f('c09s1')||c===16&&f('c16s3'));},
+    enabled:function(c){return !(c===9&&f('c09s1')||c===14||c===16&&f('c16s3'));},
     canInspect:function(i){return !(i===1&&f('c15s4'));},
     inspect:function(i){
       var c=page().ch,k=extra();

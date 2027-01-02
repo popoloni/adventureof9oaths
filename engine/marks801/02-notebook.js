@@ -28,10 +28,11 @@
   [4,'c06s1','134',1,'Lin Wei · somiglianze|Lin Wei · resemblances','added'],
   [4,'c06s1','67',3,'Lin Wei · ruotati|Lin Wei · turned','lin'],
   [4,'c15s3','1456',1,'Mappa delle strade|Map of roads'],
-  [5,'c03x0','3',3,'Yue · mancano riscontri|Yue · no record','added'],
+  [5,'c03s3','3',3,'Yue · mancano riscontri|Yue · no record','added'],
   [5,'c11s4','123',0,'Elenco dei guadi|List of fords','added'],
   [5,'c11s4',all,2,'Yrsa · racconti di passaggi|Yrsa · tales of crossings'],
   [6,'c19s4','3',3,'Yue · data impossibile|Yue · impossible date'],
+  [7,'c00s4','3',0,'La copia di Yue · prima di Lucius|Yue’s copy · before Lucius'],
   [7,'c02s4',all,0,'Yue · tre fogli|Yue · three sheets'],
   [7,'c03s2','5',1,'Banchina · bordo rotto|Quay · chipped edge','chip'],
   [7,'c03s5',all,0,'Vallo · registro|Wall · register'],
@@ -51,7 +52,12 @@
   [7,'c02s4','Per fare la fila qualcuno ha scelto. L’ho appena fatto anch’io.|Someone chose the row. I just did it too.'],
   [7,'c19s3','Due segni rovesciati. L’ottavo, per noi, è nuovo.|Two signs reversed. The eighth is new to us.']
  ];
- function known(r){return r[0]<book.volume||r[0]===book.volume&&!!f(r[1]);}
+ function known(r){
+   if(r[0]===7&&r[1]==='c19s3'&&S.trials6&&S.trials6.c19s3&&S.trials6.c19s3.alt)return false;
+   return r[0]<book.volume||r[0]===book.volume&&!!f(r[1]);
+ }
+ function partial(n){return n===8&&book.volume===1&&!f('i_eco')&&!f('latino');}
+ function label(n){return partial(n)?L('Curva','Curve'):t(names[n]);}
  function t(s){var a=s.split('|');return L(a[0],a[1]);}
  function variant(r,n){
    switch(r[5]){
@@ -68,7 +74,7 @@
    var old=U.panel;
    U.markBack801={panel:old,back:U.back,page:U.page};
    panel('marks801',old);
-   U.markIdx801=1;
+   U.markIdx801=1;U.markAppendix801='';
    var recent=places801.filter(known).pop();
    if(recent)U.markIdx801=Number(recent[2][0]);
  }
@@ -79,9 +85,12 @@
      if(!b){back();return true;}
      panel(b.panel,b.back);U.page=b.page;return true;
    }
+   if(id==='m801:variants'||id==='m801:catalogue'){
+     U.markAppendix801=U.markAppendix801===id?'':id;return true;
+   }
    if(id==='m801:older')U.page++;
    if(id==='m801:newer')U.page=Math.max(U.page-1,0);
-   if(/^m801:cell[1-9]$/.test(id)){U.markIdx801=Number(id.slice(-1));U.page=0;}
+   if(/^m801:cell[1-9]$/.test(id)){U.markAppendix801='';U.markIdx801=Number(id.slice(-1));U.page=0;}
    return true;
  }
  function render(){
@@ -95,23 +104,53 @@
    for(var n=1;n<=9;n++){
      var x=161+199*((n-1)%3),y=297+181*Math.floor((n-1)/3),a=sightings(n),active=n===selected;
      box(x-93,y-83,186,166,13,active?'#ffe5b8':a.length?'#cfbd9d':'#173443',active?gold:'#846647',active?4:1);
-     if(a.length){M.glyph(n,x,y-18,92);txt(t(names[n]),x,y+52,24,ink,'bold','center',174);}
+     if(a.length){M.glyph(n,x,y-18,92,null,null,partial(n)?'plank':'');txt(label(n),x,y+52,24,ink,'bold','center',174);}
      else txt('·',x,y,46,'#9baca4');
      zone('m801:cell'+n,x-93,y-83,186,166);
    }
    box(700,163,735,615,18,'#0e293a','#a58555',2);
-   txt(seen?t(names[selected]):L('Pagina bianca','Blank page'),746,215,34,gold,'book','left',642);
+   if((book.volume===3&&f('c10s1'))||book.volume>3){
+     ribbon('m801:variants',L('Varianti','Variants'),664,85,275,78,U.markAppendix801==='m801:variants');
+   }
+   if(book.volume===7&&f('m801Catalogue')){
+     ribbon('m801:catalogue',L('Catalogo','Catalogue'),970,85,280,78,U.markAppendix801==='m801:catalogue');
+   }
+   if(U.markAppendix801==='m801:variants'){
+     txt(L('Come cambia una copia','How a copy changes'),746,215,34,gold,'book','left',642);
+     var changes=[
+       [1,'worn','Un taglio consumato|One cut worn away'],
+       [7,'turned','Una pietra capovolta|A stone turned over'],
+       [3,'added','Un tratto aggiunto|An extra stroke'],
+       [4,'drawn','Una copia di una copia|A copy of a copy'],
+       [2,'tidied','Ipotesi · lacuna colmata|Possibility · gap filled in']
+     ];
+     changes.forEach(function(a,i){
+       var y=304+94*i;
+       M.glyph(a[0],783,y,72,cream,5);M.glyph(a[0],900,y,72,gold,5,a[1]);
+       line([829,y,852,y,845,y-7,852,y,845,y+7],'#9fbac1',2);
+       txt(t(a[2]),972,y,27,cream,'normal','left',414);
+     });
+   }else if(U.markAppendix801==='m801:catalogue'){
+     txt(L('Le nove forme che ho scelto','The nine shapes I chose'),746,215,34,gold,'book','left',642);
+     var j=0;
+     for(var i=0;i<11;i++)if(f('m801Catalogue')&(1<<i)){
+       M.glyph(i<9?i+1:i===9?'ladder':'comb',857+j%3*208,349+Math.floor(j/3)*162,134,gold);
+       j++;
+     }
+   }else{
+   txt(seen?label(selected):L('Pagina bianca','Blank page'),746,215,34,gold,'book','left',642);
    if(!seen)txt(L('Nessuna osservazione finora.','No observation yet.'),746,299,28,cream,'normal','left',630);
    rows.slice(p*limit,(p+1)*limit).forEach(function(r,i){
      var y=288+i*64;
      line([729,y-33,1405,y-33],'#b3c2c130',1);
      M.glyph(selected,762,y,50,'#ffd7a3',3.3,variant(r,selected));
-     txt(t(r[4]),810,y,26,cream,'normal','left',book.volume<3?318:372);
+     txt(['','I','II','III','IV','V','VI','VII'][r[0]]+' · '+t(r[4]),810,y,26,cream,'normal','left',book.volume<3?318:372);
      txt(book.volume<3?L('Possibile somiglianza','Possible resemblance'):t(degrees[r[3]]),1398,y,24,'#a8ddd1','bold','right',book.volume<3?255:195);
    });
    if(p)ribbon('m801:newer',L('Più recenti','Newer'),868,708,252,76,false);
    if(pages>1)txt((p+1)+' / '+pages,1070,708,25,cream);
    if(p+1<pages)ribbon('m801:older',L('Precedenti','Earlier'),1277,708,252,76,false);
+   }
    line([70,817,1430,817],'#94734b',2);
    wrap(recent?t(recent[2]):L('Le osservazioni si aggiungono nel corso del viaggio.','Observations are added during the journey.'),80).forEach(function(s,i){
      txt(s,750,866+i*44,31,cream,'italic','center',1330);

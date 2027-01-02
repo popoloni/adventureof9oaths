@@ -3,6 +3,22 @@
 ;(function(){
   function route(id){return expeditions6.areas.find(function(a){return a.id===id;});}
   var island=route('egilsay'),room=route('custodia'),church=route('birsay'),yard=route('cantiere');
+  // Three sets, three labels. The name and thumbnail change together.
+  var hall=island.sites[4].slice(),render=island.room;
+  function hallSet(ch){
+    return ch===5?['Sala dell’imposta~Shutter room','imposta744',329,450]:
+      ch===8?['Deposizioni~Hearing room','deposizioni744',822,456]:
+      ['Sala delle razioni~Ration hall','quote744',1049,637];
+  }
+  Object.defineProperty(hall,0,{get:function(){return hallSet(S&&+S.id.slice(1))[0];}});
+  island.sites[4]=hall;
+  island.room=function(i,c,d){
+    if(i!==4)return render(i,c,d);
+    var frame=hallSet(c);
+    hall[4]=frame[2];hall[5]=frame[3];
+    expeditions6.views[frame[1]]=[174,1322,883,hall[4],hall[5]];
+    return frame[1];
+  };
   var extra=world8.extra;
   var measures={6:1,7:2,4:4}; // bit positions in the original survey
   island.on=function(c){return [1,2,3,5,7,8].includes(c);};

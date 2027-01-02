@@ -1,5 +1,13 @@
 ;(function(M){
  var D=M.desk,L=caseL,extra=['ladder','comb'];
+ // Yue's copy arrives with the very same thorn as the previous epilogue.
+ var previousStory=storyDraw6;
+ storyDraw6=function(){
+   if(!U.talk||U.talk.step74!=='c00s3')return previousStory();
+   scenePic('corrieri744');box(0,0,1500,1000,0,'#071926cf');
+   M.yueSheet(750,373,974);
+   box(0,750,1500,250,0,'#071926');line([0,750,1500,750],gold,3);return true;
+ };
  function sample(i){return i<9?i+1:extra[i-9];}
  // The child has never seen the catalogue. The third is mirrored, the
  // seventh upside down. The little ridge in eighth place is unfamiliar.
