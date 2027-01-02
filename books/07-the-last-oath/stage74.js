@@ -142,8 +142,7 @@ function marks74(x,y,w,h){
      case 'c14s5':still(8);break;
      case 'c18s3':still(9);break;
      case 'c18s4':
-       if(!i)landscape('focolare');else still(10);
-       break;
+       still(10);break;
      case 'c18s5':still(11);break;
      case 'c19s0':case 'c19s1':seated();break;
      case 'c19s2':if(!i)ships();else seated();break;

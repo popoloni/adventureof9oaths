@@ -184,13 +184,14 @@
   still:function(k,i,d){
    if(k==='c01s0')return 'guanto';
    if(k==='c15s4')return 'campo';
-   if(k==='c11s4'&&i===0)return 'catena';
+   // These two dialogues have grown. The picture goes with the words, not
+   // with the position of the line.
+   if(k==='c11s4'&&/^Alla catena/.test(d.lines[i][1]))return 'catena';
    if(k==='c13s5'&&i>=2)return 'gelate';
    
    if(k==='c17s2'&&i===0)return 'legami';
    if(k==='c07s3')return 'torsten';
-   if(k==='c10s5'&&i===1)return 'ritiro';
-   if(k==='c10s5'&&i===2)return 'telo';
+   if(k==='c10s5'&&i)return /srotolarono|Nessun segreto/.test(d.lines[i][1])?'telo':'ritiro';
    if(k==='c14s4'&&i===1)return 'acqua';
    if(k==='c13s0')return 'casse';
    if(k==='c12s3')return 'vicolo';

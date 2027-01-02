@@ -114,10 +114,11 @@ function performDirectedNPC(q){
   }
 }
 // By the time the speaker names the obstruction five men are visible.
-// The sixth emerges during the last line. Skipping yields the same tableau.
+// The sixth emerges during the third line and stays. Skipping yields the
+// same tableau.
 function arrivingBoat(){
   var shifted=f('c15s3')?1:0;
-  if(sceneCue()==='count')shifted=U.talk.index===2?cueEase(cueElapsed(),0,680):0;
+  if(sceneCue()==='count'&&U.talk.index<3)shifted=U.talk.index===2?cueEase(cueElapsed(),0,680):0;
   // The sixth sailor is fully occluded until he steps out. The original
   // hotspot and cue timer still coincide with the new painted mast.
   var x=765,y=464;
