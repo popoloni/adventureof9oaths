@@ -72,6 +72,8 @@
       if(o.c07s2)visitor(3,192,857,638);
       icon('panno',476,613,91);return;
     }
+    // Vestar carries the banner. He is there to say how it looks.
+    if(v==='approdo'&&o===S.flags&&U.talk&&U.talk.lines[0][0]==='vestar')visitor(3,600,868,372);
     paintProps(v,o,c);
   };
   p.points.c11s1=[405,542,193,613];
