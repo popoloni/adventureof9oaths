@@ -59,3 +59,18 @@ The [initial run](https://github.com/popoloni/adventureof9oaths/actions/runs/533
 [Volumes III–V](https://github.com/popoloni/adventureof9oaths/actions/runs/53315761081/job/165112856535) and [VI–VII](https://github.com/popoloni/adventureof9oaths/actions/runs/53315761081/job/165112856438) completed the remaining checks. All five jobs in [run 53315761081](https://github.com/popoloni/adventureof9oaths/actions/runs/53315761081) passed. All seven games compiled for arm64 and launched on the iPad A16 simulator with runtime 26.5. The six sequels restored 72 scene checkpoints and exercised 48 map openings.
 
 A physical iPad remains the place to judge the touch feel, keyboard and sound. No physical device was used in this round.
+
+### After the second review
+
+Two staging faults were corrected after the record above. No story text, image file, chapter ID or save key changed. [The checksums](../tools/beta8_release_sha256.txt) now belong to the corrected games. Those of the recorded run are in [c4405cb](https://github.com/popoloni/adventureof9oaths/blob/c4405cbf75452939d016278bc1f4d391af0ef6d4/tools/beta8_release_sha256.txt).
+
+**Some pages opened after their scene had ended.** They now open before the line that follows them in the story, as VII c17s5 already did. The other eight are II c00s3 and c16s0, V c00s4 and c12s4, VI c13s5 and c19s4, VII c03s5 and c18s4. The list is `CUE` in [09-binding.js](../engine/oaths801/09-binding.js). A player who skips the dialogue still meets the pages after it.
+
+**In VI and VII people stood inside each other.** Where the figures are drawn large, two speakers now keep four tenths of their height between them instead of a fixed 160 units. The rule is `speakGap` in [00-runtime.js](../engine/00-runtime.js). Some places are set by hand: VI chapters 2, 3, 6, 11, 13 and 15 in its `scena801.js`, VII chapter 13 in `giuramento744.js` and chapter 14 in `scena801.js`. In VI chapter 13 Aila and Einar now have the size they have in the other rooms. In chapter 15 Vestar stays in the hall until he has answered.
+
+| Check | Result on the corrected games |
+|---|---|
+| `bash tools/check_beta8.sh` | Passed. Each recorded game meets as many overlapping touch targets as before. |
+| [staging801.js](../tools/staging801.js) | Every page opens before its line. In 1,507 still frames of VI and VII the closest pair stands 0.34 of its height apart. The limit is 0.30. |
+| Earlier saves | 27,032 saves written by the recorded 8.0.1 games open in the same state. Saves taken inside the nine scenes reach the end and meet each page once. |
+| Volumes I to V | At every line of the recorded games the player’s character stands where it stood before. |

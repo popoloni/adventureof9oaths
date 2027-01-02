@@ -30,3 +30,4 @@ node tools/testi801.js dist
 node tools/art801.js dist
 node tools/marks801.js dist
 node tools/oaths801.js "$TRACES" dist
+node tools/staging801.js "$TRACES" dist
