@@ -101,8 +101,11 @@
    txt(L('TACCUINO   /   I MARCHI','NOTEBOOK   /   THE MARKS'),76,88,36,gold,'book','left',930);
    ribbon('m801:back',L('Torna','Back'),1282,85,275,78,false);
    txt(L('Scegli una forma','Select a shape'),74,182,32,cream,'book','left',610);
+   var full=book.volume!==1||f('i_eco')||f('latino'),slot=0;
    for(var n=1;n<=9;n++){
-     var x=161+199*((n-1)%3),y=297+181*Math.floor((n-1)/3),a=sightings(n),active=n===selected;
+     var a=sightings(n);if(!full&&!a.length)continue;
+     var x=161+199*(slot%3),y=297+181*Math.floor(slot/3),active=n===selected;
+     slot++;
      box(x-93,y-83,186,166,13,active?'#ffe5b8':a.length?'#cfbd9d':'#173443',active?gold:'#846647',active?4:1);
      if(a.length){M.glyph(n,x,y-18,92,null,null,partial(n)?'plank':'');txt(label(n),x,y+52,24,ink,'bold','center',174);}
      else txt('·',x,y,46,'#9baca4');

@@ -15,7 +15,7 @@
   [6,'c16s5',6,'Yrsa · Contestare un racconto senza cancellarlo.~Yrsa · Challenge an account without erasing it.'],
   [7,'c14s4',7,'Astrid · Mezza pagina dopo Lucius XVII.~Astrid · Half a page after Lucius XVII.'],
   [3,'c11s2',8,'Aila · Il termine dipende da chi custodisce.~Aila · The end depends on the keeper.'],
-  [3,'c16s3',8,'Aila · Ogni correzione conserverà la lezione precedente.~Aila · Every change must retain the previous reading.'],
+  [3,'c16s5',8,'Aila · Ogni correzione conserverà la lezione precedente.~Aila · Every change must retain the previous reading.'],
   [5,'c12s4',8,'Runa · Quarantacinque giorni per il resoconto.~Runa · Forty-five days for the account.']
  ];
  function known(n,k){return volume>n||volume===n&&f(k);}
@@ -24,16 +24,16 @@
    function add(key,title,body,fields){list.push({id:key,title:title,body:body,fields:fields});}
    if(A.hasObject())add('object',A.object.name,A.object.notes());
    if(known(7,'c17s5')){
-     add('last',A.last,L.final.concat(['Provenienza · Da chi viene~Provenance · Where it came from',A.chosen('edric')===1?'Edric · Ultima firma, come copista.~Edric · Signed last, as copyist.':'Edric · Copista.~Edric · Copyist.']));
+     add('last',A.last,L.final.concat([L.gloss,A.chosen('edric')===1?'Runa · Edric, ultima firma come copista.~Runa · Edric, signed last as copyist.':'Edric, copista · Runa~Edric, copyist · Runa']));
    }
    if(known(7,'c16s4'))add('act',A.seal,A.tomorrow,true);
-   if(known(7,'c10s3'))add('keys','Edric · Le chiavi~Edric · The keys',['Lucius','Le chiavi di Edric~Edric’s keys','Tre giorni~Three days','Un secondo lettore~A second reader'],true);
+   if(known(7,'c10s5'))add('keys','Edric · Le chiavi~Edric · The keys',['Lucius','Le chiavi di Edric~Edric’s keys','Tre giorni~Three days','Lucius, Aila e Tomas~Lucius, Aila and Tomas'],true);
    if(known(6,'c15s1'))add('tomb',A.grave,['Le famiglie~The families','Rinnovare la fedeltà~Renew allegiance','________________','Leif †'],true);
-   if(known(6,'c13s5'))add('wax','Aila · Custodia temporanea~Aila · Temporary custody',A.detention,true);
-   if(known(5,'c00s4'))add('lords','Sigurd · Tre giuramenti~Sigurd · Three oaths',L.lords.concat(['Haldor · Finché il Thing non le conferma.~Haldor · Until the Thing confirms the measures.']));
-   if(known(3,'c16s3'))add('study','Aila · Tre copie~Aila · Three copies',L.study.concat([A.rule]));
+   if(known(6,'c13s5'))add('wax','Custodia~Custody',A.detention,true);
+   if(known(5,'c00s4'))add('lords','Tre giuramenti~Three oaths',L.lords.concat(['Haldor · Finché il Thing non le conferma.~Haldor · Until the Thing confirms the measures.']));
+   if(known(3,'c16s3'))add('study','Aila · Tre copie~Aila · Three copies',known(3,'c16s5')?L.study.concat([A.rule]):L.study);
    if(known(3,'c11s2'))add('house','IX · Copia della Casa~IX · House copy',['Il Custode~The Custodian','Tacere davanti a chi non è vincolato~Keep silent before the unbound','Finché il Custode giudichi…~Until the Custodian judges…','Il Custode~The Custodian'],true);
-   if(known(2,'c12s2'))add('wall','VII · Copia corrente del Vallo~VII · Current Wall copy',['Lucius · Un secondo testimone.~Lucius · A second witness.']);
+   if(known(2,'c12s2'))add('wall','VII · Il Vallo~VII · The Wall',['Lucius · Un secondo testimone.~Lucius · A second witness.']);
    if(known(2,'c00s3'))add('tablet',A.tav,A.jobs.map(function(v,i){return A.people[i]+' · '+t(v);}).concat(['Strada aperta finché possibile. Conservare i documenti finché esiste altro combustibile.~Keep the road open while possible. Spare the papers until other fuels run out.']));
    if(known(1,'insieme'))add('five',A.compact,A.pact,true);
    return list;
@@ -50,7 +50,10 @@
    D.head(focus?focus.title:'Il foglio dei giuramenti~The Oath sheet');
    if(focus){
      D.paper(140,173,1220,647);
-     D.writing(focus,140,173,1220,647);
+     if(id==='object'){
+       A.object.paint(476,499,596);
+       D.writing(focus,748,229,598,512);
+     }else D.writing(focus,140,173,1220,647);
      if(index>=0){
        txt(t(index===8?A.copy:'Copia antica~Old copy'),1422,78,26,gold,'italic','right',590);
        if(index>0)ribbon('o801:clause'+(index-1),A.roman[index-1],313,905,204,81);

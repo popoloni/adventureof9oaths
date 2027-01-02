@@ -133,6 +133,10 @@ function event(type,id,x,y,ms){
   if(h.held){U.reveal=T+2300;focusActions(h.x,h.y);return;}
   paint();
   var target=at(x,y),dx=x-h.x0,dy=y-h.y0;
+  if(h.moved&&h.panel==='work801'&&h.start==='o801:take'){
+    if(target==='o801:to'){click(h.start,x,y);click(target,x,y);}
+    return;
+  }
   if(h.moved&&h.panel==='inquiry'){caseDrag(h,x,y);return;}
   if(h.moved&&!U.panel&&activeShot())return;
   if(h.moved&&U.panel==='puzzle'){puzzleDrag(h.start,target,h);return;}

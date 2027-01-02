@@ -25,7 +25,14 @@ var scribe801=(function(L){
  }
  function chosen(key){for(var i=0;i<5;i++)if(f('word801_'+key+i))return i;return -1;}
  function echo(flag,title,key,lines){
-  var part=page(flag,title,[]);part.read=function(){var i=chosen(key);return i<0?[]:[lines[i]];};
+  var part=page(flag,title,[]);part.read=function(){var i=chosen(key);return [lines[i<0?0:i]];};
+  return part;
+ }
+ function speech(flag,scene,lines){
+  lines.forEach(function(line){page(flag,'',line).scene=scene;});
+ }
+ function answer(flag,scene,key,lines){
+  echo(flag,'',key,lines).scene=scene;
  }
  function sheet(flag,title,values,button){
   var q=page(flag,title,values,button);q.fields=true;return q;
@@ -34,7 +41,7 @@ var scribe801=(function(L){
  var last='L’ultimo giuramento~The Last Oath',copy='Copia di riferimento · Un’altra mano~Reference copy · Another hand';
  var compact='Il patto dei cinque~The pact of the five',tav='Vallo · 410~The Wall · 410';
  var versions='Tre copie del silenzio~Three copies of the rule of silence';
- var seal='La nona clausola · Il nuovo accordo~The ninth clause · The new agreement';
+ var seal='IX · Nuovo accordo~IX · New agreement';
  var grave='Alla tomba di Leif~At Leif’s grave';
  var table='Il carbone di Fionn~Fionn’s charcoal';
  var cards=['Stabilità, obblighi, continuità~Stability, obligations, continuity','Vincolare Sigurd col riconoscimento~Bind Sigurd by recognising him','Qualunque interesse per Leif~Any interest in Leif','Garanzie sul Caithness~Guarantees for Caithness','Tenere la terraferma fuori dall’accordo norvegese~Keep the mainland out of the Norwegian agreement','Qualunque alternativa dinastica~Any rival claimant','Mediazione~Mediation','Evitare che gli amici si distruggano~Keep his friends from destroying each other','Sempre meno~Less and less'];
@@ -45,19 +52,24 @@ var scribe801=(function(L){
    var p=ask(key,'Sul tavolo di Aila~At Aila’s table',L.final.slice(0,i).concat([roman[i]+'   ·   '+h,'__________________________']),'Posa accanto alla riga ciò che la giustifica.~Lay the evidence beside the line it supports.',objects,[1,2,0][i],['Chi sa che il fascicolo esiste?~Who knows the file exists?','Che cosa accade se una nave affonda?~What if one ship sinks?','Due fili possono portare a fonti diverse.~Two threads can lead to different sources.'][i]);
    p.body[i]=h;p.icons=['corda','libro','chiave'];p.blank=i;
   });
-  page(key,'Tre righe~Three lines',L.final,'Leggi a Lifolf~Read to Lifolf');
-  ask(key,'Provenienza~Provenance',[L.speak[0],'Einar · La persona che ci ha dato la scrittura.~Einar · The person we got the writing from.',L.speak[1]],'Scrivi a margine~Write in the margin',['Chi la custodisce~Who holds it','Da chi viene~Where it came from'],1,'Una mano può portarla e un’altra custodirla.~One person can bring it and another keep it.');
-  page(key,'Il titolo~The title',L.title,'L’ultimo giuramento~The Last Oath');
-  page(key,last,[L.final[1]].concat(L.runa),'Runa firma~Runa signs');
-  choice(key,last,[L.edric[0]],'Armod guarda il posto accanto alla firma di Runa.~Armod looks at the space beside Runa’s name.',['Ora, come copista~Now, as copyist','Dopo tutti gli altri~After everyone else'],'edric');
-  var sign=page(key,last,[],'Consegna le copie~Send the copies');
-  sign.read=function(){return [L.edric[1],chosen('edric')===1?'Edric aspettò. Quando tutti ebbero firmato, aggiunse il suo nome in fondo.~Edric waited. Once everyone had signed, he added his name at the foot.':'Edric firmò accanto a Runa.~Edric signed beside Runa.','Provenienza · Da chi viene~Provenance · Where it came from'].concat(L.final);};
-  echo('c18s4','In cucina · Lifolf~In the kitchen · Lifolf','edric',['«Accanto a Runa. Guarda come ha scritto piccolo per starci.»~“Beside Runa. Look how small he wrote to fit it in.”','«Edric, per ultimo. Gli è rimasto tutto il fondo della pagina.»~“Edric, last. He had the whole foot of the page to himself.”']);
+  page(key,'Tre righe~Three lines',L.final.concat(['Provenienza: ____~Provenance: ____']),'Leggi a Lifolf~Read to Lifolf');
+  speech(key,'table',[L.speak[0],'Einar · La persona che ci ha dato la scrittura.~Einar · The person we got the writing from.',L.speak[1]]);
+  ask(key,'','Provenienza: ____~Provenance: ____','Scrivi a margine~Write in the margin',['Chi la custodisce~Who holds it','Da chi viene~Where it came from'],1,'Una mano può portarla e un’altra custodirla.~One person can bring it and another keep it.').scene='table';
+  speech(key,'table',[L.gloss,L.title[0],'Yrsa · Questo entrerà nella canzone.~Yrsa · That is going into the song.','Fionn · Ritiro.~Fionn · Withdrawn.',
+   'Yrsa · Anche una canzone?~Yrsa · A song too?','Einar · Se diciamo che è una canzone.~Einar · If we say it is a song.','Yrsa · Allora posso vivere con voi.~Yrsa · Then I can live with you.']);
+  speech(key,'thing',['Non era un giuramento segreto. Veniva letto davanti ai testimoni.~It was not a secret oath. It was read before witnesses.']
+   .concat(L.final.map(function(s){return 'Edric · '+s.replace('~','~Edric · ');}),L.edric));
+  choice(key,last,'Armod · Come copista.~Armod · As a copyist.','Quando firma Edric?~When does Edric sign?',['Per primo~First','Dopo tutti gli altri~After everyone else'],'edric').scene='thing';
+  answer(key,'thing','edric',['Edric firmò per primo. Passò la penna a Runa.~Edric signed first. He passed Runa the pen.','Edric fece un passo indietro. Runa prese la penna.~Edric stepped back. Runa took the pen.']);
+  speech(key,'thing',L.runa);
+  answer(key,'thing','edric',['Runa firmò sotto il nome di Edric.~Runa signed beneath Edric’s name.','Runa firmò. Quando tutti ebbero firmato, anche Edric scrisse il suo nome.~Runa signed. Once everyone had signed, Edric added his name.']);
+  add(key,{signed:true});
+  answer('c18s4','kitchen','edric',['Lifolf · Edric per primo. Ha lasciato tutto questo spazio per Runa.~Lifolf · Edric first. He left all this room for Runa.','Lifolf · Edric, per ultimo. Gli è rimasto tutto il fondo della pagina.~Lifolf · Edric, last. He had the whole foot of the page to himself.']);
   ask('c16s4',seal,'Contadino · Revoca? Se domani arriva un uomo con quest’ordine, come so se devo obbedire?~Farmer · Revocation? If a man brings this order tomorrow, how do I know if I must obey?','Riformula per il contadino.~Put it in the farmer’s words.',['Finché lo vuole chi comanda~Until the commander says so','Alla data scritta, salvo rinnovo~On the stated date, unless renewed'],1,'L’uomo deve poter leggere la fine da sé.~The man must be able to read the end for himself.');
   page('c16s4',seal,'Aila · L’ordine finisce alla data indicata, a meno che il Thing o i testimoni autorizzati lo rinnovino.~Aila · The order ends on the stated date unless the Thing or authorised witnesses renew it.');
-  ask('c10s3','Le chiavi di Edric~Edric’s keys',['Lucius · Le chiavi, Edric.~Lucius · Your keys, Edric.','Edric · Per quanto?~Edric · How long?','Lucius · Finché decido.~Lucius · Until I decide.','Aila · No.','Lucius · Tre giorni. Poi un riesame.~Lucius · Three days. Then a review.','Edric · Da chi?~Edric · By whom?'],'A chi affidi il riesame?~Who should review it?',['Lucius da solo~Lucius alone','Un secondo lettore~A second reader'],1,'Sarebbe ancora Lucius a decidere da solo.~Lucius would still be deciding alone.');
+  ask('c10s5','','Edric · Da chi?~Edric · By whom?','A chi affidi il riesame?~Who should review it?',['Lucius da solo~Lucius alone','Lucius, Aila e Tomas~Lucius, Aila and Tomas'],1,'Sarebbe ancora Lucius a decidere da solo.~Lucius would still be deciding alone.').scene='ring';
   page('c03s5',tav,jobs.map(function(j,i){return people[i]+' · '+j.replace('~','~'+people[i]+' · ');}));
-  add('c03s5',{title:'Il registro più antico~The oldest register',board:'register',items:chores.concat(['Nessun compito~No task']),cells:subjects,order:[4,0,6,2,1,7,5,3,8]});
+  add('c03s5',{title:'Il registro più antico~The oldest register',board:'register',items:chores.concat(['Nessun compito~No task']),cells:subjects,order:[4,3,8]});
   page('c03s5','IX · Il silenzio~IX · Silence',[clause(8),'Edric · Non trovo un compito per questa riga.~Edric · I can’t find a duty for this line.']);
  }
  if(book.volume===3){
@@ -67,8 +79,9 @@ var scribe801=(function(L){
   sheet('c11s2','La copia della Casa~The House copy',['Il Custode~The Custodian','Tacere davanti a chi non è vincolato~Keep silent before the unbound','Finché il Custode giudichi…~Until the Custodian judges…','Il Custode~The Custodian']);
   choice('c11s2','IX · Due limiti~IX · Two limits',['Finché resta il pericolo e finché le parti non si possano convocare senza armi.~Until the danger passes and the parties can be summoned unarmed.',clause(8)],'Chi decide quando è finito?~Who decides when it is over?',opinions,'judge');
   add('c16s3',{title:versions,board:'strike'});
-  echo('c16s3',versions,'judge',opinions);
-  page('c16s3','Aila · Ogni nuova modifica~Aila · Every future amendment',[rule],'Annota la regola~Record the rule');
+  answer('c16s3','copies','judge',opinions);
+  ask('c05s3','','Aila · Quanto?~Aila · How long?','Fionn',['Quando sarà sicuro.~When it is safe.','Quando me lo chiederà Yrsa.~When Yrsa asks me.','Domani.~Tomorrow.'],2,'Aila · Come saprò che quel giorno è arrivato?~Aila · How will I know that day has come?').scene='pledge';
+  speech('c05s3','pledge',['Fionn · Domani.~Fionn · Tomorrow.','Aila · Domani è una data.~Aila · Tomorrow is a date.']);
  }
  if(book.volume===5){
   ['Thorvald di Evie~Thorvald of Evie','Olafr di Hoy~Olafr of Hoy','Tormod mac Aedan'].forEach(function(n,i){
@@ -77,35 +90,48 @@ var scribe801=(function(L){
   });
   page('c00s4','Sigurd · Tre giuramenti~Sigurd · Three oaths',L.swear);
   add('c06s4',{title:table,board:'table',items:cards,order:[4,6,2,1,5,3,7,0,8]});
-  choice('c06s4',table,['Einar · L’hai scritta tu.~Einar · You wrote that.','Fionn · Per ricordarmi che non sono fuori dalla mappa.~Fionn · To remind myself I’m on the map too.'],'Se riferisco ogni saluto invento un nemico. Se taccio lascio Sigurd al buio.~If I report every greeting I invent an enemy. If I keep quiet Sigurd is blind.',['Riferisci a Sigurd~Tell Sigurd','Taci per ora~Keep quiet for now'],'report');
-  echo('c17s0','Sigurd · I saluti~Sigurd · Greetings','report',['«Mi avvertisti di un saluto. Ho dovuto capire da solo che cosa valesse.»~“You warned me about a greeting. I had to work out its worth myself.”','«Quel saluto, Fionn. Avrei voluto saperlo da te.»~“That greeting, Fionn. I wish I’d heard it from you.”']);
+  choice('c06s4',table,['Einar · L’hai scritta tu.~Einar · You wrote that.','Fionn · Per ricordarmi che non sono fuori dalla mappa.~Fionn · To remind myself that I am not outside the map.'],'Se riferisco ogni saluto invento un nemico. Se taccio lascio Sigurd al buio.~If I report every greeting I invent an enemy. If I keep quiet Sigurd is blind.',['Tutto ciò che può verificare.~Everything he can verify.','Taci per ora~Keep quiet for now'],'report');
+  add('c19s2',{sails:true});
+  answer('c17s0','greetings','report',['Sigurd · «Mi avvertisti di un saluto. Ho dovuto capire da solo che cosa valesse.»~Sigurd · “You warned me about a greeting. I had to work out its worth myself.”','Sigurd · «Quel saluto, Fionn. Avrei voluto saperlo da te.»~Sigurd · “That greeting, Fionn. I wish I’d heard it from you.”']);
   choice('c07s0','La casa di Sigrid~Sigrid’s house','Restare finché la casa resta della casa.~Remain while the house remains of the house.','Quale lettura verifichi per prima?~Which reading do you check first?',['La famiglia mantiene la casa~The family keeps the house','Il padre è in vita~The father is alive'],'house');
-  echo('c07s2','Il tetto~The roof','house',['La ricevuta dà peso alla prima lettura di Sigurd.~The receipt supports Sigurd’s first reading.','Il conto del tetto spinse Sigurd a riconsiderare la durata.~The roof bill made Sigurd reconsider the term.']);
+  echo('c07s2','Il tetto~The roof','house',['La ricevuta dà peso alla lettura che avevi scelto.~The receipt supports the reading you chose.','Il conto del tetto ti fa riconsiderare la durata.~The roof bill makes you reconsider the term.']);
   add('c11s3',{title:'La data della mano~The date of the hand',board:'dates'});
-  page('c11s3','Marcellus',['Prima i Marchi. Otto clausole più stabili, una nona successiva e variabile. Le copie tarde spostavano le date all’indietro.~First the Marks. Eight more stable clauses, a later and variable ninth. Late copies pushed the dates back.','Astrid · Il Nono Giuramento nasce da una crisi vera.~Astrid · The Ninth Oath grew out of a real crisis.']);
+  page('c11s3','Marcellus',['Prima i Marchi. Otto clausole più stabili, una nona successiva e variabile. Le copie tarde spostavano le date all’indietro.~First the Marks. Eight more stable clauses, a later and variable ninth. Late copies pushed the dates back.','Astrid · Il Nono Giuramento nasce da una crisi vera.~Astrid · The Ninth Oath arose from a real crisis.']);
  }
  if(book.volume===2){
   page('c00s3',tav,L.opening,'Incidi i nomi~Cut the names');
   add('c00s3',{title:tav,board:'names',items:people,cells:jobs,order:[2,4,0,3,1]});
-  ask('c00s3',tav,'Tenere aperta la strada fino al fiume…~Keep the river road open…','Finché~Until',['Roma risponde~Rome answers','Finché possibile~Until it becomes impossible'],1,'E se non arrivasse più un corriere?~What if no messenger ever comes?');
-  ask('c00s3',tav,'Non bruciare documenti per scaldarsi…~Do not burn documents for warmth…','Finché~Until',['Finché esiste altro combustibile~Until every other fuel is gone','Finché c’è chi sa leggere~Until no readers remain'],0,'Che cosa si può mettere nel fuoco al posto della carta?~What can go in the fire instead of paper?');
-  page('c00s3',tav,['Decimus · Come lo chiamiamo?~Decimus · What shall we call it?','Lucius · Non lo chiamiamo.~Lucius · We won’t name it.']);
-  choice('c14s4','Tre passi verso Yrsa~Three steps towards Yrsa','Fionn · Un passo. Due. Tre.~Fionn · One step. Two. Three.','Cosa faccio?~What do I do?',['Tento una battuta~Try a joke','Resto in silenzio~Say nothing'],'joke');
-  echo('c14s4','Yrsa','joke',['Fionn · Avete finalmente bisogno di qualcuno capace di disegnare?   Yrsa · No.   Torno da Aila. La battuta è stata più facile della verità.~Fionn · Do you finally need someone who can draw?   Yrsa · No.   I go back to Aila. The joke came more easily than the truth.','Yrsa alza la testa. Rimango zitto. Torno da Aila.~Yrsa looks up. I stay silent. I go back to Aila.']);
-  echo('c14s5','Aila','joke',['«Di solito la lasci finire, una battuta.»~“You usually finish a joke.”','«Ho sentito i passi. Poi niente.»~“I heard the footsteps. Then nothing.”']);
+  ask('c00s3',tav,'Tenere aperta la strada fino al fiume…~Keep the river road open…','Finché~Until',['Roma risponde~Rome answers','Diventa impossibile~It becomes impossible'],1,'E se non arrivasse più un corriere?~What if no messenger ever comes?');
+  ask('c00s3',tav,'Non bruciare documenti per scaldarsi…~Do not burn documents for warmth…','Finché~Until',['Esiste altro combustibile~Every other fuel is gone','C’è chi sa leggere~No readers remain'],0,'Che cosa si può mettere nel fuoco al posto della carta?~What can go in the fire instead of paper?');
+  page('c00s3',tav,['Decimus · Come lo chiamiamo?~Decimus · What do we call it?','Lucius · Non lo chiamiamo.~Lucius · We don’t.']);
+  choice('c03s4','','Einar · Svan non salperà senza sapere da che parte sta Sigurd.~Einar · Svan won’t sail until he knows where Sigurd stands.','Cosa dico a Sigurd?~What do I tell Sigurd?',['Digli la condizione.~Tell him the condition.','Tienila per te.~Keep it to yourself.'],'svan').scene='jetty';
+  answer('c04s0','chest','svan',['Sigurd · Einar mi ha detto cosa vuole Svan. Anche salire a bordo è scegliere.~Sigurd · Einar told me what Svan wants. Even stepping aboard means choosing.','Sigurd · Einar non ha detto una parola. Cosa aspetta Svan per salpare?~Sigurd · Einar said nothing. What is Svan waiting for before he sails?']);
+  speech('c14s4','garden',['Un passo.~One step.','Due.~Two.','Tre.~Three.']);
+  choice('c14s4','','Fionn','Cosa faccio?~What do I do?',['Tento una battuta~Try a joke','Resto in silenzio~Say nothing'],'joke').scene='garden';
+  answer('c14s4','garden','joke',['Fionn · Avete finalmente bisogno di qualcuno capace di disegnare?~Fionn · Do you finally need someone who can draw?','Yrsa alza la testa.~Yrsa looks up.']);
+  answer('c14s4','garden','joke',['Yrsa · No.','Rimango zitto.~I stay silent.']);
+  answer('c14s4','garden','joke',['Torno da Aila. La battuta è stata più facile della verità.~I go back to Aila. The joke came more easily than the truth.','Torno da Aila.~I go back to Aila.']);
+  answer('c14s5','garden','joke',['Aila · Di solito la lasci finire, una battuta.~Aila · You usually finish a joke.','Aila · Ho sentito i passi. Poi niente.~Aila · I heard the footsteps. Then nothing.']);
  }
  if(book.volume===6){
   add('c13s5',{title:'Custodia temporanea~Temporary custody',board:'custody',items:detention,cells:fields,order:[3,2,0,1]});
-  page('c15s1',grave,['Una famiglia chiese di rinnovare i giuramenti a Sigurd presso la tomba di Leif.~A family asked to renew their oaths to Sigurd at Leif’s tomb.'].concat(L.families));
-  page('c15s1',grave,L.ships);
-  sheet('c15s1',grave,['Le famiglie~The families','Rinnovare la fedeltà a Sigurd~Renew allegiance to Sigurd','________________','Leif †']);
-  choice('c15s1',grave,L.families,'Sigurd, dove ricevi il giuramento?~Sigurd, where will you receive the oath?',['Alla tomba~At the grave','Solo al Thing~Only at the Thing'],'tomb');
-  echo('c17s0','Fionn · La pietra~Fionn · The stone','tomb',['«Hai dato a una tomba la voce del Thing. Ora chi la farà tacere?»~“You gave a grave the voice of the Thing. Who can silence it now?”','«Hai rifiutato la tomba. Loro diranno che hai rifiutato Leif.»~“You refused the grave. They’ll say you refused Leif.”']);
+  speech('c15s1','council',['Una famiglia chiese di rinnovare i giuramenti a Sigurd presso la tomba di Leif.~A family asked to renew their oaths to Sigurd at Leif’s grave.'].concat(L.families,L.ships));
+  choice('c15s1',grave,'Aila','Dove consigli a Sigurd di ricevere il giuramento?~Where do you advise Sigurd to receive the oath?',['Alla tomba~At the grave','Solo al Thing~Only at the Thing'],'tomb').scene='council';
+  answer('c15s1','council','tomb',['Sigurd · Riceverò le famiglie alla tomba. Stasera, però, vado per Leif.~Sigurd · I’ll receive the families at the grave. Tonight, though, I go for Leif.','Sigurd · Solo al Thing. Alla tomba andrò per mio zio.~Sigurd · Only at the Thing. I’ll go to the grave for my uncle.']);
+  speech('c15s1','grave',['Quella sera, per la prima volta in pubblico, Sigurd andò alla tomba di Leif.~That evening Sigurd went to Leif’s grave in public for the first time.',
+   'L’uomo con l’ascia · Se siete qui per Leif, non usate la legge per uccidere un altro.~The man with the axe · If you are here for Leif, do not use the law to kill another man.',
+   'Sigurd · Se siete qui per Leif, non usate il suo nome per attaccare una casa.~Sigurd · If you are here for Leif, do not use his name to attack a household.',
+   'Sigurd · Vengo per mio zio.~Sigurd · I have come for my uncle.','L’uomo con l’ascia · Era anche nostro.~The man with the axe · He was ours too.','Sigurd · Sì.~Sigurd · Yes.']);
+  answer('c17s0','stone','tomb',['Fionn · Hai dato a una tomba la voce del Thing. Ora chi la farà tacere?~Fionn · You gave a grave the voice of the Thing. Who can silence it now?','Fionn · Hai rifiutato la tomba. Loro diranno che hai rifiutato Leif.~Fionn · You refused the grave. They’ll say you refused Leif.']);
  }
  if(book.volume===4){
   sheet('c19s3','L’atto temporaneo~The temporary act',tomorrow,'Scrivi la formula~Write the formula');
-  choice('c19s5','Il porto~The harbour','Sigurd · Tornerai. È una promessa?~Sigurd · You’ll come back. Is that a promise?','Einar',['Sì. È una promessa.~Yes. It’s a promise.','Un’intenzione con buone fonti.~An intention backed by good sources.'],'return');
-  echo('c19s5','La mappa di Yue~Yue’s map','return',['Ora che l’aveva promesso, Einar cercò sulla mappa di Yue il prossimo punto da cui avrebbe potuto tornare.~Now he had promised, Einar looked on Yue’s map for the next place he could come home from.','Un’intenzione, si ripeté. Sulla mappa di Yue cercò il prossimo punto da cui avrebbe potuto tornare.~An intention, he told himself. On Yue’s map he looked for the next place he could come home from.']);
+  ask('c17s5','','Einar · Data, testimone, interprete.~Einar · Date, witness, interpreter.','Cosa posso scrivere sotto la copia?~What can I write below the copy?',['Astrid è viva.~Astrid is alive.','Tornerà.~She will come back.','Ci ha perdonati.~She has forgiven us.'],0,'La copia testimonia un fatto. Che cosa sappiamo di certo?~The copy records a fact. What do we know for certain?').scene='archive';
+  choice('c19s5','','Sigurd · Tornerai. È una promessa?~Sigurd · You’ll come back. Is that a promise?','Einar',['Sì. È una promessa.~Yes. It’s a promise.','È un’intenzione con buone fonti.~It is an intention with good sources.'],'return').scene='quay';
+  answer('c19s5','quay','return',['Einar · Sì. È una promessa.~Einar · Yes. It’s a promise.','Einar · È un’intenzione con buone fonti.~Einar · It is an intention with good sources.']);
+  answer('c19s5','quay','return',['Sigurd · Allora scrivici una data.~Sigurd · Then put a date on it.','Sigurd rise · Sei peggiorato.~Sigurd laughed · You have grown worse.']);
+  answer('c19s5','quay','return',['Einar sorrise.~Einar smiled.','Einar · Anche tu.~Einar · So have you.']);
+  speech('c19s5','quay',['Rimasero accanto all’acqua.~They remained beside the water.']);
  }
  if(book.volume===1){
   sheet('insieme',compact,pact,'Ripiega il foglio~Fold the sheet');

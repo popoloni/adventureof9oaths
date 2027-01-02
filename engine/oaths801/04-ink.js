@@ -74,11 +74,36 @@
  'Nona al margine · due generazioni dopo · attribuita a Marcellus~Ninth in margin · two generations later · attributed to Marcellus',
  'Nove in colonna · mano più recente · si dice anteriore a Marcellus~Nine in column · latest hand · claims to predate Marcellus'];
  var strike=['Finché permane il pericolo~While the danger endures','comune~common','dalla custodia~from custody'];
+ // A failed placement calls back to the evidence on this card.
+ var prompts={
+   table:[
+    'Hallvard lo direbbe in pubblico. Ammetterebbe di volerlo?~Hallvard would say this aloud. Would he admit wanting it?',
+    'Per Hallvard il riconoscimento crea un vincolo. Lo direbbe ad alta voce?~Recognition binds Sigurd. Would Hallvard say so out loud?',
+    'Hallvard non vuole che il nome di Leif venga associato al suo.~Hallvard wants no one to link his name with Leif’s.',
+    'Che cosa chiede apertamente Domnall per il Caithness?~What does Domnall openly demand for Caithness?',
+    'Pensa al vantaggio che Domnall cerca per la terraferma.~Think of what Domnall hopes to gain for the mainland.',
+    'Quale alternativa al trono Domnall può smentire?~Which rival claim to the throne can Domnall disown?',
+    'Come descriverebbe Fionn il proprio ruolo ai due uomini?~How would Fionn describe his role to the two men?',
+    'Quali amici vorrebbe salvare il mediatore?~Whose friends does the mediator hope to save?',
+    'Questa è la casella che Fionn preferirebbe lasciare vuota.~This is the cell Fionn would prefer to leave empty.'
+   ],
+   register:{
+    4:'Il presidio può dimenticarne lo scopo. Che cosa deve ancora difendere?~The garrison may forget their purpose. What must it still defend?',
+    3:'Pensa al nome di chi può aprire una porta.~Think of the name of the one who can open a door.',
+    8:'La formula di chiusura precede questa aggiunta.~The closing formula comes before this addition.'
+   },
+   custody:[
+    'Il capitano scrive il nome di chi si assume la responsabilità.~The captain names the person taking responsibility.',
+    'Chi viene trattenuto, e per quale fatto? È il contenuto dell’ordine.~Who is detained, and why? That is what the order says.',
+    'Cerca il limite oltre il quale l’ordine non vale più.~Look for the point beyond which the order no longer holds.',
+    'Chi può verificare l’ordine senza dipendere dal capitano?~Who can check the order independently of the captain?'
+   ]
+ };
  function board(p,s){
    head(p.title);
    var n=s.count||0;
    var isTable=p.board==='table',isReg=p.board==='register';
-   var done=n===(p.items?p.items.length:3);
+   var done=n===(p.order?p.order.length:3);
    var prompt='';
    if(p.board==='strike'){
     L.study.forEach(function(a,i){
@@ -117,15 +142,18 @@
     p.items.forEach(function(s,i){
       var ok=p.order.indexOf(i)<n,label;
       if(isTable)label=ok?s:'—';
-      else if(isReg)label=A.roman[i]+'   '+t(p.cells[i])+(ok?(i===8?'   —':'   ✓'):'');
+      else if(isReg)label=A.roman[i]+'   '+t(p.cells[i])+(ok?' · '+t(s):'');
       else label=t(p.cells[i])+'   ·   '+(ok?t(s):'________');
       if(isTable)tile(ok?null:i,label,293+i%3*381,357+Math.floor(i/3)*142,365,129,false,ok,25);
-      else if(isReg)tile(ok?null:i,label,69+i%3*462,305+Math.floor(i/3)*152,440,134,false,ok,29);
+      else if(isReg)tile(ok?null:i,label,69+i%3*462,305+Math.floor(i/3)*152,440,134,false,ok,ok?23:29);
       else tile(ok?null:i,label,122,299+i*97,1256,86,false,ok,29);
     });
    }
    if(done)ribbon('o801:go',t('Volta il foglio~Turn the leaf'),750,900,570,85,true);
-   else block(s.error?('Rileggi gli indizi. '+t(prompt)+'~Read the clues again. '+t(prompt)):prompt,84,857,1340,30,s.error?'#ffbf95':cream);
+   else{
+     var hint=prompts[p.board]&&prompts[p.board][p.order[n]];
+     block(s.error?(hint||t('Rileggi gli indizi. ~Read the clues again. ')+t(prompt)):prompt,84,857,1340,30,s.error?'#ffbf95':cream);
+   }
  }
  A.draw=function(w){
    var p=A.works[w.step][w.index];

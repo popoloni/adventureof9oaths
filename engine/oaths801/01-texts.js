@@ -1,5 +1,6 @@
 // Parallel readings. The closing formula belongs between VIII and the later hand.
 var leaves801={
+  gloss:'provenienza (da chi e attraverso quali mani viene)~provenance (where it came from and through whose hands)',
   "clauses": [
     "I registri restino asciutti, leggibili e in un luogo noto a più di uno.~Let the records be kept dry and legible, in a place known to more than one.",
     "Di ogni registro si tenga una copia, e si scriva da quale viene.~Of every record let a copy be kept, and let it be written where it came from.",

@@ -22,7 +22,8 @@
     if(v==='corrieri'&&(!o.c00s0||couriers(o)))guest801('tomas',272,955,675);
     if(v==='coro'&&k==='c01s2')guest801('seconda_vedova',1113,842,339,-1);
     if(v==='coro'&&k==='c01s3')guest801('donnchad',524,861,361);
-    if(v==='peso'&&k==='c03s3')guest801('porter',1215,844,386,-1);
+    if(v==='peso'&&o===S.flags&&U.talk&&U.talk.lines.some(function(l){return l[0]==='facchino';}))
+      guest801('porter',k==='c03s3'?1225:417,925,388,k==='c03s3'?-1:1);
     if(v==='consiglio'&&k==='c08s3')guest801('elin',862,848,377,-1);
     if(v==='mercato'&&k==='c09s3')guest801('sigrid',256,919,458);
     if(v==='gelate'&&k==='c13s5')guest801('mara',1053,835,455,-1);
@@ -30,11 +31,18 @@
   // Keep the whole party in the reverse shot for Lucius's reply.
   p.still=function(k,i,d){
     if(k==='c13s5')return;
+    if(k==='c18s3'&&i>0)return 'cortile';
     return still(k,i,d);
   };
   p.caption=function(v){
     caption(v);
     if(v==='casse'&&beat(S.flags)==='c13s0')guest801('mara',824,833,539);
+    if(v==='cortile'&&beat(S.flags)==='c18s3'){
+      // Pull back from the singing children when Yrsa addresses Tomas.
+      propsFor(v,S.flags,18);
+      guest801('tomas',377,839,428);
+      actBody('yrsa',1120,839,423,-1,0,false,voice()==='yrsa',actorSeed('yrsa'),false);
+    }
   };
   var height=actorHeight;
   actorHeight=function(who,y,key){

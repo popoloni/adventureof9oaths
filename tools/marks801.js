@@ -53,6 +53,10 @@ for(const folder of fs.readdirSync(dist).filter(f=>f.endsWith('.swiftpm'))){
        g.S.flags[step]=true;
        g.say('n>Prova','',step);g.U.talk.step74=step;g.advance(true);
      }
+     if(['copies','roads'].includes(id)){
+       assert.equal(g.S.leaf801.art,'');
+       tap('o801:take');reload();tap('o801:to');reload();tap('o801:go');
+     }
      assert.equal(g.S.leaf801?.art,id);reload();
      if(id==='cross'){
        fixture('cross-clean');
@@ -85,6 +89,16 @@ for(const folder of fs.readdirSync(dist).filter(f=>f.endsWith('.swiftpm'))){
      if(id==='cross')assert(g.f('i_croce'));
    }
    start(lang,g.book.opening);
+   if(v>=2&&v<=4){
+     g.panel('book','menu');g.paint();
+     assert(!g.targets.some(a=>['o801:list','o801:marks'].includes(a.id)));
+     start(lang,'c01');
+   }
+   if(v===1){
+     M.open();g.paint();assert(!g.targets.some(a=>a.id.startsWith('m801:cell')));
+     g.S.flags.copia=true;g.paint();assert.equal(g.targets.filter(a=>a.id.startsWith('m801:cell')).length,3);
+     g.click('m801:back');
+   }
    for(const k of Object.keys(M.events))g.S.flags[k]=true;
    if(v===1)Object.assign(g.S.flags,{latino:true,i_croce:true,i_eco:true,nove:true,copia:true,esame:true,p8asse:true,p18Vallo:true});
    g.panel('book','menu');g.U.page=1;g.paint();tap('o801:marks');

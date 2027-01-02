@@ -11,7 +11,15 @@ function solve(g,tap,branch=Number(!g.S.guida)){
   if(w.art)id=marks(g,w.art,w.state);
   else{
    const p=g.scribe801.works[w.step][w.index];
-   if(p.board){
+   if(p.use!==undefined){
+    if(!w.state.done){
+      g.paint();
+      const a=g.targets.find(x=>x.id.startsWith('o801:mark'));
+      id=a?a.id:w.state.held?'o801:to':'o801:take';
+    }
+   }else if(p.sails){
+    if(!(w.state.count===3))id='o801:sail'+(w.state.count||0);
+   }else if(p.board){
     const order=p.order||[0,1,2], n=w.state.count||0;
     if(n<order.length)id='o801:cell'+order[n];
    }else if(p.labels)id='o801:pick'+(p.choice?branch%p.labels.length:p.right);

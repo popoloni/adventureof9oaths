@@ -88,7 +88,7 @@ for(const f of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm'))){
    press('o801:last');
    const words=q.commands.filter(x=>x[0]==='txt').map(c=>c[1]).join(' ');
    for(const p of q.leaves801.final)assert(words.includes(q.scribe801.t(p)),words);
-   assert(words.includes(lang==='it'?'Da chi viene':'Where it came from'));press('o801:index');
+   assert(words.includes(q.scribe801.t(q.leaves801.gloss))&&words.includes('Runa')&&words.includes('Edric'));press('o801:index');
   }
   press('o801:close');assert.equal(q.U.panel,'book');assert.equal(q.U.page,1);
   if(v>1){
