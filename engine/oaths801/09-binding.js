@@ -4,6 +4,15 @@ var start801;
 (function(A,M){
  var baseAdvance=advance,basePlay=play,baseClick=click,basePaint=paint,
      baseJournal=journal,baseBag=bag,valid=validStory,restore=restoreChapterData;
+ // A few scenes go on after their leaves. Each of these lines has to wait
+ // until the leaves are closed. Elsewhere they follow the last line.
+ var CUE=A.cues={
+   2:{c00s3:'Roma qui può anche essere finita.',c16s0:'Al tramonto Lucius mi fa cenno'},
+   5:{c00s4:'Quella sera il tavolo del consiglio',c12s4:'Dal cortile della Casa, finita la lettura'},
+   6:{c13s5:'Meglio.',c19s4:'Una sola raggiunse il Vallo.'},
+   7:{c03s5:'Il primo Lucius trovò forse',c17s5:'Più tardi, da soli…',
+      c18s4:'Einar lasciò Lifolf ai fornelli.'}
+ }[book.volume]||{};
  function begin(step,id,next,direct){
    S.leaf801={step:step,art:id||'',direct:!!direct,next:next||'',index:0,state:{}};
    panel('work801');save();
@@ -18,8 +27,7 @@ var start801;
    var d=U.talk,k=d&&after(d);
    if(S.leaf801)return;
    if(!k||(!M.events[k]&&!A.works[k])||d.bound801||!f(k))return baseAdvance(skip);
-   // Keep the private scene and its original direction after the signatures.
-   var pause=book.volume===7&&k==='c17s5'&&d.lines[d.index+1]&&d.lines[d.index+1][1]==='Più tardi, da soli…';
+   var line=d.lines[d.index+1],pause=!!CUE[k]&&!!line&&line[1].indexOf(CUE[k])===0;
    if(!pause&&!skip&&d.index+1<d.lines.length)return baseAdvance(skip);
    var exit=d.next;
    if(pause){d.bound801=true;baseAdvance(false);exit='';}
