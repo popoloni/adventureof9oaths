@@ -1,13 +1,17 @@
-name: Beta 8 · Seven standalone adventures
+name: Beta 8.0.1 · Seven standalone adventures
 on:
   workflow_dispatch:
   push:
-    branches: [feature/beta8-saga]
+    branches: [feature/beta8-0-1]
     paths: ['tools/beta8_release_sha256.txt', '.github/workflows/beta8.yml']
 permissions:
   contents: read
 jobs:
   ipad:
+    strategy:
+      fail-fast: false
+      matrix:
+        books: ['1 2', '3 4 5', '6 7']
     runs-on: macos-26-intel
     timeout-minutes: 60
     steps:
@@ -17,7 +21,7 @@ jobs:
       - run: python3 tools/test_apple_launch.py
       - run: python3 tools/build.py all
       - name: Compile and link for arm64 iPad hardware
-        run: python3 tools/apple.py --only device
+        run: python3 tools/apple.py --only device --books ${{ matrix.books }}
       - name: Exercise bilingual scenes and native saves on iPad Simulator
         if: ${{ !cancelled() }}
         run: |
@@ -26,9 +30,9 @@ jobs:
           mkdir -p "$TRACES"
           node tools/touch-series.js
           node tools/scene_samples74.js "$TRACES" dist "$SAGA74_SAMPLES"
-          python3 tools/apple.py --only simulator
+          python3 tools/apple.py --only simulator --books ${{ matrix.books }}
       - name: Restore checkpoints and review comments in JavaScriptCore
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.books == '1 2' }}
         run: |
           python3 tools/review_jsc73.py
           python3 tools/jsc_series.py
@@ -71,3 +75,8 @@ jobs:
           python tools/cover_web.py dist --out "$RUNNER_TEMP/covers"
           python tools/web_staging74.py dist "$RUNNER_TEMP/samples"
           python tools/web_routes.py "$TRACES"
+      - name: Reopen the Marks and record the illustrated questions
+        run: |
+          source "$RUNNER_TEMP/wk/bin/activate"
+          node tools/marks801.js dist "$RUNNER_TEMP/marked"
+          python tools/marks801-web.py dist "$RUNNER_TEMP/marked" "$RUNNER_TEMP/screens"

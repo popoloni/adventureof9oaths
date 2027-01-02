@@ -13,7 +13,7 @@
  function block(s,x,y,w,size,color,style){
    var lines=wrap(t(s),Math.floor(w/(size*.54)));
    lines.forEach(function(a,i){
-    var c=/\b(until|finch[ée])/i.test(a)?teal:color;
+    var c=color;
     txt(a,x,y+i*(size+7),size,c,style||'book','left',w);
    });
    return y+lines.length*(size+7);
@@ -70,7 +70,7 @@
    });
    if(i!==null)zone('o801:cell'+i,x,y,w,h);
  }
- var dates=['Otto clausole · mano di Marcellus · nessuna nona~Eight clauses · hand of Marcellus · no ninth',
+ var dates=['Otto clausole · tempo di Marcellus · nessuna nona~Eight clauses · Marcellus’s time · no ninth',
  'Nona al margine · due generazioni dopo · attribuita a Marcellus~Ninth in margin · two generations later · attributed to Marcellus',
  'Nove in colonna · mano più recente · si dice anteriore a Marcellus~Nine in column · latest hand · claims to predate Marcellus'];
  var strike=['Finché permane il pericolo~While the danger endures','comune~common','dalla custodia~from custody'];

@@ -26,3 +26,7 @@ node tools/terzo744.js
 for test in percorso scelta sea6 island6 pact6 house6 chest6 continuity75 words751 wall752 tempesta752 staging752 epilogo752; do
     node "books/01-house-of-tides/qa/$test.js" dist/Maree.swiftpm/Resources/gioco.js
 done
+node tools/testi801.js dist
+node tools/art801.js dist
+node tools/marks801.js dist
+node tools/oaths801.js "$TRACES" dist

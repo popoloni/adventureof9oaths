@@ -95,7 +95,7 @@ def new_ipad(*, prefer_standard=False):
 def build(src, binary, sdk, arch, workspace):
     sources = []
     probe_editor = sdk == "iphonesimulator" and src.stem == "UltimoRomano" and (
-        json.loads((src/"Resources"/"book.json").read_text()).get("revision") in ("7.4.6","7.5","8.0"))
+        json.loads((src/"Resources"/"book.json").read_text()).get("revision") in ("7.4.6","7.5","8.0","8.0.1"))
     for path in sorted(src.glob("*.swift")):
         if path.name == "Package.swift":
             # AppleProductTypes is resolved by Playgrounds. Syntax-check
@@ -190,7 +190,7 @@ def test_one(device, info, app, ident, capture=None):
             raise RuntimeError(f"No iPad Simulator report from {name} after {stage}")
         result = json.loads(report.read_bytes())
         print(name, result, flush=True)
-        if info.get("volume") == 2 and info.get("revision") in ("7.4.6","7.5","8.0") and not result.get("editor746"):
+        if info.get("volume") == 2 and info.get("revision") in ("7.4.6","7.5","8.0","8.0.1") and not result.get("editor746"):
             raise RuntimeError(f"Native comment editor check failed: {result}")
         if info.get("walkAtlas74") and result.get("walkFrames74") != (120 if capture else 60):
             raise RuntimeError(f"Missing native walking frames for {name}: {result}")
@@ -298,6 +298,8 @@ def main():
     subset.add_argument("--pilots", action="store_true", help="Run only volumes II and III")
     subset.add_argument("--nono", action="store_true", help="Run only Volume III")
     subset.add_argument("--romano", action="store_true", help="Run only Volume II")
+    subset.add_argument("--books", nargs="+", type=int, choices=range(1,8),
+                        help="Build and test just these book numbers")
     args = parser.parse_args()
     if args.capture and (args.only == "device" or (args.capture/"ipad").exists()):
         parser.error("--capture requires the simulator and a fresh destination")
@@ -306,6 +308,8 @@ def main():
     manifests = sorted((ROOT/"books").glob("*/book.json"))
     if len(manifests) != 7:
         raise RuntimeError("Expected seven volumes")
+    if args.books:
+        manifests = [manifests[i-1] for i in sorted(set(args.books))]
     if args.sequels:
         manifests = manifests[1:]
     if args.pilots:

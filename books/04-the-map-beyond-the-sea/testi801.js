@@ -134,6 +134,11 @@ c16s3|yrsa|Significa che non devi scegliere il contrario di tua madre soltanto p
 c18s5|n|Undici settimane, pioggia sulle Orcadi. Einar trovò Sigurd chino su tre lettere. Si ricordò della promessa fatta da ragazzi.|Eleven weeks, rain in Orkney. Einar found Sigurd bent over three letters. He remembered the promise they had made as boys.|=3
 c18s5|einar|Sei diventato un idiota?|Have you become an idiot?
 c18s5|n|Si abbracciarono.|They embraced.
+c18s5|n|Dove cominciava il vecchio dormitorio, Einar cercò una porta che non c’era più. Tirò fuori la chiave di Runa.|Where the old dormitory began, Einar looked for a door that was gone. He took out Runa’s key.
+c18s5|n|Un ragazzino che trasportava legna lo vide. «Che apre?»|A boy carrying firewood saw him. “What does it open?”
+c18s5|einar|Niente.|Nothing.
+c18s5|n|«Allora perché la tieni?» Einar pensò al righello sbagliato di Lin Wei che Yue aveva conservato.|“Then why do you keep it?” Einar thought of Lin Wei’s faulty ruler that Yue had kept.
+c18s5|einar|Per ricordare cosa apriva.|To remember what it used to open.
 c19s3|n|Fra le condizioni, Runa ne aveva voluta una che valesse per tutte le altre.|Among the conditions Runa had insisted on one that applied to all the others.|0
 c19s3|runa|Ogni atto temporaneo porti la formula che lo rende temporaneo.|Every temporary act must carry the formula that makes it temporary.|1
 `
@@ -142,3 +147,18 @@ c19s3|runa|Ogni atto temporaneo porti la formula che lo rende temporaneo.|Every 
  var port=storyData[15].steps[3];
  port.options[port.right]=casePhrase('Cerchio vuoto.','A hollow circle.');
 })();
+
+// Let the old key take over the reunion still when the child asks about it.
+// Older saves of this conversation stop before the key is taken out.
+(function(drawBeat){
+ storyDraw6=function(){
+   var d=U.talk;
+   if(d&&(d.step74||d.storyKey6)==='c18s5'&&d.index>=6){
+     drawBeat();
+     box(0,0,1500,750,0,'#06131ed1');
+     icon('chiave',750,373,404);
+     return true;
+   }
+   return drawBeat();
+ };
+})(storyDraw6);

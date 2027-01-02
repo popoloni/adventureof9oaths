@@ -54,7 +54,7 @@ function audit({game,volume},lang,[w,h]){
       // A finding card takes priority over the underlying scene for the
       // duration of the message. Audit the scene before and after the card.
       if(g.U.finding8 && !g.U.panel && q.id!=='w8:done' && q.id!=='w8:compare')continue;
-      if(!/^(?:w8:|pz:|t6:|pick:|motion6$|speed$|item:|bag$|menu$|next$|play$|audio$|silence$|x6|explore6|book$|field6|view6:|return6|earlier6|later6)/.test(q.id))continue;
+      if(!/^(?:m801:|o801:|w8:|pz:|t6:|pick:|motion6$|speed$|item:|bag$|menu$|next$|play$|audio$|silence$|x6|explore6|book$|field6|view6:|return6|earlier6|later6)/.test(q.id))continue;
       // Once both spoons rest on sheet I, the new pair supersedes those
       // two drop sites. Both sites were measured while accepting spoons.
       if(/^pz:town[01]$/.test(q.id)&&g.targets.some(t=>t.id==='pz:pair'))continue;
@@ -88,7 +88,8 @@ function audit({game,volume},lang,[w,h]){
     press(t.x+t.w/2,t.y+t.h/2,id);
   }
   function read(){
-    for(let i=0;g.U.talk;i++){assert(i<60,g.S.id+' speech loop');tap('next');solve.funeral(g,tap);}
+    require('./solve801')(g,tap);
+    for(let i=0;g.U.talk;i++){assert(i<60,g.S.id+' speech loop');tap('next');solve.funeral(g,tap);require('./solve801')(g,tap);}
   }
   function arrive(){
     for(let i=0;g.U.walk||g.U.reach;i++){assert(i<100,g.S.id+' walk');tick(85);}
@@ -165,11 +166,11 @@ function audit({game,volume},lang,[w,h]){
       arrive();
       solve(g,tap);
       if(volume===2 && ['c07s3','c08s2'].includes(g.currentStep().flag) && g.U.choices && g.currentStep().kind!=='=')tap('pick:0');
-      else if(answer!==null)tap('pick:'+answer);
+      else if(answer!==null&&!g.S.leaf801)tap('pick:'+answer);
     }
     assert(!g.U.choices,scene+' '+id);read();stages++;
   }
-  g.boot('');assert.equal(g.book.revision,'8.0');tick();tap(lang);tap('play');tap('menu');tap('audio');tap('silence');
+  g.boot('');assert.equal(g.book.revision,'8.0.1');tick();tap(lang);tap('play');tap('menu');tap('audio');tap('silence');
   assert(g.S.mix.every(x=>x===0));muted=true;tap('back');frame();
   tap('motion6');assert(g.S.still6);
   tap('back');read();

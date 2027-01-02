@@ -10,7 +10,7 @@ from package_beta7 import NAMES as OLD_NAMES, LEADS, check_game
 
 
 DEST = OUT / 'saga-beta8'
-NAMES = [name.split('_Beta')[0] + '_Beta8_0.zip' for name in OLD_NAMES]
+NAMES = [name.split('_Beta')[0] + '_Beta8_0_1.zip' for name in OLD_NAMES]
 
 
 def guide(src, book, app, page):
@@ -80,6 +80,11 @@ il bersaglio, oppure trascinalo. Tocca per avanzare nei dialoghi.
 
 {journal_it}
 
+Apri il taccuino e tocca Marchi o Giuramenti in alto. Le due pagine
+raccolgono le scoperte della storia. Nella borsa, dal secondo libro,
+tocca lo scomparto sotto gli oggetti per rileggere le osservazioni.
+Le scelte aperte restano nella partita. Per rivederle usa Capitoli.
+
 Continua riprende la partita salvata automaticamente. Da Pausa puoi
 regolare l’audio, ridurre il movimento e aprire Salvataggi per usare
 i tre spazi manuali. Riapri lo stesso progetto o lo stesso HTML nel
@@ -122,6 +127,11 @@ Tap to advance dialogue.
 
 {journal_en}
 
+Open the journal and tap Marks or Oaths at the top. Both pages follow
+the story. From book II onwards, tap the pocket below the items in
+your bag to revisit observations. Open choices stay with your save.
+Use Chapters to play a chapter again.
+
 Continue restores your autosave. Pause to adjust the sound, reduce
 motion or open Saved games for three manual slots. Reopen the same
 project or the same HTML file in the same browser. A new project
@@ -148,7 +158,7 @@ def main():
     hashes = []
     for n, (meta, name) in enumerate(zip(metadata, NAMES), 1):
         book, src = json.loads(meta.read_bytes()), meta.parent
-        assert book['revision'] == '8.0' and book['id'] == src.name
+        assert book['revision'] == '8.0.1' and book['id'] == src.name
         check_game(n, src, book)
         native = OUT / (book['package'] + '.swiftpm')
         web = OUT / (book['html'] + '.html')

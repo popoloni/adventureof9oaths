@@ -63,10 +63,12 @@ TEST = """
             resumed++;
         }
         function read() {
+            solveLeaves(globalThis,press);
             while (U.talk) {
                 resume();
                 advance(false);
                 playFuneral746(globalThis);
+                solveLeaves(globalThis,press);
             }
         }
         function press(id) {
@@ -154,11 +156,36 @@ TEST = """
 """
 
 
+def solver_scripts():
+    # Test-only CommonJS modules. These scripts never enter Swift or HTML.
+    marks = (ROOT / 'tools/marks801-solve.js').read_text()
+    solver = (ROOT / 'tools/solve801.js').read_text()
+    return """
+var solveLeaves=(function(){
+    var module={};
+    function require(id){
+        if(id==='./marks801-solve')return marksHelper;
+        if(id==='node:assert/strict'){
+            var ok=function(value,why){if(!value)throw Error(why);};
+            ok.equal=function(a,b){ok(a===b,a+' != '+b);};
+            return ok;
+        }
+        throw Error(id);
+    }
+    var process={env:{}};
+    """ + marks + """
+    var marksHelper=module.exports;
+    """ + solver + """
+    return module.exports;
+})();
+"""
+
+
 def replay(js_file, route):
     context = new_context(None)
     error = ptr()
     attachment = '\nvar cache="", firstBookRoute=' + route + ';\nfunction persist(s){cache=s;return true;}\n'
-    code = make_string((js_file.read_text(encoding="utf-8") + attachment + (ROOT / "tools/puzzle-route.js").read_text() + "\n;" + TEST).encode())
+    code = make_string((js_file.read_text(encoding="utf-8") + attachment + solver_scripts() + (ROOT / "tools/puzzle-route.js").read_text() + "\n;" + TEST).encode())
     try:
         result = evaluate(context, code, None, None, 1, byref(error))
         message = as_string(context, error.value or result, None)

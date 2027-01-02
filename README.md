@@ -2,7 +2,9 @@
 
 **[Beta 8 · Piano di evoluzione](docs/PIANO_BETA_8.md)** · Fasi 8.0–8.8, 24 aree, verifiche e registro dei lavori / Development plan and acceptance tests
 
-**Versioni dei sorgenti / Source versions** · Beta 8.0 · I–VII · `feature/beta8-saga`
+**Versioni dei sorgenti / Source versions** · Beta 8.0.1 · I–VII · `feature/beta8-0-1`
+
+**[Beta 8.0.1 · Giuramenti, Marchi e prove di lettura / Oaths, Marks and playtest guide](docs/BETA_8_0_1.md)**
 
 **[Guida alla Beta 8 e prove consigliate](BETA8.md)** · [Percorsi e posizioni](docs/POSIZIONI_BETA_8.md) · [Test / Checks](.github/workflows/beta8.yml) · [SHA-256](tools/beta8_release_sha256.txt)
 

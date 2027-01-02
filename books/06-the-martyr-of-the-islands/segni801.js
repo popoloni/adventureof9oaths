@@ -4,7 +4,8 @@
  storyDraw6=function(){
    var d=U.talk;
    if(!d||d.step74!=='c19s4'||d.index!==0)return previous();
-   previous();box(0,0,1500,750,0,'#071926dc');M.yueSheet(750,381,1025);return true;
+   drawRoom(S.room);box(0,0,1500,750,0,'#071926dc');M.yueSheet(750,381,1025);
+   box(0,750,1500,250,0,'#071926');line([0,750,1500,750],gold,3);return true;
  };
  M.define('c19s4','date','La domanda di Yue|Yue’s question',function(s){
    D.title('La data è incompatibile con l’attribuzione. Che cosa scrivi ad Astrid?|The date conflicts with the attribution. What do you write to Astrid?');

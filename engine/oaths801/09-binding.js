@@ -92,6 +92,9 @@ var start801;
 // otherwise dismiss an open question on restore. Upgrade only exact pairs.
 if(book.volume===4)(function(original){
  restoreChoice=function(c){
+   if(c&&S.id==='c08'&&c.source&&c.source.kind==='objects'&&Array.isArray(c.options)){
+     c=Object.assign({},c,{options:c.options.map(function(a){return a[0]==='Due cucchiai'?['Righello di Lin Wei',a[1]]:a;})});
+   }
    if(c&&c.source&&c.source.kind==='action'&&Array.isArray(c.options)){
      var from=S.id==='c15'?'Cerchio aperto.':S.id==='c19'?'Una deduzione del jarl.':'';
      var to=S.id==='c15'?'Cerchio vuoto.':'Una deduzione dello jarl.';

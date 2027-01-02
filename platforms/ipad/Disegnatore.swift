@@ -194,7 +194,16 @@ final class Disegnatore {
         ctx.saveGState()
         ctx.translateBy(x: c.numero(2), y: c.numero(3))
         ctx.scaleBy(x: fattore, y: fattore)
-        frase.draw(at: CGPoint(x: x, y: -dim.height / 2), withAttributes: attributi)
+        let origine = CGPoint(x: x, y: -dim.height / 2)
+        if c.count > 10, let accento = colore(c.parola(9)), let parti = c[10] as? [[Int]] {
+            let riga = NSMutableAttributedString(string: frase as String, attributes: attributi)
+            for p in parti where p.count == 2 && p[0] >= 0 && p[1] > 0 && p[0] + p[1] <= frase.length {
+                riga.addAttribute(.foregroundColor, value: accento, range: NSRange(location: p[0], length: p[1]))
+            }
+            riga.draw(at: origine)
+        } else {
+            frase.draw(at: origine, withAttributes: attributi)
+        }
         ctx.restoreGState()
     }
 

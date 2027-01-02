@@ -16,7 +16,7 @@ function solve(g,tap,branch=Number(!g.S.guida)){
     if(n<order.length)id='o801:cell'+order[n];
    }else if(p.labels)id='o801:pick'+(p.choice?branch%p.labels.length:p.right);
   }
-  assert(g.targets.some(x=>x.id===id),id+' missing at '+JSON.stringify(w));
+  g.paint();assert(g.targets.some(x=>x.id===id),id+' missing at '+JSON.stringify(w));
   if(process.env.LEAVES&&i===0)console.log(g.book.volume,g.S.lang,w.step,w.art);
   tap(id);
  }

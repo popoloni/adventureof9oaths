@@ -4,7 +4,7 @@
 // node tools/upgrade74.js <previous dist> <previous traces> <zip contents> [book...] [--from72 | --from74 | --from741 | --from742 | --from743 | --from744 | --from745 | --from746 | --from75]
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const assert=require('node:assert/strict');
-const versions=new Map([['--from72','7.2'],['--from74','7.4'],['--from741','7.4.1'],['--from742','7.4.2'],['--from743','7.4.3'],['--from744','7.4.4'],['--from745','7.4.5'],['--from746','7.4.6'],['--from75','7.5']]);
+const versions=new Map([['--from80','8.0'],['--from72','7.2'],['--from74','7.4'],['--from741','7.4.1'],['--from742','7.4.2'],['--from743','7.4.3'],['--from744','7.4.4'],['--from745','7.4.5'],['--from746','7.4.6'],['--from75','7.5']]);
 const args=process.argv.slice(2),source=args.filter(s=>versions.has(s));
 assert(source.length<=1,'Choose a single source build');
 const origin=versions.get(source[0])||'7.3';
@@ -14,7 +14,7 @@ assert(before&&traces&&after);
 // revisions, not just the series label or the current branch manifests.
 const legacy=v=>v===1?'7.5.2':v<4?'7.5':'7.4.4';
 const from75=source[0]==='--from75';
-const json=JSON.stringify,actual=[],expected=only.length?only.map(Number):from75?[1,2,3,4,5,6,7]:(origin==='7.4.2'||origin==='7.4.3'||origin==='7.4.5'||origin==='7.4.6')?[2]:[2,3,4,5,6,7];
+const json=JSON.stringify,actual=[],expected=only.length?only.map(Number):from75||origin==='8.0'?[1,2,3,4,5,6,7]:(origin==='7.4.2'||origin==='7.4.3'||origin==='7.4.5'||origin==='7.4.6')?[2]:[2,3,4,5,6,7];
 // Exercise two optional detours not taken on the fast route. Start from
 // the old build’s own saves at the bench and at the oak, activate its map,
 // examine the same cross, then upgrade while the legacy panel is still open.
@@ -88,10 +88,10 @@ for(const folder of fs.readdirSync(before).filter(f=>f.endsWith('.swiftpm')).sor
  assert.equal(probe.book.revision,from75?legacy(v):origin);
  const candidate=load(after),g=vm.createContext({persist:()=>true});
  candidate.runInContext(g);
- if(from75||g.book.beta===8)assert.equal(g.book.revision,'8.0');
+ if(from75||g.book.beta===8)assert.equal(g.book.revision,'8.0.1');
  else assert.equal(g.book.revision,legacy(v));
  assert.equal(g.book.id,probe.book.id);assert.equal(g.book.storage,probe.book.storage);
- if(from75&&v===1){
+ if((from75||origin==='8.0')&&v===1){
    // Volume I has a different journal, inventory and choice schema.
    require('node:child_process').execFileSync(process.execPath,
     [path.resolve(__dirname,'../books/01-house-of-tides/qa/migrate75.js'),before,traces,after],{stdio:'inherit'});
@@ -125,8 +125,23 @@ for(const folder of fs.readdirSync(before).filter(f=>f.endsWith('.swiftpm')).sor
     const open=g.book.beta===8&&v===2&&t.id==='c07'&&t.flags.c07s1&&!t.flags.c07s2;
     assert.equal(json(g.S.bag),json(open?t.bag.filter(k=>k!=='itemc07s0'):t.bag),id+' '+key+' bag');
     if(t.talk){assert.equal(g.U.talk?.index,t.talk.index,key);dialogues++;}
-    if(t.resume?.choice){
+    if(origin==='8.0'&&t.resume?.choice?.source.kind==='objects'&&!g.U.choices){
+      // A close-up now hides the former foreground person. No arbitrary
+      // answer is taken. The actual scene action is still visible and live.
+      assert([6,7].includes(v)&&['c02','c13','c14','c16'].includes(t.id));
+      const hits=g.hits(...t.resume.choice.anchor);
+      assert.equal(hits.length,1,id+' changed overlap '+key);
+      assert(t.resume.choice.options.some(o=>o[0]===hits[0].title));
+      assert(!g.U.walk&&!g.U.talk&&!g.S.flags[g.currentStep().flag]);
+    }else if(t.resume?.choice){
       assert(g.U.choices,id+' lost '+key);
+      if(v===4&&origin==='8.0'&&t.id==='c08'&&t.resume.choice.source.kind==='objects'){
+        assert.equal(json(g.U.choices.options),json(t.resume.choice.options).replace('Due cucchiai','Righello di Lin Wei'));
+      }else if(v===4&&origin==='8.0'&&['c15','c19'].includes(t.id)&&t.resume.choice.source.kind==='action'){
+        const revised=t.resume.choice.options.map(([s,k])=>[s.replace('Cerchio aperto.','Cerchio vuoto.').replace('del jarl.','dello jarl.'),k]);
+        assert.equal(json(g.U.choices.options),json(revised),id+' translated wording');
+        assert.equal(g.U.choices.title,t.resume.choice.title);
+      }else
       if(v===2&&t.id==='c08'&&t.resume.choice.title==='Posso tornare per Ketil!'){
         const step=g.storyData[8].steps[4];
         assert(g.f('c08s3')&&!g.f('c08s4'));
