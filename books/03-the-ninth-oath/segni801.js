@@ -2,9 +2,8 @@
  var D=M.desk,L=caseL;
  M.define('c02s0','slab','L’utensile|The tool',function(s){
    D.title('Quale taglio ha un bordo più chiaro e più sottile?|Which cut has a lighter, thinner edge?');
-   // Use an uncut part of the slab. The tool lies below the nine cuts.
-   draw('img','incisioni744',108,253,1284,272,479,393,310,64);
-   draw('img','incisioni744',108,524,1284,135,0,462,900,138);
+   // Include the iron tip in the same undistorted crop as the stone.
+   draw('img','incisioni744',108,253,1284,406,0,306,900,285);
    M.row(750,390,134,'#180f09','slab');
    for(var n=1;n<=9;n++){
      var x=750+(n-5)*134;
@@ -13,7 +12,7 @@
    }
    D.text(s.done?'Uno strumento diverso. Una mano diversa? O la stessa mano che ripassa un segno?|A different tool. Another hand? Or the same hand deepening an old cut?':
      s.choice?'Aila   ·   Guarda la patina sul bordo. Dove riflette ancora la luce?|Aila   ·   Look at the patina along the edge. Where does it still catch the light?':
-     'Aila   ·   Prima guardiamo la lastra. Poi, se vuoi, l’Eco.|Aila   ·   First we look at the slab. Then, if you wish, the Echo.',!s.choice);
+     'Aila   ·   Segui il bordo di ciascun solco.|Aila   ·   Follow the edge of each groove.',!s.choice);
  },function(s,k){if(/^cut[1-9]$/.test(k)){s.choice=Number(k[3]);s.done=s.choice===9;}});
  M.define('c10s1','lintel','La Camera dei Nove|The Chamber of the Nine',function(s){
    D.title(!s.turned?'Ruota il rilievo in modo che coincida con l’architrave.|Turn the rubbing to match the lintel.':
@@ -23,7 +22,7 @@
      var y=277+i*122;
      txt(D.local(t),96,y,29,cream,'book','left',230);
      if(i===1){
-       draw('img','incisioni744',352,y-55,1024,110,479,393,310,64);
+       draw('img','incisioni744',352,y-55,1024,110,0,246,900,97);
        M.row(864,y,109,'#ffe0a2','lintel');
      }else{
        D.paper(352,y-55,1024,110);

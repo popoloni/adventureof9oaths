@@ -3,10 +3,6 @@
  // The walkable stone, its cutaway and the two small rubbings on the
  // lectern use the same source coordinates. Clip to the actual camera.
  function limestone(){
-   draw('save');draw('cut',[34,146,69,126,207,129,270,152,267,335,241,372,45,362,31,331]);
-   draw('img','svolte_0_744',28,122,247,259,336,447,253,45);
-   box(21,117,252,268,5,'#ffdea487');
-   draw('restore');
    [[1,97,195],[3,199,196,'added'],[2,146,299]].forEach(function(a){
      M.glyph(a[0],a[1]+1,a[2]+2,119,'#ffe7c0',9,a[3]);
      M.glyph(a[0],a[1],a[2],119,'#684123',7.4,a[3]);
@@ -15,10 +11,10 @@
  function paperPair(){
    [[244,254,-.14],[670,241,.13]].forEach(function(a,i){
      draw('save');draw('move',a[0],a[1]);draw('turn',a[2]);
-     draw('cut',[-156,-148,-82,-154,121,-151,150,-137,159,105,143,147,-145,157,-158,116]);
-     draw('img','carte_2_744',-163,-162,327,326,123,404,217,58);
-     [[1,-68,-59],[3,62,-60,'added'],[2,0,66]].forEach(function(q){
-       M.glyph(q[0],q[1],q[2],137,i?'#8f331c':'#483425',8.4,q[3]);
+     // The first three are the bench's matches. Only Lin Wei's copy
+     // adds the hook, turns the angle sideways and inverts the fork.
+     [[1,-95,-65],[3,0,-65,'added'],[4,97,-65],[6,-61,62,'east'],[7,61,62,'turned']].forEach(function(q){
+       M.glyph(q[0],q[1],q[2],110,i?'#8f331c':'#483425',7.7,i?q[3]:'');
      });draw('restore');
    });
  }

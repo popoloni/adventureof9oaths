@@ -9,17 +9,20 @@
     if(wet)marks801.glyph(9,x,y,d,fine?'#8eb6bf':'#35647a',d*(fine?.016:.068));
   }
   function stoneField(x,y,w,h){
-    // Use the uncut stone between the two samples as the bed of the cut.
-    draw('img','incisioni744',x,y,w,h,425,42,90,405);
+    // Crop the clear stone above the tool to the viewport's aspect ratio.
+    var sw=Math.min(900,441*w/h),sh=sw*h/w;
+    draw('img','incisioni744',x,y,w,h,(900-sw)/2,(441-sh)/2,sw,sh);
   }
   function art(name,x,y,w,h,top){
     draw('save');draw('clip',x,y,w,h,12);
     var sw=Math.min(900,600*w/h),sh=sw*h/w;
     if(name==='incisioni'){
-      stoneField(x,y,w,h);
-      ninth(x+.21*w,y+.44*h,h*.72,false);
-      ninth(x+.78*w,y+.44*h,h*.72,true);
-      draw('img','incisioni744',x+.31*w,y+.76*h,w*.4,h*.19,266,468,575,104);
+      // Retain the actual tool in both views without stretching it to
+      // match the frame. The two cuts stay on the stone above its edge.
+      draw('img','incisioni744',x,y,w,h,(900-sw)/2,600-sh,sw,sh);
+      var centre=sh>400?.435:.331;
+      ninth(x+.23*w,y+centre*h,h*.55,false);
+      ninth(x+.76*w,y+centre*h,h*.55,true);
     }else draw('img',name+'744',x,y,w,h,(900-sw)/2,Math.min(top,600-sh),sw,sh);
     draw('restore');box(x,y,w,h,12,null,gold,2);
   }
@@ -30,7 +33,7 @@
       q[0]=coords[i][0];q[1]=coords[i][1];q[2]='lensIII'+i;q[5]=77;
     });
   }
-  echo('c02s2','incisioni',[[346,428],[752,437],[1144,441]],88);
+  echo('c02s2','incisioni',[[368,387],[752,415],[1118,387]],88);
   echo('c10s3','ecorosso',[[254,478],[751,409],[1287,506]],169);
   trialGlyph6=function(name,x,y,r,stroke){
     if(name.indexOf('lensIII')!==0)return prior(name,x,y,r,stroke);
@@ -53,14 +56,13 @@
     art('incisioni',373,269,527,376,p.focus===1?150:0);
     if(p.seen){
       box(373,269,527,376,12,'#17445742');
-      draw('save');draw('clip',611,375,262,183,12);
-      stoneField(611,375,262,183);
-      ninth(742,464,187,p.focus===1,true);
+      draw('save');draw('clip',611,343,262,183,12);
+      stoneField(611,343,262,183);
+      ninth(742,434,156,p.focus===1,true);
       draw('restore');
-      box(611,375,262,183,12,null,gold,2);
-      if(p.focus===1)draw('img','incisioni744',582,503,275,45,272,477,568,93);
-      box(417,568,451,52,9,ink);
-      txt(p.focus===1?L('Un ferro più sottile','A finer tip'):L('I solchi bagnati','The wet grooves'),641,593,25,cream,'bold','center',418);
+      box(611,343,262,183,12,null,gold,2);
+      box(417,277,451,52,9,ink);
+      txt(p.focus===1?L('Un ferro più sottile','A finer tip'):L('I solchi bagnati','The wet grooves'),641,303,25,cream,'bold','center',418);
     }
     choice(b,'water','Bagna la lastra','Wet the slab',0,!!p.seen);
     choice(b,'two','Due incisori','Two carvers',1,p.focus===0);

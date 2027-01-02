@@ -10,7 +10,7 @@ const pictures=new Set(fs.readdirSync(res).filter(k=>k.endsWith('744.webp')).map
 const sets={
   c00s0:'scriptorio744',c01s0:'lezioni744',c02s0:'protocollo744',
   c03s0:'reggenza744',c03s1:'westray744',c04s0:'sala',c05s0:'conti744',
-  c06s0:'stanza',c07s0:'sala',c07s3:'camerata744',c08s0:'reggenza744',
+  c06s0:'conti744',c07s0:'sala',c07s3:'camerata744',c08s0:'reggenza744',
   c09s0:'archivio',c10s0:'nicchia744',c11s0:'archivio',c12s0:'malattia744',
   c13s0:'mercato744',c13s1:'luogo6d',c13s3:'deposito744',c13s4:'dublino744',
   c14s0:'incendio744',c14s3:'chiusa744',c14s4:'libera744',c14s5:'porta74',

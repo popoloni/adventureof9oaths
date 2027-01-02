@@ -7,6 +7,11 @@ var table801;
     return S&&S.id==='c18'?'Nuovo dormitorio~New dormitory':name;
   }});
   house.sites[1]=yard;
+  // Keep the site number in old saves, but name the room actually shown.
+  var records=house.sites[6],archive=records[0];
+  Object.defineProperty(records,0,{get:function(){
+    return S&&S.id==='c06'?'Stanza dei conti~Accounts room':archive;
+  }});
   expeditions6.views.aperture744=[173,1275,855,862,545];
   house.room=function(i,c,d){
     if(c===18&&i===1&&f('c18s0'))return 'aperture744';
@@ -18,8 +23,16 @@ var table801;
       return 'Le due finestre si aprono sul mare. Qui c’era il letto di Einar.~Both windows look out to sea. Einar’s bed used to stand here.';
     return see(i,d,a);
   };
+  // The rebuilt dormitory has neither of the old yard's visible doors.
+  // Use the ordinary edge tabs on return visits as well as on arrival.
+  ['12','14'].forEach(function(edge){
+    var door=spec.exits[edge];
+    Object.defineProperty(spec.exits,edge,{get:function(){
+      return S&&S.id==='c18'?null:door;
+    }});
+  });
   spec.homeExits=function(j,i){
-    if(j===6&&i===3)return ({c02:[695,434],c06:[148,466],c11:[147,493]})[S.id];
+    if(j===6&&i===3)return ({c02:[695,434],c06:[669,395],c11:[147,493]})[S.id];
     if(j===1&&i===0&&S.id==='c18'&&!f('c18s0'))return [765,475];
   };
 
@@ -30,10 +43,8 @@ var table801;
     return (c===9&&o.c09s3?'orcadi':desk[c][4])+'744';
   }
   function slab(){
-    // The stone dust between the original tally rows is the texture for
-    // both inscriptions. The ninth stroke has a visibly different patina.
+    // Two rows on the actual unmarked stone, with no magnified strip.
     draw('save');draw('turn',-.036);
-    draw('img','solchi744',232,358,746,271,151,265,448,22);
     marks801.row(604,433,78,'#21160f','stone');
     marks801.row(604,558,78,'#2e2119','slab');
     draw('restore');
@@ -51,6 +62,14 @@ var table801;
   scenePic=function(key){
     pic(key);
     if(key==='solchi744')slab();
+    if(key==='oriente744'){
+      // North and south of Astrid's river. The tenth drawing lies off the
+      // chart, on the same loose slip Anna used, with its skewed sides.
+      [1,2,3,4,5,6,7,8,9].forEach(function(n,i){
+        marks801.glyph(n,i<5?327+i*177:410+(i-5)*177,i<5?271:646,130,'#412312',9);
+      });
+      marks801.glyph('slant',1352,411,159,'#812f1c',11);
+    }
     if(key==='nicchia744')chamber();
   };
   table801=function(c,o){
@@ -96,8 +115,8 @@ var table801;
   };
   storyDraw6=function(){
     var t=U.talk,k=t&&(t.step74||t.storyKey6);
-    if(t&&/^c(02s[03]|06s[023]|08s[02]|09s4|16s[123])$/.test(k)){
-      var image=title(+k.slice(1,3),S.flags);
+    if(t&&/^c(02s[03]|06s[023]|08s[02]|09s4|16s[123]|19s[234])$/.test(k)){
+      var image=k.slice(1,3)==='19'?'oriente744':title(+k.slice(1,3),S.flags);
       if(image){
         draw('save');draw('clip',0,0,1500,750,0);draw('move',0,-110);scenePic(image);draw('restore');
         box(0,750,1500,250,0,'#071926');box(0,750,1500,3,0,gold);return true;

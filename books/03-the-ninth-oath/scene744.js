@@ -9,8 +9,7 @@
       case 2:return 'protocollo744';
       case 3:return o.c03s0?'westray744':'reggenza744';
       case 4:return 'sala';
-      case 5:return 'conti744';
-      case 6:return 'stanza';
+      case 5:case 6:return 'conti744';
       case 7:return o.c07s2?'camerata744':'sala';
       case 8:return 'reggenza744';
       case 9:case 11:return 'archivio';
@@ -34,8 +33,7 @@
     reggenza744:[552,{runa:265,einar:996,fionn:985},144,1352,835],
     westray744:[661,{einar:896},154,1367,833],
     sala:[680,{aila:895,sigurd:287,yrsa:375,einar:1155},140,1373,826],
-    conti744:[651,{niall:356,runa:948},184,1360,852],
-    stanza:[618,{einar:144,yrsa:359,aila:850},133,1392,833],
+    conti744:[651,{niall:356,runa:948,einar:193,yrsa:411,aila:865},184,1360,852],
     camerata744:[697,{},566,1019,861],
     archivio:[523,{aila:266,einar:292,sigurd:974,runa:1227},155,1392,852],
     nicchia744:[572,{aila:343,yrsa:1103},135,1370,841],
@@ -199,7 +197,6 @@
       q.stance72=[p[0]+(p[0]>810?-205:205),904];
       var place={c04s0:1098,c04s3:1098,c04s4:666,c14s1:345,c14s2:328,c15s1:337,c18s0:442};
       if(place[a.flag])q.stance72=[place[a.flag],904];
-      if(S.id==='c06')q.stance72=[633,912];
       if(key==='lezioni744')q.stance72=[a.flag==='c01s1'?1142:626,910];
       if(key==='conti744')q.stance72=[a.flag==='c05x0'?set[0]:1219,918];
       if(S.room==='archivio')q.stance72=[set[0],899];
@@ -242,7 +239,10 @@
   };
   function inset(k,x,y,w){
     box(x-5,y-5,w+10,w*2/3+10,9,ink,gold,2);
-    draw('img',k+'744',x,y,w,w*2/3);
+    if(k==='oriente'){
+      draw('save');draw('move',x,y);draw('scale',w/1500,w/1500);
+      scenePic('oriente744');draw('restore');
+    }else draw('img',k+'744',x,y,w,w*2/3);
   }
   function at(k,what,w){
     var q=points[k];icon(what||'item'+k,q[0],q[1],w);
@@ -359,12 +359,6 @@
   // another coast. Keep the two atmosphere passes local to the depicted set.
   atmosphere=function(front){
     var room=here(),clock=(S.still6?4000:U.perform||0)*.001;
-    // The detailed table now covers the lamp. Only the light it casts
-    // on the back wall is visible beside the close-up.
-    if(S.id==='c06'){
-      if(!front)glow(847,515,93);
-      return;
-    }
     if(room===S.room)return oldAtmosphere(front);
     function dust(x,y,w,h,ash){
       for(var i=1;i<=8;i++){

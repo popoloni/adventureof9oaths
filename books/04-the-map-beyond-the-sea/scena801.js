@@ -1,4 +1,4 @@
-// Painted sheets and skyline in native 900 x 600 plate coordinates. A crop,
+// Painted sheets in native 900 x 600 plate coordinates. A crop,
 // a film still and an animated room all take their detail from this source.
 var chartIV,rulerIV;
 ;(function(){
@@ -91,23 +91,10 @@ var chartIV,rulerIV;
     [[246,332],[428,158],[518,371],[638,304],[142,262]].forEach(function(q){town(q[0],q[1],2.65);});
     if(f('c15s3'))oval(732,196,14,14,'#e4be8a',coal,4);
   }
-  function windowPatch(name,parts){
-    parts.forEach(function(a){patch(name,a[0],a[1],a[2],a[3],a[4],a[5],a[6]||a[2],a[7]||a[3]);});
-  }
-  // Match each gap to a piece of painted sky or roof from the same window.
+  // Skylines are painted on their source plates for every crop and still.
   var replace={
-    inizio_3_744:function(key){
-      windowPatch(key,[[419,92,16,78,435,92],[455,94,15,56,432,94],[455,149,12,16,470,149]]);
-    },
-    prove_3_744:function(key){
-      windowPatch(key,[[277,44,13,69,255,44],[290,54,13,57,256,54],[409,56,15,36,429,56],[410,92,15,33,425,92]]);
-    },
-    mani_0_744:function(key){windowPatch(key,[[544,0,23,51,519,0]]);},
-    mani_1_744:function(key){windowPatch(key,[[860,17,23,60,882,17,17,60]]);},
-    mani_2_744:function(key){windowPatch(key,[[599,0,27,65,638,0],[602,65,22,32,625,65]]);},
-    prove_0_744:function(key){
-      // Across the channel and in the little port drawing on the easel.
-      windowPatch(key,[[504,158,18,42,494,144,9,42],[547,151,10,42,531,143]]);
+    prove_0_744:function(){
+      // The port drawing on the easel changes as the survey proceeds.
       draw('save');draw('cut',[589,337,748,159,796,113,900,77,900,307,853,308,831,330,806,327,781,303,745,312,714,343,635,340]);
       paper(580,67,326,284);draw('move',579,103);draw('scale',.367,.49);
       roads(f('c15s3'));draw('restore');

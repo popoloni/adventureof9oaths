@@ -29,7 +29,7 @@ function panel74(sheet,n,x,y,w,h,top){
  // The same bottom and seam drawings serve the inspection and the journal.
  function compare(){
    box(0,0,1500,1000,0,'#071926');draw('save');draw('clip',0,0,1500,750,0);
-   drawRoom('stanza');draw('restore');box(0,0,1500,750,0,'#110e0d9b');
+   scenePic('conti744');draw('restore');box(0,0,1500,750,0,'#110e0d9b');
    token(342,351,577,true);draw('img','fidchell74',846,31,606,597,520,516,499,491);
    txt(L('Pedina del Vallo','Piece from the Wall'),357,673,33,gold,'book','center',621);
    txt(L('Fondo della sacca','Bottom of the pouch'),1147,673,33,gold,'book','center',621);
