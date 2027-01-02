@@ -30,7 +30,7 @@ Hold the title medallion for two seconds, release and enable debug to visit a ch
 - `TRACES=/tmp/partite801 bash tools/check_beta8.sh` esercita le partite complete, l’esplorazione, i vecchi enigmi, il quaderno, i testi e le pagine aggiunte.
 - `node tools/tablet8.js` misura gli spazi liberi di tocco sulle due geometrie di iPad. La prova Xcode su macOS è distinta.
 - `node tools/upgrade74.js DIST_80 TRACCE_80 dist --from80` riproduce i salvataggi della build originale. I selettori fra persone e oggetti un tempo sovrapposti si chiudono quando resta un solo bersaglio. Non viene eseguita alcuna azione automatica.
-- `node tools/staging801.js /tmp/partite801 dist` controlla che le pagine aggiunte si aprano prima della battuta che le segue nel racconto. Nel VI e nel VII misura anche la distanza fra le persone, comprese quelle dipinte nella stanza.
+- `node tools/staging801.js /tmp/partite801 dist` controlla che le pagine aggiunte si aprano prima della battuta che le segue nel racconto, che chi parla in una scena larga si veda e che un quadro dipinto per una battuta arrivi con quella battuta. Nel VI e nel VII misura anche la distanza fra le persone, comprese quelle dipinte nella stanza.
 - `node tools/marks801.js dist /tmp/marchi801` e `python3 tools/marks801-web.py dist /tmp/marchi801 /tmp/tavole801` riaprono le domande illustrate in WebKit. Il secondo comando usa Playwright.
 
 Le rifiniture grafiche comprendono un nuovo primo piano di Hrafn, tagli delle inquadrature, composizione di elementi pittorici già presenti e disegno delle incisioni. Per le parti di testo proposte dalla relazione e le forme VII e IX è opportuna una rilettura dell’autore prima del consolidamento.
