@@ -20,6 +20,8 @@ Per provare una scena, tieni premuto il medaglione del titolo per due secondi, r
 
 ## English
 
+[Four illustrated checkpoints and test results](VERIFICA_BETA_8_0_1.md)
+
 Hold the title medallion for two seconds, release and enable debug to visit a chapter. Export comments at the title. In the journal, open **Marks** to compare forms and **Oaths** to read the promises and their different copies. The pocket below the bag recalls physical evidence. To check a decision and its later echo, play on in the same session. For the shortest review route, start with III’s prologue and VII chapters 16–18. Each project is independent.
 
 ## Riproduzione delle prove
