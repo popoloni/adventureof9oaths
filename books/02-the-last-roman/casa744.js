@@ -34,7 +34,7 @@
   goal(2,t('Paga l’amministratore','Pay the steward'),
     t('Scegli l’argento nella borsa e tocca l’amministratore che trattiene il carro.','Select the silver in the bag and tap the steward holding up the cart.'));
   goal(3,t('Aiuta Muirenn con la stecca','Help Muirenn with the splint'),
-    t('Tocca la stecca di legno sul tavolo dell’infermeria.','Tap the wooden splint on the infirmary table.'));
+    t('Tocca la stecca di legno sul tavolo, accanto al bambino.','Tap the wooden splint on the table, beside the boy.'));
   goal(4,t('Leggi la lettera di Astrid','Read Astrid’s letter'),
     t('Il foglio che ti ha dato Muirenn è sul tavolo. Toccalo per leggerlo con Einar.','The sheet Muirenn gave you lies on the table. Tap it to read it with Einar.'));
   goal(5,t('Rispondi a Einar','Answer Einar'),

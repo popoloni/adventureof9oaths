@@ -134,7 +134,7 @@
   var house=expeditions6.areas.find(function(a){return a.id==='casa';});
   var old=house.description7;
   house.description7=house.returned=function(i,c,d){
-    if(c===1&&i===3)return 'Nel legno del banco è rimasta la sagoma dei remi bagnati. Sigurd è tornato sul pontile.~The damp oars left a trace on the wooden bench. Sigurd has gone back to the pier.';
+    if(c===1&&i===3)return 'Nel legno del banco è rimasta la sagoma dei remi bagnati. Sigurd è ai piedi della passerella.~The damp oars left a trace on the wooden bench. Sigurd is at the foot of the walkway.';
     if(c===2&&i===4&&stable())return 'Ho copiato i nove segni della fibbia. Per vedere i ferri devo passare dal cortile e raggiungere le stalle.~I copied all nine marks on the buckle. To see the horseshoes I must cross the yard and reach the stables.';
     if(c===2&&i===2&&stable())return 'La redine destra è piena di morsi. La sinistra è intatta. Tocca «Esamina i ferri» per porgere il guanto.~The right rein is covered in bite marks. The left one is unmarked. Tap “Check the shoes” to offer the glove.';
     return old(i,c,d);

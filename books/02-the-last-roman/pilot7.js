@@ -223,7 +223,7 @@
       sites:3,focusCount:5,draw:route,
       tap:function(p,id){
         var i=at(p),k=Number(id.slice(2));
-        if(id==='stable'&&i===1)return t('Un dardo si pianta sul tronco. La stalla è tagliata fuori.','A dart strikes the tree. We are cut off from the stable.');
+        if(id==='stable'&&i===1)return t('Un dardo si pianta sul tronco. La stalla è tagliata fuori.','A bolt strikes the tree. We are cut off from the stable.');
         if(id!=='go'+k||!waysFrom(i).includes(k))return;
         if(k===2)p.seen|=1;
         if(k===3)p.seen|=2;
@@ -235,7 +235,7 @@
           null,
           p.seen&1?t('Sigurd • Non c’è riparo sul ponte. Dov’è il sentiero che hai visto?','Sigurd • There’s no cover on the bridge. Where was that path you saw?'):
           t('Sigurd • Il ferito non reggerà a lungo. Il ponte è la via più breve.','Sigurd • The wounded man won’t last long. The bridge is the shortest way.'),
-          t('Un dardo mi sfiora. Il successivo si conficca nelle assi. Torno al bivio, al riparo.','A dart brushes past me. The next one sticks in the planks. Back to cover at the fork.'),
+          t('Un dardo mi sfiora. Il successivo si conficca nelle assi. Torno al bivio, al riparo.','A bolt brushes past me. The next one sticks in the planks. Back to cover at the fork.'),
           t('La croce indica il tratto in cui il sentiero gira. Dall’ansa vedrò la radice.','The cross marks the turn in the path. I’ll see the root from the bend.'),
           p.seen&2||earlier(3)?t('La pietra sparisce dietro di noi. Ora riconosco la radice fra i massi.','The stone disappears behind us. Now I recognise the root among the rocks.'):
           t('Dal sentiero alto vedo due rocce. Fra le due passa una grossa radice.','From the high path I can see two rocks. A thick root runs between them.'),
@@ -346,7 +346,7 @@
   // The cut, raised hand and retreat are now three successive paintings.
   function account(){
     return bridgeSeen()?l('Einar • Ho visto i dardi sul ponte. Da quella parte non potevamo tornare.',
-                          'Einar • I saw the darts hit the bridge. We couldn’t go back that way.'):
+                          'Einar • I saw the bolts hit the bridge. We couldn’t go back that way.'):
                         l('Einar • Se Sigurd fosse tornato, il ferito sarebbe rimasto sotto la radice.',
                           'Einar • If Sigurd had gone back the wounded man would have been trapped under the root.');
   }
@@ -370,8 +370,8 @@
   }
   // Keep the 7.4.5 captions available when resuming an old Wall dialogue.
   translated('Prima di toccarla ripenso a ieri. Alla tomba di Ketil.','Before touching it I think of yesterday. Of Ketil’s grave.');
-  var farewell=translated('L’ultima pietra è sulla tomba di Ketil. Gli uomini abbassano il capo. Yrsa stringe l’arpa.',
-    'The last stone is in place on Ketil’s grave. The men bow their heads. Yrsa clutches her harp.');
+  var farewell=translated('L’ultima pietra è sulla tomba di Ketil. Gli uomini abbassano il capo. Yrsa tocca la terra. L’arpa è accanto a lei.',
+    'The last stone is in place on Ketil’s grave. The men bow their heads. Yrsa touches the earth. Her harp lies beside her.');
   storyData[9].intro=scenes.c09.intro='n>'+farewell;
   var wall='n>'+translated('Il giorno dopo la sepoltura raggiungiamo il Vallo. Oggi Yrsa porta alla cintura il coltello di suo padre.',
     'We reach the Wall the day after the burial. Today Yrsa wears her father’s knife at her belt.')+'|n>'+

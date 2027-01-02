@@ -77,22 +77,25 @@ for(const volume of [2,3])for(const lang of ['it','en'])for(const cup of [false,
       return Array.from(g.commands.filter(c=>c[0]==='img'&&c[1]===sheet&&c[6]===sx&&c[7]===sy),
         c=>[c[2]+c[4]/2,c[3]+c[5]/2]);
     }
-    function pebbles(name,locations,splinter){
+    // Two grey stones and a red one, in the bag and on the bench alike.
+    function pebbles(name,grey,red,splinter){
       shot(name,'rimessa744');
-      assert(!g.commands.some(c=>c[0]==='img'&&c[1]==='fidchell74'));
-      assert.deepEqual(centres('tools',928,323),locations);
+      const whole=(...at)=>centres('fidchell74',...at).map(p=>p.map(Math.round));
+      assert.deepEqual(whole(550,80),grey);
+      assert.deepEqual(whole(1045,111),red);
+      assert.equal(centres('tools',928,323).length,0);
       assert.deepEqual(centres('tools',324,539),splinter?[[1210,608]]:[]);
     }
     start(1);before(3);hit(3);shot('race','vittoria743');
     next();shot('quay','ormeggio_i745');next();shot('accounts','conti_i745');finish();shot('ashore');visit('casa',0);
     hit(4);next();next();shot('haldor','sguardo_i745',0);
     start(3);visit('casa',3);before(2);
-    pebbles('table',[[1190,551],[1333,603],[1407,623]],false);
+    pebbles('table',[[1190,551],[1407,623]],[[1333,603]],false);
     assert.deepEqual(Array.from(g.hits(935,802),q=>q.id),['c03s2']);
     hit(2);finish();visit('casa',3);
-    pebbles('floor',[[1190,551],[1333,603],[935,802]],false);
+    pebbles('floor',[[1190,551],[935,802]],[[1333,603]],false);
     hit(3);finish();
-    pebbles('muirenn',[[1190,551],[1261,603],[935,802]],true);
+    pebbles('muirenn',[[1190,551],[935,802]],[[1261,603]],true);
     start(6);before(2);
     const inspect=()=>{g.exploreTap6('x6find');return g.U.explore6.say;};
     function travel(i){g.exploreTap6('x6dismiss');g.exploreTap6('x6to:'+i);}
@@ -137,7 +140,7 @@ for(const volume of [2,3])for(const lang of ['it','en'])for(const cup of [false,
     assert.deepEqual(centres('tools',62,28),[[1076,562]]);
     assert.deepEqual(centres('tools',334,787),[[837,548]]);
     start(13);before(2);hit(2);next();next();next();shot('shelf','famiglia74',4);
-    next();shot('one-cloth','scena6_3');finish();shot('well','pozzo744');
+    next();shot('one-cloth','pozzo75');finish();shot('well','pozzo75');
     assert.deepEqual(Array.from(g.hits(1296,714),q=>q.id),['c13s3']);
     hit(3);shot('lip','famiglia74',631);
     hit(4);shot('cloth','famiglia74',631);next();shot('brow','romano74',631);

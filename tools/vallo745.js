@@ -15,7 +15,7 @@ const inserts={
  'c16x0-0':'sosta','c16s2-0':'offerta','c16s2-1':'offerta','c16s2-2':'offerta',
  'c16s3-0':'rifiuto','c16s3-1':'rifiuto','c18s3-2':'yrsa',
  'c18s4-6':'mara','c18s4-7':'mara','c18s4-8':'svan','c18s5-0':'saluto',
- 'c19s1-0':'argento','c19s1-1':'consegna','c19s1-2':'marinaio','c19s1-3':'einar',
+ 'c19s1-0':'argento','c19s1-1':'consegna','c19s1-2':'marinaio75','c19s1-3':'einar',
  'c19s1-5':'scalo','c19s4-1':'glossa'
 };
 const samples={
@@ -63,7 +63,7 @@ for(const lang of ['it','en']){
      if(!idx||inserts[key]||idx===g.U.talk.lines.length-1){reload();g.tick(g.T+410);}
      draw('d-'+key);
      if(inserts[key]){
-       const id=inserts[key]+'_f745';assert(has(id),key+' '+id);
+       const id=/75$/.test(inserts[key])?inserts[key]:inserts[key]+'_f745';assert(has(id),key+' '+id);
        illustrations++;
      }
      if(key==='c19s3-0')assert(has('scelte742'),'keep the original sewing scene');
@@ -139,7 +139,7 @@ for(const lang of ['it','en']){
  }
  assert.equal(illustrations,Object.keys(inserts).length);
  assert.equal(details,Object.keys(samples).length);
- console.log('II 7.4.6 Wall and ports',lang,{steps,details,loads,illustrations,taps});
+ console.log('II 7.5 Wall and ports',lang,{steps,details,loads,illustrations,taps});
 }
 if(capture){
  fs.writeFileSync(path.join(capture,'frames.json'),JSON.stringify(frames));

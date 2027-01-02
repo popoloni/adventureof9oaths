@@ -56,7 +56,10 @@ for(const pkg of fs.readdirSync(out).filter(p=>p.endsWith('.swiftpm'))){
           const y=shadow[2]+2;
           const lane=g.expeditions6.views[room];
           if(lane){
-            assert(g.commands.some(op=>op[0]==='img'&&op[1]===room),at+' unpainted '+room);
+            // 7.5 repaints some places in II at another hour of the day.
+            const hour=v===2&&{porta744:'porta75',rimessa744:'rimessa75',camera744:'camera75',corte744:'cortesera75',
+              pozzo744:g.page().ch===16?'pozzosera75':'pozzo75',torre744:'torrealba75'}[room];
+            assert(g.commands.some(op=>op[0]==='img'&&(op[1]===room||op[1]===hour)),at+' unpainted '+room);
             assert(shadow[1]>=lane[0]&&shadow[1]<=lane[1]&&y===lane[2],at+' unsafe lane '+room+' at '+[shadow[1],y]+' in '+lane);
             newLocations.add(v+'/'+room);
           }else assert(g.episodeFloor(room).areas.some(r=>g.inside(r,shadow[1],y)),at+' '+room+' unsafe '+shadow[1]+','+y);

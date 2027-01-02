@@ -100,6 +100,8 @@ jobs:
           node tools/frames72.js "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted"
           node tools/racconto744.js "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted"
           node tools/isole744.js "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted"
+          node tools/romano75.js "$RUNNER_TEMP/extracted"
+          node tools/partite75.js "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted"
           python3 tools/review_jsc73.py "$RUNNER_TEMP/extracted"
           node tools/review_seeds73.js "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted" --check
           node tools/review_continuity73.js "$RUNNER_TEMP/traces" "$RUNNER_TEMP/extracted" --english
@@ -127,10 +129,22 @@ jobs:
           mkdir -p "$TRACES"
           (cd before745 && python3 tools/build.py 02-the-last-roman && node tools/touch-series.js 2)
           # Only II changed in the original 7.4 release (b6a5f72).
-          # Volumes I (7.5.2) and II (7.4.6) ship separately. Check the five stable filenames.
+          # Volumes I (7.5.2) and II (7.5) ship separately. Check the five stable filenames.
           diff <(grep -v '  02_' before745/tools/beta744_all_sha256.txt) <(grep -v '  02_' tools/beta74_original_sha256.txt)
           diff <(awk '$2 !~ /^0[12]_/ {print $2}' tools/beta74_original_sha256.txt) <(awk '$2 !~ /^0[12]_/ {print $2}' tools/beta74_release_sha256.txt)
           node tools/upgrade74.js before745/dist "$TRACES" "$RUNNER_TEMP/extracted" 2 --from744
+      - name: Retrieve the shipped II 7.4.6 for migration checks
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          path: before75
+          ref: 4399793bd3ce0528593d866faaa209cdf6834525
+      - name: Resume actual II 7.4.6 saves, open dialogues included, in 7.5
+        run: |
+          export TRACES="$RUNNER_TEMP/romano746"
+          mkdir -p "$TRACES"
+          (cd before75 && python3 tools/build.py 02-the-last-roman && node tools/touch-series.js 2)
+          node tools/upgrade74.js before75/dist "$TRACES" "$RUNNER_TEMP/extracted" 2 --from746
   webkit:
     runs-on: ubuntu-24.04
     timeout-minutes: 35

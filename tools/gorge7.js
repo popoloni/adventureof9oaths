@@ -81,12 +81,13 @@ for(const lang of ['it','en'])for(const detour of [false,true]){
   open(4);g.decision(g.episode().steps[4].right);
   assert(!g.S.album6.includes(2));g.advance(false);reload();
   assert.equal(g.U.talk.index,1);assert.match(frame(),lang==='it'?/lama/:/blade/);
-  assert(!g.commands.some(c=>c[1]==='scena6_2'));
+  // The blade first, the raised hand after. Each line keeps its own picture.
+  assert(g.commands.some(c=>c[1]==='lotta745')&&!g.commands.some(c=>c[1]==='addio745'));
   g.advance(false);reload();assert.equal(g.U.talk.index,2);
-  assert(g.commands.some(c=>c[1]==='scena6_2'));
+  assert(g.commands.some(c=>c[1]==='addio745'));
   assert(g.S.album6.includes(2));g.advance(true);
   assert.equal(g.S.id,'c09');g.advance(true);reload();
-  const branch=detour?/dardi|darts/:/ferito|wounded/;
+  const branch=detour?/dardi|bolts/:/ferito|wounded/;
   assert.match(frame(),lang==='it'?/Nessun canto/:/No song/);
   tap('strings reset');assert.equal(g.S.trials6.c09s0.choice,-1);
   if(detour)tap('wrap knife ok');else tap('strings ok');

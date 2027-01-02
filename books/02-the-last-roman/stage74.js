@@ -174,7 +174,8 @@
    var entries=journal();
    if(f('c07s0')&&(heroId()==='fionn'||f('c14s4')&&heroId()==='aila')){
      var note=f('c17s5')?L('Ho ripreso la pedina dalla borsa per parlare a Yrsa. È ancora in tasca.','I took the piece out of my bag to talk to Yrsa. It’s still in my pocket.'):
-       f('c14s4')?L('Aila ha visto i tre tratti. Fionn ha messo la pedina nella borsa, come prova.','Aila saw the three strokes. Fionn put the piece in his bag as evidence.'):
+       f('c14s4')?heroId()==='fionn'?L('Aila ha visto i tre tratti. Ho messo la pedina nella borsa, come prova.','Aila saw the three strokes. I put the piece in my bag as evidence.'):
+        L('Ho visto i tre tratti. Fionn ha messo la pedina nella borsa, come prova.','I saw the three strokes. Fionn put the piece in his bag as evidence.'):
        f('c07s3')?L('Ho bruciato la richiesta di Niall. La pedina è rimasta con me.','I burned Niall’s request. I kept the piece.'):
        L('Il mercante mi ha lasciato una pedina d’osso. La base gira.','The merchant left me a bone piece. The base turns.');
      entries.unshift({title:L('La pedina di Fionn','Fionn’s piece'),body:note});

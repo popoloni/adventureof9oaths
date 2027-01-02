@@ -14,8 +14,8 @@
     'After days on the road we stop at an inn. Before breakfast Ketil tells Yrsa about Egil, who lost two fingers to a line cut too soon.');
   intro.splice(1,0,'fionn>'+P('Yrsa ripete quel nome, senza farne una strofa. «Sei la cosa peggiore che abbia fatto», le dice suo padre. Poi la stringe così forte che lei smette di scherzare.',
     'Yrsa repeats his name without turning it into a verse. “You’re the worst thing I’ve ever done,” her father says. Then he hugs her so tight she stops joking.'));
-  intro.push('fionn>'+P('Alla quinta tappa, nella locanda, un mercante mi chiede se gioco ancora a fidchell. Spinge una pedina d’osso fuori dalla scacchiera, verso di me.',
-    'At our fifth stop a merchant at the inn asks if I still play fidchell. He slides a bone piece off the board towards me.'));
+  intro.push('fionn>'+P('Alla quinta tappa un mercante mi chiede se gioco ancora a fidchell. Spinge una pedina d’osso fuori dalla scacchiera, verso di me.',
+    'At our fifth stop a merchant asks if I still play fidchell. He slides a bone piece off the board towards me.'));
   chapter.intro=c.intro=intro.join('|');
   taskAt(0,P('Prendi la pedina fuori dalla scacchiera','Take the piece beside the board'),
     P('Sul tavolo, a destra della scacchiera, c’è una pedina chiara con un segno inciso. Tocca quella.',

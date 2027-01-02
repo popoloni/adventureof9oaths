@@ -71,7 +71,7 @@ for(const lang of ['it','en'])for(const assist of ['adventure','classic','story'
     assert(g.f('c05x0')&&!g.f('c05s0'));
   }
   walk('svan',833,615);speech('timone744');
-  walk('c05s1',101,390);speech('presa_v745');
+  walk('c05s1',101,390);speech('presa75');
   walk('c05s2',373,390);reload();
   const correct=g.currentStep().right;
   button('pick:'+(1-correct));speech('timone744');assert(!g.f('c05s2'));
@@ -107,7 +107,7 @@ for(const lang of ['it','en'])for(const assist of ['adventure','classic','story'
   }else if(route==='ship')walk('c05s3',1160,337);
   else walk('plank744',1036,666);
   assert(g.f('c05s3')&&!g.walkingAtlas6.area()&&!g.U.panel);
-  for(const [i,sheet] of ['canale_v745','timone744','timone744','mare742','polso_v745','presa_v745','incontro744'].entries()){
+  for(const [i,sheet] of ['canale_v745','timone744','timone744','mare742','polso75','presa75','incontro744'].entries()){
     assert.equal(g.U.talk.index,i);reload();paint(sheet);button('next');
   }
   assert(!g.U.talk);ground(1058,898,'incontro744');

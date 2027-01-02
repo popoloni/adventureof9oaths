@@ -87,12 +87,13 @@
     ['porta744','Chiavistello~Latch']
   ],function(i,c){
     if(i===0){
-      if(c===1)return 'Lo scafo è vuoto. Runa ci ha fatto mettere i remi al riparo. Sigurd mi aspetta sulla passerella.~The hull is empty. Runa had us stow the oars. Sigurd is waiting for me on the walkway.';
+      if(c===1)return 'Lo scafo è vuoto. Runa ci ha fatto mettere i remi al riparo. Sigurd mi aspetta ai piedi della passerella.~The hull is empty. Runa had us stow the oars. Sigurd is waiting for me at the foot of the walkway.';
       if(c===4)return 'La nave di Svan è al molo. Riconoscerei quella vela anche nella nebbia.~Svan’s ship is at the quay. I’d know that sail even in fog.';
       return 'La vela a strisce si vede fin dalla scala. È la nave di Svan.~The striped sail is visible even from the steps. It’s Svan’s ship.';
     }
     if(i===1)return c===1?
       'Per passare con un cavallo bisogna attraversare il varco di sinistra. Sigurd aspetta che annusi il guanto.~The way through with a horse is by the left gate. Sigurd lets it sniff his glove first.':
+      c===4?'È il passaggio per le stalle. Qui ho lasciato che il cavallo annusasse il guanto.~This is the way to the stables. Here I let the horse sniff my glove.':
       'È il passaggio per le stalle. Qui Sigurd ha lasciato che il cavallo annusasse il guanto.~This is the way to the stables. Here Sigurd let the horse sniff his glove.';
     if(i===2)return c===1?
       'La cima è accanto alla porta. Sigurd mi ha insegnato a guardare i segni dei denti prima di avvicinarmi.~The line hangs by the door. Sigurd taught me to look for bite marks before approaching.':
@@ -115,7 +116,7 @@
     return 'Accanto alla cappella~By the chapel';
   });
   house.fromChapter7=2;
-  house.earlyQuest7='I remi sono al riparo. Sigurd è sulla passerella.~The oars are stowed. Sigurd is on the walkway.';
+  house.earlyQuest7='I remi sono al riparo. Sigurd è ai piedi della passerella.~The oars are stowed. Sigurd is at the foot of the walkway.';
   house.quest='Quale lato del cavallo è più sicuro per passare dalla porta di servizio?~Which side of the horse is safer on the way through the side door?';
   house.result='Il cavallo lascia libera la porta se mi avvicino da sinistra e gli faccio annusare il guanto.~The horse clears the door if I approach from the left and let it sniff the glove.';
   house.paint=function(i,c,d){
@@ -139,7 +140,7 @@
     }
     if(i===1)return 'L’acqua scorre a sinistra del sentiero. Più avanti la curva nasconde la riva.~The stream runs to the left of the path. The bend ahead hides the bank.';
     if(i===2)return c===8?
-      'Da lassù i dardi raggiungono il ponte. Se passiamo allo scoperto col ferito ci colpiranno.~The darts reach the bridge from above. They’ll hit us if we carry the wounded man across in the open.':
+      'Da lassù i dardi raggiungono il ponte. Se passiamo allo scoperto col ferito ci colpiranno.~The bolts reach the bridge from above. They’ll hit us if we carry the wounded man across in the open.':
       'Dalla riva opposta si vede il ponte da un capo all’altro. Non c’è riparo.~The far bank has a clear view of the entire bridge. There’s no cover.';
     if(i===3)return 'È incisa nella pietra. Se arrivo alla croce dal lato opposto, da che parte mi resta il torrente?~It’s carved into the stone. If I reach the cross from the other way, which side is the water on?';
     if(i===4)return 'Nel riflesso il bosco cambia sponda. La corrente continua a valle.~In the reflection the forest changes banks. The current still runs downstream.';
@@ -203,7 +204,9 @@
       'Foglie e rami si accumulano contro il legno. Per sollevare la grata serve una leva.~Leaves and branches catch against the wood. It would take a lever to lift the grate.';
     if(i===6){
       if(c===13&&f('c13s2')&&!f('c13s3'))return 'Riconosco il secchio. Torno alla storia per raccogliere il panno che Mara ha lasciato alla sua destra.~I recognise the bucket. Back to the story to pick up the cloth Mara left on its right.';
-      if(c>16||f('c16s4'))return 'Sigurd ed Einar hanno parlato qui. Solo loro conoscono le parole.~Sigurd and Einar spoke here. Only they know the words.';
+      if(c>16||f('c16s4'))return S.id==='c16'?'Qui ho detto a Einar che c’è una cosa che non gli racconto.~Here I told Einar there is something I won’t tell him.':
+        S.id==='c18'?'Qui Sigurd ha deciso di non dirmi tutto.~Here Sigurd decided not to tell me everything.':
+        'Sigurd ed Einar hanno parlato qui. Nessuno dei due ne ha fatto parola.~Sigurd and Einar spoke here. Neither has said a word about it.';
       return 'Il secchio è sul bordo. Sul lato asciutto c’è posto per sedersi in due.~The bucket rests on the rim. On the dry side there’s room for two to sit.';
     }
     if(i===7){

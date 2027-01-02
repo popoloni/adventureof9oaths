@@ -133,7 +133,7 @@
       'Le gocce cadono nel secchio. Lucius ha riconosciuto il gesto di Astrid.~Drops fall into the bucket. Lucius recognised Astrid’s gesture.':
       'Le gocce cadono a destra del secchio. Torno alla storia per spostarlo.~The drops fall to the right of the bucket. Back to the story to move it.';
     if(i===1&&c===9)return f('c09s5')?
-      'Il selciato è a due dita sotto l’erba. La cenere era sotto un altro blocco.~The paving is two fingers under the grass. The ash was under a different block.':
+      'Il selciato è a due dita sotto l’erba. La cenere era poco più in là, in un cerchio di sassi.~The paving is two fingers under the grass. The ash was a little further on, in a ring of stones.':
       'L’acqua fa una curva netta nell’erba. Posso seguire il bordo con la lama.~The water turns sharply in the grass. I can feel along the edge with my blade.';
     return observe(i,c,d);
   };

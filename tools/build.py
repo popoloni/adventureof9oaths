@@ -137,7 +137,7 @@ def build(volume,originals=None):
     if meta.get('series'):
         sources=sorted(engine.glob("*.js"))+sorted((engine/"episodes").glob("*.js"))
         # Pilot sequences extend the existing trial and exploration registrations.
-        tail=sorted(src.glob("parte*_742.js")) + sorted(src.glob("*743.js")) + sorted(src.glob("*744.js")) + sorted(src.glob("*745*.js"))
+        tail=sorted(src.glob("parte*_742.js")) + sorted(src.glob("*743.js")) + sorted(src.glob("*744.js")) + sorted(src.glob("*745*.js")) + sorted(src.glob("*75.js"))
         sources.extend(sorted((p for p in src.glob("*.js") if p.name!="stage74.js" and p not in tail),
                               key=lambda p:(p.name=="saga7.js",p.name=="pilot7.js",p.name)))
         if meta["volume"] in (3,6,7):
@@ -163,7 +163,7 @@ def build(volume,originals=None):
             prologue_review(payload)
         sources.extend([engine/"compatibility"/"review-seeds73.js",
                         engine/"review"/"diary73.js",engine/"review"/"review73.js"])
-        if meta.get("series") and meta["revision"] in ("7.4","7.4.1","7.4.2","7.4.3","7.4.4","7.4.5","7.4.6"):
+        if meta.get("series") and meta["revision"] in ("7.4","7.4.1","7.4.2","7.4.3","7.4.4","7.4.5","7.4.6","7.5"):
             sources.append(engine/"review"/"episode74.js")
     game="".join("var "+k+"="+json.dumps(v,ensure_ascii=False)+";\n" for k,v in payload.items())
     for p in sources:

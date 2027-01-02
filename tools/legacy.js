@@ -58,6 +58,9 @@ for(const pkg of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
      }
      q.memory[ch]=JSON.stringify(m);
    }
+   // II 7.5 rewrote some sentences and lengthened two dialogues. An open
+   // dialogue and the log go on with the new wording from the same line.
+   if(volume===2)for(const line of [...q.log,...(q.talk?.lines||[])])line[1]=g.reworded75[line[1]]||line[1];
    if(volume===7){
      const escaped='La trave raschiò il suolo. Edric si caricò il vecchio. Einar prese la ragazza. Pietra, angolo, corrente d’aria. Fuori.';
      for(const line of [...q.log,...(q.talk?.lines||[])]){

@@ -15,24 +15,25 @@ const totals = {it:Object.create(null), en:Object.create(null)};
 // Book II changes set within a chapter. Keep a second, explicit record
 // of the expected painting at each action, including returns and exits.
 const setsII = {
-  c03: ['rimessa'], c04: ['camera'],
+  c03: ['rimessa'], c04: ['camera75'],
   c05: ['timone','timone','timone','sosta','incontro'],
   c06: ['carro','carro','carro','muirenn','lettera','lettera'],
   c07: ['scacchiera_v745','stalla','stalla','stalla'],
   c08: ['bivio','croce','bivio','varco','luogo6a'],
   c09: ['cenere','rovine','angolo','angolo','angolo','angolo'],
-  c10: ['presidio','presidio','presidio','presidio','corte','corte'],
+  c10: ['presidio','presidio','presidio','presidio','cortesera75','cortesera75'],
   c11: ['archivio','allagato','allagato','allagato','allagato','allagato'],
-  c12: ['appunti'], c13: ['sigilli','sigilli','sigilli','pozzo','pozzo','sigilli'],
+  c12: ['appunti'], c13: ['sigilli','sigilli','sigilli','pozzo75','pozzo75','sigilli'],
   c14: ['banco'], c15: ['reliquie745'],
   c16: ['archivio','torre','torre','torre','torre'],
   c17: ['aldred','aldred','aldred','aldred','archivio','archivio'],
-  c18: ['magazzino','magazzino','magazzino','magazzino','torre','corte'],
+  c18: ['magazzino','magazzino','magazzino','magazzino','torrealba75','corte'],
   c19: ['rosso','rosso','scalo_f745','scalo_f745','carta']
 };
 // Touch samples from the displayed artwork, not the generated controls.
 // In particular check the actual helm, the steward and the earth below
-// the watercourse. Actor positions and Aila's belt move with the cast.
+// the watercourse. Actor positions, Aila's belt and Fionn's purse move
+// with the cast.
 const landmarksII = {
   c03s0:[1259,560], c03s1:[1244,612], c03s2:[935,791],
   c04s0:[1275,662], c04s2:[1283,512], c04s3:[203,449],
@@ -47,7 +48,7 @@ const landmarksII = {
   c14s1:[219,731], c14s2:[726,658], c14s3:[1151,609],
   c15s0:[1146,457], c15s1:[672,535], c15s3:[1139,422], c15s4:[1130,475],
   c16s0:[1148,618], c16s2:[1062,553], c16s3:[658,837], c16s4:[422,619],
-  c17s1:[677,691], c17s4:[1183,595],
+  c17s4:[1183,595],
   c18s0:[722,373], c18s1:[917,607], c18s3:[1280,433], c18s5:[234,499],
   c19s0:[1383,672], c19s1:[641,450], c19s2:[1398,672], c19s3:[1234,616], c19s4:[1011,553]
 };
@@ -207,7 +208,7 @@ function run(script, assets, lang) {
     if(g.book.volume!==2 || !sets)return;
     const n=chapter.steps.indexOf(step);
     const room=sets.length===1 ? sets[0] : sets[n];
-    const key=room==='luogo6a'||room.endsWith('745') ? room : room+'744';
+    const key=room==='luogo6a'||/7(4)?5$/.test(room) ? room : room+'744';
     paint();
     assert(g.commands.some(c=>c[0]==='img'&&c[1]===key&&c[2]===0&&c[3]===0&&c[4]===1500&&c[5]===1000),
       step.flag+' expected '+key);
