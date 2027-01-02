@@ -61,6 +61,7 @@ function save(){
       if(S.won||(!r.selected&&!r.choice&&!r.walk&&!r.reach))delete S.resume;
       else S.resume=r;
     }
+    if(book.beta===8)S.edition8=true;
     raw=JSON.stringify(S);
     autoFailed=reviewSession73?false:protectedSave||persist(raw)===false;
   }catch(e){autoFailed=true;}

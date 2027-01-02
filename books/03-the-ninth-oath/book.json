@@ -1,7 +1,7 @@
 {
   "id": "03-the-ninth-oath",
   "volume": 3,
-  "beta": 7,
+  "beta": 8,
   "name": "Il nono giuramento",
   "edition": "The Ninth Oath",
   "package": "NonoGiuramento",
@@ -91,7 +91,7 @@
     "THE NINTH",
     "OATH"
   ],
-  "revision": "7.5",
+  "revision": "8.0",
   "stride": true,
   "walkAtlas74": true
 }

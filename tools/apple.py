@@ -95,7 +95,7 @@ def new_ipad(*, prefer_standard=False):
 def build(src, binary, sdk, arch, workspace):
     sources = []
     probe_editor = sdk == "iphonesimulator" and src.stem == "UltimoRomano" and (
-        json.loads((src/"Resources"/"book.json").read_text()).get("revision") in ("7.4.6","7.5"))
+        json.loads((src/"Resources"/"book.json").read_text()).get("revision") in ("7.4.6","7.5","8.0"))
     for path in sorted(src.glob("*.swift")):
         if path.name == "Package.swift":
             # AppleProductTypes is resolved by Playgrounds. Syntax-check
@@ -188,7 +188,7 @@ def test_one(device, info, app, ident, capture=None):
             raise RuntimeError(f"No iPad Simulator report from {name} after {stage}")
         result = json.loads(report.read_bytes())
         print(name, result, flush=True)
-        if info.get("volume") == 2 and info.get("revision") in ("7.4.6","7.5") and not result.get("editor746"):
+        if info.get("volume") == 2 and info.get("revision") in ("7.4.6","7.5","8.0") and not result.get("editor746"):
             raise RuntimeError(f"Native comment editor check failed: {result}")
         if info.get("walkAtlas74") and result.get("walkFrames74") != (120 if capture else 60):
             raise RuntimeError(f"Missing native walking frames for {name}: {result}")
@@ -197,7 +197,7 @@ def test_one(device, info, app, ident, capture=None):
         if not result["ok"] or result["storage"] != info["storage"]:
             raise RuntimeError(f"Simulator failure for {name}: {result}")
         expected = 20 if info.get("series") else 33
-        if info.get("volume") == 1 and info.get("beta") in (6, 7):
+        if info.get("volume") == 1 and info.get("beta") in (6, 7, 8):
             # Count the actual scene registrations independently of Swift.
             script = ROOT / "dist" / (name + ".swiftpm") / "Resources" / "gioco.js"
             count = "const g={};require('vm').runInNewContext(require('fs').readFileSync(process.argv[1],'utf8'),g);console.log(new Set(g.buildList).size)"

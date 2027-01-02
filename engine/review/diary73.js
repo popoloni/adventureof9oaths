@@ -44,6 +44,10 @@ var reviewDiary73=(function(){
       panel=U.panel||(U.mode==='end'?'end':d?'dialogue':U.choices?'choice':activeShot()||'play'),
       detail=[S.id,S.room,panel].join('   /   ');
     var out=[title,detail+'   ·   '+S.lang.toUpperCase()+'   ·   '+(names[who]||who)];
+    if(book.beta===8){
+      if(typeof world8!=='undefined')out.push.apply(out,world8.context());
+      else out.push([S.id,S.room,S.stage||0,U.selected||'—',Object.keys(S.flags).slice(-1)[0]||'—'].join(' · '));
+    }
     if(pin)out.push(caseL('Punto','Point')+'   x='+pin.x+', y='+pin.y+
       '   ('+(pin.x/15).toFixed(1)+'%, '+(pin.y/10).toFixed(1)+'%)');
     if(k)out.push(caseL('Obiettivo','Objective')+'   ['+k[0]+']   '+tr(k[1]));

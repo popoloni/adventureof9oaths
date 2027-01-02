@@ -18,6 +18,11 @@
     try {
       const dati = JSON.parse(testo);
       if (!dati || typeof dati !== 'object' || Array.isArray(dati)) return false;
+      // Preserve the last pre-8 copy once, independently for each slot.
+      if (dati.edition8 && !localStorage.getItem(nome + '.before8')) {
+        const old = localStorage.getItem(nome);
+        if (old && !JSON.parse(old).edition8) localStorage.setItem(nome + '.before8', old);
+      }
       // Un solo setItem, senza cancellare la copia precedente in caso di quota esaurita.
       localStorage.setItem(nome, testo);
       return localStorage.getItem(nome) === testo;

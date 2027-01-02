@@ -1,7 +1,7 @@
 {
   "id": "06-the-martyr-of-the-islands",
   "volume": 6,
-  "beta": 7,
+  "beta": 8,
   "name": "Il martire delle isole",
   "edition": "The Martyr of the Islands",
   "package": "MartireDelleIsole",
@@ -66,7 +66,7 @@
     "THE MARTYR",
     "OF THE ISLANDS"
   ],
-  "revision": "7.4.4",
+  "revision": "8.0",
   "stride": true,
   "walkAtlas74": true
 }
