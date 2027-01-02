@@ -2,7 +2,7 @@ name: iPad build and simulator
 on:
   workflow_dispatch:
   push:
-    branches: [main, feature/beta7-3-review]
+    branches: [feature/beta7-3-review]
     paths: ['tools/beta74_release_sha256.txt', 'tools/package_beta7.py', 'platforms/ipad/**', 'tools/apple*', '.github/workflows/ipad.yml']
 permissions:
   contents: read

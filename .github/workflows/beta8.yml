@@ -1,9 +1,10 @@
-name: Beta 8.0.1 · Seven standalone adventures
+name: Beta 8.0.2 · Seven standalone adventures
 on:
   workflow_dispatch:
+  pull_request:
+    branches: [main]
   push:
-    branches: [feature/beta8-0-1]
-    paths: ['tools/beta8_release_sha256.txt', 'tools/apple_probe.swift', 'tools/apple.py', '.github/workflows/beta8.yml']
+    branches: [main, feature/beta8-0-1]
 permissions:
   contents: read
 jobs:
@@ -51,8 +52,16 @@ jobs:
         run: |
           python3 tools/package_beta8.py --isolate
           diff -u tools/beta8_release_sha256.txt dist/saga-beta8/SHA256SUMS
+          (cd dist/saga-beta8 && sha256sum --strict -c SHA256SUMS)
+      - name: Test compiler rules and build each game without the other books
+        run: |
+          python3 tools/test_logic.py
+          python3 tools/test_volumes.py
+          python3 tools/isolation.py
       - name: Check walks, observations, saves and review starts
-        run: bash tools/check_beta8.sh
+        run: |
+          bash tools/check_beta8.sh
+          node tools/tablet8.js
   webkit:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
@@ -84,3 +93,54 @@ jobs:
           source "$RUNNER_TEMP/wk/bin/activate"
           node tools/marks801.js dist "$RUNNER_TEMP/marked"
           python tools/marks801-web.py dist "$RUNNER_TEMP/marked" "$RUNNER_TEMP/screens"
+
+  publish:
+    needs: [packages, ipad, webkit]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'Publish 1.0.0 Beta 8.0.2 ')
+    permissions:
+      contents: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    concurrency: release-1-0-0-beta-8-0-2
+    env:
+      TAG: v1.0.0-beta.8.0.2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Rebuild the exact packages approved by the test jobs
+        run: |
+          set -euo pipefail
+          python3 tools/package_beta8.py --isolate
+          cmp tools/beta8_release_sha256.txt dist/saga-beta8/SHA256SUMS
+          cd dist/saga-beta8
+          test "$(wc -l < SHA256SUMS)" -eq 7
+          sha256sum --strict -c SHA256SUMS
+      - name: Publish the prerelease on the tested main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if ! gh release view "$TAG" --json url; then
+            if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --silent; then
+              echo "::error::Existing tag without a release. No changes made."
+              exit 1
+            fi
+            gh release create "$TAG" dist/saga-beta8/*.zip dist/saga-beta8/SHA256SUMS \
+              --target "$GITHUB_SHA" --prerelease --title "The Nine Oaths · I nove giuramenti · 1.0.0 Beta 8.0.2" \
+              --notes-file changelog/1.0.0-beta.8.0.2.md
+          fi
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
+      - name: Download the published ZIPs and verify every byte
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view "$TAG" --json assets,isDraft,isPrerelease,url > "$RUNNER_TEMP/release.json"
+          jq -e '(.isDraft == false) and .isPrerelease and (.assets | length == 8)' "$RUNNER_TEMP/release.json"
+          jq -r '.url, .assets[].url' "$RUNNER_TEMP/release.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          dest="$(mktemp -d)"
+          gh release download "$TAG" --dir "$dest" --pattern '*'
+          cmp tools/beta8_release_sha256.txt "$dest/SHA256SUMS"
+          (cd "$dest" && sha256sum --strict -c SHA256SUMS)
+          for file in dist/saga-beta8/*.zip; do cmp "$file" "$dest/${file##*/}"; done

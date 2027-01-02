@@ -2,8 +2,7 @@ name: Test the seven games
 on:
   workflow_dispatch:
   push:
-    branches: [main, feature/roadmap-beta5, feature/beta7-3-review, feature/beta7-4-5-romano-ii]
-  pull_request:
+    branches: [feature/roadmap-beta5, feature/beta7-3-review, feature/beta7-4-5-romano-ii]
 permissions:
   contents: read
 jobs:
