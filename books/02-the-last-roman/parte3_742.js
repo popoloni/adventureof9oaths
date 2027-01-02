@@ -182,7 +182,10 @@
    return true;
  };
  function detail(i,c){
-   if(i===6&&c>=16)return !f('c16s4')?'Due posti asciutti vicino al secchio.~Two dry places beside the bucket.':'Sigurd ed Einar hanno parlato qui. Solo loro conoscono le parole.~Sigurd and Einar spoke here. Only they know the words.';
+   if(i===6&&c>=16)return !f('c16s4')?'Due posti asciutti vicino al secchio.~Two dry places beside the bucket.':
+     c===16?'Qui ho detto a Einar che c’è una cosa che non gli racconto.~Here I told Einar there is something I won’t tell him.':
+     c===18?'Qui Sigurd ha deciso di non dirmi tutto.~Here Sigurd decided not to tell me everything.':
+     'Sigurd ed Einar hanno parlato qui. Nessuno dei due ne ha fatto parola.~Sigurd and Einar spoke here. Neither has said a word about it.';
    if(i===7&&c===17&&f('c17s3'))return 'Un nodo per anno. Solo la piena ha due testimoni.~One knot per year. Only the flood has two witnesses.';
    if(i===6&&c===13&&f('c13s2')&&!f('c13s3'))return 'Mara ha lasciato il panno accanto al secchio. Torna alla storia per raccoglierlo.~Mara left the cloth beside the bucket. Return to the story to take it.';
  }

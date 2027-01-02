@@ -17,7 +17,7 @@ function game(source,lang){
   });
   source.runInContext(g);
   assert.equal(g.book.volume,2);
-  assert.equal(g.book.revision,source===current?'7.4.6':'7.4.5');
+  assert.equal(g.book.revision,source===current?'7.5':'7.4.5');
   assert(g.boot(''));
   const frame=(ms=55)=>g.frame(time+=ms);
   function load(raw){
@@ -61,7 +61,7 @@ function game(source,lang){
   function harp(){
     frame();
     assert.equal(g.U.panel,'trial6');assert.equal(trial().index,0);assert(!g.f('c09s0'));
-    assert(has('corde72')&&(has('tomba745')||has('ricordo745')));
+    assert(has('corde72')&&(has('tomba75')||has('tomba745')||has('ricordo745')));
     assert.match(words(),lang==='it'?/Nessun canto/:/No song/);
     assert.doesNotMatch(words(),/focolare|hearthstone|Ieri · La tomba|Yesterday · Ketil|Einar’s memory|Il ricordo di Einar/i);
     assert.match(g.tr(g.task()[1]),/Yrsa.*Ketil/);
@@ -71,7 +71,7 @@ function game(source,lang){
     frame();
     assert.equal(g.U.panel,'trial6');assert.equal(trial().index,1);assert(!g.f('c09s0'));
     assert(has('braci745')&&has('ciotola745')&&has('racconti745'));
-    assert(!has('corde72')&&!has('tomba745'));
+    assert(!has('corde72')&&!has('tomba75')&&!has('tomba745'));
     assert.match(words(),lang==='it'?/Chi sedeva al fuoco/:/Who sat at the fire/);
     assert(!g.targets.some(t=>['t6:wrap','t6:strings'].includes(t.id)));
   }

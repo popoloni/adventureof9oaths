@@ -5,7 +5,7 @@ I sette giochi usano le incisioni del fronte delle copertine KDP fornite dall’
 | Volume | Simbolo | Lato in pixel | Beta |
 |---|---|---:|---|
 | I | [Onda](books/01-house-of-tides/assets/emblema.webp) | 400 | 7.5.2 |
-| II | [Aquila con SPQR](books/02-the-last-roman/assets/emblema.webp) | 648 | 7.4.6 |
+| II | [Aquila con SPQR](books/02-the-last-roman/assets/emblema.webp) | 648 | 7.5 |
 | III | [Nodo con IX](books/03-the-ninth-oath/assets/emblema.webp) | 462 | 7.5 |
 | IV | [Nave](books/04-the-map-beyond-the-sea/assets/emblema.webp) | 430 | 7.4.4 |
 | V | [Corona](books/05-crowns-of-the-cold-sea/assets/emblema.webp) | 440 | 7.4.4 |

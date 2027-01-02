@@ -78,11 +78,16 @@
   ambush[0].after=[
     line('ketil','A monte! Sul ponte siamo sotto tiro.','Upstream! They have the bridge covered.'),
     line('n','Fionn strappa una striscia al mantello e fascia il braccio di uno degli uomini di Svan. Un assalitore gli passa accanto.','Fionn tears a strip from his cloak and binds the arm of one of Svan’s men. An attacker passes close by.'),
-    line('n','Tre tagli si incrociano sulla guaina di cuoio. Per un istante Fionn smette di stringere la benda.','Three cuts cross at the mouth of his leather sheath. For a moment Fionn stops pulling the bandage tight.'),
+    line('n','Tre tagli si incrociano sulla guaina di cuoio. Per un istante Fionn smette di stringere la benda.','Three cuts cross at the mouth of his leather scabbard. For a moment Fionn stops pulling the bandage tight.'),
     line('einar','Una croce sulla pietra. Se la tocco, forse l’Eco mi farà vedere il sentiero con gli occhi di chi è passato prima di noi.','A cross on the stone. If I touch it, the Echo may show me the path through the eyes of someone who came this way before us.')
   ].join('|');
   ambush[4].after=ambush[4].after.split('|').slice(0,6).concat([
-    line('n','Fionn gira la pedina che nascondeva il messaggio. Tre tagli come sulla guaina. La rimette in tasca.','Fionn turns over the piece that held the note. Three cuts like those on the sheath. He puts it back in his pocket.')
+    // Einar knows nothing of the note. He only sees a closing hand.
+    line('n','Dietro la casa trovo Fionn. Chiude le dita su una pedina d’osso.','I find Fionn behind the house. He closes his fingers over a bone playing piece.'),
+    line('einar','Cos’è?','What is it?'),
+    line('fionn','Un debito di gioco.','A gambling debt.'),
+    line('n','Gli tremano le mani. «Non adesso.» Torno dentro e lo lascio solo.','His hands are shaking. “Not now.” I go back inside and leave him alone.'),
+    line('fionn','Tre tagli. Come sulla guaina.','Three cuts. Like the ones on the scabbard.')
   ]).join('|');
   var letters=storyData[14].steps;
   storyData[14].extras[0].label=casePhrase('Cera di Aila','Aila’s wax tablet');
@@ -95,7 +100,7 @@
     line('aila','Mettili in fila sulla panca, in ordine di spedizione.','Line them up on the bench in the order you sent them.')].join('|');
   letters[3].after=[
     line('fionn','Il mercante mi ha dato questa pedina. Dentro c’era la richiesta di Niall, mio padre. Ho bruciato il foglio.','The merchant gave me this piece. Inside was a request from Niall, my father. I burned the note.'),
-    line('fionn','Mentre fasciavo il ferito ho visto la guaina di un aggressore. Guarda i tre tagli.','As I bound the man’s arm I saw an attacker’s sheath. Look at the three cuts.'),
+    line('fionn','Mentre fasciavo il ferito ho visto la guaina di un aggressore. Guarda i tre tagli.','As I bound the man’s arm I saw an attacker’s scabbard. Look at the three cuts.'),
     line('fionn','Sono gli stessi. Cormac usa questo segno.','They match. Cormac uses this mark.')
   ].join('|');
   goal(14,4,'Mostra il segno ad Aila','Show Aila the mark','Scegli la pedina nella borsa e tocca Aila.','Select the playing piece in the bag and touch Aila.');

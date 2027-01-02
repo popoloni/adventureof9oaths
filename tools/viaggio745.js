@@ -71,13 +71,13 @@ for(const lang of ['it','en'])for(const assist of ['adventure','classic','story'
     assert.equal(g.U.selected,k);reload();
   }
   if(route==='direct'){
-    g.enter('c04');g.tick(440);speech('camera744');paint('camera744');
+    g.enter('c04');g.tick(440);speech('camera75');paint('camera75');
     g.commands=[];g.atmosphere(false);g.atmosphere(true);assert.equal(g.commands.length,0);
     walk('c04x0',1097,425);speech();
     walk('c04s0',1275,662);speech();
-    paint('tuniche_v745');walk('runa',733,643);speech('camera744');
-    walk('c04s2',1283,512);speech('camera744');
-    paint('partenza_v745');assert(!g.hits(1089,475).some(q=>q.id==='c04x0'));walk('c04s3',203,449);speech();assert.equal(g.S.id,'c05');
+    paint('tuniche_v745');walk('runa',733,643);speech('camera75');
+    walk('c04s2',1283,512);speech('camera75');
+    paint('partenza75');assert(!g.hits(1089,475).some(q=>q.id==='c04x0'));walk('c04s3',203,449);speech();assert.equal(g.S.id,'c05');
     speech('timone744');
   }
   g.enter('c07');g.tick(g.T+440);

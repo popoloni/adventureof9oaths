@@ -155,7 +155,7 @@
     draw('img',p.focus<0?'fibbia_f745':'avvolge_f745',177,251,618,412);
     draw('restore');
     button('decline',['Oggi no','Not today'],1183,312,473,p.focus===0);
-    button('wrap',['Falla avvolgere','Ask him to wrap it'],1183,453,473,p.focus===1);
+    button('wrap',['Avvolgila','Wrap it up'],1183,453,473,p.focus===1);
   };
   var offer=trialsByStep6.c16s2,tower=offer.pages[0],well=trialsByStep6.c16s4.pages[0];
   offer.title=['La mano aperta','The open hand'];

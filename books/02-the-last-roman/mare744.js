@@ -40,7 +40,7 @@
     'Tocca di nuovo la barra. Quanto basta per accompagnare la nave?','Tap the tiller again. How much does it take to guide the ship?');
   taskAt(3,'Risali sulla nave di Svan','Board Svan’s ship',
     'Esplora il molo per trovare il canale. Per salpare tocca la nave con la vela a strisce bianche e rosse.',
-    'Explore the pier to find the channel. To set sail tap the ship with the red and white striped sail.');
+    'Explore the jetty to find the channel. To set sail tap the ship with the red and white striped sail.');
   taskAt(4,'Parla con Sigurd sul ponte','Talk to Sigurd on deck',
     'Sigurd è il ragazzo in blu vicino al bordo della nave. Ha sentito parlare delle cupole.',
     'Sigurd is the young man in blue by the rail. He heard about the domes.');
@@ -174,7 +174,7 @@
     return r?r.slice(0,2):positions(a);
   };
   var oldName=P('Il vecchio del molo','Old man on the quay');
-  var bowName=P('Al molo','To the pier'),ramp=P('Sali a bordo','Go aboard');
+  var bowName=P('Al molo','To the jetty'),ramp=P('Sali a bordo','Go aboard');
   var advice1=P('Lascia lavorare la barra. Senti come tira?','Let the tiller do its work. Feel that pull?');
   var advice2=P('Hai sentito i marinai? Guarda Sigurd. Non stacca gli occhi da quella nave.','Did you hear the sailors? Look at Sigurd. He can’t take his eyes off that ship.');
   var knots=P('Ketil vuole che rifaccia questo nodo. Tu pensa al timone.','Ketil wants me to tie this knot again. You mind the helm.');

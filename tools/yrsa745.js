@@ -30,7 +30,7 @@ for(const lang of ['it','en']){
  assert(frame().includes('benda745'));g.advance(false);reload();assert(frame().includes('guaina745'));
  g.advance(true);g.mark('c08s1');g.mark('c08s2');g.mark('c08s3');
  assert(!g.places().some(q=>q.actor==='ketil'));assert(g.places().some(q=>q.actor==='sigurd'));
- scene(9);assert(frame().includes('tomba745'));
+ scene(9);assert(frame().includes('tomba75'));
  tap('t6:wrap');tap('t6:knife');assert(frame().includes('ricordo745'));tap('t6:ok');
  assert(!g.f('c09s0'));assert(frame().includes('soglia745'));g.advance(true);
  assert(frame().includes('lutto745'));
@@ -51,4 +51,4 @@ for(const lang of ['it','en']){
  for(const n of [1,2,0])tap('t6:p'+n);
  tap('t6:ok');assert(g.f('c15s1'));
 }
-console.log('PASS II 7.4.6 IT/EN · separate routes, wound and sheath, burial, digging, reports, knife', {touches,resumes});
+console.log('PASS II 7.5 IT/EN · separate routes, wound and sheath, burial, digging, reports, knife', {touches,resumes});

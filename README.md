@@ -2,13 +2,15 @@
 
 **[Beta 8 · Piano di evoluzione](docs/PIANO_BETA_8.md)** · Fasi 8.0–8.8, 24 aree, verifiche e registro dei lavori / Development plan and acceptance tests
 
+**Versioni dei sorgenti / Source versions** · I 7.5.2 · II e III 7.5 · IV–VII 7.4.4
+
 **[I sette medaglioni delle copertine / Seven cover emblems](SIMBOLI.md)** · [Verifiche / Checks](.github/workflows/nono75.yml)
 
 **Volume III · Beta 7.5** · [Il nono giuramento · 19 interventi / The Ninth Oath · 19 changes](BETA75_III.md)
 
 **Volume I · Beta 7.5.2** · [La tempesta, il patto e la lettera di Fionn](BETA752.md) · [7.5.1 · Revisione dei testi / Text revision](BETA751.md) · [7.5 · Correzioni di continuità / Continuity fixes](BETA75.md)
 
-**[Volume II · Beta 7.4.6](https://github.com/popoloni/adventureof9oaths/releases/tag/v1.0.0-beta.7.4.6)** · [Funerale di Ketil e tastiera iPad / Ketil’s funeral and iPad keyboard](BETA746.md) · [Test](.github/workflows/romano746.yml)
+**Volume II · Beta 7.5** · [Parole, immagini e taccuino / Words, pictures and notebook](BETA75_II.md) · [Tutte le frasi / Every line](docs/Testi_Romano_75.md) · [Otto scene a confronto / Eight scenes compared · spoiler](docs/Anteprima_Romano_75.jpg) · [Test](.github/workflows/romano75.yml) · [7.4.6 · Funerale di Ketil e tastiera iPad / Ketil’s funeral and iPad keyboard](BETA746.md) · [Scarica la 7.4.6 / Download 7.4.6](https://github.com/popoloni/adventureof9oaths/releases/tag/v1.0.0-beta.7.4.6)
 
 **[Raccolta precedente / Previous collection](https://github.com/popoloni/adventureof9oaths/releases/tag/v1.0.0-beta.7.4-passo-ipad)** · [I · 7.4](BETA74.md) · [II · 7.4.5](BETA745.md) · [III–VII · 7.4.4](BETA744_SERIE.md) · [Dodici schermate del II · spoiler](docs/Anteprima_Romano_745.jpg)
 
@@ -32,16 +34,16 @@ Seven standalone point-and-click games. Each book includes a prologue with an op
 
 ## Avvio / Start playing
 
-Per il volume III usa `python3 tools/package_beta7.py --nono`. Trovi lo ZIP 7.5 in `dist/nono-beta7-5/`. Per il solo volume II usa `python3 tools/package_beta7.py --romano`. Trovi lo ZIP 7.4.6 in `dist/romano-beta7-4-6/`. Per creare tutti i pacchetti usa `python3 tools/package_beta7.py`. I sette ZIP vengono scritti in `dist/saga-beta7-4/`. Per il solo volume I usa `--maree`. Trovi lo ZIP 7.5.2 in `dist/maree-beta7-5-2/`.
+Per il volume III usa `python3 tools/package_beta7.py --nono`. Trovi lo ZIP 7.5 in `dist/nono-beta7-5/`. Per il solo volume II usa `python3 tools/package_beta7.py --romano`. Trovi lo ZIP 7.5 in `dist/romano-beta7-5/`. Per creare tutti i pacchetti usa `python3 tools/package_beta7.py`. I sette ZIP vengono scritti in `dist/saga-beta7-4/`. Per il solo volume I usa `--maree`. Trovi lo ZIP 7.5.2 in `dist/maree-beta7-5-2/`.
 
-For Book II alone, run `python3 tools/package_beta7.py --romano`. The 7.4.6 ZIP is in `dist/romano-beta7-4-6/`. Build all seven games with `python3 tools/package_beta7.py`. Find the ZIPs in `dist/saga-beta7-4/`. Add `--maree` to build only Book I. The 7.5.2 ZIP is in `dist/maree-beta7-5-2/`.
+For Book III alone, run `python3 tools/package_beta7.py --nono` for the 7.5 ZIP in `dist/nono-beta7-5/`. For Book II alone, run `python3 tools/package_beta7.py --romano`. The 7.5 ZIP is in `dist/romano-beta7-5/`. Build all seven games with `python3 tools/package_beta7.py`. Find the ZIPs in `dist/saga-beta7-4/`. Add `--maree` to build only Book I. The 7.5.2 ZIP is in `dist/maree-beta7-5-2/`.
 
 1. **ZIP** · Estrai l’archivio del volume scelto. Su iPad, toccalo nell’app File. / Extract the archive of your chosen volume. On iPad, tap it in Files.
 2. **iPadOS 17+** · Apri il progetto `.swiftpm` in Swift Playground e tocca ▶. Ruota l’iPad in orizzontale per ingrandire la scena. / Open the complete `.swiftpm` project in Swift Playground and tap ▶. Landscape gives you a larger play area.
 3. **Browser** · In alternativa, apri il file `.html` in un browser con JavaScript attivo. L’anteprima di un file può bloccare il gioco e i salvataggi. / Alternatively, open the `.html` file in a JavaScript-enabled browser. File previews can block scripts and saves.
 4. **IT / EN** · Scegli **IT**, lascia attivo **Prologo guidato** e tocca **Inizia**. / Select **EN**, leave **Guided prologue** on and tap **Begin**.
 
-| Book | Titolo | Title | Swift Playground | Offline browser | File Beta 7.4 |
+| Book | Titolo | Title | Swift Playground | Offline browser | Archivio / Previous 7.4 releases |
 | --- | --- | --- | --- | --- | --- |
 | 01 | [La Casa delle Maree](books/01-house-of-tides) | The House of Tides | `Maree.swiftpm` | `La_Casa_delle_Maree.html` | [01_La_Casa_delle_Maree_Beta7_4.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4-passo-ipad/01_La_Casa_delle_Maree_Beta7_4.zip) |
 | 02 | [L’ultimo romano](books/02-the-last-roman) | The Last Roman | `UltimoRomano.swiftpm` | `02_UltimoRomano.html` | [02_L_Ultimo_Romano_Beta7_4_6.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.4.6/02_L_Ultimo_Romano_Beta7_4_6.zip) |
@@ -137,7 +139,7 @@ node books/01-house-of-tides/qa/scelta.js
 for test in sea6 island6 pact6 house6 chest6 continuity75 words751 wall752 tempesta752 staging752 epilogo752; do
   node "books/01-house-of-tides/qa/$test.js" dist/Maree.swiftpm/Resources/gioco.js
 done
-for test in inizio745 viaggio745 yrsa745 vallo745; do
+for test in inizio745 viaggio745 yrsa745 vallo745 romano75; do
   node "tools/$test.js"
 done
 node tools/stage74_23.js
@@ -164,6 +166,7 @@ mkdir -p dist/traces
 TRACES=dist/traces node books/01-house-of-tides/qa/touch.js
 TRACES=dist/traces node tools/touch-series.js
 node tools/frames72.js dist/traces dist
+node tools/partite75.js dist/traces
 ```
 
 To compare old saved games, use separate copies of the previous builds. The Beta 6 root includes the original route tests and its own `dist`. Extract the two 7.1 projects side by side in another directory.

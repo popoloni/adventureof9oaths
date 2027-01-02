@@ -14,7 +14,7 @@
     ['Tocca le creste tra la nostra prua e il palo. Guarda quando smette di correre la schiuma.','Tap the crests between our bow and the post. Look for the moment the foam stops moving.'],
     ['Sigurd è a prua, vestito di blu. Aspetta il tuo segnale.','Sigurd is in blue at the bow. He is waiting for your signal.'],
     ['Tocca il tetto della Casa o la rimessa ai piedi della scala, oltre la baia.','Tap the roof of the House or the boathouse below the steps across the bay.'],
-    ['Sigurd è sulla passerella. Parlagli di suo padre.','Sigurd is on the walkway. Ask him about his father.']
+    ['Sigurd è ai piedi della passerella. Parlagli di suo padre.','Sigurd is at the foot of the walkway. Ask him about his father.']
   ];
   var chapter=scenes.c01,baseSetup=chapter.setup,goal=objective;
   storyData[1].steps.forEach(function(a,i){

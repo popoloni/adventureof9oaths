@@ -18,7 +18,7 @@ const romanSets={
  c00:['vallo741a',[295,818],[488,843],[143,870]],
  c02:['cortile',[1151,739]],
  c03:['rimessa744',[1217,665],[394,492]],
- c04:['camera744',[1287,680],[888,622]],
+ c04:['camera75',[1287,680],[888,622]],
  c05:['timone744',[262,385],[459,640]],
  c06:['carro744',[1336,869],[691,662]],
  c07:['stalla744',[1341,705],[245,705]],
@@ -42,9 +42,9 @@ let episodes=0,actors=0,paths=0,approaches=0,cuts=0;
 const nextViews={
  c05s3:'sosta744',c05s4:'incontro744',c06s3:'muirenn744',c06s4:'lettera744',
  c08s1:'croce744',c08s2:'bivio744',c08s3:'varco744',c08s4:'luogo6a',
- c09s1:'rovine744',c09s2:'angolo744',c10s4:'corte744',c11s1:'allagato744',
- c13s3:'pozzo744',c13s5:'sigilli744',c15s3:'reliquie745',c16s1:'torre744',
- c17s4:'archivio744',c18s4:'torre744',c18s5:'corte744',c19s2:'scalo_f745',c19s4:'carta744'
+ c09s1:'rovine744',c09s2:'angolo744',c10s4:'cortesera75',c11s1:'allagato744',
+ c13s3:'pozzo75',c13s5:'sigilli744',c15s3:'reliquie745',c16s1:'torre744',
+ c17s4:'archivio744',c18s4:'torrealba75',c18s5:'corte744',c19s2:'scalo_f745',c19s4:'carta744'
 };
 for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  const g=vm.createContext({persist:()=>true});
@@ -72,7 +72,9 @@ for(const folder of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
          assert(g.hits(1055,523).some(q=>q.id===step.id&&q.overlay72));
          assert(!g.commands.some(c=>c[0]==='oval'&&c[5]==='#030d17a6'),'feet on the map');
        }else for(const [i,p] of party.entries()){
-         assert(g.navigationMesh().areas.some(a=>inside(a,p.mx,p.foot)),step.flag+' off floor');
+         // While the water rises Sigurd passes the chests up from the stairs.
+         const stairs=image==='allagato744'&&p.actor==='sigurd';
+         assert(stairs||g.navigationMesh().areas.some(a=>inside(a,p.mx,p.foot)),step.flag+' off floor');
          assert(g.commands.some(c=>c[0]==='move'&&c[1]===p.mx&&c[2]===p.foot),step.flag+' missing sprite');
          for(const other of party.slice(i+1))assert(Math.abs(other.mx-p.mx)>=148,step.flag+' blocked arrival');
          for(const q of g.places().filter(q=>q.entry?.take))

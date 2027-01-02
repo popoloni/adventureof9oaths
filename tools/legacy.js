@@ -24,7 +24,7 @@ for(const pkg of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  // Derive the expected changes from a fresh Beta 2 save, not the loaded game.
  // The rest of the diary, conversation and chapter snapshots must match.
  const volume=g.book.volume;
- let unsupported=0;
+ let unsupported=0,rewritten=0;
  let control;
  if(volume===1 && process.env.MAREE_CONTROL){
    const code=read(path.join(process.env.MAREE_CONTROL,file));
@@ -57,6 +57,14 @@ for(const pkg of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
        if(i!==-1)m.notes[i]=m.flags.c12s1?aboard:waiting;
      }
      q.memory[ch]=JSON.stringify(m);
+   }
+   // Only two of the lines updated for II 7.5 occur in Beta 2. Compare
+   // directly against the expected phrases, independent of the runtime map.
+   if(volume===2)for(const line of [...q.log,...(q.talk?.lines||[])]){
+     if(line[1]==='Era un argomento mio. Insopportabile.')
+       line[1]='È un argomento che avrei usato io. Insopportabile.';
+     if(line[1]==='L’ultimo giorno l’archivio sembra più piccolo. Una copia ad Aila, una a Svan. Ne resta una.')
+       line[1]='L’ultimo giorno il magazzino sembra più piccolo. Una copia ad Aila, una a Svan. Ne resta una.';
    }
    if(volume===7){
      const escaped='La trave raschiò il suolo. Edric si caricò il vecchio. Einar prese la ragazza. Pietra, angolo, corrente d’aria. Fuori.';
@@ -126,6 +134,7 @@ for(const pkg of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
      // Sigurd's unanswered question at the ford was rewritten before 7.4.4.
      // Check the precise old and new prompts, then play both answers separately.
      if(volume===2&&status.choices&&old.S.id==='c08'&&status.choices.title==='Posso tornare per Ketil!'){
+       rewritten++;
        assert.equal(expected.resume.choice.source.id,'sigurd');
        assert.deepEqual(JSON.parse(JSON.stringify(status.choices.options)),[
          ['Bloccheresti il ferito. Tieni libero il passaggio.','0'],['Di’ ad Aila di spostarsi di lato.','1']]);
@@ -139,6 +148,26 @@ for(const pkg of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
          assert(replay.boot(raw));replay.play();replay.decision(index);
          assert.equal(!!replay.f('c08s4'),index===0);
          assert.equal(replay.U.talk.lines[0][1],index?'Di lato c’è il vuoto. Tendile la mano!':'Ascoltalo!');
+       }
+     }else if(volume===3&&status.choices&&old.S.id==='c09'&&status.choices.title==='Quale tumulo segni?'){
+       // Astrid's cipher now identifies the brook. The open map question
+       // asks for the second landmark without silently answering it.
+       rewritten++;
+       assert.equal(expected.resume.choice.source.id,'c09s4');
+       assert.deepEqual(JSON.parse(JSON.stringify(status.choices.options)),[
+         ['Quello sul calcare.','0'],['Quello alla foce.','1']]);
+       assert(g.f('c09s3')&&!g.f('c09s4'));
+       assert.equal(g.U.choices.title,'Abbiamo il ruscello. Cos’altro deve esserci al tumulo?');
+       assert.deepEqual(JSON.parse(JSON.stringify(g.U.choices.options)),[
+         ['Tre vecchi sentieri che si incontrano.','0'],['Un terzo porto.','1']]);
+       for(const index of [1,0]){
+         const replay=vm.createContext({persist:()=>true});
+         vm.runInContext(read(path.join('dist',file)),replay);
+         assert(replay.boot(raw));replay.play();replay.decision(index);
+         assert.equal(!!replay.f('c09s4'),index===0);
+         assert.equal(replay.U.talk.lines[0][1],index?
+           'I porti servivano a leggere il messaggio. Rileggi «tre strade morte».':
+           'Sotto c’è un’altra riga. «Non chiedere soltanto quando. Chiedere perché fu necessario».');
        }
      }else if(status.choices)assert.equal(JSON.stringify(g.U.choices.options),JSON.stringify(status.choices.options));
      for(const k of ['walk','reach'])if(status[k]){
@@ -173,6 +202,7 @@ for(const pkg of fs.readdirSync('dist').filter(n=>n.endsWith('.swiftpm'))){
  done();sample();assert(g.S.won);
  const corrupt=JSON.parse(slots[1]);corrupt.resume={scene:corrupt.id,walk:{x:405,y:881,id:'missing-reference'}};corrupt.talk=null;
  assert(!g.boot(JSON.stringify(corrupt)));assert(g.S.won);
+ if(volume===2||volume===3)assert.equal(rewritten,1,pkg+' missing revised question');
  if(control&&unsupported){
    assert.equal(unsupported,5);assert.equal(retired,29);assert.equal(loads,456);assert(g.S.won);
    console.warn('::warning::Maree 7.5.2 compared with frozen 7.4, rejected:',unsupported,'retired interactions:',retired);

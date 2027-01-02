@@ -30,8 +30,8 @@ function dimensions(file){
 const staged74={
  '2 c16s2':Array(3).fill('offerta_f745'),
  '2 c16s3':Array(2).fill('rifiuto_f745'),
- '2 c08s3':['varco745','cintura745','ordine745'],
- '2 c08s4':['lotta745','addio745',null,'dolore745','dolore745','luttoCasa745',['guaina745','pedone_v745']],
+ '2 c08s3':['varco745','cintura745','ordine75'],
+ '2 c08s4':['lotta745','lotta745','addio745','dolore745','dolore745','luttoCasa745'],
  '2 c13s3':['famiglia74','famiglia74'],
  '2 c13s4':['famiglia74','romano74','romano74'],
  '3 c15s2':['patto74','lembo74'],

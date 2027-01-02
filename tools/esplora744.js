@@ -58,7 +58,9 @@ for(const lang of ['it','en']){
     const area=g.walkingAtlas6.area(),d=state();
     assert.equal(d.at,i);
     assert.equal(area.sites[i][1],key);
-    assert.deepEqual([...new Set(g.commands.filter(a=>a[0]==="img"&&a[2]===0&&a[3]===0&&a[4]===1500&&a[5]===1000).map(a=>a[1]))],[key]);
+    // 7.5 paints some of these places at another hour. The node keeps its key.
+    const shown={porta744:'porta75',camera744:'camera75',corte744:'cortesera75',pozzo744:'pozzo75'}[key]||key;
+    assert.deepEqual([...new Set(g.commands.filter(a=>a[0]==="img"&&a[2]===0&&a[3]===0&&a[4]===1500&&a[5]===1000).map(a=>a[1]))],[shown]);
     const lane=g.expeditions6.views[key]||g.walkingAtlas6.floors[key];
     assert(d.x>=lane[0]&&d.x<=lane[1],key+' start '+d.x);
     snap(key);
@@ -67,7 +69,7 @@ for(const lang of ['it','en']){
     for(let n=0;n<40;n++)g.tick(g.T+85);
     paint();snap(key+'-seen');
     assert(d.x>=lane[0]&&d.x<=lane[1],key+' end '+d.x);
-    assert(g.commands.filter(q=>q[0]==='img'&&q[1]===key).length>=2,key+' missing detail');
+    assert(g.commands.filter(q=>q[0]==='img'&&q[1]===shown).length>=2,key+' missing detail');
     assert(g.U.explore6.say&&g.U.explore6.head.includes(area.landmark744(i).name));
     tap('x6dismiss');assert.equal(story(),before);
     reload();assert.equal(state().at,i);assert(state().seen.includes(i));visits++;

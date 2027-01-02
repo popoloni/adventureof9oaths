@@ -40,8 +40,8 @@
         p.focus=2;
       }
     },
-    caption:function(p){return p.focus===2?t('Accanto al selciato, sotto un altro blocco, trovo cenere e uno stoppino bruciato. Qualcuno è stato qui di recente.',
-      'Beside the paving, under another block, I find ash and a burnt wick. Someone was here recently.'):
+    caption:function(p){return p.focus===2?t('Accanto al selciato trovo cenere e uno stoppino bruciato. Qualcuno è stato qui di recente.',
+      'Beside the paving I find ash and a burnt wick. Someone was here recently.'):
       p.focus===0?t('La terra cede. Aila mi indica il punto dove l’acqua cambia direzione.','The ground gives way. Aila points to where the water turns.'):
       p.focus===1?t('Alla curva la lama tocca qualcosa di duro.','At the bend my knife touches something hard.'):
       t('Seguo i riflessi sull’erba. Dove piega l’acqua sotto la pioggia?','I follow the glints in the grass. Where does the rainwater turn?');},
@@ -133,7 +133,7 @@
   // Keep the entire knife scene in XV. The next morning belongs to the opening of XVI.
 
   var clasp={
-    room:'archivio744',question:t('Lucius mi mostra la fibbia. Sento ancora dolore dietro l’occhio.','Lucius shows me the buckle. The pain behind my eye is still there.'),
+    room:'archivio744',question:t('Einar si tocca la tempia. Che cosa risponde a Lucius?','Einar touches his temple. What does he tell Lucius?'),
     focusCount:2,
     draw:function(p,b){
       vista('archivio744');person('lucius',927,862,437,-1,p.focus<0);person('einar',p.focus===0?415:582,867,403,1,false);
@@ -141,19 +141,19 @@
       if(p.focus===1)icon('panno',749,681,148);
       draw('restore');
       button(b,'decline',t('Oggi no','Not today'),0,p.focus===0);
-      button(b,'wrap',t('Falla avvolgere','Ask him to wrap it'),1,p.focus===1);
+      button(b,'wrap',t('Avvolgila','Wrap it up'),1,p.focus===1);
     },
     tap:function(p,id){if(id==='decline'||id==='wrap')p.focus=id==='decline'?0:1;},
     caption:function(p){
-      if(p.focus===0)return t('Einar • Oggi no. Lucius richiude la mano. Il dolore si allenta.','Einar • Not today. Lucius closes his hand. The pain eases.');
-      if(p.focus===1)return t('Il metallo resta nel panno di Lucius. Lo guarderò un altro giorno.','The metal stays in Lucius’s cloth. I will look another day.');
-      return t('La scelta è mia. Posso rimandare.','The choice is mine. I can wait.');
+      if(p.focus===0)return t('Einar dice: «Oggi no». Lucius richiude la mano. Einar torna a respirare piano.','Einar says, “Not today.” Lucius closes his hand. Einar’s breathing slows.');
+      if(p.focus===1)return t('Il metallo resta nel panno di Lucius. Einar lo guarderà un altro giorno.','The metal stays in Lucius’s cloth. Einar will look another day.');
+      return t('La scelta è sua. Può rimandare.','The choice is his. He can wait.');
     },
     ready:function(p){return p.focus>=0;},
-    hints:[t('Ascolta il dolore.','Listen to the pain.'),t('Lucius aspetta una risposta.','Lucius is waiting for an answer.'),t('Rifiuta o chiedi a Lucius di avvolgerla.','Decline or ask Lucius to wrap it.')],
-    confirm:t('Segui Sigurd','Follow Sigurd')
+    hints:[t('Guarda la mano di Einar.','Look at Einar’s hand.'),t('Lucius aspetta una risposta.','Lucius is waiting for an answer.'),t('Einar può rifiutare o far avvolgere la fibbia.','Einar can decline or have the buckle wrapped.')],
+    confirm:t('Sali con Lucius','Climb with Lucius')
   };
-  spec('c16s0',t('Il mattino dopo','The next morning'),t('Einar · Prima della salita','Einar · Before the ascent'),clasp);
+  spec('c16s0',t('Il mattino dopo','The next morning'),t('Sigurd · Prima della salita','Sigurd · Before the ascent'),clasp);
   var tower={
     question:t('Lucius si ferma sul gradino alto. Come posso arrivare alla torre con lui?','Lucius stops at the high step. How can we reach the tower together?'),
     focusCount:3,
@@ -218,7 +218,7 @@
   var privateLines=storyData[16].steps.slice(2,5).flatMap(function(step){
     return step.after.split('|').map(function(s){return s.split('>').pop();});
   });
-  var quiet=T7('Sigurd non raccontò a Einar cosa si erano detti.','Sigurd did not tell Einar what they had said.');
+  var quiet=T7('Sigurd e Lucius hanno parlato da soli sul Vallo. Sigurd non vuole dire di che cosa.','Sigurd and Lucius talked alone on the Wall. Sigurd won’t say what about.');
   var field=fieldDraw6,tap=fieldTap6,read=journal,history=logs,notes=fieldNotes6;
   function canRead(){return heroId()==='sigurd';}
   fieldDraw6=function(){
@@ -236,8 +236,12 @@
   };
   logs=function(){
     if(canRead())return history();
-    var all=S.log;
-    try{S.log=all.map(function(a){return privateLines.includes(a[1])?['n',quiet]:a;});history();}
+    // One entry stands for the whole talk, signed like any narrated line.
+    var all=S.log,last=false;
+    try{S.log=all.filter(function(a){
+      var hidden=privateLines.includes(a[1]),again=hidden&&last;
+      last=hidden;return !again;
+    }).map(function(a){return privateLines.includes(a[1])?[names.n,quiet]:a;});history();}
     finally{S.log=all;}
   };
   fieldNotes6=function(){

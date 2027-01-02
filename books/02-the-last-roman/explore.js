@@ -33,7 +33,7 @@ var expeditions6={
     proof:[1,2],here:5,quest:'Come posso passare senza spaventare il cavallo?~Can I pass without startling the horse?',
     ask:'Da che lato mi avvicino?~Which way should I approach?',
     answers:['Da destra, tirando le redini.~From the right, pulling the reins.','Da sinistra. Gli lascio fiutare il guanto.~From the left. Let it smell the glove.'],right:false,
-    retry:'A destra trovo il segno dei denti. Meglio osservare Sigurd.~The teeth marks are on the right. Watch Sigurd again.',
+    retry:'A destra trovo il segno dei denti. Meglio l’altro lato.~The teeth marks are on the right. Better try the other side.',
     result:'Il cavallo si scosta. La porta conduce alla stanza. Da lì il mantello si vede in controluce.~The horse steps aside. The door leads into the room where the cloak is backlit.',
     returned:function(i){if(i===2)return 'I denti hanno lasciato il segno sempre dallo stesso lato.~The bite marks are always on the same side.';},
     actions:['c02s0','c02s1','c02s2','c03s0','c03s3','c04s1']
@@ -72,7 +72,7 @@ var expeditions6={
     retry:'Nel riflesso le sponde sembrano scambiarsi. Guarda come scorre l’acqua.~The banks seem to swap in the reflection. Watch how the water flows.',
     result:'La croce resta fissa. Il lato del torrente cambia se giro intorno alla pietra.~The cross stays still. The stream changes sides when I walk round the stone.',
     lock:function(e,c,d){
-      if(c===8&&['01','03'].includes(e))return 'I dardi tagliano la via della stalla.~Darts cut off the stable.';
+      if(c===8&&['01','03'].includes(e))return 'I dardi tagliano la via della stalla.~Bolts cut off the stable.';
       if(e==='25')return 'Troppo esposto agli occhi di chi è sull’altra riva.~The opposite bank has a clear view.';
       if(e==='45'&&!d.solved&&!f('c08s1'))return 'Devo orientare la croce rispetto all’acqua.~I must align the cross with the water.';
     },
