@@ -259,7 +259,7 @@ scene('i_costa',11,'pietre',685,'',scenes.partenza.tasks,function(){
     mark('i_ascolto','Yrsa ha sentito parlare di due viaggi di Astrid. Olaf ne ammette uno.');
     say('yrsa>Tu conti i viaggi di tua madre. Io conto quanti possiamo farne noi prima che qualcuno si accorga che manchiamo.');
   });
-  h('vento','Cresta delle onde',279,387,342,216,'Le creste si spezzano verso est. Al ritorno ci sarà mare di traverso.');
+  h('vento','Cresta delle onde',279,387,342,216,earn('i_vento8','Le creste si spezzano verso est. Al ritorno ci sarà mare di traverso.'));
 });
 scene('i_rimessa',11,'porto',733,'',scenes.partenza.tasks,function(){
   islandLinks6([['i_reti','Reti'],['i_costa','Costa']]);
@@ -278,12 +278,12 @@ scene('i_rimessa',11,'porto',733,'',scenes.partenza.tasks,function(){
 });
 weather.i_rimessa=weather.partenza;
 weather.i_costa={room:'pietre',wind:-2,sea:2,tone:'night'};
-scene('i_imbarco',11,'ponte',744,'sigurd>Se uno di noi vuole tornare, torniamo tutti.',[
+scene('i_imbarco',11,'ponte',744,'sigurd>Cinque a bordo. Einar, guarda a prua.',[
  ['','Cinque remi, cinque voci','Raggiungi la prua per salpare.']
 ],function(){
   n('yrsa',301,832,'yrsa>La prossima canzone comincia con cinque. Davvero.');
   n('fionn',504,835,'fionn>Ho preso decisioni peggiori con meno motivi.');
-  n('aila',963,836,'aila>Al primo cambio del vento, torniamo.');
+  n('aila',963,836,f('i_vento8')?'aila>Le creste si rompevano verso est. Se cambiano verso, giriamo anche noi.':'aila>Al primo cambio del vento, torniamo.');
   n('sigurd',1158,832,'sigurd>Se il tempo cambia, torno anche se tu resti seduto sulle pietre.|Non mi lasceresti.|sigurd>Ti carico sulla barca.');
   h('prua','Prua',743,475,205,209,function(){
     mark('i_cinque');say('n>La costa si abbassò fino a diventare una striscia di terra dietro la schiena di Fionn.','isola');

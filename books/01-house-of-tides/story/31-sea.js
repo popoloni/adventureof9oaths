@@ -176,6 +176,16 @@ scene('v6ritorno',6,'ponte',599,function(){return f('v6High')?'aila>Riconosci la
   ]);
  }
  seaCrew6(steer,state,'Stai usando lui come segnale.|sigurd>Le persone sono più facili delle coste.|magnus>Vi sento.|sigurd>Era voluto.');
+ // The cleft stays still. The roof moves only on an order, never on a look.
+ h('fenditura8',caseL('Fenditura','Cleft'),744,368,176,101,function(){
+   if(f('v6Sight8'))return say(state);
+   mark('v6Sight8');
+   say((f('v6High')?'La cima sembra intera. Ma dalla cornice ho visto dove si separa.':'Dalla spiaggia non si vedeva. Ora fra le due punte passa un filo di cielo.')+
+     '|aila>Tieni d’occhio il tetto, io guardo la prua.|'+state);
+ });
+ h('prua8','Prua',750,480,100,111,function(){
+   say('La schiuma passa dall’altro lato della prua. La corrente è cambiata.|aila>Guarda il tetto rispetto alla fenditura.');
+ });
  seaPaths6([['osserva','Allineamento',answer(state)],['ordini','Ordini ad Aila',steer]]);
 });
 scene('v6porto',6,'porto',594,'torsten>Ultimi. Perché avete perso tanto tempo?',[['','Quanto è costato il ritorno?','Rispondi a Torsten sul molo.']],function(){
@@ -195,13 +205,22 @@ scene('v7panche',7,'canto',702,function(){
  return 'n>Una settimana dopo. Una famiglia si strinse sulla panca. Un marinaio posò il cucchiaio.|n>Yrsa sfiorò la spilla di sua madre, cercò lo sguardo di Fionn e attaccò.|yrsa>E Sigurd sfidò il vento con una risata!';
 },[['','Chi sta ascoltando Yrsa?','Osserva la folla o entra nella sala fra i compagni.']],function(){
  h('sala','Il ritornello',750,424,469,482,earn('v7Pin','n>Le mani sulle tavole battevano il tempo. Yrsa rallentò una sola sillaba e tutta la sala rallentò con lei.'));
- seaPaths6([['panche','Alle panche',earn('v7Bench','voce>Con la schiuma alla gola, rideva!|voce>Io ho sentito dire che ha riso in faccia alla morte.|L’ho sentito anch’io. Ma avevo già i piedi asciutti. Quasi.',null,
- 'Alla seconda strofa la risata di Sigurd era diventata una sfida alla morte.')],
+ seaPaths6([['panche','Alle panche',function(){
+   if(f('v7Panche8'))return say('Di nuovo quella risata. Ogni volta c’è un’onda più alta.');
+   mark('v7Bench');mark('v7Panche8','Alla seconda strofa la risata di Sigurd era diventata una sfida alla morte.');
+   say('voce>Con la schiuma alla gola, rideva!|voce>Io ho sentito dire che ha riso in faccia alla morte.|'+
+     (f('v7Stalle8')?'Fionn ha ragione. Dovrebbero chiederlo a Sigurd.':'L’ho sentito anch’io. Ma avevo già i piedi asciutti. Quasi.'));
+ }],
  ['fuoco','Al fuoco',earn('v7Pin','n>Alla prima strofa Yrsa teneva una mano sulla spilla. Ora l’aveva lasciata. Ogni viso era girato verso di lei.')],
  ['seggio','Verso il seggio','canto']]);
 });
 scene('v7stalle',7,'stalle',532,'',[['','Che cosa canta il cortile?','Ascolta Fionn o torna alla festa.']],function(){
- n('fionn',955,748,earn('v7Bench','fionn>Fra due giorni avrà ucciso il mare a mani nude.|Dici che dovrei correggerla?|fionn>Direi che la risata è di Sigurd.'));
+ n('fionn',955,748,function(){
+  if(f('v7Stalle8'))return say('fionn>Direi che la risata è di Sigurd.');
+  mark('v7Bench');mark('v7Stalle8');
+  say((f('v7Panche8')?'Alle panche dicono che ha riso in faccia alla morte.|fionn>Allora fra due giorni avrà ucciso il mare a mani nude.':'fionn>Fra due giorni avrà ucciso il mare a mani nude.')+
+    '|Dici che dovrei correggerla?|fionn>Direi che la risata è di Sigurd.');
+ });
  seaPaths6([['sala','Torna alla festa','canto']]);
 });
 
@@ -261,7 +280,10 @@ scene('v8scafo',8,'ponte',279,'leif>Ascolta anche dopo il colpo. Quanto dura la 
    }
    ask(title,[['Solleva questa tavola.',function(){
     if(i!==1){mark('v8Tough'+i);return say('sigurd>Non si piega neppure. Vuoi davvero spaccarla? Prova a sentire come risponde la prossima.');}
-    mark('p8asse');say('n>Il bordo cedette sotto la prima pressione. Sotto il legno, una curva.|sigurd>Rimetti in tasca quel sasso prima di perderlo. Vieni a guardare dalla prua.','riparazione');
+    mark('p8asse');
+    say('n>Il bordo cedette sotto la prima pressione. Sotto il legno, una curva.|'+
+      (f('ribattini8')?'leif>I ribattini tengono giù la tavola. La curva continua sotto.|Allora era lì prima che tu la fissassi.|leif>Questa tavola, sì. Della barca non so dirti.|':'')+
+      'sigurd>Rimetti in tasca quel sasso prima di perderlo. Vieni a guardare dalla prua.','riparazione');
    }],['Prima voglio battere col ciottolo.',null]]);
   },'sasso');
  });

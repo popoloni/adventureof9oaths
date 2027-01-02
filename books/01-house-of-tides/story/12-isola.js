@@ -8,7 +8,10 @@ scene('partenza',11,'porto',562,
     ['','Salpa per l’isola','Torna alle reti. Tocca la barca rossa ormeggiata a sinistra.']
   ],function(){
     n('fionn',757,751,function(){
-      if(f('i_patto'))return say('fionn>Quattro giorni a pulire reti. A testa. Spero ti piaccia il pesce.');
+      if(f('i_patto')){
+        if(f('i_fionn8'))return say('Hai promesso anche le mie braccia.|fionn>Le mie per prime. Se ti lasciavo trattare, gli davi la barca.');
+        mark('i_fionn8');return say('fionn>Quattro giorni a pulire reti. A testa. Spero ti piaccia il pesce.');
+      }
       ask('Come paghiamo il pescatore?',[
         ['Digli che ci manda Runa.',answer('fionn>Ho detto che Runa voleva farcela provare.|sigurd>Restituiscila. Non partiamo usando il nome di Runa per mentire.')],
         ['Tre giorni di lavoro e una canzone.',answer('yrsa>Una delle mie?|fionn>Appena ha saputo chi cantava, ha chiesto cinque giorni.')],
@@ -27,6 +30,8 @@ scene('partenza',11,'porto',562,
     });
     n('yrsa',1324,761,'yrsa>Io voglio andare.|aila>Perché?|yrsa>Perché ho portato io la storia.|aila>Non è una ragione migliore di quella di Einar.|yrsa>Non ho detto che lo è.');
     n('aila',1137,739,function(){
+      if(f('i_dotazione8'))return say('aila>La via del ritorno voglio disegnarla io. Anche se la troviamo al buio.');
+      if(f('i_lana'))mark('i_dotazione8');
       say(f('i_lana')?'aila>Ho preso anche una seconda striscia di lana. La prima potrebbe bagnarsi.|fionn>Se restiamo là un anno, siamo pronti.|aila>Se restiamo là un anno, siamo morti.':'aila>Il cesto della lana è sul retro, dove si rammendano le reti.');
     });
     islandLinks6([['i_rimessa','Dietro la rimessa'],['i_costa','Costa']]);
