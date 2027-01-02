@@ -23,7 +23,7 @@ var corone744=(function(){
       case 16:return o.c16s3?'copia':'seggio';
       case 17:return 'seggio';
       case 18:return o.c18s4?'albero':o.c18s1?'cantiere':'imbarco';
-      case 19:return o.c19s1?'poppa':'albero';
+      case 19:return o.c19s1?'poppa':o.c19s0?'prua':'albero';
     }
   }
   function here(){return view(page().ch,S.flags);}
@@ -139,7 +139,7 @@ var corone744=(function(){
     stoffe:[677,1029],costa:[456,926],colloquio:[505,275,955],
     alberoGenealogico:[925,416,1116,1302],slitta:[665,436,906],leif:[625,1114,132],
     privato:[564,141],zuppa:[562,195],copia:[542],
-    imbarco:[562,768,1015,1270],cantiere:[620,194,410,1314],albero:[314,702],poppa:[382,760]
+    imbarco:[562,768,1015,1270],cantiere:[620,194,410,1314],albero:[314,702],prua:[293,571],poppa:[382,760]
   };
   function row(v,c){
     if(v==='seggio')return ({
@@ -162,13 +162,13 @@ var corone744=(function(){
     if(legacyLayout||!S||!page()||!here())return mesh();
     var v=here(),bed=v==='privato'||v==='zuppa';
     return {areas:[navRect(v==='albero'?268:108,bed?885:v==='poppa'?835:824,
-      bed?730:v==='albero'?1120:v==='poppa'?1213:1394,940)],blocked:[],masks:[]};
+      bed?730:v==='prua'?814:v==='albero'?1120:v==='poppa'?1213:1394,940)],blocked:[],masks:[]};
   };
   actorHeight=function(id,y,room){
     if(room==='prua744'||room==='albero744')return scale(id,y,room)*.81;
     if(legacyLayout||room||!S||!page()||!here()||S.room!==episode().room)return scale(id,y,room);
     var v=here(),h=id==='halli'?303:id==='sigurd'?439:420;
-    var m={albero:.85,canto:1.1,cortile:.87,slitta:.86,leif:.84,approdo:.9,imbarco:.89,privato:1.1,zuppa:1.1,tribunale:.94,scorte:.99,confine:.91,fonte:.89,muro:.9,tracce:.9,thing:.89,cantiere:.91};
+    var m={albero:.85,prua:.85,canto:1.1,cortile:.87,slitta:.86,leif:.84,approdo:.9,imbarco:.89,privato:1.1,zuppa:1.1,tribunale:.94,scorte:.99,confine:.91,fonte:.89,muro:.9,tracce:.9,thing:.89,cantiere:.91};
     return h*(m[v]||1)*(1+(y-840)*.00113);
   };
   function start(){
@@ -266,6 +266,7 @@ var corone744=(function(){
       case 'albero':
         if(c===19&&!o.c19s0)sprite('borsello',1340,623,147);
         fleet(5,false);break;
+      case 'prua':fleet(5,false);break;
       case 'poppa':fleet(8,true);break;
     }
   }
@@ -431,17 +432,17 @@ var corone744=(function(){
   var ties={
     c00s3:['Aslak riprese il cofano. Fuori, nell’anello di pietre del Thing, Runa aspettava Sigurd con il testo.','Aslak took back the chest. Outside in the stone circle of the Thing, Runa waited for Sigurd with the text.'],
     c00s4:['Quella sera il tavolo del consiglio era già coperto di pratiche.','That evening the council table was already covered in papers.'],
-    c04s0:['Dal solco lasciato dalla pietra partiva un filo d’acqua. Sigurd risalì il sentiero con i tre compagni.','A trickle ran from the furrow left by the stone. Sigurd and his companions followed the track uphill.'],
-    c04s3:['Tornati al cippo, misero per iscritto il patto e lo legarono al palo del confine.','Back at the marker they wrote down the agreement and tied it to the boundary post.'],
-    c05s2:['Il ritornello passò la porta prima di Yrsa. In cortile cercò la tavoletta per fermare le parole.','The refrain reached the yard before Yrsa. Outside she looked for the tablet to catch the words.'],
+    c04s0:['Dal solco lasciato dalla pietra partiva un filo d’acqua. Sigurd indicò ai compagni il sentiero del canale.','A trickle ran from the furrow left by the stone. Sigurd pointed out the channel path to his companions.'],
+    c04s3:['Misero per iscritto il patto. Adesso dovevano legarlo al palo del confine.','They wrote down the agreement. Now they had to tie it to the boundary post.'],
+    c05s2:['Il ritornello passò la porta prima di Yrsa. La tavoletta era fuori, in cortile. Doveva fermare quelle parole.','The refrain reached the yard before Yrsa. The tablet was outside, in the yard. She had to catch those words.'],
     c10s1:['Lasciarono la scogliera. Nella Casa, Runa li aspettava nella vecchia stanza degli interrogatori.','They left the cliff. Back at the House Runa was waiting in the old interrogation room.'],
     c10s2:['Al tramonto Aila era già sul molo. Einar doveva trovare il coraggio di raggiungerla.','At sunset Aila was already on the jetty. Einar had to find the courage to join her.'],
-    c12s2:['Einar rimise in linea il palo e lasciò il cantiere. Al consiglio lo attendevano con la proposta ancora da scrivere.','Einar straightened the stake and left the building site. The council was waiting and he still had a proposal to write.'],
-    c12s4:['Nel cortile della Casa la lettura era appena finita. Un uomo si fece avanti.','The reading in the House courtyard had just ended. A man stepped forward.'],
+    c12s2:['Einar rimise in linea il palo e lasciò il cantiere. Al consiglio lo aspettavano con la proposta ancora da scrivere.','Einar straightened the stake and left the building site. The council was waiting and he still had a proposal to write.'],
+    c12s4:['Dal cortile della Casa, finita la lettura, un uomo chiese la parola.','The reading in the House courtyard had just ended. A man stepped forward.'],
     c13s3:['Leif imboccò il sentiero di casa. Tornati allo scafo, potevano parlare senza essere sentiti.','Leif took the path home. Back by the hull they could speak without being overheard.'],
     c14s3:['Lifolf posò il vassoio e accostò la porta.','Lifolf put down the tray and pulled the door to.'],
     c18s1:['Runa chiamò Sigurd al banco del cantiere. Sul leggio, accanto all’accordo, c’era un’altra copia.','Runa called Sigurd to the shipyard desk. There was another copy beside the agreement.'],
-    c18s4:['All’alba Sigurd salì a bordo per controllare la formazione prima di salpare.','At dawn Sigurd went aboard to check the formation before leaving.']
+    c18s4:['All’alba Sigurd doveva controllare la formazione dalla prima nave.','At dawn Sigurd had to check the formation from the first ship.']
   };
   storyData.forEach(function(c,index){
     c.steps.forEach(function(a,i){
@@ -521,7 +522,8 @@ var corone744=(function(){
         if(i===0)return frame('albero',[],5);
         return frame('torfi',[],0,function(){for(var j=0;j<3;j++)sprite('nave',173+j*210,416-j*13,145);});
       case 'c19s0':if(i<2)return frame('provviste');break;
-      case 'c19s1':return frame('poppa',[],8);
+      case 'c19s1':return frame('prua',[],5);
+      case 'c19s2':if(i===0&&line[0]==='n')return frame('poppa',[],8);break;
       case 'c19s4':return frame('segnali');
       case 'c19s5':if(i>1)return frame('poppa',[['leif',674,-1,842,414]],8);break;
     }
@@ -552,7 +554,7 @@ var corone744=(function(){
   function path(a){return S.explore6&&S.explore6.paths&&S.explore6.paths[a.id];}
   function spec(a,j){
     if(a.id==='voci'&&j===0&&f('c15s4'))return ['incendio',493,414,500];
-    if(a.id==='voci'&&j===6&&page().ch<13)return ['vicoloMercato',783,481,328];
+    if(a.id==='voci'&&j===6&&page().ch!==13)return ['vicoloMercato',783,481,328];
     if(a.id==='voci'&&j===5&&page().ch===16)return ['seggio',749,377,296];
     if(a.id==='voci'&&j===5&&page().ch===11)return ['alberoGenealogico',798,342,371];
     if(a.id==='flotta'&&j===5&&f('c18s0'))return ['sacca',287,576,356];
@@ -617,7 +619,7 @@ var corone744=(function(){
       if(a.id==='mare'){
         fleet([5,6,8,5,7,8][i],i===2||i===4||i===5);
         if(i===3)sprite('borsello',1335,614,153);
-        if(i===5)sprite('segnali',989,604,137);
+        if(i===5&&!f('c19s3'))sprite('segnali',989,604,137);
       }
     };
   });

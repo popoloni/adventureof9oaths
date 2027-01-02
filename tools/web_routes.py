@@ -49,7 +49,10 @@ def run(browser,vol,lang,guide):
  page.on('pageerror',lambda e: errors.append(str(e)))
  page.on('request',lambda r: errors.append(r.url[:75]) if r.url.startswith(('http:','https:')) else None)
  try:
-  for i,chunk in enumerate([trace[:trace.index(None)],trace[trace.index(None)+1:]]):
+  boundaries=[-1]+[i for i,a in enumerate(trace) if a is None]+[len(trace)]
+  assert len(boundaries)>=3, 'Expected a saved-game reload'
+  for i,(before,end) in enumerate(zip(boundaries,boundaries[1:])):
+   chunk=trace[before+1:end]
    if i:page.reload(timeout=90000)
    else:page.goto(path.as_uri(),timeout=90000)
    for attempt in range(500):

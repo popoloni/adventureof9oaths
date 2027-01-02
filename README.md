@@ -2,7 +2,15 @@
 
 **[Beta 8 · Piano di evoluzione](docs/PIANO_BETA_8.md)** · Fasi 8.0–8.8, 24 aree, verifiche e registro dei lavori / Development plan and acceptance tests
 
-**Versioni dei sorgenti / Source versions** · I 7.5.2 · II e III 7.5 · IV–VII 7.4.4
+**Versioni dei sorgenti / Source versions** · Beta 8.0.1 · I–VII · `feature/beta8-0-1`
+
+**[Beta 8.0.1 · Seconda revisione e prove per volume / Second review and illustrated playtest](docs/BETA_8_0_1_REVIEW_2.md)**
+
+**[Beta 8.0.1 · Giuramenti, Marchi e prove di lettura / Oaths, Marks and playtest guide](docs/BETA_8_0_1.md)**
+
+**[Guida alla Beta 8 e prove consigliate](BETA8.md)** · [Percorsi e posizioni](docs/POSIZIONI_BETA_8.md) · [Test / Checks](.github/workflows/beta8.yml) · [SHA-256](tools/beta8_release_sha256.txt)
+
+Le note 7.x qui sotto descrivono le versioni di partenza. / The 7.x links below describe the earlier builds.
 
 **[I sette medaglioni delle copertine / Seven cover emblems](SIMBOLI.md)** · [Verifiche / Checks](.github/workflows/nono75.yml)
 
@@ -34,9 +42,9 @@ Seven standalone point-and-click games. Each book includes a prologue with an op
 
 ## Avvio / Start playing
 
-Per il volume III usa `python3 tools/package_beta7.py --nono`. Trovi lo ZIP 7.5 in `dist/nono-beta7-5/`. Per il solo volume II usa `python3 tools/package_beta7.py --romano`. Trovi lo ZIP 7.5 in `dist/romano-beta7-5/`. Per creare tutti i pacchetti usa `python3 tools/package_beta7.py`. I sette ZIP vengono scritti in `dist/saga-beta7-4/`. Per il solo volume I usa `--maree`. Trovi lo ZIP 7.5.2 in `dist/maree-beta7-5-2/`.
+Genera i sette ZIP con `python3 tools/package_beta8.py --isolate`. Li trovi in `dist/saga-beta8/`, ciascuno con il progetto iPad, il gioco per browser e le istruzioni in italiano e inglese. I link della colonna Archivio portano alle vecchie edizioni.
 
-For Book III alone, run `python3 tools/package_beta7.py --nono` for the 7.5 ZIP in `dist/nono-beta7-5/`. For Book II alone, run `python3 tools/package_beta7.py --romano`. The 7.5 ZIP is in `dist/romano-beta7-5/`. Build all seven games with `python3 tools/package_beta7.py`. Find the ZIPs in `dist/saga-beta7-4/`. Add `--maree` to build only Book I. The 7.5.2 ZIP is in `dist/maree-beta7-5-2/`.
+Run `python3 tools/package_beta8.py --isolate` to build all seven ZIPs in `dist/saga-beta8/`. Each contains the complete iPad project, the offline browser game and a bilingual guide. The last column below links to earlier releases.
 
 1. **ZIP** · Estrai l’archivio del volume scelto. Su iPad, toccalo nell’app File. / Extract the archive of your chosen volume. On iPad, tap it in Files.
 2. **iPadOS 17+** · Apri il progetto `.swiftpm` in Swift Playground e tocca ▶. Ruota l’iPad in orizzontale per ingrandire la scena. / Open the complete `.swiftpm` project in Swift Playground and tap ▶. Landscape gives you a larger play area.
@@ -74,17 +82,11 @@ For Book III alone, run `python3 tools/package_beta7.py --nono` for the 7.5 ZIP 
 
 ## Cosa cambia / What changed
 
-**II · 7.4.5** · La ricognizione di Fionn e la fuga di Einar hanno prove separate. Il comando **Borsa · Storia** apre l’inventario della partita. Consulta le [modifiche per scena](BETA745.md) per riprovare l’imboscata e la prova dell’Eco. / Fionn’s scouting and Einar’s escape track separate evidence. **Bag · Story** opens the game inventory.
+**I** · Mantieni il percorso nella Casa e sull’isola. Puoi prendere la cassa di Einar, posarla e ritrovarla sulla mappa. Le esperienze degli amici tornano nelle voci del patto. / Keep exploring the House and the island. Carry Einar’s chest and find it on the map if you put it down. The friends carry their experiences into the oath.
 
-**7.4 · II–VII** · Sei sequenze per libro seguono il gesto, le parole e lo stato degli oggetti. Il debug conserva nel log anche l’azione e il numero della battuta quando disponibili. / Six sequences per book now follow the dialogue and the state of the scene. When available, review logs include the action and current line.
+**II–VII** · Segui le frecce nella scena e tocca le stelle per osservare. La spunta indica un dettaglio già esaminato. Tocca il nome del luogo o **Pianta** per orientarti. Un passaggio chiuso spiega l’impedimento. La borsa e il taccuino ti accompagnano anche nelle deviazioni. Le sequenze sotto regia restituiscono il controllo dopo il momento decisivo.
 
-**Partita normale** · Le nuove partite cominciano dal prologo in tutti e sette i volumi. In II e III puoi riprendere una partita della 7.1 o raggiungere le prove della gola e della Casa seguendo il racconto. Da **Pausa → Movimento** puoi attivare **Moto ridotto** per togliere la camminata animata e ridurre gli effetti ambientali. La velocità del passo ha un comando separato.
-
-All seven games start at the prologue. In Books II and III you can resume a 7.1 save or reach the gorge and the House during the story. Use **Pause → Motion** to switch on **Less motion**. This changes walking and environmental animation independently of walking speed.
-
-**I** · Al porto parla con Runa e tocca la cassa. Nella borsa scegli la cassa e tocca il letto dell’ala ovest, oppure trascinala sul letto. Se la posi altrove, cerca la stella sulla mappa. / Speak to Runa, pick up the chest and use it on the bed in the west wing. The map marks its location if you set it down elsewhere.
-
-**II–VII** · Quando compare **Esplora**, scegli un’uscita, cammina sul posto e cerca i dettagli. Puoi tornare tramite **Alla storia**. Nel taccuino, **Piste e ricordi** raccoglie l’intenzione del protagonista, gli indizi e le tavole già incontrate. / Use **Explore** when available to follow local paths. **Story** returns you to the current chapter. In the journal, **Trails & memories** collects your character’s goal, clues and illustrations.
+**II–VII** · Follow arrows in the scene. Tap a star to observe a detail. A tick marks a previous observation. Tap the place name or **Map** to check your bearings. Tap a blocked exit to learn why it is closed. Keep your bag and journal on detours. Cinematic scenes return control after the decisive moment.
 
 La saga conta 227 scene registrate. I 24 percorsi locali dei seguiti contano 167 tappe, compresi luoghi rivisitati in circostanze diverse. / The 227 scene registrations include 107 scenes in Book I and 20 chapters in each sequel. The sequels feature 24 local routes with 167 stops, including places revisited under different circumstances.
 
@@ -108,7 +110,7 @@ python3 tools/build.py all
 python3 tools/build.py 02-the-last-roman
 ```
 
-To package the seven titles, run `python3 tools/package_beta7.py` with Python 3.10+. The script reopens each archive, checks the file list and CRCs, compares the contained games with the build and writes `dist/saga-beta7-4/SHA256SUMS` alongside the seven numbered ZIPs.
+To package the seven titles, run `python3 tools/package_beta8.py --isolate` with Python 3.10+. The script reopens each archive, checks the file list and CRCs, compares the contained games with the build and writes `dist/saga-beta8/SHA256SUMS` alongside the seven numbered ZIPs.
 
 ## Repository layout
 
@@ -126,6 +128,12 @@ To package the seven titles, run `python3 tools/package_beta7.py` with Python 3.
 The story and artwork are designed for this adaptation. Source manuscripts are not included. See [Editing the games](BOOKS.md) for the story formats and build instructions.
 
 ## Regression tests
+
+After building all seven games, run `bash tools/check_beta8.sh`. With a fresh `TRACES` directory the script keeps its recordings for browser and JavaScriptCore replay. See [Beta 8](BETA8.md) for the migration checks and [the workflow](.github/workflows/beta8.yml) for the Apple and browser jobs.
+
+<details>
+<summary>Historical test commands for the earlier releases</summary>
+
 
 Build all seven games first. The routes contain spoilers. The two touch suites generate 28 runs covering each title in both languages with the guide on and off. Set `TRACES` as shown to save input for the optional cross-player checks.
 
@@ -214,6 +222,8 @@ python3 tools/visual.py compare dist/reference dist/run --platform ipad
 **Limiti dei test** · I percorsi automatici verificano le azioni previste. Per valutare il movimento e la risposta al tocco serve una prova diretta su iPad con Swift Playground.
 
 **Test limits** · See [Book II · 7.4.5](BETA745.md), [Beta 7.4.4 for Books III–VII](BETA744_SERIE.md), [Beta 7.4 for Books II–VII](BETA74_SERIE.md), [Beta 7.4 for Book I](BETA74.md), the [Beta 7.3 review checks](BETA73.md) and the [Beta 7.2 checks](BETA72.md). The [Beta 7 guide](BETA7.md) and [original verification report](BETA7_TESTS.md) describe the earlier build. Automated routes do not measure branch coverage or determine how the controls and motion feel in Swift Playground on a physical iPad.
+
+</details>
 
 ## Archivio / Archive
 

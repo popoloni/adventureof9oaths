@@ -102,13 +102,22 @@
   question:t('La lana rossa ha una punta, la bianca due code. Segna il corridoio.','Red wool has one point, white wool two tails. Mark the corridor.'),
   sites:2,focusCount:2,
   draw:function(p,b){
-   a.view('focolare',[['aila',770,813,443,1]]);
+   a.view('camere744',[['aila',770,813,443,1]]);
    for(var i=0;i<2;i++){
     var x=260+i*437;
     a.caption(i?L('Famiglie','Families'):L('Feriti','Wounded'),x,315,285);
     if(p.seen&(1<<i))strip74(i,x,352,222);
    }
-   a.list(b,[['tip',t('Rossa · una punta','Red · one point'),p.focus===0],['tail',t('Bianca · due code','White · two tails'),p.focus===1],['care',t('Infermeria','Infirmary'),p.seen&1],['kin',t('Camere','Rooms'),p.seen&2]]);
+   // The strips themselves select the cloth. The openings in the picture
+   // take the second tap, so no alternate map is needed.
+   for(i=0;i<2;i++){
+     var sx=1056+i*259;
+     box(sx-115,259,230,392,16,p.focus===i?'#295558ef':'#081e2fef',p.focus===i?gold:teal,2);
+     strip74(i,sx,280,261);
+     txt(i?L('Due code','Two tails'):L('Una punta','One point'),sx,594,31,cream,'bold','center',210);
+     zone(i?'t6:tail':'t6:tip',sx-115,259,230,392);
+     zone(i?'t6:kin':'t6:care',120+i*437,280,280,339);
+   }
   },
   tap:function(p,id){
     if(id==='tip'||id==='tail')p.focus=id==='tip'?0:1;
@@ -161,8 +170,10 @@
  function loading(){return f('c12s1')?{focus:3}:S.trials6&&S.trials6.c12s1||{focus:-1};}
  function aboard(){return total(loading());}
  function ashore(p){return Math.min(2,p.focus+1);}
- var passengers=[['roles2',512,512],['roles4',1024,0],['roles2',1024,0],['roles4',1024,512]];
+ function onPier(p,i){return p.focus>0||p.focus===0&&i===(p.seen===2?1:0);}
+ var passengers=[['roles2',512,512],['roles4',1024,0],null,['roles4',1024,512]];
  function passenger(j,on,x,feet,size){
+   if(j===2)return guest801('passenger',x,feet,size,on?1:-1,on);
    var fig=passengers[j];
    if(!on)oval(x,feet-1,size*.18,4,'#200f0aa3');
    draw('save');draw('move',x,feet);draw('scale',on?1:-1,1);
@@ -173,18 +184,18 @@
  var background12=directedBackground;
  directedBackground=function(){
    background12();
-   if(S.id!=='c12'||f('c12s3'))return;
+   if(S.id!=='c12'||f('c12s2'))return;
    var p=loading(),n=total(p),removed=ashore(p),top=274-removed*7+(n-60)*2;
    draw('save');draw('clip',449,238,551,181,0);
    draw('img','carico72',452,top,540,180);
    for(var j=0;j<n-60;j++)
      passenger(j,true,[581,638,791,848][j],top+141,[109,91,116,97][j]);
-   for(j=removed;j<2;j++)a.chest(j?818:611,top+133,j?'II':'I',82);
+   for(j=0;j<2;j++)if(!onPier(p,j))a.chest(j?818:611,top+133,j?'II':'I',82);
    // Obscure the feet and the bottoms of the crates with the gunwale.
    draw('save');draw('clip',452,top+126,540,54,0);
    draw('img','carico72',452,top,540,180);draw('restore');draw('restore');
    for(j=n-60;j<4;j++)passenger(j,false,918+j*55,447-(j%2)*7,[113,95,115,106][j]);
-   for(j=0;j<removed;j++)a.chest(687+j*97,456,j?'II':'I',92);
+   for(j=0;j<2;j++)if(onPier(p,j))a.chest(687+j*97,456,j?'II':'I',92);
  };
  var oldText=dock.description7;
  dock.passengerCount=aboard;
@@ -238,7 +249,10 @@
     // Hide the legs behind the gunwale; the people have actually embarked.
     draw('save');draw('clip',52,top+177,550,tide-top-201,0);
     draw('img','carico72',-172,top,768,256);draw('restore');
-    for(j=0;j<2;j++)a.chest(j<removed?768+j*89:113+j*228,j<removed?493:rail-3,j?'II':'I',j<removed?87:91);
+    for(j=0;j<2;j++){
+      var down=onPier(p,j);
+      a.chest(down?768+j*89:113+j*228,down?493:rail-3,j?'II':'I',down?87:91);
+    }
     draw('restore');
     if(!panorama){
       a.caption(n+' / 64',163,290,177);
@@ -257,23 +271,39 @@
  };
  a.add('c12s1',t('La linea di carico','The load line'),{
   question:t('Tieni il segno rosso dello scafo sopra il pelo dell’acqua.','Keep the red mark on the hull above the water.'),
-  focusCount:4,valid7:function(p){return !p.done||p.focus===3;},
-  reset:function(){dock.tally(S);},
+  sites:2,focusCount:4,valid7:function(p){return !p.done||p.focus===3;},
+  reset:function(){dock.tally(S);world8.observe(7);},
   draw:function(p,b){
     paintLoad(p,false);
     var removed=ashore(p);
-    a.list(b,[['pair',t('Imbarca due persone','Board two people')],['unload',t('Sbarca una cassa','Unload one crate'),removed===2]]);
+    var n=total(p),measure=550-removed*14+(n-60)*5;
+    zone('t6:line',53,measure-29,473,69);
+    for(var i=0;i<2;i++)if(!onPier(p,i))
+      zone(i&&removed===0?'t6:second':'t6:unload',57+i*228,measure-137,113,106);
+    if(n<64)zone('t6:pair',567+(n-60)*49,346,204-(n-60)*49,144);
+    box(935,252,512,407,15,'#081e2fef',gold,2);
+    txt(L('Terza barca','Third boat'),1191,310,38,gold,'book','center',478);
+    txt(removed+L(' / 2 casse a terra',' / 2 crates ashore'),1191,389,33,cream,'bold','center',464);
+    txt(n+L(' / 64 a bordo',' / 64 aboard'),1191,448,33,cream,'bold','center',464);
+    txt(n===64?L('Tutti imbarcati','All aboard'):L('Tocca casse e passeggeri','Tap crates and passengers'),1191,547,29,teal,'bold','center',461);
+    txt(L('Tocca il segno rosso per leggerlo','Tap the red mark to check it'),1191,599,26,cream,'normal','center',457);
   },
   tap:function(p,id){
-    if(id==='unload'&&p.focus<1)p.focus++;
+    if(id==='line')return p.focus<0?t('La vernice sfiora l’acqua. Non c’è margine.','The paint touches the water. No margin left.'):
+      p.focus===0?t('Il segno è risalito. Una cassa è ancora sulla barca.','The mark has risen. One crate is still aboard.'):
+      t('L’acqua resta sotto il segno.','The water stays below the mark.');
+    if((id==='unload'||id==='second')&&p.focus<1){
+      p.seen=p.focus<0?(id==='second'?2:1):3;
+      p.focus++;
+    }
     if(id==='pair'){
      if(p.focus<1)return t('La corrente inclina lo scafo. Devo liberare posto anche per la seconda coppia.','The current rolls the boat. I need space for the second pair too.');
      if(p.focus<3)p.focus++;
-     dock.tally(S);
+     dock.tally(S);world8.observe(7);
     }
   },
   ready:function(p){return p.focus===3;},
-  caption:function(p){return [t('Sessanta a bordo. L’acqua è alla linea.','Sixty aboard. The water is at the line.'),t('La prima cassa è a terra. La seconda pesa altrettanto.','One crate ashore. The other weighs as much.'),t('La linea è risalita. Restano quattro persone.','The line has risen. Four people are waiting.'),t('Sessantadue. Due sono ancora sul pontile.','Sixty-two. Two people still on the jetty.'),t('Sessantaquattro. Il segno resta sopra l’acqua.','Sixty-four. The mark stays above the water.')][p.focus+1];},
+  caption:function(p){return [t('Sessanta a bordo. L’acqua è alla linea.','Sixty aboard. The water is at the line.'),t('Una cassa è a terra. L’altra pesa altrettanto.','One crate ashore. The other weighs as much.'),t('La linea è risalita. Restano quattro persone.','The line has risen. Four people are waiting.'),t('Sessantadue. Due sono ancora sul pontile.','Sixty-two. Two people still on the jetty.'),t('Sessantaquattro. Il segno resta sopra l’acqua.','Sixty-four. The mark stays above the water.')][p.focus+1];},
   hints:[t('Guarda la linea rispetto all’acqua.','Compare the mark with the water.'),t('Due casse fanno spazio per quattro.','Two crates make space for four.'),t('Sbarca due casse, poi imbarca le due coppie.','Unload both crates, then board the two pairs.')]
  });
  // A player can stand still for as long as needed at any of these moments.
@@ -294,11 +324,11 @@
  }
  // Runa directs the bucket line on the quay. The messenger sends us to
  // Sigurd, who has been cut off in the alley. Keep the two casts separate.
- storyData[12].backdrop=function(flags){return flags.c12s3?'luogo6b':'passerella';};
+ storyData[12].backdrop=function(flags){return flags.c12s2?'luogo6b':'passerella';};
  var quay=scenes.c12.setup,arrangeAlley=directPlaces;
  scenes.c12.setup=function(){
    quay();
-   if(!f('c12s3')){
+   if(!f('c12s2')){
      building=building.filter(function(q){return q.actor!=='sigurd';});
      return;
    }
@@ -310,7 +340,7 @@
  };
  directPlaces=function(group){
    arrangeAlley(group);
-   if(S.id!=='c12'||!f('c12s3'))return;
+   if(S.id!=='c12'||!f('c12s2'))return;
    group.forEach(function(q){
      if(q.id==='c12s4')q.px=639;
      if(q.actor!=='sigurd')return;

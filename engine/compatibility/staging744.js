@@ -1,11 +1,13 @@
-var fixedShot744,stageName744;
+var fixedShot744,stageName744,stagePlan801;
 // The same direction sheet is used by story, thumbnails and chapter review.
 // A cut changes the painting, not the room key stored in an older save.
 function staging744(plan){
   var L=caseL,P=casePhrase;
   function shot(){return plan.view(page().ch,S.flags);}
   function set(){return plan.cast[shot()]||[];}
-  function close(){return plan.details.includes(shot());}
+  // Story shots, thumbnails and return visits all consult this one plan.
+  stagePlan801=plan;
+  function close(){return plan.details.includes(shot())||!!(plan.focus&&plan.focus(shot(),S.flags));}
   fixedShot744=close;stageName744=function(){return shot()&&asset(shot());};
   function asset(v){return /[0-9]$/.test(v)||plan.shared.includes(v)?v:v+'744';}
   function pending(a){
@@ -52,11 +54,13 @@ function staging744(plan){
     for(var i=group.length-1;i>=0;i--){
       var q=group[i];if(!q.actor)continue;
       if(plan.talkAt&&plan.talkAt[S.id+'_'+q.actor])q.stance72=[plan.talkAt[S.id+'_'+q.actor],901];
-      var pos=positions[1+c.npc.indexOf(q.actor)];
+      if(close()&&plan.touchInFrame&&plan.touchInFrame(q))continue;
+      var part=c.npc.indexOf(q.actor),pos=positions[1+part];
       if((close()||pos===0)&&!pending(q)&&!(q.dialogue&&c.steps.includes(q.dialogue)&&available(q.dialogue))){
         group.splice(i,1);continue;
       }
-      if(!pos)continue;
+      // Someone the scene itself brings in has already been given a place.
+      if(!pos||part<0)continue;
       q.mx=Array.isArray(pos)?pos[0]:pos;
       q.foot=Array.isArray(pos)?pos[1]:846+((i%2)*27);
       q.px=q.mx+(q.mx>750?-200:200);q.py=907;
@@ -69,7 +73,7 @@ function staging744(plan){
   floorApproach=function(areas,w){
     if(w.obj&&w.obj.stance72&&!oldLayout){
       var dest=navClosest(areas,w);
-      if(places().every(function(q){return !q.actor||Math.abs(q.mx-dest.x)>=148;}))return dest;
+      if(places().every(function(q){return !q.actor||Math.abs(q.mx-dest.x)>=speakGap(dest.y)*.925;}))return dest;
     }
     return previousApproach(areas,w);
   };

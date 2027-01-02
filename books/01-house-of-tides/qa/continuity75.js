@@ -2,6 +2,7 @@
 // touch targets that both players receive. Saves from 7.4 are rebuilt with
 // the exact fields that changed, then opened as they are.
 'use strict';
+const solveLeaf801=require('../../../tools/solve801').unit;
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const assert=require('node:assert/strict');
 const source=fs.readFileSync(process.argv[2]||path.resolve(__dirname,'../../../dist/Maree.swiftpm/Resources/gioco.js'),'utf8');
@@ -10,8 +11,8 @@ const script=new vm.Script(source);
 assert(!/\bask\((?:[^,[]*[?:])?\s*'[a-z]+>/.test(source),'speaker tag in a question title');
 for(const lang of ['it','en']){
  const g=vm.createContext({persist:()=>true});script.runInContext(g);g.boot('');
- assert.equal(g.book.revision,'7.5.2');
- const drain=()=>{while(g.U.talk)g.advance(true);};
+ assert.equal(g.book.revision,'8.0.1');
+ const drain=()=>{while(g.S.leaf801||g.U.talk){if(g.S.leaf801)solveLeaf801(g);else g.advance(true);}};
  const spot=key=>g.places().find(p=>p.id===key);
  const img=key=>g.commands.filter(c=>c[0]==='img'&&c[1]===key);
  const shown=()=>g.commands.filter(c=>c[0]==='txt').map(c=>c[1]);

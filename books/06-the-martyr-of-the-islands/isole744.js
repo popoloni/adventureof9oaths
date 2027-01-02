@@ -32,6 +32,15 @@
  }
  function paint(v,o,c){
    switch(v){
+    case 'cava':
+      if(o.c17s3){
+        // The quarry wedges in the crack use the same painted wood as the inventory.
+        for(var i=0;i<3;i++){
+          draw('save');draw('move',937-i*17,403+i*72);draw('turn',-.18);
+          draw('img','reperti744',-49,-46,97,96,512,768,256,256);draw('restore');
+        }
+      }
+      break;
     case 'ferito':if(!o.c03s1)icon('itemc03s1',1380,685,113);break;
     case 'fonte74':
       draw('save');draw('move',735,887);draw('turn',.085);
@@ -68,6 +77,7 @@
   },
   inspectable:function(k){return k==='c04s3';},
   detailPoint:function(k,v){
+    if(k==='c17s4'&&v==='cava'&&S.routes8&&S.routes8.extra.bucket)return [895,477,220,330];
     if(v!=='stanza')return;
     if(k==='c04s1')return [1112,694,152,132];
     if(k==='c04s3')return [1107,806,204,120];
@@ -135,16 +145,17 @@
    c16s5:['Passa dalla porta della rimessa, in fondo.','Go out through the boathouse door at the back.'],
    c17s2:['Raccogli i cunei davanti al grande blocco.','Pick up the wedges in front of the large block.'],
    c17s3:['Seleziona i cunei, poi tocca la crepa verticale.','Select the wedges and touch the vertical crack.'],
+   c17s4:['Tocca il secchio del ragazzo e poi i cunei nella fenditura.','Touch the boy’s bucket and then the wedges in the crack.'],
    c17s5:['Scendi nel fango dove lavorano gli uomini.','Go down into the mud where the men are working.'],
    c18s3:['Prendi il discorso dal leggio a sinistra del libro.','Take the speech from the stand to the left of the book.'],
    c18s4:['Parla dalla pietra davanti ai pellegrini.','Speak from the stone before the pilgrims.'],
    c19s4:['Chiudi la cassa delle copie a destra.','Close the chest on the right.']
   },
   bridges:{
-   c01s3:['Dall’approdo salimmo alla chiesa. Accanto alla porta c’erano già i ganci per le cinture.','We climbed from the landing to the church. Hooks for the belts were already in place beside the door.','sagrato'],
+   c01s3:['Dall’approdo il sentiero saliva alla chiesa. Accanto alla porta c’erano già i ganci per le cinture.','The path from the landing climbed to the church. Hooks for the belts were already in place beside the door.','sagrato'],
    c03s3:['Tomas aprì il registro. Sulla carta la distanza fra i tre testimoni era appena un dito.','Tomas opened the record. On the map the three witnesses were barely a finger’s width apart.','tomas'],
-   c07s3:['Al primo chiarore Svan condusse Lifolf alla barca. Prima di salpare per Birsay restava il carico da controllare.','At first light Svan led Lifolf to the boat. They still had to check the cargo before sailing for Birsay.','imbarco'],
-   c09s3:['Yrsa uscì dalla navata. C’era qualcuno sotto la finestra.','Yrsa stepped out of the nave. Someone stood beneath the window.','chiesab'],
+   c07s3:['Al primo chiarore Svan indicò a Lifolf il sentiero per la barca. Prima di salpare per Birsay restava il carico da controllare.','At first light Svan showed Lifolf the path to the boat. They still had to check the cargo before sailing for Birsay.','imbarco'],
+   c09s3:['Un respiro al davanzale. Dal recinto Yrsa poteva raggiungere la finestra.','A breath by the sill. Yrsa could reach the window through the churchyard.','chiesab'],
    c11s4:['Arnald portò al Thing le deposizioni. Quel giorno si giudicavano le azioni di Harek.','Arnald took the statements to the Thing. That day Harek’s actions would be judged.','assemblea'],
    c12s1:['Runa lasciò i sacchi sul molo. Prima di presentarsi al Thing voleva mettere per iscritto un limite al comando.','Runa left the sacks on the quay. Before going to the Thing she wanted to put a limit on command in writing.','proposta'],
    c14s2:['A Wick avevo ottenuto la parola di Domnall. Per avere quella di Hallvard dovevo tornare a Kirkwall.','In Wick I had Domnall’s word. To get Hallvard’s I had to sail back to Kirkwall.','salpare'],

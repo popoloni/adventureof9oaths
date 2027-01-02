@@ -159,13 +159,7 @@
     draw('img','luoghi742',0,0,1500,750,768,92,768,384);
     // Recut shallow grooves into the ochre course revealed under the moss.
     draw('save');draw('move',203,417);draw('turn',-.152);
-    for(var i=0;i<9;i++){
-      draw('save');draw('move',i*30,3*(i%3));draw('scale',i===2||i===6?-1:1,1);
-      var cut=i===7?[-8,-10,5,13,9,-14]:[-8,11,-4,-12,8,2,-2,7];
-      line(cut,'#ebc48a8f',4.7);draw('move',-1,-1.7);line(cut,'#442917cf',3.3);
-      if(i===7)line([-7,8,9,-6],'#442917cf',3);
-      draw('restore');
-    }
+    marks801.row(120,1,31,'#362015','stone');
     draw('restore');
   }
   var story=storyDraw6;

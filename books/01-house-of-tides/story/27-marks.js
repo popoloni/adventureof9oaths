@@ -96,14 +96,14 @@ scene('reperti5',5,'archivio',562,'',[
   h(a[0],caseL(a[1],a[2]),404+343*i,459,290,280,function(){
    S.flags['giro6'+i]=(Number(f('giro6'+i))+1)%4;S.flags.scelto6=i+1;
    var descriptions=[
-    ['La cerniera è spezzata. Gira ancora.','Tre tagli e una spina. Come sul calco.','Il bordo è consumato.','Il dritto della fibbia.'],
+    ['La cerniera è spezzata. Gira ancora.','Tre tagli, un cerchio spezzato, una spina.','Il bordo è consumato.','Il dritto della fibbia.'],
     ['Forata dopo il conio.','Il bordo è liscio.','Un profilo. Nessun nome.','Un foro quadrato.'],
     ['Terra chiara.','Due tratti paralleli.','Lo smalto è scuro.','Odora ancora di fumo.']];
    note(tr(descriptions[i][(Number(f('giro6'+i))+3)%4]));
   });
  });
  h('calco6','Accosta al calco',752,729,581,158,function(){
-  if(f('scelto6')!==1||f('giro60')!==2)return say('runa>Tre tagli e una spina. Quale faccia mi stai mostrando?');
+  if(f('scelto6')!==1||f('giro60')!==2)return say('runa>Tre tagli, un cerchio spezzato, una spina. Quale faccia mi stai mostrando?');
   mark('esame');say('La fibbia ha un segno simile.|runa>Adesso prova a dirmi a chi apparteneva.','confronto5');
  });
 });
@@ -120,7 +120,18 @@ function casaPaint6(){
     var x=404+343*i;
     box(x-151,279,302,341,16,'#583925',f('scelto6')===i+1?cream:'#b08b5e',3);
     draw('save');draw('move',x,431);draw('turn',Number(f('giro6'+i))*Math.PI/2);
-    if(i===0){icon('fibbia',0,0,208);if(f('giro60')===2)rune6(-50,0);}
+    if(i===0){
+     icon('fibbia',0,0,208);
+     if(f('giro60')===2){
+       // The three incisions follow the broad brass rail above the pin.
+       draw('turn',Math.PI);
+       [1,2,3].forEach(function(n,j){
+         var cx=-40+j*34,cy=-63-j;
+         marks801.glyph(n,cx+.7,cy+1.3,25,'#ffe9a7',2.4);
+         marks801.glyph(n,cx,cy,25,'#35190a',2.1);
+       });
+     }
+    }
     if(i===1)prop74('coin',0,0,197);
     if(i===2)prop74('shard',0,0,214);
     draw('restore');txt(caseL(a[1],a[2])+'   ↻',x,572,32,cream,'book','center',246);
@@ -128,4 +139,6 @@ function casaPaint6(){
    box(462,660,580,128,15,'#eddbb6',gold,3);rune6(525,715);txt('Accosta al calco',837,724,31,ink,'book','center',362);
  }
 }
-function rune6(x,y){for(var i=0;i<3;i++)line([x+i*24,y+31,x+i*24+18,y-25],'#311e17',7);line([x+58,y-12,x+85,y+4,x+53,y+17],'#311e17',6);}
+function rune6(x,y){
+ [1,2,3].forEach(function(n,i){marks801.glyph(n,x+44*i,y,46,'#311e17',4);});
+}

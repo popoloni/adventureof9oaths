@@ -388,9 +388,8 @@ var reworded75;
   guide(17,5,['Rispondi ad Aila','Answer Aila'],['Aila è accanto al tavolo con la corda. Vuole sapere dove mettere il nome di Astrid.','Aila is by the table with the cord. She wants to know where to put Astrid’s name.']);
   guide(18,4,null,['Lucius è in cima al Vallo. Chiedigli che cosa sa davvero del primo Lucius.','Lucius is on top of the Wall. Ask him what he really knows about the first Lucius.']);
 
-  // The notebook kept the last line of a scene, with no name and no context:
-  // “Promised.” “It isn’t.” The saved line stays as it is. Reading it gives
-  // what was found out. A third column names the reader who sees that version:
+  // Each step stores its public discovery. The third column names the reader
+  // who sees the corresponding private version:
   // a secret stays with those who know it, and nobody reads about himself by
   // name.
   var opened={
@@ -428,6 +427,7 @@ var reworded75;
   };
   // 7.4 stored these last lines. Both sentences have been rewritten since.
   var oldNotes={
+    'All’alba ripartiamo. La strada a sudovest è sorvegliata. Seguendo il consiglio dell’oste prendiamo il sentiero lungo il torrente.':'7.3',
     'Fionn gira la pedina che nascondeva il messaggio. Tre tagli come sulla guaina. La rimette in tasca.':'8.4',
     'Fionn, da solo, gira la pedina. Tre incisioni come sul fodero. Chi ha fatto quel segno?':'8.4',
     'Era un argomento mio. Insopportabile.':'10.5'
@@ -435,6 +435,9 @@ var reworded75;
   Object.keys(opened).forEach(function(k){
     var p=k.split('.'),last=storyData[Number(p[0])].steps[Number(p[1])].after.split('|').pop().split('>').pop();
     oldNotes[last]=k;
+    var memo=opened[k][0][0];
+    storyData[Number(p[0])].steps[Number(p[1])].memo=memo;
+    oldNotes[memo]=k;
     opened[k].forEach(function(r){casePhrase(r[0],r[1]);});
   });
   function reading(line){
@@ -505,7 +508,13 @@ var reworded75;
     'Prende a parte una tavoletta di cera. Riconosco il nome di Runa.':
       'Lucius tira fuori una tavoletta di cera tenuta a parte. Riconosco il nome di Runa.',
     'Yrsa ha sulle ginocchia il coltello di Ketil. Svan ricostruisce il passo con dei legnetti. Faccio tre passi verso di loro.':
-      'Yrsa ha il coltello di Ketil alla cintura. Svan ricostruisce il passo con dei legnetti. Faccio tre passi verso di loro.',
+      'Yrsa ha il coltello di Ketil alla cintura. Svan ricostruisce il passo con dei legnetti.',
+    'Yrsa ha il coltello di Ketil alla cintura. Svan ricostruisce il passo con dei legnetti. Faccio tre passi verso di loro.':
+      'Yrsa ha il coltello di Ketil alla cintura. Svan ricostruisce il passo con dei legnetti.',
+    'Il mattino dopo, dalla mia parte del tavolo, vedo Lucius posare una fibbia davanti a Einar.':
+      'Il mattino dopo, dalla mia parte del tavolo, vedo Lucius posare una fibbia avvolta in un panno davanti a Einar.',
+    'Lucius riavvolge la fibbia. Einar l’ha lasciata sul tavolo.':
+      'Lucius scioglie l’involto. Einar lascia la fibbia sul tavolo.',
     'Al tramonto salgo con Lucius sul Vallo. Si siede e sposta con due mani la gamba sinistra. Della torre resta un quadrato basso.':
       'Al tramonto salgo con Lucius sul Vallo. Si siede e sposta con due mani la gamba sinistra. Di una torre, più lontano, resta solo un quadrato basso.',
     'In archivio Aila stende una corda sul pavimento. Ogni nodo è un anno. Ogni legnetto, una notizia.':

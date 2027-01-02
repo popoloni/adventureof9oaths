@@ -17,7 +17,7 @@ var house6={
  nord:['pozze','Pozze di marea','Rock pools',294,727]
 };
 var paths6=['porto salita rimessa porto','rimessa deposito cortile salita','cortile stalle baie','cortile sala cucine salita','cortile ala corridoio archivio cortile','ala sala','porto muro','ala nord cucine'];
-var entrances6={sbarco:'porto',vela:'rimessa',scorte:'porto',candela:'archivio',chiave:'cortile',orzo:'deposito',domanda:'archivio',canto:'sala',riparazione:'rimessa',carte:'archivio',ostaggio:'sala',lutto:'stalle',cortile14:'cortile',pace:'sala',cucina15:'cucine',corsa:'rimessa',prima16:'deposito',parapetto16:'rimessa',notte17:'ala',patto:'muro',uscita18:'cortile'};
+var entrances6={sbarco:'porto',cena6:'sala',vela:'rimessa',scorte:'porto',candela:'archivio',chiave:'cortile',orzo:'deposito',domanda:'archivio',canto:'sala',riparazione:'rimessa',carte:'archivio',ostaggio:'sala',lutto:'stalle',cortile14:'cortile',pace:'sala',cucina15:'cucine',corsa:'rimessa',prima16:'deposito',parapetto16:'rimessa',notte17:'ala',patto:'muro',uscita18:'cortile'};
 function here6(){return S.walk6?S.walk6.where:entrances6[S.id];}
 function open6(k,ch){return k==='archivio'?ch>=3:k==='baie'||k==='nord'?ch>=16:true;}
 function place6(k){var a=house6[k];return caseL(a[1],a[2]);}
@@ -52,9 +52,9 @@ function visit6(k){
  S.x=loc?loc.x:k==='ala'&&S.id==='sbarco'?246:490;S.y=loc?loc.y:840;S.facing=loc?loc.facing:1;S.loose=loc?loc.loose:[];
  if(S.room==='ala')settleFeet(false);
  U.walk=U.reach=U.context=null;U.until=U.reveal=U.stage=U.perform=U.distance=0;U.entered=T;U.selected='';
- if(k==='salita'&&page().ch===1&&!f('salita6')){
+ if(k==='salita'&&S.id==='sbarco'&&!f('salita6')){
   mark('salita6');say('runa>In cortile trovi la sala. Per dormire, cerca la porta a ovest.|E per mangiare?|runa>Cerca il rumore.');
- }else if(k==='baie'&&!f('baie6')){
+ }else if(k==='baie'&&!f('baie6')&&S.id!=='cortile14'&&!awaiting75().includes('sigurd')){
   mark('baie6','Dall’alto le due punte di roccia sono unite. Dal mare sembravano due isole.');
   say('sigurd>Bruni conosce questa strada meglio di me.|Da qui vedo tre baie. Credevo fossero due isole.|sigurd>Se divento jarl vedrò ogni barca partire. Ma come faccio a salirci?');
  }else save();
@@ -84,6 +84,25 @@ function houseSigns6(){
    line([x+w/2-30,909,x+w/2-20,919,x+w/2-30,929],gold,3);
  });
 }
+// The painted door and its large navigation label use the same route.
+// These are centres in scene coordinates, clear of the cargo and the bed.
+var doors8={
+ porto:[['salita',790,321,190,130]],
+ salita:[['cortile',1050,272,195,131]],
+ cortile:[['sala',750,491,172,174],['ala',1200,381,172,130],['salita',192,489,168,173]],
+ sala:[['cortile',140,470,140,237]],
+ ala:[['corridoio',145,420,145,243]],
+ corridoio:[['ala',438,461,162,183]]
+};
+function thresholds8(key){
+ if(U.selected&&U.selected!=='cassa6')return;
+ var list=pathsFrom6(key);
+ (doors8[key]||[]).forEach(function(d){
+   var k=d[0];
+   if(list.includes(k))h('soglia8_'+k,place6(k),d[1],d[2],d[3],d[4],
+     function(){visit6(k);},has('cassa6')?'cassa6':'');
+ });
+}
 function homeData6(){
  var key=here6(),ch=page().ch,late=ch>=14,first=S.id==='sbarco',hold=chestAt6()==='mano';
  var list=pathsFrom6(key);
@@ -92,6 +111,7 @@ function homeData6(){
   h('vai_'+k,place6(k),pos[0],919,pos[1],88,function(){visit6(k);},hold?'cassa6':'');
  });
  if(first&&!f('letto6'))chestTarget6(key,hold);
+ thresholds8(key);
  if(key==='porto'){
   if(first)n('runa',805,753,function(){
    if(!f('accolto6')){
@@ -116,7 +136,7 @@ function homeData6(){
   });
   if(ch<17)n('haldor',558,724,'haldor>Chi vuole qualcosa da me sceglie sempre l’ora in cui ho il pane in mano.');
  }else if(key==='ala'){
-  n('sigurd',949,790,late?'sigurd>A volte mi manca addirittura il rumore che fai salendo a letto.':'sigurd>La cassa va ai piedi del letto. Attento alla trave, qui sotto è bassa.');
+  if(S.id!=='cortile14')n('sigurd',949,790,late?'sigurd>A volte mi manca addirittura il rumore che fai salendo a letto.':'sigurd>La cassa va ai piedi del letto. Attento alla trave, qui sotto è bassa.');
   var bed=bedBounds74;
   h('lettoOvest','Giaciglio',bed.x+bed.w/2,bed.y+bed.h/2,bed.w,bed.h,function(k){
    if(first&&hold){
@@ -135,13 +155,16 @@ function homeData6(){
  }else if(key==='cucine'){
    n('lifolf',751,777,late?'lifolf>Ho lasciato il pane per cinque. Se tornano in quattro aspetto il quinto.':'lifolf>Un pesce per due. E se siete dispari, io sono il sesto.');
  }else if(key==='stalle'||key==='baie'){
-   n('sigurd',950,746,f('baie6')?'sigurd>Immagina che io parta. Al ritorno, chi mi chiederà di raccontare la verità?':'sigurd>Da qui si può salire alle tre baie quando Torsten ci lascia liberi.');
+   if(S.id==='cortile14'){
+    if(key==='stalle')n('sigurd',811,761,function(){enter('lutto');});
+   }else n('sigurd',950,746,f('baie6')?'sigurd>Immagina che io parta. Al ritorno, chi mi chiederà di raccontare la verità?':'sigurd>Da qui si può salire alle tre baie quando Torsten ci lascia liberi.');
  }else if(key==='nord'){
    h('vetri','Vetri di mare',492,791,421,138,earn('vetro6','Da piccolo credevo che il vetro crescesse fra le alghe.|yrsa>Mio padre diceva che erano pezzi di cielo. Preferisco la sua versione.'));
    n('yrsa',995,727,'yrsa>Se ascolti la risacca da qui sembra che canti sempre la seconda strofa.');
    n('fionn',1295,770,'fionn>Da bambino aspettavo mia madre fra queste pozze. Non queste. Erano uguali.');
    n('aila',294,724,'aila>Una conchiglia rotta. Oggi la tengo senza disegnarla.');
  }else if(key==='archivio'||key==='corridoio'){
+   if(key==='corridoio'&&f('luce'))doorLight8(true);
    h('archi6','Lato della porta',1068,492,293,505,function(){
     if(f('paura'))mark('misura6');
     say(f('paura')?'Misuro fino al fianco della porta. Questa misura esterna è più lunga di tre passi.':'Su questo lato le dita di molti hanno lucidato la pietra.');
@@ -220,7 +243,10 @@ var noHouseRewind6=rewind;
 rewind=function(ch){delete S.walk6;noHouseRewind6(ch);};
 task=function(){return touring6()?houseGoals6():originalHouse6.task();};
 objective=function(){return touring6()&&S.assist!=='classic'?tr(task()[1]):originalHouse6.objective();};
+// Old saves already on a detour must always be able to return.
+function stay8(){return !S.walk6&&(S.id==='lutto'&&f('vicino')||S.id==='patto'&&f('regola'));}
 caseHUD=function(){
+ if(stay8())return;
  if(!entrances6[S.id]||book.closeups.includes(S.room))return originalHouse6.hud();
  if(U.walk||U.reach)return;
  ribbon('casa6',caseL('Mappa','Map')+' · '+place6(here6()),1151,74,367,79,false);
@@ -228,6 +254,7 @@ caseHUD=function(){
 };
 casePanel=function(){if(U.caseView==='mappa6')return map6();originalHouse6.panel();};
 caseClick=function(id){
+ if(stay8()&&id&&(id==='casa6'||id.indexOf('viaggio6:')===0))return true;
  if(id==='casa6'){caseOpen();U.caseView='mappa6';return true;}
  if(id&&id.indexOf('viaggio6:')===0){visit6(id.slice(9));return true;}
  return originalHouse6.click(id);
@@ -241,6 +268,7 @@ scene('cena6',1,'sala',506,
   ['','Il posto di Sigurd','Tocca Sigurd a destra.']],function(){
  n('runa',307,753,'runa>In questa Casa mangerete lo stesso pane, farete gli stessi turni e verrete puniti per le stesse stupidaggini.');
  n('haldor',765,716,earn('cenno6','haldor>Fate posto al figlio di Astrid.|n>Solo allora Sigurd si sedette.'));
+ thresholds8('sala');
  n('sigurd',1075,746,function(){
   if(!f('cenno6'))return say('sigurd>Aspetta che ci guardi.');
   say('Mangiate sempre quando ve lo dice lui?|sigurd>Io sempre.|runa>Einar, domani dopo il remo vieni a trovarmi. Si tratta di tua madre.','vela');

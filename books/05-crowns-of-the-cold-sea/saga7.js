@@ -26,8 +26,8 @@
      stage(p.focus===1?'cortile':'canto744','yrsa');draw('restore');
      if(p.seen&1)banner(459,298,766,l('Tavola  ·  Sigurd sa il prezzo del giorno dopo.','Table  ·  Sigurd knows the price of the day after.'));
      if(p.seen&2)banner(459,611,766,l('Cortile  ·  Leif sa il volto, Sigurd il prezzo.','Yard  ·  Leif knows the face, Sigurd the price.'));
-     choice(b,'table',t('Alla tavola','At the table'),0,p.focus===0);
-     choice(b,'yard',t('Esci in cortile','Out to the yard'),1,p.focus===1);
+     choice(b,'table',t('Ricorda la tavolata','Recall the table'),0,p.focus===0);
+     choice(b,'yard',t('Ascolta il cortile','Listen in the yard'),1,p.focus===1);
      if(p.seen===3){
        choice(b,'face',t('Sembra più generoso','He seems more generous'),2,p.focus===2);
        choice(b,'margin',t('Sembra fare solo i conti','He just counts the cost'),3,p.focus===3);

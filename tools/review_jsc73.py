@@ -67,6 +67,10 @@ function reviewExport73(filename,data,lang){
      var entry=JSON.parse(savedDiary).notes.slice(-1)[0];
      check(entry.context.includes(id)&&entry.context.includes('x=750, y=500'),'context');
      if(book.series)check(entry.context.includes(book.revision+' / 0'+book.volume+' / '+id),'book and chapter reference');
+     if(book.beta===8&&book.series){
+       var details=world8.context();
+       check(details.length>=2&&details.every(s=>entry.context.includes(s)),'missing route context');
+     }
      debug('note');reviewCancel73();show();checkpoint();
      if(!n){
        tap('menu');tap('saves');tap('save:1');

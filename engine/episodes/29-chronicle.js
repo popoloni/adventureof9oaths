@@ -78,7 +78,7 @@ function fieldDraw6(){
  wrap(intention6(),66).forEach(function(l,j){txt(l,235,227+j*39,34,cream,'italic','left',1170);});
  line([70,312,1430,312],'#ac8954',2);
  var placesGoal=typeof exploreGoal6==='function'?exploreGoal6():'';
- if(!notes.length)notes=[{title:caseL('Primi passi','First steps'),body:placesGoal||caseL('Qui ritroverò ciò che scopro con Esplora. Le scene illustrate si aggiungono quando le vivo.','Here I will find clues from Explore. Illustrated memories appear as I live through them.')}];
+ if(!notes.length)notes=[{title:caseL('Primi passi','First steps'),body:placesGoal||caseL('Qui ritroverò gli indizi raccolti sul posto. Le scene illustrate si aggiungono quando le vivo.','Here I will find clues from the places I visit. Illustrated memories appear as I live through them.')}];
  notes.slice(pos,pos+2).forEach(function(q,i){
    var y=373+151*i;
    txt(q.title,80,y,30,gold,'book','left',1050);

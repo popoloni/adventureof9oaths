@@ -83,6 +83,7 @@ function play(source, files, volume, lang, guided) {
     frame();
   }
   function read() {
+    require('./solve801')(g,button,Number(!guided));
     for (let i = 0; g.U.talk; i++) {
       assert(i < 48, 'Dialogue loop');
       const d = g.U.talk;
@@ -93,6 +94,7 @@ function play(source, files, volume, lang, guided) {
       else twoFingers(true);
       assert(g.U.talk !== d || d.index > j, 'Dialogue did not advance');
       require('./puzzle-route.js').funeral(g,button);
+      require('./solve801')(g,button,Number(!guided));
     }
   }
   function arrive() {
@@ -135,6 +137,19 @@ function play(source, files, volume, lang, guided) {
     }
     return null;
   }
+  function navigate(step) {
+    for(let n=0;n<15;n++){
+      const r=g.world8?.current();
+      if(!r?.away)return;
+      const path=g.world8.route(r,r.home,false);
+      assert(path?.length>1,'No route '+r.a.id+': '+r.d.at+' to '+r.home);
+      button('w8:go:'+path[1]); arrive();
+      assert.equal(r.d.at,path[1],'Blocked route '+step.flag);
+      if(g.U.finding8)button('w8:done');
+      if(g.U.talk) read();
+    }
+    assert.fail('Navigation loop '+step.flag);
+  }
   function world(step) {
     const obj = g.places().find(p => p.id === step.id);
     assert(obj, 'No hotspot ' + step.id);
@@ -164,6 +179,21 @@ function play(source, files, volume, lang, guided) {
     }
     arrive();
     require('./puzzle-route.js')(g,button);
+  }
+  // Check a two-answer save in its own session. An open question retains
+  // the old wording and indices until the player tries again.
+  function legacyPair() {
+    const old=JSON.parse(auto), c=old.resume.choice;
+    assert.equal(c.source.kind,'action');
+    assert.equal(c.options.length,3);
+    c.options.pop();
+    const h=vm.createContext({persist:()=>true});
+    source.runInContext(h);
+    assert(h.boot(JSON.stringify(old)));
+    h.frame(0);
+    h.play();
+    assert.equal(h.U.choices?.title,c.title);
+    assert.deepEqual(JSON.parse(JSON.stringify(h.U.choices.options)),c.options);
   }
   function saveAndReload() {
     const before = JSON.parse(auto);
@@ -257,20 +287,49 @@ function play(source, files, volume, lang, guided) {
         assert(!g.U.panel && !g.U.choices && !g.U.talk);
         assert(!g.S.flags[step.flag]);
         assert(g.S.bag.length <= 4, 'Bag capacity exceeded');
+        if (+volume===4 && step.flag==='c13s4'){
+          button('w8:see:6'); arrive(); if(g.U.finding8)button('w8:done');
+        }
+        if (+volume===3 && step.flag==='c15s3'){
+          for(const j of [1,4,5]){
+            button('w8:go:'+j); arrive();
+          }
+          button('w8:see:5'); arrive(); button('w8:done');
+          assert(g.world8.extra().six && !g.S.flags.c15s3);
+        }
+        navigate(step);
         if (step.kind === '&') combine(step);
         else world(step);
+        if (+volume===6 && step.flag==='c17s4'||+volume===4 && step.flag==='c13s1')world(step);
+        if (+volume===4 && step.flag==='c13s4'){world(step);world(step);}
+        if (+volume===2 && ['c08s2','c07s3'].includes(step.flag) && g.U.choices && step.kind!=='='){
+          saveAndReload();
+          button('pick:0');
+        }
         if (step.kind === '=') {
           assert.equal(g.U.choices?.title, step.question);
-          assert.equal(g.U.choices.options.length, 2);
-          if (!restored) saveAndReload();
+          const extended = ['','','c15s5','c16s5','c15s3','c07s3','c02s4','c07s5'][+volume] === step.flag;
+          assert.equal(step.options.length, extended ? 3 : 2);
+          if (extended) legacyPair();
+          if (!restored || extended) saveAndReload();
+          assert.deepEqual(Array.from(g.U.choices.options, o => o[0]), Array.from(step.options));
           if (!guided) {
-            button('pick:' + (1 - step.right));
-            assert(!g.S.flags[step.flag], 'Wrong answer advanced the story');
-            assert(g.U.talk, 'No response for wrong answer');
-            read();
-            assert.equal(g.S.id, chapter.id);
-            if (!g.U.choices) world(step);
-            assert.equal(g.U.choices?.title, step.question, 'Failed to retry');
+            const replies = new Set();
+            for (let i=0; i<step.options.length; i++) {
+              if (i===step.right) continue;
+              button('pick:' + i);
+              assert(!g.S.flags[step.flag], 'Wrong answer advanced the story');
+              assert(g.U.talk, 'No response for wrong answer');
+              const line=g.U.talk.lines[0];
+              assert.equal(line.join('>'), step.wrongByOption?.[i] || step.wrong);
+              assert(!replies.has(line[1]), 'Two wrong answers got the same reply');
+              replies.add(line[1]);
+              read();
+              assert.equal(g.S.id, chapter.id);
+              if (!g.U.choices) world(step);
+              assert.equal(g.U.choices?.title, step.question, 'Failed to retry');
+              assert.equal(g.U.choices.options.length,step.options.length);
+            }
           }
           button('pick:' + step.right);
           questions++;

@@ -62,8 +62,10 @@ function inscription(){
     var y=301+95*i;txt(phrase,809,y+3,73,'#ffd598c5','book','center',819);
     txt(phrase,808,y,73,'#281908','book','center',819);
    });
-   for(var k=0;k<9;k++){var x=550+65*k,y=497+k%3*3;
-    line([x+3,y,x-5,y+47],'#d2af79',6);line([x,y,x-8,y+46],'#211514',6-k%3);if(k%2===0)line([x-9,y+8,x+4,y+19],'#442612',4);}
+   marks801.row(810,515,67,'#281b14','stone');
+   // The ninth has a second blade edge. A chip cuts across the third.
+   marks801.glyph(9,1081,514,59,'#452519c8',2);
+   line([654,519,670,530,679,528],'#d3b47e',3);
    draw('restore');
  }
  if(hand&&U.selected==='lume'&&!U.panel&&!all)oval(hand.x,hand.y,111,127,'#ffc07533');
@@ -84,7 +86,7 @@ function scenery(){
  sceneItems();
  caseDirections();
  if(S.room==='camera')inscription();
- if(S.id==='riparazione'&&f('p8asse'))line([1157,555,1160,533,1170,524,1187,519],'#d2af77',4);
+ if(S.id==='riparazione'&&f('p8asse'))marks801.plank();
  // The tutorial pulse in 19-guida.js is the only marker for the loose stone.
  if(S.id==='domanda'||S.id==='confronto5')table74();
  if(S.id==='assenza')box(0,0,1500,1000,0,'#0e273960');

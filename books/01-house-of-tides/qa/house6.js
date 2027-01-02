@@ -1,4 +1,5 @@
 'use strict';
+const solveLeaf801=require('../../../tools/solve801').unit;
 // Run full narrative twice. Exercise all the available paths beginning at
 // each chapter hub, without preselecting any answer or teleporting past a lock.
 const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
@@ -8,7 +9,7 @@ const route=require('./rotta.json');
 for (const language of ['it','en']){
  const g=vm.createContext({persist:()=>true});script.runInContext(g);
  let trips=0,origins=new Set(),captured=[],time=0,pairs=0;
- function finish(){while(g.U.talk)g.advance(true);}
+ function finish(){while(g.S.leaf801||g.U.talk){if(g.S.leaf801)solveLeaf801(g);else g.advance(true);}}
  function load(raw){assert(g.boot(raw));g.play();time=0;}
  function button(id){
   g.frame(time+=80);const r=g.targets.find(q=>q.id===id);

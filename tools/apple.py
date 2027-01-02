@@ -95,7 +95,7 @@ def new_ipad(*, prefer_standard=False):
 def build(src, binary, sdk, arch, workspace):
     sources = []
     probe_editor = sdk == "iphonesimulator" and src.stem == "UltimoRomano" and (
-        json.loads((src/"Resources"/"book.json").read_text()).get("revision") in ("7.4.6","7.5"))
+        json.loads((src/"Resources"/"book.json").read_text()).get("revision") in ("7.4.6","7.5","8.0","8.0.1"))
     for path in sorted(src.glob("*.swift")):
         if path.name == "Package.swift":
             # AppleProductTypes is resolved by Playgrounds. Syntax-check
@@ -161,6 +161,8 @@ def test_one(device, info, app, ident, capture=None):
     if samples and info.get("series"):
         report.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(Path(samples)/(name+".json"), report.parent/"checkpoints74.json")
+        if info.get("beta")==8:
+            shutil.copyfile(Path(samples)/(name+".routes8.json"), report.parent/"routes8.json")
     progress = report.with_suffix(".progress")
     frames = data/"Documents"/"frames"
     if capture:
@@ -188,16 +190,24 @@ def test_one(device, info, app, ident, capture=None):
             raise RuntimeError(f"No iPad Simulator report from {name} after {stage}")
         result = json.loads(report.read_bytes())
         print(name, result, flush=True)
-        if info.get("volume") == 2 and info.get("revision") in ("7.4.6","7.5") and not result.get("editor746"):
+        if info.get("volume") == 2 and info.get("revision") in ("7.4.6","7.5","8.0","8.0.1") and not result.get("editor746"):
             raise RuntimeError(f"Native comment editor check failed: {result}")
+        if not result.get("ok"):
+            raise RuntimeError(f"Native probe failed in {name}: {result.get('error', result)}")
+        if info.get("volume") == 6 and info.get("revision") == "8.0.1" and not result.get("wick801"):
+            raise RuntimeError("Missing Wick letter and wide shot check")
         if info.get("walkAtlas74") and result.get("walkFrames74") != (120 if capture else 60):
             raise RuntimeError(f"Missing native walking frames for {name}: {result}")
         if samples and info.get("series") and result.get("restored74") != 12:
             raise RuntimeError(f"Missing bilingual scene or review checks for {name}: {result}")
+        if samples and info.get("beta")==8 and info.get("series"):
+            expected_maps = {2:12, 3:6, 4:6, 5:8, 6:8, 7:8}[info["volume"]]
+            if result.get("maps8") != expected_maps:
+                raise RuntimeError(f"Missing route samples for {name}: {result}")
         if not result["ok"] or result["storage"] != info["storage"]:
             raise RuntimeError(f"Simulator failure for {name}: {result}")
         expected = 20 if info.get("series") else 33
-        if info.get("volume") == 1 and info.get("beta") in (6, 7):
+        if info.get("volume") == 1 and info.get("beta") in (6, 7, 8):
             # Count the actual scene registrations independently of Swift.
             script = ROOT / "dist" / (name + ".swiftpm") / "Resources" / "gioco.js"
             count = "const g={};require('vm').runInNewContext(require('fs').readFileSync(process.argv[1],'utf8'),g);console.log(new Set(g.buildList).size)"
@@ -292,6 +302,8 @@ def main():
     subset.add_argument("--pilots", action="store_true", help="Run only volumes II and III")
     subset.add_argument("--nono", action="store_true", help="Run only Volume III")
     subset.add_argument("--romano", action="store_true", help="Run only Volume II")
+    subset.add_argument("--books", nargs="+", type=int, choices=range(1,8),
+                        help="Build and test just these book numbers")
     args = parser.parse_args()
     if args.capture and (args.only == "device" or (args.capture/"ipad").exists()):
         parser.error("--capture requires the simulator and a fresh destination")
@@ -300,6 +312,8 @@ def main():
     manifests = sorted((ROOT/"books").glob("*/book.json"))
     if len(manifests) != 7:
         raise RuntimeError("Expected seven volumes")
+    if args.books:
+        manifests = [manifests[i-1] for i in sorted(set(args.books))]
     if args.sequels:
         manifests = manifests[1:]
     if args.pilots:

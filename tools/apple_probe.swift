@@ -154,6 +154,36 @@ enum AppleProbe {
                         try resumed.drawFrame(157, with: graphics, capture: capture ?
                             frames.appendingPathComponent(key + "-play.png") : nil)
                         if probeStride {
+                            // Wick opens on the letter. Keep both close-ups
+                            // free of actors, then test Fionn on the same floor
+                            // when Domnall and Fionn come back into view.
+                            if try resumed.evaluate("book.volume===6 && book.revision==='8.0.1' && S.id==='c14'").toBool() {
+                                for n in 0..<2 {
+                                    let insert = try resumed.evaluate("""
+                                        fixedShot744() && stageName744()==='wick744' &&
+                                        currentStep().flag==='c14s\(n)' &&
+                                        !commands.some(c=>c[0]==='img' && (c[1]==='act6'||c[1]==='ospiti744'))
+                                        """)
+                                    try verify(insert.toBool(), "Unexpected cast over the Wick letter")
+                                    let read = try resumed.evaluate("""
+                                        (function(){
+                                            const step=currentStep();
+                                            if(step.need && !S.bag.includes(step.need))return false;
+                                            performStep(step,step.need||'');
+                                            for(let i=0;i<20 && U.talk;i++)advance(true);
+                                            return !U.talk && f(step.flag);
+                                        })()
+                                        """)
+                                    try verify(read.toBool(), "Unable to inspect the letter at Wick")
+                                    try resumed.drawFrame(158.0 + Double(n), with: graphics)
+                                }
+                                let wide = try resumed.evaluate("""
+                                    !fixedShot744() && currentStep().flag==='c14s2' &&
+                                    ['act6','ospiti744'].every(k=>commands.some(c=>c[0]==='img' && c[1]===k))
+                                    """)
+                                try verify(wide.toBool(), "Missing Fionn or Domnall after the letter")
+                                report["wick801"] = true
+                            }
                             _ = try resumed.evaluate("depart(S.x>750?300:1150,S.y)")
                             for t in [247.0, 337.0, 427.0] {
                                 try resumed.drawFrame(t, with: graphics)
@@ -204,7 +234,7 @@ enum AppleProbe {
                  for(var i=0;i<plates6.length;i++){
                     extra.push("panel('field6');U.fieldSlide6="+i);
                  }
-                 for(var a of expeditions6.areas){
+                 for(var a of book.beta===8?[]:expeditions6.areas){
                     // This stop opens only between two actions, never at chapter entry.
                     // Play the lesson before probing the map, without setting any flags.
                     if(book.volume===2 && a.id==='canale'){
@@ -226,6 +256,9 @@ enum AppleProbe {
                    if(book.volume===4&&k==='c09s2')return;
                    var start = "enter('"+k.slice(0,3)+"');U.talk=U.choices=null;";
                    start += "var qaStep=episode().steps.find(function(s){return s.flag==='"+k+"'});";
+                   // Some panels are now only reachable by restoring a 7.x
+                   // save. Check their render path with an open legacy cursor.
+                   if(book.beta===8)start += "S.trials6={};S.trials6[qaStep.flag]=trialFresh6();";
                    start += "if(!trialStart6(qaStep,qaStep.need))throw Error('Trial');";
                    trialsByStep6[k].pages.forEach(function(_,j) {
                      // In 'Twelve copies' the second panel depends on the courier's route.
@@ -248,6 +281,36 @@ enum AppleProbe {
                 }
                 try progress("Additional screen \(i + 1)/\(extraCount)")
                 await Task.yield()
+            }
+            // Walkable neighbourhoods are now part of normal play.
+            // Reopen real touch checkpoints and tap the native map control.
+            let routes = folder.appendingPathComponent("routes8.json")
+            if FileManager.default.fileExists(atPath: routes.path) {
+                let pairs = try JSONDecoder().decode([[String]].self, from: Data(contentsOf: routes))
+                let expectedMaps = Int(try resumed.evaluate("2 * expeditions6.areas.length").toInt32())
+                try verify(pairs.count == expectedMaps, "Missing map samples")
+                for (i, pair) in pairs.enumerated() {
+                    let literal = String(decoding: try JSONEncoder().encode(pair), as: UTF8.self)
+                    let valid = try resumed.evaluate("""
+                        (function(pair){
+                          if(!boot(pair[1]))return false;
+                          play();
+                          var r=world8.current();
+                          return !!r && r.a.id===pair[0] && U.mode==='play' && !U.panel && !S.explore6.active;
+                        })(\(literal))
+                        """)
+                    try verify(valid.toBool(), "Route unavailable at sample \(i)")
+                    try resumed.drawFrame(550, with: graphics)
+                    try resumed.tap("w8:map", at: 570)
+                    try resumed.drawFrame(670, with: graphics)
+                    try resumed.tap("w8:close", at: 720)
+                    try resumed.drawFrame(810, with: graphics)
+                    let closed = try resumed.evaluate("!U.panel && !!world8.current()")
+                    try verify(closed.toBool(), "Map failed to close")
+                    try progress("Local map \(i + 1)/\(pairs.count)")
+                    await Task.yield()
+                }
+                report["maps8"] = pairs.count
             }
             // Exercise the playable detours and restore mid-action in JavaScriptCore.
             let pilot = try resumed.evaluate("book.beta===7 && (book.volume===2 || book.volume===3)")

@@ -67,6 +67,7 @@
       return;
     }
   }
+  expeditions6.areas[2].wrap8=sleeve;
   hero=function(points){
     var start=commands.length;drawHero(points);
     if(S.id==='c13'&&f('c13s3'))sleeve(start);

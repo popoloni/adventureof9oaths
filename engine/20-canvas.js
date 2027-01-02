@@ -8,7 +8,19 @@ function box(x,y,w,h,r,c,s,l){draw('box',x,y,w,h,r,c,s||null,l||0);}
 function oval(x,y,w,h,c,s,l){draw('oval',x,y,w,h,c,s||null,l||0);}
 function poly(a,c,s,l){draw('poly',a,c,s||null,l||0,true);}
 function line(a,c,l){draw('poly',a,null,c,l,false);}
-function txt(s,x,y,size,c,style,align,max){draw('txt',tr(s),x,y,size,c||ink,style||'bold',align||'center',max||1400);}
+// Pass UTF-16 offsets to both renderers, including the second finché on
+// the same line. Layout, hit targets and transcript text remain unchanged.
+function txt(s,x,y,size,c,style,align,max){
+ var text=tr(s),color=c||ink;
+ draw('txt',text,x,y,size,color,style||'bold',align||'center',max||1400);
+ if(!/finché|until/i.test(text))return;
+ var re=/(?:^|[^a-zà-ÿ])(finché|until)(?![a-zà-ÿ])/ig,match,spans=[];
+ while((match=re.exec(text)))spans.push([re.lastIndex-match[1].length,match[1].length]);
+ if(spans.length){
+   var light=parseInt(color.slice(1,3),16)+parseInt(color.slice(3,5),16)>300;
+   commands[commands.length-1].push(light?'#93ebdb':'#006765',spans);
+ }
+}
 function zone(id,x,y,w,h){targets.push({id:id,x:x,y:y,w:w,h:h});}
 // The race in book I is the only time the split board and pennant exist.
 function raceDeck72(){

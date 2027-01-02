@@ -1,7 +1,7 @@
 {
   "id": "07-the-last-oath",
   "volume": 7,
-  "beta": 7,
+  "beta": 8,
   "name": "L’ultimo giuramento",
   "edition": "The Last Oath",
   "package": "UltimoGiuramento",
@@ -78,7 +78,7 @@
     "THE LAST",
     "OATH"
   ],
-  "revision": "7.4.4",
+  "revision": "8.0.1",
   "stride": true,
   "walkAtlas74": true
 }

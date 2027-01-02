@@ -1,4 +1,13 @@
-# Editing the seven games · Beta 7.2
+# Editing the seven games · Beta 8.0
+
+## Beta 8.0
+
+The seven manifests use `beta: 8` and `revision: "8.0"`. Build one game with `python3 tools/build.py 02-the-last-roman` or all seven archives with `python3 tools/package_beta8.py --isolate`. Keep the old storage keys, scene IDs, story flags and the [area and site indices](docs/POSIZIONI_BETA_8.md). The sections below this one document earlier releases.
+
+- Book I keeps its own room layout, journal and scene selection. See [47-percorsi8.js](books/01-house-of-tides/story/47-percorsi8.js) and [the route tests](books/01-house-of-tides/qa/percorsi8.js).
+- For II–VII, start with the book’s `explore.js` definitions and `mondo8.js` rules. [routes.js](engine/world/routes.js) handles movement, observations, barriers, the map and returns. A home site is the location of the current narrative action. Match it to the floor and the background at this step. An optional observation must keep the mandatory step available.
+- When editing an exit, test the reverse direction, a blocked attempt, the position after a reload and the return to the next action. When moving a character, retry any overlapping choices from the earlier build. Keep the objects, the speakers and the path to each interaction in sync.
+- After changing the route, capture fresh traces from the built games and run `node tools/review_seeds73.js "$TRACES" dist` to refresh chapter entries. Rebuild, run `bash tools/check_beta8.sh`, then compare the ZIP digests. Update `tools/beta8_release_sha256.txt` only from tested archives. See [the reproduction notes](BETA8.md#verifiche).
 
 ## Beta 7.2
 

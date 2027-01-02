@@ -9,7 +9,7 @@ module.exports = [
  ['i_imbarco','prua','',null],['isola','scafo','',1],
  ['i_conca','via_i_muro','',null],['i_muro','nicchia','',null],
  ['i_muro','aila','filo',1],['i_muro','buche','',1],['i_muro','via_i_cappella','',null],
- ['i_cappella','croce','',1],['i_cappella','pianta','',null],
+ ['i_cappella','croce','',null],['i_cappella','pianta','',null],
  ['i_mappa','ruota7','',null],['i_mappa','segna_i_muro','',null],['i_mappa','torna','',null],
  ['i_cappella','via_i_riparo','',null],['i_riparo','fionn','',1],
  ['i_riparo','via_i_gradoni','',null],['i_gradoni','vedetta','',null],['i_gradoni','solco','',null],
@@ -32,6 +32,7 @@ module.exports = [
 // back, corrects the attribution on the ground, misses Fionn's rehearsal,
 // takes another way out and rejects the buckle only after reaching for it.
 if(require.main===module){
+ const solveLeaf801=require('../../../tools/solve801').unit;
  const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
  const assert=require('node:assert/strict');
  const src=fs.readFileSync(process.argv[2]||path.resolve(__dirname,'../../../dist/Maree.swiftpm/Resources/gioco.js'),'utf8');
@@ -48,7 +49,7 @@ if(require.main===module){
    ['sotto','marchi','',null],['sotto','varco','',null],['i_soglia','via_i_muro','',null],
    ['i_muro','nicchia','',null],['i_muro','pianta','',null],['i_mappa','segna_i_soglia','',null],
    ['i_mappa','torna','',null],['i_muro','via_i_conca','',null],['i_conca','via_i_muro','',null],
-   ['i_muro','via_i_cappella','',null],['i_cappella','croce','',1],['i_cappella','profilo','',1],
+   ['i_muro','via_i_cappella','',null],['i_cappella','croce','',null],['i_cappella','profilo','',1],
    ['i_cappella','aila','filo',0],['i_cappella','aila','filo',1],['i_cappella','via_i_soglia','',null],
    ['i_soglia','via_sotto','',null],['sotto','marchi','',0],['i_soglia','via_sotto','',null],
    ['sotto','marchi','',1],['i_eco','voce','',null],['sotto','sigurd','',1],
@@ -72,7 +73,7 @@ if(require.main===module){
      assert(g.validStory(g.S));assert(g.boot(raw));g.play();g.paint();count++;
    }
    function drain(){
-     while(g.U.talk){g.frame(g.T+130);reload();g.advance(lang==='en');}
+     while(g.U.talk||g.S.leaf801){if(g.S.leaf801){reload();solveLeaf801(g);continue;}g.frame(g.T+130);reload();g.advance(lang==='en');}
      g.paint();
    }
    g.boot('');g.U.mode='play';g.S.lang=lang;g.enter('partenza');drain();

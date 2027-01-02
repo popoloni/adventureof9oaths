@@ -11,7 +11,8 @@
     var d=U.talk;
     if(d){
       var k=d.step74||d.storyKey6,j=d.index;
-      if(k==='c12s2'&&j===7)return panel(0,57);
+      // The confrontation still falls three lines from the end on a 7.x resume.
+      if(k==='c12s2'&&j===d.lines.length-3)return panel(0,57);
       if(k==='c14s4'&&j>=3&&j<=5)return panel(768,59);
       if(k==='c18s5'&&j>=1&&j<=3)return panel(0,547);
       if(k==='c19s3'&&!j)return panel(768,548);

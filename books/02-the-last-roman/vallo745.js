@@ -256,8 +256,9 @@
         if(j!==1)break;
         return show('archivio744',[['lucius',442,883,501,1],['einar',682,914,456,-1],['aila',939,893,444,-1]]);
       case 'c11s0':
-        if(j<2)return show('archivio744',[['lucius',442,883,501,1],['einar',682,914,456,-1],['aila',939,893,444,-1]]);
-        if(j===5)return plate('trave',0);
+        // Water arrives after the exchange on the register on both old and new saves.
+        if(j<2||j>=5&&j<d.lines.length-1)return show('archivio744',[['lucius',442,883,501,1],['einar',682,914,456,-1],['aila',939,893,444,-1]]);
+        if(j===d.lines.length-1)return plate('trave',0);
         break;
       case 'c11s5':
         if(j===2)return plate('pagine');

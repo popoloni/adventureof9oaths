@@ -102,7 +102,7 @@
     c06s2:'lettere',c06s3:'lettere',c08s0:'custodia',c08x0:'custodia',
     c09s2:'direzioni',c09s4:'orcadi',c11s0:'fascicolo',c11s1:'fascicolo',
     c12s4:'fuga',c16s1:'fili',c16s2:'fili',c16s3:'fili',
-    c18s1:'gesso',c19s2:'oriente',c19s3:'oriente',c19s4:'oriente'
+    c18s1:'gesso'
   };
   storyDraw6=function(){
     var d=U.talk;if(!d)return drawBefore();
@@ -116,7 +116,7 @@
     if(k==='c04s1'&&j===1)return plate('nozze');
     if(k==='c04s5'&&j===0)return plate('testimoni');
     if(k==='c04x0')return !j?plate('birra',49):castAt('sala',[['einar',468,908,397,1],['yrsa',756,896,395,-1]]);
-    if(k==='c06'&&j===1)return castAt('stanza',[['einar',250,885,393,1],['sigurd',546,907,417,1],['fionn',894,891,401,-1],['aila',1137,895,396,-1]]);
+    if(k==='c06'&&j===1)return castAt('conti744',[['einar',250,885,393,1],['sigurd',546,907,417,1],['fionn',894,891,401,-1],['aila',1137,895,396,-1]]);
     if(k==='c06s5'&&j===2)return castAt('sala',[['yrsa',235,891,413,1],['einar',845,875,401,-1],['aila',1100,900,413,-1],['fionn',1335,887,393,-1]]);
     if(k==='c07s2'&&j<2)return castAt('sala',[['aila',328,904,402,1],['fionn',766,913,402,-1],['einar',1044,880,397,-1],['yrsa',1320,864,378,-1]]);
     if(k==='c07s5'&&S.trials6&&S.trials6.c07s5){

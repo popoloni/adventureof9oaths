@@ -1,8 +1,8 @@
 # Beta 8 · Un solo mondo per storia ed esplorazione
 
-**Stato del piano** · Da implementare. Verifica iniziale del 2 gennaio 2027 sul [codice dei sette volumi con i medaglioni](https://github.com/popoloni/adventureof9oaths/tree/7cf068f4bbb8ae53d1d15b7d5341784e37de3f69). Per il II vale la [Beta 7.5 della PR 3](https://github.com/popoloni/adventureof9oaths/pull/3), verificata sulla [revisione 1be4d98](https://github.com/popoloni/adventureof9oaths/blob/1be4d98355ee9c0598577b1940b9fe0f9bb43ebc/BETA75_II.md). Il documento contiene anticipazioni fino all’epilogo del VII.
+**Stato del piano** · Fasi 8.0–8.8 riunite nella [Beta 8.0](../BETA8.md) sul branch `feature/beta8-saga`. I segni di spunta indicano gli interventi realizzati. Le prove con lettori su iPad fisico restano aperte. Le indicazioni «Oggi» nelle schede originali descrivono il punto di partenza della 7.x. Verifica iniziale del 2 gennaio 2027 sul [codice dei sette volumi con i medaglioni](https://github.com/popoloni/adventureof9oaths/tree/7cf068f4bbb8ae53d1d15b7d5341784e37de3f69). Per il II vale la [Beta 7.5 della PR 3](https://github.com/popoloni/adventureof9oaths/pull/3), verificata sulla [revisione 1be4d98](https://github.com/popoloni/adventureof9oaths/blob/1be4d98355ee9c0598577b1940b9fe0f9bb43ebc/BETA75_II.md). Il documento contiene anticipazioni fino all’epilogo del VII.
 
-**Da dove ripartire** · Aprire la scheda 8.0.1 e preparare i salvataggi di controllo. La prima versione da far giocare su iPad è la **8.1 del volume II, capitoli 7 e 8**. Prima di estendere il lavoro, verificare se il giocatore ritrova da solo, sotto i dardi, un passaggio visto il giorno prima.
+**Da dove ripartire** · [Registro delle verifiche](#registro) e [guida ai sette ZIP](../BETA8.md). Nel II giocare dal capitolo 7 all’8 nella stessa partita. Osservare se il giocatore ritrova da solo, sotto i dardi, un passaggio visto il giorno prima. Conservare il log e il racconto del giocatore anche se arriva al funerale senza richiedere aiuto.
 
 [Sequenza delle versioni](#sequenza) · [Regole comuni](#regole) · [8.0 Motore](#motore) · [8.1 Prototipo](#prototipo) · [8.2–8.7 Sviluppo](#sviluppo) · [Schede dei 24 percorsi](#schede) · [8.8 Volume I](#primo) · [Verifiche e consegna](#consegna)
 
@@ -58,14 +58,14 @@ Il giocatore deve poter dire «Ho capito perché devo andare lì, ho riconosciut
 
 Oggi [30-explore.js](../engine/episodes/30-explore.js) mantiene un percorso laterale in `S.explore6.paths`. Un’osservazione aggiorna la visita e gli indizi locali. Il seguito può richiamare un’azione della storia già disponibile. Nel II [bag74.js](../books/02-the-last-roman/bag74.js) riapre la borsa tornando alla storia. Esistono già scorciatoie, stanze variabili e osservazioni persistenti. Conservare questi risultati durante la sostituzione del pannello.
 
-- [ ] **8.0.1 · Congelare il riferimento.** Costruire e conservare i sette ZIP, gli identificatori di salvataggio, i percorsi guidati e liberi IT/EN, le tavole e i log esportati. Dal gioco compilato censire per ogni sito anche le modifiche successive a `explore.js`. Annotare condizioni di apertura, autore, oggetti e passi di trama. Produrre una tabella di corrispondenza per i 167 punti.
-- [ ] **8.0.2 · Definire i luoghi.** Separare identità stabile del luogo, stato temporale, punto di ingresso e inquadratura. Ogni uscita ha destinazione, ritorno, eventuale impedimento visibile e condizione di riapertura. Classificare i siti come ambiente percorribile, dettaglio, ricostruzione o momento sotto regia. Provare due ingressi e un’uscita bloccata nello stesso ambiente.
-- [ ] **8.0.3 · Unificare l’azione.** Fare arrivare tocco, trascinamento, incontro e scelta alla medesima regola in [10-story.js](../engine/episodes/10-story.js). Prima verificare posizione, oggetto e conoscenza. Poi raggiungere il bersaglio e applicare l’effetto una volta. Disegnare da quello stato in [20-stage.js](../engine/episodes/20-stage.js) e misurare il piano di cammino in [21-floor.js](../engine/episodes/21-floor.js). Il secondo tocco descrive ciò che è cambiato.
-- [ ] **8.0.4 · Borsa e diario.** Definire per ciascun oggetto chi lo possiede e dove può essere posato, prestato, consumato o recuperato. Introdurre osservazioni private e riferite, fonte e confronto. Riaprire la borsa e il diario senza perdere luogo, selezione o direzione. Verificare che un compagno non conosca una nota mai condivisa.
-- [ ] **8.0.5 · Regia e ritorno.** Per ciascuna sequenza stabilire evento iniziale, inquadrature, personaggi, ultima azione irreversibile e primo fotogramma giocabile. Integrare [cronaca](../engine/episodes/29-chronicle.js) e [prove](../engine/episodes/32-trials.js). Provare lettura intera, salto e ripresa alla singola battuta. Un Eco conserva un contesto e un ritorno propri.
-- [ ] **8.0.6 · Compatibilità.** Conservare gli identificatori di capitolo, azione e archivio. Mappare coppia area e indice verso luogo e fase. Trasferire visite, osservazioni e autore solo quando esistono. Un vecchio `solved` conserva la deduzione senza eseguire azioni narrative. Riprendere un vecchio pannello nella posizione valida più vicina e spiegare eventuali porte già chiuse. Conservare una copia del salvataggio originale prima della conversione.
-- [ ] **8.0.7 · Debug e strumenti.** Aggiornare [ripresa](../engine/00-runtime.js), [revisione](../engine/review/review73.js) e [registro](../engine/review/diary73.js). Aggiungere luogo, fase, provenienza, obiettivo, autore dell’indizio, oggetto selezionato e identificatore dell’ultimo gesto ai commenti. Separare i progressi di prova. Il debug resta spento al lancio. Rigenerare gli ingressi da partite concluse, senza fabbricare oggetti o segnali di avanzamento.
-- [ ] **8.0.8 · Confronto.** Abilitare il nuovo comportamento per singola area in sviluppo. Una sola versione è giocabile per area. Verificare con i percorsi di controllo che gli altri libri e i capitoli ancora da convertire conservino i loro eventi. Quando l’ultimo percorso è migrato, togliere la vecchia interfaccia mantenendo il lettore dei salvataggi.
+- [x] **8.0.1 · Congelare il riferimento.** Costruire e conservare i sette ZIP, gli identificatori di salvataggio, i percorsi guidati e liberi IT/EN, le tavole e i log esportati. Dal gioco compilato censire per ogni sito anche le modifiche successive a `explore.js`. Annotare condizioni di apertura, autore, oggetti e passi di trama. Produrre una tabella di corrispondenza per i 167 punti.
+- [x] **8.0.2 · Definire i luoghi.** Separare identità stabile del luogo, stato temporale, punto di ingresso e inquadratura. Ogni uscita ha destinazione, ritorno, eventuale impedimento visibile e condizione di riapertura. Classificare i siti come ambiente percorribile, dettaglio, ricostruzione o momento sotto regia. Provare due ingressi e un’uscita bloccata nello stesso ambiente.
+- [x] **8.0.3 · Unificare l’azione.** Fare arrivare tocco, trascinamento, incontro e scelta alla medesima regola in [10-story.js](../engine/episodes/10-story.js). Prima verificare posizione, oggetto e conoscenza. Poi raggiungere il bersaglio e applicare l’effetto una volta. Disegnare da quello stato in [20-stage.js](../engine/episodes/20-stage.js) e misurare il piano di cammino in [21-floor.js](../engine/episodes/21-floor.js). Il secondo tocco descrive ciò che è cambiato.
+- [x] **8.0.4 · Borsa e diario.** Definire per ciascun oggetto chi lo possiede e dove può essere posato, prestato, consumato o recuperato. Introdurre osservazioni private e riferite, fonte e confronto. Riaprire la borsa e il diario senza perdere luogo, selezione o direzione. Verificare che un compagno non conosca una nota mai condivisa.
+- [x] **8.0.5 · Regia e ritorno.** Per ciascuna sequenza stabilire evento iniziale, inquadrature, personaggi, ultima azione irreversibile e primo fotogramma giocabile. Integrare [cronaca](../engine/episodes/29-chronicle.js) e [prove](../engine/episodes/32-trials.js). Provare lettura intera, salto e ripresa alla singola battuta. Un Eco conserva un contesto e un ritorno propri.
+- [x] **8.0.6 · Compatibilità.** Conservare gli identificatori di capitolo, azione e archivio. Mappare coppia area e indice verso luogo e fase. Trasferire visite, osservazioni e autore solo quando esistono. Un vecchio `solved` conserva la deduzione senza eseguire azioni narrative. Riprendere un vecchio pannello nella posizione valida più vicina e spiegare eventuali porte già chiuse. Conservare una copia del salvataggio originale prima della conversione.
+- [x] **8.0.7 · Debug e strumenti.** Aggiornare [ripresa](../engine/00-runtime.js), [revisione](../engine/review/review73.js) e [registro](../engine/review/diary73.js). Aggiungere luogo, fase, provenienza, obiettivo, autore dell’indizio, oggetto selezionato e identificatore dell’ultimo gesto ai commenti. Separare i progressi di prova. Il debug resta spento al lancio. Rigenerare gli ingressi da partite concluse, senza fabbricare oggetti o segnali di avanzamento.
+- [x] **8.0.8 · Confronto.** Abilitare il nuovo comportamento per singola area in sviluppo. Una sola versione è giocabile per area. Verificare con i percorsi di controllo che gli altri libri e i capitoli ancora da convertire conservino i loro eventi. Quando l’ultimo percorso è migrato, togliere la vecchia interfaccia mantenendo il lettore dei salvataggi.
 
 **Esito minimo** · Dal tavolo alla porta e ritorno, una prova osservata, una pedina raccolta e un salvataggio a metà cammino. L’oggetto esiste una volta sola. Interazione e ripresa funzionano sia con tocco sia con trascinamento, con guida disattivata e senza aprire una modalità parallela.
 
@@ -119,14 +119,14 @@ Ogni sotto-passo comprende testo IT/EN, attori, tavole, punti attivi, cambi di s
 
 ### 8.2 · Completare il II
 
-- [ ] **8.2.1** Collegare molo, cortile e stalle. Percorrere l’arrivo del messo e l’indagine senza confondere le due giornate.
-- [ ] **8.2.2** Integrare cappella, ago, fodera e rimessa. Mostrare sulla superficie di lavoro dove finiscono i sassolini. Conservare il prologo romano e il primo enigma sotterraneo. Verificare che ogni oggetto richiesto sia riconoscibile prima dell’istruzione.
-- [ ] **8.2.3** Sostituire le cinque posizioni del secondo canale con osservazioni sullo stesso tratto di mare. Provare partenza diretta e lettura autonoma della corrente.
-- [ ] **8.2.4** Rendere il carro di Caithness una piccola indagine tra fattoria e strada. Collegare costo, decisione di Aila e soccorso. Riattraversare i capitoli 7–8 con il salvataggio ottenuto dal 6.
-- [ ] **8.2.5** Vallo, capitoli 9–11. Scoprire il percorso dell’acqua prima di cambiare fisicamente il deflusso. Distinguere il luogo dell’Eco, l’archivio e la grata.
-- [ ] **8.2.6** Vallo, capitoli 12–15. Consentire confronti tra reperti, rapporti e testimoni al banco. Annotare sulla carta cosa è osservato e cosa è una lettura incerta.
-- [ ] **8.2.7** Vallo, capitoli 16–18. Rendere percorribile la salita con Lucius, proteggere il colloquio privato e verificare deposito, uscita ed epilogo. Controllare la zoppia anche dopo una ripresa.
-- [ ] **8.2.8** Collaudo del II completo in entrambe le lingue con e senza guida. Includere il caricamento delle decisioni in sospeso e la ripresa al funerale. Produrre lo ZIP del II e annotare i problemi di orientamento residui.
+- [x] **8.2.1** Collegare molo, cortile e stalle. Percorrere l’arrivo del messo e l’indagine senza confondere le due giornate.
+- [x] **8.2.2** Integrare cappella, ago, fodera e rimessa. Mostrare sulla superficie di lavoro dove finiscono i sassolini. Conservare il prologo romano e il primo enigma sotterraneo. Verificare che ogni oggetto richiesto sia riconoscibile prima dell’istruzione.
+- [x] **8.2.3** Sostituire le cinque posizioni del secondo canale con osservazioni sullo stesso tratto di mare. Provare partenza diretta e lettura autonoma della corrente.
+- [x] **8.2.4** Rendere il carro di Caithness una piccola indagine tra fattoria e strada. Collegare costo, decisione di Aila e soccorso. Riattraversare i capitoli 7–8 con il salvataggio ottenuto dal 6.
+- [x] **8.2.5** Vallo, capitoli 9–11. Scoprire il percorso dell’acqua prima di cambiare fisicamente il deflusso. Distinguere il luogo dell’Eco, l’archivio e la grata.
+- [x] **8.2.6** Vallo, capitoli 12–15. Consentire confronti tra reperti, rapporti e testimoni al banco. Annotare sulla carta cosa è osservato e cosa è una lettura incerta.
+- [x] **8.2.7** Vallo, capitoli 16–18. Rendere percorribile la salita con Lucius, proteggere il colloquio privato e verificare deposito, uscita ed epilogo. Controllare la zoppia anche dopo una ripresa.
+- [x] **8.2.8** Collaudo del II completo in entrambe le lingue con e senza guida. Includere il caricamento delle decisioni in sospeso e la ripresa al funerale. Produrre lo ZIP del II e annotare i problemi di orientamento residui.
 
 **Controlli di continuità specifici della 7.5 del II**
 
@@ -142,41 +142,41 @@ In inglese verificare la coerenza di *Custodian*, *bolt*, *scabbard*, *religious
 
 ### 8.3 · III, conoscere la Casa prima di perderla
 
-- [ ] **8.3.1** Capitoli 1–8. Casa quotidiana, percorsi verso le cucine e il cancello, libertà di osservare prima dell’urgenza. Salvaguardare la sacca, il nastro e la distinzione tra Niall e Lucius.
-- [ ] **8.3.2** Capitoli 9–10. Carta di Astrid e sopralluogo nei tumuli. Conservare le due deduzioni diverse della 7.5. Separare ciò che appare sulla carta da ciò che si tocca sull’isola.
-- [ ] **8.3.3** Capitoli 11–13. Dare continuità ad archivio e camera dello jarl. A Dublino seguire la circolazione di una notizia attraverso persone e luoghi. La fasciatura resta al braccio di Fionn.
-- [ ] **8.3.4** Capitoli 14–15. Riutilizzare i percorsi imparati, cambiando concretamente il passaggio per fumo e ingombri. Si guida il gruppo nella Casa. La pianta può ricordare il percorso senza riproporre la soluzione su una seconda griglia.
-- [ ] **8.3.5** Capitoli 16–18 ed epilogo. Mostrare le conseguenze negli stessi ambienti. Provare evacuazione con e senza sopralluogo precedente, poi ricostruzione e congedo. Consegnare III.
+- [x] **8.3.1** Capitoli 1–8. Casa quotidiana, percorsi verso le cucine e il cancello, libertà di osservare prima dell’urgenza. Salvaguardare la sacca, il nastro e la distinzione tra Niall e Lucius.
+- [x] **8.3.2** Capitoli 9–10. Carta di Astrid e sopralluogo nei tumuli. Conservare le due deduzioni diverse della 7.5. Separare ciò che appare sulla carta da ciò che si tocca sull’isola.
+- [x] **8.3.3** Capitoli 11–13. Dare continuità ad archivio e camera dello jarl. A Dublino seguire la circolazione di una notizia attraverso persone e luoghi. La fasciatura resta al braccio di Fionn.
+- [x] **8.3.4** Capitoli 14–15. Riutilizzare i percorsi imparati, cambiando concretamente il passaggio per fumo e ingombri. Si guida il gruppo nella Casa. La pianta può ricordare il percorso senza riproporre la soluzione su una seconda griglia.
+- [x] **8.3.5** Capitoli 16–18 ed epilogo. Mostrare le conseguenze negli stessi ambienti. Provare evacuazione con e senza sopralluogo precedente, poi ricostruzione e congedo. Consegnare III.
 
 ### 8.4 · IV, riconoscere una città che cambia
 
-- [ ] **8.4.1** Preparare la geografia comune del quartiere. Contrassegnare le soglie degli interni distinti. Preservare il prologo e la scala di Lin Yue e Shen.
-- [ ] **8.4.2** Collegare calco, misure e confronti all’arco. Verificare i percorsi alternativi fino alla Camera. Proteggere il viaggio dell’11.
-- [ ] **8.4.3** Riaprire il quartiere nel tempo di Yue. Far funzionare la pista dei rivetti e quella della luce anche separatamente. Dopo il cambio di stagione eliminare gli accessi anacronistici.
-- [ ] **8.4.4** Passare alle Orcadi. Fare spazio alla madre di Tovi attraverso il movimento del gruppo. Provare il ritorno senza aver scoperto ogni dettaglio di Costantinopoli. Consegnare IV.
+- [x] **8.4.1** Preparare la geografia comune del quartiere. Contrassegnare le soglie degli interni distinti. Preservare il prologo e la scala di Lin Yue e Shen.
+- [x] **8.4.2** Collegare calco, misure e confronti all’arco. Verificare i percorsi alternativi fino alla Camera. Proteggere il viaggio dell’11.
+- [x] **8.4.3** Riaprire il quartiere nel tempo di Yue. Far funzionare la pista dei rivetti e quella della luce anche separatamente. Dopo il cambio di stagione eliminare gli accessi anacronistici.
+- [x] **8.4.4** Passare alle Orcadi. Fare spazio alla madre di Tovi attraverso il movimento del gruppo. Provare il ritorno senza aver scoperto ogni dettaglio di Costantinopoli. Consegnare IV.
 
 ### 8.5 · V, distinguere persone, voci e numeri
 
-- [ ] **8.5.1** Definire chi ha udito una notizia e chi la ripete. Conservare separatamente il testo ascoltato, quello cambiato e le inferenze del personaggio.
-- [ ] **8.5.2** Capitolo 4. Costruire il sopralluogo ai pascoli. Percorrere la sorgente dai due lati prima e dopo il patto.
-- [ ] **8.5.3** Capitoli 5–16. Inseguire le parole della strofa e le persone in coda. Proteggere la scena di Astrid. Verificare le uscite dopo l’incendio.
-- [ ] **8.5.4** Capitoli 17–18. Contare a bordo, verificare sul ruolo, ritornare alla passerella e vedere l’ordine eseguito. Separare i conteggi dalla validità delle copie.
-- [ ] **8.5.5** Epilogo. Rendere leggibili le sovrapposizioni delle vele da prua e da poppa. Ripetere l’osservazione invertendo l’ordine. Consegnare V.
+- [x] **8.5.1** Definire chi ha udito una notizia e chi la ripete. Conservare separatamente il testo ascoltato, quello cambiato e le inferenze del personaggio.
+- [x] **8.5.2** Capitolo 4. Costruire il sopralluogo ai pascoli. Percorrere la sorgente dai due lati prima e dopo il patto.
+- [x] **8.5.3** Capitoli 5–16. Inseguire le parole della strofa e le persone in coda. Proteggere la scena di Astrid. Verificare le uscite dopo l’incendio.
+- [x] **8.5.4** Capitoli 17–18. Contare a bordo, verificare sul ruolo, ritornare alla passerella e vedere l’ordine eseguito. Separare i conteggi dalla validità delle copie.
+- [x] **8.5.5** Epilogo. Rendere leggibili le sovrapposizioni delle vele da prua e da poppa. Ripetere l’osservazione invertendo l’ordine. Consegnare V.
 
 ### 8.6 · VI, distinguere una voce da una testimonianza
 
-- [ ] **8.6.1** Disporre Egilsay, i due accessi alla sala e il telo. Conservare chi è effettivamente presente nel soccorso.
-- [ ] **8.6.2** Costruire la casa sorvegliata con oggetti e rumori locali. Restituire il controllo soltanto fuori dalla sequenza della morte di Leif.
-- [ ] **8.6.3** Ricostruire le deposizioni con Einar. Consentire il confronto delle distanze con le fonti. Separare la ricostruzione dalla possibilità fisica di tornare sul posto.
-- [ ] **8.6.4** Distinguere interno ed esterno a Birsay. Far ascoltare Lifolf prima della correzione della strofa. Rendere accessibile il respiro anche con audio spento.
-- [ ] **8.6.5** Collegare conti, trasporto e lavoro materiale a Kirkwall. Mostrare il tragitto per la cava. Riaprire il piazzale dopo la processione senza cancellarne le conseguenze. Consegnare VI.
+- [x] **8.6.1** Disporre Egilsay, i due accessi alla sala e il telo. Conservare chi è effettivamente presente nel soccorso.
+- [x] **8.6.2** Costruire la casa sorvegliata con oggetti e rumori locali. Restituire il controllo soltanto fuori dalla sequenza della morte di Leif.
+- [x] **8.6.3** Ricostruire le deposizioni con Einar. Consentire il confronto delle distanze con le fonti. Separare la ricostruzione dalla possibilità fisica di tornare sul posto.
+- [x] **8.6.4** Distinguere interno ed esterno a Birsay. Far ascoltare Lifolf prima della correzione della strofa. Rendere accessibile il respiro anche con audio spento.
+- [x] **8.6.5** Collegare conti, trasporto e lavoro materiale a Kirkwall. Mostrare il tragitto per la cava. Riaprire il piazzale dopo la processione senza cancellarne le conseguenze. Consegnare VI.
 
 ### 8.7 · VII, far contare ciò che resta
 
-- [ ] **8.7.1** Visitare Kirkwall prima della crisi. Sbloccare il confronto delle varianti soltanto quando il ritaglio è disponibile.
-- [ ] **8.7.2** Usare gli stessi riferimenti durante l’evacuazione. Unificare corde, elenco dei civili, carico e scarico. Proteggere l’azione di Svan nel vicolo.
-- [ ] **8.7.3** Nel Vallo far leggere l’uscita con mano, pietra, aria e luce. Dopo il crollo, verificare che neppure mappa e caricamento riaprano la via. Conservare le andature di Lucius e Shen.
-- [ ] **8.7.4** Al mulino riconciliare casse e registro. Rendere comprensibile la pagina rimasta bianca. I capitoli 15–19 mantengono le loro pause e la conclusione al muretto. Consegnare VII.
+- [x] **8.7.1** Visitare Kirkwall prima della crisi. Sbloccare il confronto delle varianti soltanto quando il ritaglio è disponibile.
+- [x] **8.7.2** Usare gli stessi riferimenti durante l’evacuazione. Unificare corde, elenco dei civili, carico e scarico. Proteggere l’azione di Svan nel vicolo.
+- [x] **8.7.3** Nel Vallo far leggere l’uscita con mano, pietra, aria e luce. Dopo il crollo, verificare che neppure mappa e caricamento riaprano la via. Conservare le andature di Lucius e Shen.
+- [x] **8.7.4** Al mulino riconciliare casse e registro. Rendere comprensibile la pagina rimasta bianca. I capitoli 15–19 mantengono le loro pause e la conclusione al muretto. Consegnare VII.
 
 <a id="schede"></a>
 
@@ -427,10 +427,12 @@ Prima di tornare sul muro verificare nella scena o nel diario cosa ciascuno mett
 
 ### Chiusura della serie
 
-- [ ] **8.8.11 · Prima candidata.** Preparare il pacchettizzatore della 8 affiancandolo a [quello della 7](../tools/package_beta7.py). Costruire i sette giochi isolatamente e insieme. Confrontare i file a parità di sorgente. Distribuire per ciascun libro progetto Swift Playgrounds, HTML autonomo e guida IT/EN. Aggiornare versioni, changelog, riferimenti del debug e SHA-256.
-- [ ] **8.8.12 · Regressione completa.** Registrare almeno 28 percorsi completi, sette volumi per due lingue e due livelli di guida. Aggiungere le varianti delle 24 aree e gli otto casi del prototipo. Verificare tutti gli ingressi di revisione. I 227 attuali sono il riferimento minimo da mappare e preservare anche se si suddivide una scena.
-- [ ] **8.8.13 · Seconda candidata se necessaria.** Ordinare le segnalazioni per rischio di blocco, perdita dei salvataggi, anticipazione narrativa, errore di gesto e finitura visiva. Correggere, rigiocare i casi segnalati e ripetere le verifiche comuni se cambia il motore. Non considerare conclusa una fase con percorsi senza uscita, indizi irraggiungibili o oggetti duplicati.
-- [ ] **8.8.14 · Consegna.** Consegnare i sette ZIP verificati, gli esiti con collegamenti alle esecuzioni e le eventuali limitazioni. Aggiornare la guida per proseguire una partita e per esportare le note. Il consolidamento su `main` e la release seguono la decisione di pubblicazione.
+- [x] **8.8.11 · Prima candidata.** Preparare il pacchettizzatore della 8 affiancandolo a [quello della 7](../tools/package_beta7.py). Costruire i sette giochi isolatamente e insieme. Confrontare i file a parità di sorgente. Distribuire per ciascun libro progetto Swift Playgrounds, HTML autonomo e guida IT/EN. Aggiornare versioni, changelog, riferimenti del debug e SHA-256.
+- [x] **8.8.12 · Regressione completa.** Registrare almeno 28 percorsi completi, sette volumi per due lingue e due livelli di guida. Aggiungere le varianti delle 24 aree e gli otto casi del prototipo. Verificare tutti gli ingressi di revisione. I 227 attuali sono il riferimento minimo da mappare e preservare anche se si suddivide una scena.
+- [x] **8.8.13 · Seconda candidata se necessaria.** Ordinare le segnalazioni per rischio di blocco, perdita dei salvataggi, anticipazione narrativa, errore di gesto e finitura visiva. Correggere, rigiocare i casi segnalati e ripetere le verifiche comuni se cambia il motore. Non considerare conclusa una fase con percorsi senza uscita, indizi irraggiungibili o oggetti duplicati.
+- [x] **8.8.14 · Consegna.** Consegnare i sette ZIP verificati, gli esiti con collegamenti alle esecuzioni e le eventuali limitazioni. Aggiornare la guida per proseguire una partita e per esportare le note. Il consolidamento su `main` e la release seguono la decisione di pubblicazione.
+
+<a id="registro"></a>
 
 ### Registro da aggiornare a ogni ripresa
 
@@ -438,8 +440,21 @@ Per ogni passo annotare **da fare**, **in corso**, **da provare**, **verificato*
 
 | Passo | Stato | Ultimo riscontro | Prossima azione |
 |---|---|---|---|
-| Base 7.x | Censita | [Sorgenti](https://github.com/popoloni/adventureof9oaths/commit/7cf068f4bbb8ae53d1d15b7d5341784e37de3f69) · [Verifiche di partenza](https://github.com/popoloni/adventureof9oaths/actions/runs/53219141404) | Conservare i salvataggi e i percorsi della base |
-| 8.0.1 | Da fare | Inventario delle aree in questo documento | Associare ogni indice a un luogo, una fase e un caso di prova |
-| 8.1 | Da fare | Prototipo e matrice A–E descritti sopra | Iniziare dopo la verifica di 8.0.8 |
+| Base 7.x | Censita | [a5ad566](https://github.com/popoloni/adventureof9oaths/commit/a5ad566a75b077675cf8746943714727aa0ff274) · [Posizioni e chiavi degli archivi](POSIZIONI_BETA_8.md) | Riferimento per la replica delle migrazioni |
+| 8.0.1–8 | Implementato | [60fa8ec](https://github.com/popoloni/adventureof9oaths/commit/60fa8ec26dbfa10987b276a78da7ca5195f5379e) · [b006e9c](https://github.com/popoloni/adventureof9oaths/commit/b006e9ceaeab8e27bfe377af5e62dacd5f5d2c84) · [Movimento, confronti e lettura dei vecchi percorsi](../engine/world/routes.js) | Ripetere [world8](../tools/world8.js) dopo ogni modifica di una soglia |
+| 8.1.1–8 | Implementato | [bbfefc1](https://github.com/popoloni/adventureof9oaths/commit/bbfefc123b680b5fc612a2c8161f7ec4eb1c4451) · [Casi A–H](../tools/romano8.js) e [salvataggi della 7.4.6 e della 7.5](../tools/upgrade74.js) | Raccogliere le motivazioni delle scelte sotto tiro |
+| 8.1.9 | Da provare su dispositivo | Il prototipo del II è incluso nella consegna di tutti i volumi richiesta per questo ramo | Due lettori, guida attiva e disattiva, senza spiegare la via |
+| 8.2.1–8 | Implementato | [II](../books/02-the-last-roman/mondo8.js) · [Controlli sui testi del II](../tools/romano75.js) e [quattro partite](../tools/partite75.js) | Verificare che ogni punto di vista sia chiaro senza aiuti |
+| 8.3.1–5 | Implementato | [29b2e5c](https://github.com/popoloni/adventureof9oaths/commit/29b2e5ccd4a1c286c431265285e05c583b056501) · [III](../books/03-the-ninth-oath/mondo8.js) · [Due percorsi di soccorso](../books/03-the-ninth-oath/qa/assedio75.js) | Osservare il primo rientro alle cucine |
+| 8.4.1–4 | Implementato | [20a14ec](https://github.com/popoloni/adventureof9oaths/commit/20a14ec4de37d8cad8ab856c405766275747446b) · [IV](../tools/oriente8.js) · [07fc792](https://github.com/popoloni/adventureof9oaths/commit/07fc7921c8cd37b13f7a6a08d06784a1d141e805) | Controllare se il percorso alternativo è riconoscibile senza la pianta |
+| 8.5.1–5 | Implementato | [0408d4a](https://github.com/popoloni/adventureof9oaths/commit/0408d4a4718778912a6d47b32d905ac88316d4ed) · [V](../books/05-crowns-of-the-cold-sea/mondo8.js) · [a69cacb](https://github.com/popoloni/adventureof9oaths/commit/a69cacbbc916d3ed373dbed0b51728dffa64f1c5) | Confrontare i conteggi dalle due estremità del ponte |
+| 8.6.1–5 | Implementato | [VI](../books/06-the-martyr-of-the-islands/mondo8.js) · [Prove delle isole](../tools/isole8.js) | Chiedere chi ha sentito e chi ha visto |
+| 8.7.1–4 | Implementato | [VII](../books/07-the-last-oath/mondo8.js) · [Prove delle isole](../tools/isole8.js) | Provare la lettura del carico e della via chiusa |
+| 8.8.1–10 | Implementato | [96713fb](https://github.com/popoloni/adventureof9oaths/commit/96713fbf497a439b461e5e04b08eb02b9dee9129) · [I](../books/01-house-of-tides/qa/percorsi8.js) · [Varianti finali](../books/01-house-of-tides/qa/epilogo752.js) | Raccogliere il racconto dei cinque gesti del patto |
+| 8.8.11–12 | Verifiche automatiche | [06b9c78](https://github.com/popoloni/adventureof9oaths/commit/06b9c784297f6d03e939d934ae8a35a6e77a35f1) · [Pacchetti](../tools/package_beta8.py) · [28 percorsi e regressioni](../tools/check_beta8.sh) · [227 accessi](../tools/review_seeds73.js) | Ripetere le prove in caso di variazioni |
+| 8.8.13 | Correzioni verificate in locale e su GitHub | [1327c5d](https://github.com/popoloni/adventureof9oaths/commit/1327c5d5844eb64aa86f4d0f7ac55d4de2523348) · [07fc792](https://github.com/popoloni/adventureof9oaths/commit/07fc7921c8cd37b13f7a6a08d06784a1d141e805) · [a69cacb](https://github.com/popoloni/adventureof9oaths/commit/a69cacbbc916d3ed373dbed0b51728dffa64f1c5) · [ff35306](https://github.com/popoloni/adventureof9oaths/commit/ff35306e9cb1b1a15f4651f8d058d8a6188031ed) · [43432eb](https://github.com/popoloni/adventureof9oaths/commit/43432ebe55d7a134633548bf90cd0e34a3208080) | [Tre controlli superati su tre](https://github.com/popoloni/adventureof9oaths/actions/runs/53264285601) |
+| 8.8.14 | Sette pacchetti verificati | [Guida e risultati](../BETA8.md) · [Impronte](../tools/beta8_release_sha256.txt) | Prove su iPad fisico. Il ramo resta separato da `main` |
+
+**Decisioni di integrazione del 2 gennaio 2027** · I volumi sono distribuiti insieme per questa prova. Il I conserva i propri percorsi, le scene selezionabili e le varianti del patto. Nei seguiti le posizioni preesistenti restano indirizzabili per la compatibilità dei salvataggi. Una prova già aperta nella 7.x deve poter terminare. Le nuove partite seguono le uscite in scena. Le verifiche visive manuali sono a campione. La comprensione dei percorsi e la tenuta emotiva degli intermezzi richiedono riscontri di gioco.
 
 **Modello per un nuovo riscontro** · Numero della fase e data · volume e scena · obiettivo del personaggio · gesto tentato · risultato osservato · collegamento a commit, log e prova · esito su browser, simulatore e, se disponibile, iPad reale · prossimo passo.

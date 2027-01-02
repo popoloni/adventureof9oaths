@@ -142,8 +142,7 @@ function marks74(x,y,w,h){
      case 'c14s5':still(8);break;
      case 'c18s3':still(9);break;
      case 'c18s4':
-       if(!i)landscape('focolare');else still(10);
-       break;
+       still(10);break;
      case 'c18s5':still(11);break;
      case 'c19s0':case 'c19s1':seated();break;
      case 'c19s2':if(!i)ships();else seated();break;
@@ -197,7 +196,7 @@ function marks74(x,y,w,h){
    }
    room();
    if(S.id==='c11'&&f('c11s1')){strip74(0,160,169,223);strip74(1,1320,169,223);}
-   if(S.id==='c12'&&!f('c12s3')&&!U.talk)scenes7.caption(count(),750,222,482);
+   if(S.id==='c12'&&!f('c12s2')&&!U.talk)scenes7.caption(count(),750,222,482);
    if(S.id==='c13'&&f('c13s1'))scenes7.chest(447,902,'IV',187);
  };
 })();

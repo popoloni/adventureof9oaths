@@ -14,7 +14,7 @@
   var bows=[1007,608],rocks=[1147,352],weed=[852,457];
   var captain=[833,825],friend=[1047,797],steer=[564,855];
   var landing=[845,794],fisher=[518,794],mid=[681,847],board=[1008,874];
-  var crew=[411,851],watch=[620,825],junction=[585,356,200,94];
+  var crew=[411,851],watch=[620,825],junction=[222,301,318,161];
   function location(){return f('c05s3')?laterChest:chest;}
   var mesh=navigationMesh,feet=settleFeet;
   navigationMesh=function(){
@@ -39,8 +39,8 @@
   taskAt(2,'Correggi la rotta al timone','Correct your course at the helm',
     'Tocca di nuovo la barra. Quanto basta per accompagnare la nave?','Tap the tiller again. How much does it take to guide the ship?');
   taskAt(3,'Risali sulla nave di Svan','Board Svan’s ship',
-    'Esplora il molo per trovare il canale. Per salpare tocca la nave con la vela a strisce bianche e rosse.',
-    'Explore the jetty to find the channel. To set sail tap the ship with the red and white striped sail.');
+    'Puoi confrontare le prue con la fascia di alghe e parlarne a Svan. Per salpare tocca la nave con la vela a strisce bianche e rosse.',
+    'You can compare the bows with the weed line and talk to Svan. To set sail tap the ship with the red and white striped sail.');
   taskAt(4,'Parla con Sigurd sul ponte','Talk to Sigurd on deck',
     'Sigurd è il ragazzo in blu vicino al bordo della nave. Ha sentito parlare delle cupole.',
     'Sigurd is the young man in blue by the rail. He heard about the domes.');
@@ -53,7 +53,7 @@
       L('Che cosa vuole insegnarmi Svan?','What is Svan trying to teach me?'),
       L('Stringo troppo la barra','I’m gripping the tiller too hard'),
       L('Quanto correggo al timone?','How far do I turn the tiller?'),
-      L('Esplora o sali sulla nave a strisce','Explore or board the striped ship'),
+      L('Dove puntano le barche?','Where do the boats point?'),
       L('Sigurd guarda la nave da sud','Sigurd watches the other ship')
     ][i];
   };
@@ -118,41 +118,18 @@
     }
     draw('restore');oval(x,y,w/2,w/2,null,gold,2);
   };
-  function visit(i){
-    if(!exploreOpen6())return;
-    var d=S.explore6.paths.canale;
-    d.map=false;d.at=i;
-    if(!d.visited.includes(i))d.visited.push(i);
-    var lane=expeditions6.views[route.sites[i][1]];
-    d.x=i>=3?mid[0]:clamp(S.x,lane[0],lane[1]);
-    exploreTap6('x6find',route.sites[i][4],route.sites[i][5]);
+  // The cut-ins are the quay as seen from Einar’s position. The ship,
+  // the old fisherman and Svan remain reachable throughout this inspection.
+  function visit(i){world8.show(i);}
+  function opening(){
+    function inset(pic,x,ox,oy,w,h){
+      box(x-3,165,362,239,14,'#071926',gold,2);
+      draw('save');draw('clip',x,168,356,233,12);
+      draw('img',pic,x,168,356,233,ox,oy,w,h);draw('restore');
+    }
+    inset('prue744',32,295,181,579,379);
+    inset(bank,399,266,72,605,396);
   }
-  var paintTour=exploreDraw6,tapTour=exploreTap6;
-  exploreDraw6=function(){
-    if(!paintTour())return false;
-    if(stop()){
-      var d=S.explore6.paths.canale,u=U.explore6;
-      if(d&&!d.map&&!u.question&&!u.say&&route.sites[d.at][1]===quay){
-        // Leave the map, the button over Svan and Follow up fully tappable.
-        zone('sail744',998,217,423,367);
-        zone('sail744',925,596,225,112);
-      }
-    }
-    return true;
-  };
-  exploreTap6=function(id,x,y){
-    if(stop()&&id==='sail744'){
-      U.selected='';tapTour('x6exit',x,y);go(resumeSpot(steps[3].id));return true;
-    }
-    if(!stop())return tapTour(id,x,y);
-    var d=S.explore6.paths.canale;
-    // The map normally brings Einar in from a screen edge. On this pier
-    // the left edge belongs to the fisherman. Enter beside him instead.
-    if(d.at>=3&&id==='x6ground'&&x<landing[0]+145)x=mid[0];
-    var handled=tapTour(id,x,y);
-    if(d.at>=3&&d.x<mid[0]-35){d.x=mid[0];save();}
-    return handled;
-  };
 
   function spot(id,label,r,fn,feet,a){
     h(id,label,r[0],r[1],r[2],r[3],fn);
@@ -174,7 +151,7 @@
     return r?r.slice(0,2):positions(a);
   };
   var oldName=P('Il vecchio del molo','Old man on the quay');
-  var bowName=P('Al molo','To the jetty'),ramp=P('Sali a bordo','Go aboard');
+  var bowName=P('Le prue','The bows'),ramp=P('Sali a bordo','Go aboard');
   var advice1=P('Lascia lavorare la barra. Senti come tira?','Let the tiller do its work. Feel that pull?');
   var advice2=P('Hai sentito i marinai? Guarda Sigurd. Non stacca gli occhi da quella nave.','Did you hear the sailors? Look at Sigurd. He can’t take his eyes off that ship.');
   var knots=P('Ketil vuole che rifaccia questo nodo. Tu pensa al timone.','Ketil wants me to tie this knot again. You mind the helm.');
@@ -225,7 +202,7 @@
     var state=ch===undefined?S.flags:(flags||{});
     if(ashore(state)){
       scenePic(quay);oldMan();
-      if(ch===undefined&&!U.talk&&!U.panel)badge(junction[0],junction[1],bowName,187);
+      if(ch===undefined&&!U.talk)opening();
     }else if(state.c05s3){
       scenePic(other);cargo(laterChest);
     }else{

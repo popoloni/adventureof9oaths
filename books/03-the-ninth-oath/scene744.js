@@ -9,8 +9,7 @@
       case 2:return 'protocollo744';
       case 3:return o.c03s0?'westray744':'reggenza744';
       case 4:return 'sala';
-      case 5:return 'conti744';
-      case 6:return 'stanza';
+      case 5:case 6:return 'conti744';
       case 7:return o.c07s2?'camerata744':'sala';
       case 8:return 'reggenza744';
       case 9:case 11:return 'archivio';
@@ -18,7 +17,7 @@
       case 12:return 'malattia744';
       case 13:return o.c13s3?'dublino744':o.c13s2?'deposito744':o.c13s0?'luogo6d':'mercato744';
       case 14:return o.c14s4?'porta74':o.c14s3?'libera744':o.c14s2?'chiusa744':'incendio744';
-      case 15:return o.c15s4?'verbale744':o.c15s3?'alba744':o.c15s2?'lembo74':'vedetta744';
+      case 15:return o.c15s4?'verbale744':o.c15s3?'alba744':o.c15s2?((S.trials6&&S.trials6.c15s3)?'lembo74':'nord744'):'vedetta744';
       case 16:return 'rogo744';
       case 17:return 'thing744';
       case 18:return o.c18s3?'irlandese744':o.c18s0?'aperture744':'ricostruzione744';
@@ -34,8 +33,7 @@
     reggenza744:[552,{runa:265,einar:996,fionn:985},144,1352,835],
     westray744:[661,{einar:896},154,1367,833],
     sala:[680,{aila:895,sigurd:287,yrsa:375,einar:1155},140,1373,826],
-    conti744:[651,{niall:356,runa:948},184,1360,852],
-    stanza:[618,{einar:144,yrsa:359,aila:850},133,1392,833],
+    conti744:[651,{niall:356,runa:948,einar:193,yrsa:411,aila:865},184,1360,852],
     camerata744:[697,{},566,1019,861],
     archivio:[523,{aila:266,einar:292,sigurd:974,runa:1227},155,1392,852],
     nicchia744:[572,{aila:343,yrsa:1103},135,1370,841],
@@ -49,6 +47,7 @@
     libera744:[541,{yrsa:871},332,1358,855],
     porta74:[708,{yrsa:1110,halli:369},167,1392,915],
     vedetta744:[790,{einar:549,aila:1036},195,1380,821],
+    nord744:[814,{einar:478},147,1350,834],
     lembo74:[846,{einar:559,aila:1142},503,1371,915],
     alba744:[587,{},188,794,852],
     verbale744:[590,{einar:875},165,1343,847],
@@ -198,7 +197,6 @@
       q.stance72=[p[0]+(p[0]>810?-205:205),904];
       var place={c04s0:1098,c04s3:1098,c04s4:666,c14s1:345,c14s2:328,c15s1:337,c18s0:442};
       if(place[a.flag])q.stance72=[place[a.flag],904];
-      if(S.id==='c06')q.stance72=[633,912];
       if(key==='lezioni744')q.stance72=[a.flag==='c01s1'?1142:626,910];
       if(key==='conti744')q.stance72=[a.flag==='c05x0'?set[0]:1219,918];
       if(S.room==='archivio')q.stance72=[set[0],899];
@@ -241,7 +239,10 @@
   };
   function inset(k,x,y,w){
     box(x-5,y-5,w+10,w*2/3+10,9,ink,gold,2);
-    draw('img',k+'744',x,y,w,w*2/3);
+    if(k==='oriente'){
+      draw('save');draw('move',x,y);draw('scale',w/1500,w/1500);
+      scenePic('oriente744');draw('restore');
+    }else draw('img',k+'744',x,y,w,w*2/3);
   }
   function at(k,what,w){
     var q=points[k];icon(what||'item'+k,q[0],q[1],w);
@@ -265,8 +266,7 @@
         break;
       case 1:otherBoat();break;
       case 2:
-        box(1019,323,452,277,8,ink,gold,2);
-        draw('img','solchi744',1024,328,442,267,0,45,685,500);
+        table801(2,o);
         if(!o.c02s3)at('c02s3',null,89);
         break;
       case 3:
@@ -296,7 +296,7 @@
         else if(!o.c05s3)at('c05s3',null,112);
         break;
       case 6:
-        inset('lettere',973,297,492);
+        table801(6,o);
         if(!o.c06s0)at('c06s0',null,119);
         break;
       case 7:
@@ -304,13 +304,13 @@
         else if(!o.c07s3)at('c07s3',null,79);
         break;
       case 8:
-        inset('custodia',1060,346,378);
+        table801(8,o);
         if(o.c08s0&&!o.c08s2)at('c08s2',null,107);
         break;
       case 9:
         if(!o.c09s0)at('c09s0',null,105);
         if(!o.c09s1)at('c09s1',null,93);
-        inset(o.c09s3?'orcadi':'direzioni',603,354,285);
+        table801(9,o);
         break;
       case 10:
         if(!o.c10s0)at('c10s0',null,109);
@@ -335,7 +335,7 @@
         break;
       case 15:if(o.c15s4)at('c15s5','board',147);break;
       case 16:
-        if(o.c16s1&&!o.c16s4)inset('fili',883,382,502);
+        table801(16,o);
         if(!o.c16s0)at('c16s0',null,100);
         break;
       case 17:
@@ -359,12 +359,6 @@
   // another coast. Keep the two atmosphere passes local to the depicted set.
   atmosphere=function(front){
     var room=here(),clock=(S.still6?4000:U.perform||0)*.001;
-    // The detailed table now covers the lamp. Only the light it casts
-    // on the back wall is visible beside the close-up.
-    if(S.id==='c06'){
-      if(!front)glow(847,515,93);
-      return;
-    }
     if(room===S.room)return oldAtmosphere(front);
     function dust(x,y,w,h,ash){
       for(var i=1;i<=8;i++){

@@ -97,6 +97,7 @@ function playthrough(language, guide=true) {
   }
 
   function read() {
+    require('../../../tools/solve801')(g,button);
     // Una battuta finale può aprire il dialogo della scena seguente.
     for (let count = 0; g.U.talk; count++) {
       assert(count < 12, 'Ciclo nei dialoghi');
@@ -105,9 +106,11 @@ function playthrough(language, guide=true) {
         button('next');
         assert(current !== g.U.talk || current.index > 0, 'Tocco sul dialogo ignorato');
       }
+      require('../../../tools/solve801')(g,button);
       if (g.U.talk === current) {
         twoFingers(true);
         assert.notEqual(g.U.talk, current, 'Scorrimento a due dita ignorato');
+        require('../../../tools/solve801')(g,button);
       }
       speech++;
     }
@@ -256,7 +259,7 @@ function playthrough(language, guide=true) {
         }
         arrive();
         require('../../../tools/puzzle-route.js')(g,button);
-        if (choice !== null) {
+        if (choice !== null && !(g.S.leaf801 && g.S.leaf801.art === "cross")) {
           assert(g.U.choices && g.U.choices.options[choice], 'Risposta non disponibile ' + choice);
           button('pick:' + choice);
         }

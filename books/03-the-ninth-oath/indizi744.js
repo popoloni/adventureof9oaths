@@ -38,7 +38,7 @@
     c09s0:['Cerca il foglio accanto alla candela sul tavolo a destra.','Find the page beside the candle on the right-hand table.'],
     c09s1:['Il carbone è all’estremità destra del tavolo.','The charcoal lies at the right end of the table.'],
     c09s3:['Scegli il conteggio nella borsa e applicalo alla tabella sul leggio centrale.','Select the corrected count and apply it to the table of bearings on the centre lectern.','Decifra le direzioni di Astrid','Decode Astrid’s bearings'],
-    c09s4:['Guarda la carta sul leggio. In Esplora puoi confrontare i due corsi d’acqua.','Inspect the chart on the lectern. Explore lets you compare the two waterways.'],
+    c09s4:['Guarda la carta sul leggio e confronta i due corsi d’acqua.','Inspect the chart on the lectern and compare the two waterways.'],
     c10s0:['Ai piedi del pilastro inciso, a sinistra dell’ingresso.','At the foot of the carved pillar to the left of the entrance.'],
     c10s1:['Scegli la corda nella borsa e tocca i Marchi sul pilastro sinistro.','Choose the rope in your bag and touch the Marks on the left pillar.','Misura le tre sequenze','Measure the three sequences'],
     c10s3:['Segui la traccia pallida sul pavimento sotto la lampada.','Follow the pale mark on the floor beneath the lamp.'],

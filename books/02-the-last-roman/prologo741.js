@@ -126,23 +126,12 @@
    else if(b===1)dec.gesture='reach';
    else if(sceneCue()==='lamp'&&a===1)dec.gesture='ponder';
  };
- // Nine incisions, including the reversed pair and the unusual eighth
- // mark seen again in VII. Use the same edges at all three distances.
- // The third groove runs through a chip, the last ends under lime mortar.
+ // The same nine cuts appear on the stone at the fort, centuries later.
  function cuts(x,y,size,tilt,detail){
    draw('save');draw('move',x,y);draw('turn',tilt);draw('scale',size,size);
-   for(var i=0;i<9;i++){
-     var j=i===2||i===6?-1:1,dy=i===2?-103:i===8?-38:(i*17)%29-12;
-     draw('save');draw('move',i*135+(i===8?15:0),dy);draw('scale',j,i===2?1.57:1);draw('turn',.035*(i%4-2));
-     var p=i===7?[[-34,-31,17,46,26,-54],[-28,29,30,-21]]:
-       [[-30,51,-13,-52,26,12,-11,27]];
-     p.forEach(function(a){
-       draw('save');draw('move',-3*j,3);line(a,'#ffdea47f',detail?11:13);draw('restore');
-       line(a,'#462d1f99',detail?12:15);line(a,'#24190fba',detail?6:9);
-       if(detail){draw('save');draw('move',2*j,-1);line(a,'#130d07ad',2.7);draw('restore');}
-     });
-     draw('restore');
-   }
+   marks801.row(540,0,131,'#301d10','stone');
+   // The edge of the lime mortar overlaps the last cut.
+   if(detail)poly([1113,26,1135,10,1142,42,1101,59],'#bb9672aa');
    draw('restore');
  }
  var backdrop=drawRoom,drawIcon=icon;

@@ -23,22 +23,7 @@ var caseWords={
  echo:casePhrase('Abbiamo trovato la stessa mano, non una seconda conferma.','We found the same hand, not a second confirmation.'),
  dates:casePhrase('Il porto ha il suo registro. Non dipende dalla data che porta quella lettera.','The harbour keeps its own ledger. It does not depend on the date on that letter.')
 };
-// Previously read letters remain available after delivery, alongside authored
-// analyses. Document labels and evidence come from this book’s bilingual script.
-if(typeof storyData!=='undefined'){
- storyData.forEach(function(c){
-   c.steps.forEach(function(a){
-     if(!a.take||caseOwn(caseFiles,a.flag)||!['lettera','carta','libro','mappa','sigillo'].includes(storyIcons[a.take]))return;
-     var ln=a.after.split('|')[0].split('>'),quote=ln[1],who=ln[0];
-     var quotePair=[quote,translations.en[quote]||quote].map(function(t){
-       return t.length<=110?t:t.slice(0,108).replace(/ [^ ]*$/,'')+'…';
-     });
-     var objectPair=[a.label,translations.en[a.label]||a.label];
-     caseFiles[a.flag]={title:objectPair,source:['Documento · '+(names[who]||names[c.hero]),'Document · '+(names[who]||names[c.hero])],
-       columns:[objectPair,quotePair,['Il documento conserva questa versione. Chi può confermarla?','This document preserves one account. Who can confirm it?']]};
-   });
- });
-}
+// Books supply complete, bilingual evidence records keyed to the original flags.
 function caseData(){
  if(!S.inquiry)S.inquiry={records:[],topics:{},boards:{}};
  return S.inquiry;

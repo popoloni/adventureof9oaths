@@ -24,6 +24,11 @@ function help(){
     ['Borsa','Scegli un oggetto e tocca il bersaglio per usarlo. Trascinalo sul terreno per posarlo e toccalo per riprenderlo.'],
     ['Combinazioni','Nella borsa, trascina un oggetto sopra un altro. Il taccuino tiene traccia degli obiettivi.']
   ];
+  if(book.series&&book.beta===8&&U.page===0){
+    rows[0]=[caseL('Luoghi e indizi','Places and clues'),
+      caseL('Tocca il suolo per camminare, le frecce per uscire, le stelle per osservare e il nome del luogo per la pianta.',
+            'Tap the ground to walk, arrows to leave, stars to look closer and the place name for a map.')];
+  }
   rows.forEach(function(a,i){
     var y=276+i*107;line([200,y-53,1287,y-53],'#aa653953',2);
     star(218,y,13,'#b05126');txt(a[0],250,y,30,'#802c23','book','left',369);

@@ -61,6 +61,7 @@ function save(){
       if(S.won||(!r.selected&&!r.choice&&!r.walk&&!r.reach))delete S.resume;
       else S.resume=r;
     }
+    if(book.beta===8)S.edition8=true;
     raw=JSON.stringify(S);
     autoFailed=reviewSession73?false:protectedSave||persist(raw)===false;
   }catch(e){autoFailed=true;}
@@ -77,8 +78,9 @@ function resumeSpot(id){
   return null;
 }
 function restoreSession(){
+  U.talk=S.talk||null;
   if(typeof settleFeet==='function')settleFeet(false);
-  U.talk=S.talk||null;U.light=S.light||0;U.stage=Number.isFinite(S.stage)?S.stage:0;
+  U.light=S.light||0;U.stage=Number.isFinite(S.stage)?S.stage:0;
   U.perform=Number.isFinite(S.perform)?S.perform:0;
   var r=S.resume;
   if(!r||r.scene!==S.id||S.won||U.talk)return;
@@ -196,15 +198,18 @@ function depart(x,y,obj,item){
   x=clamp(x,108,1401);y=clamp(y,floorY(),940);U.until=0;U.reveal=0;U.reach=null;U.choices=null;U.walk={x:x,y:y,obj:obj||null,item:item||''};
   planWalk(U.walk);U.lastStepSave=T;save();
 }
+// Two speakers stand 160 units apart. Where the figures are drawn so large
+// that this is less than the width of a body, go by their height instead.
+function speakGap(y){var t=actorHeight(heroId(),y);return t*.3>160?t*.4:160;}
 function go(obj){
   if(obj.overlay72||book.closeups.indexOf(S.room)>=0||directAction()){if(!puzzleStart(obj,U.selected))act(obj,U.selected);return;}
   // An authored stance keeps the actor beside the object being examined.
   if(obj.stance72){depart(obj.stance72[0],obj.stance72[1],obj,U.selected);return;}
   var x=obj.px,pts=places().filter(function(k){return k.actor;});
   // Evita di sovrapporre i personaggi nei dialoghi.
-  var best=1e6,target=x;
-  for(var z=125;z<1410;z+=26){var cost=Math.abs(z-x)*.35+Math.abs(Math.abs(z-obj.mx)-160)*.5;
-    pts.forEach(function(a){cost+=Math.max(0,148-Math.abs(a.mx-z))*2.4;});
+  var best=1e6,target=x,gap=speakGap(obj.py);
+  for(var z=125;z<1410;z+=26){var cost=Math.abs(z-x)*.35+Math.abs(Math.abs(z-obj.mx)-gap)*.5;
+    pts.forEach(function(a){cost+=Math.max(0,gap*.925-Math.abs(a.mx-z))*2.4;});
     if(cost<best){best=cost;target=z;}}
   depart(target,obj.py,obj,U.selected);
 }

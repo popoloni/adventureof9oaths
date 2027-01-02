@@ -18,6 +18,11 @@
     try {
       const dati = JSON.parse(testo);
       if (!dati || typeof dati !== 'object' || Array.isArray(dati)) return false;
+      // Preserve the last pre-8 copy once, independently for each slot.
+      if (dati.edition8 && !localStorage.getItem(nome + '.before8')) {
+        const old = localStorage.getItem(nome);
+        if (old && !JSON.parse(old).edition8) localStorage.setItem(nome + '.before8', old);
+      }
       // Un solo setItem, senza cancellare la copia precedente in caso di quota esaurita.
       localStorage.setItem(nome, testo);
       return localStorage.getItem(nome) === testo;
@@ -274,7 +279,26 @@
       }
       if (w > limite) scala = limite / w;
     }
-    if (scala === 1) ctx.fillText(testo, x, y);
+    if (c[10]) {
+      const width = ctx.measureText(testo).width;
+      const left = allinea === 'left' ? 0 : allinea === 'right' ? -width : -width/2;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(scala, scala);
+      ctx.textAlign = 'left';
+      let start = 0;
+      for (const [at, n] of c[10]) {
+        ctx.fillStyle = tinta;
+        if (at > start) ctx.fillText(testo.slice(start, at), left + ctx.measureText(testo.slice(0,start)).width, 0);
+        ctx.fillStyle = c[9];
+        ctx.fillText(testo.slice(at, at+n), left + ctx.measureText(testo.slice(0,at)).width, 0);
+        start = at+n;
+      }
+      ctx.fillStyle = tinta;
+      if (start < testo.length) ctx.fillText(testo.slice(start), left + ctx.measureText(testo.slice(0,start)).width, 0);
+      ctx.restore();
+    }
+    else if (scala === 1) ctx.fillText(testo, x, y);
     else {
       ctx.save();
       ctx.translate(x, y);

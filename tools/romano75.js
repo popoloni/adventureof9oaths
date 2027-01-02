@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Volume II · 7.5. Who tells the story, what the notebook says, where each
+// Volume II · 7.5 and 8.0. Who tells the story, what the notebook says, where each
 // hint points, which light a place has, and how an open 7.4 dialogue goes on.
 // node tools/romano75.js [dist or unpacked ZIP directory]
 'use strict';
@@ -15,7 +15,7 @@ const has=(s,w)=>new RegExp('(?<!\\p{L})'+w+'(?!\\p{L})','u').test(s);
 
 for(const lang of ['it','en']){
   const g=vm.createContext({persist:()=>true});script.runInContext(g);g.boot('');
-  assert.equal(g.book.revision,'7.5');assert.equal(g.book.volume,2);
+  assert(['7.5','8.0','8.0.1'].includes(g.book.revision),g.book.revision);assert.equal(g.book.volume,2);
   const english=g.translations.en,count={voice:0,explore:0,signed:0,notes:0,hints:0,places:0,resumed:0};
   const shown=s=>{
     if(lang==='it')return s;
@@ -80,6 +80,11 @@ for(const lang of ['it','en']){
   }[lang];
   for(let c=1;c<20;c++){
     begin(c);const hero=g.heroId(),{faces,notes}=notebook();
+    if(g.book.revision==='8.0.1'){
+      const discoveries=Array.from(g.storyData.slice(0,c).flatMap(ch=>ch.steps.filter(a=>a.memo).map(a=>a.memo)));
+      assert.equal(discoveries.length,c*2,scene(c)+' two discoveries per preceding chapter');
+      assert.deepEqual(Array.from(g.S.notes),discoveries,scene(c)+' stale or missing checkpoint notes');
+    }
     assert.equal(notes.length,g.S.notes.length,scene(c));
     for(const note of notes){
       count.notes++;assert(note.length>40&&/[.”»]$/.test(note),scene(c)+' '+note);
@@ -157,5 +162,5 @@ for(const lang of ['it','en']){
     begin(18);const q=JSON.parse(g.save());q.log.push([g.names.n,old]);load(q);
     assert.equal(g.S.log.at(-1)[1],now);
   }
-  console.log('PASS II 7.5',lang,count);
+  console.log('PASS II',g.book.revision,lang,count);
 }

@@ -1,7 +1,7 @@
 {
   "id": "05-crowns-of-the-cold-sea",
   "volume": 5,
-  "beta": 7,
+  "beta": 8,
   "name": "Corone del mare freddo",
   "edition": "Crowns of the Cold Sea",
   "package": "CoroneDelMareFreddo",
@@ -71,7 +71,7 @@
     "CROWNS OF",
     "THE COLD SEA"
   ],
-  "revision": "7.4.4",
+  "revision": "8.0.1",
   "stride": true,
   "walkAtlas74": true
 }

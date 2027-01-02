@@ -26,7 +26,7 @@ function secchio744(o){
       case 3:return 'rimessa';
       case 4:return 'camera';
       case 7:return o.c07s0?'stalla':'oste';
-      case 8:return o.c08s3?'luogo6a':o.c08s2?'varco':o.c08s1?'bivio':o.c08s0?'croce':'bivio';
+      case 8:return o.c08s3?'luogo6a':o.c08s2?'varco':o.c08s1?'luogo6b':o.c08s0?'croce':'quercia745';
       case 9:return o.c09s1?'angolo':o.c09s0?'rovine':'cenere';
       case 10:return o.c10s3?'corte':'presidio';
       case 11:return o.c11s0&&!o.c11s5?'allagato':'archivio';
@@ -40,7 +40,7 @@ function secchio744(o){
       case 19:return o.c19s3?'carta':o.c19s1?'scalo':'rosso';
     }
   }
-  function asset(v){return v==='luogo6a'?v:v==='reliquie'?'reliquie745':v+'744';}
+  function asset(v){return ['luogo6a','luogo6b','quercia745'].includes(v)?v:v==='reliquie'?'reliquie745':v+'744';}
   function here(){return view(page().ch,S.flags);}
   function close(v){return v==='oste'||v==='carta';}
   // Rectangles are centred on the drawing. Inset approach coordinates
@@ -53,7 +53,7 @@ function secchio744(o){
     c07s0:[1022,570,197,225],c07s1:[1042,411,400,327,739,886],
     c07s2:[1042,484,395,289,739,886],c07s3:[1321,696,338,218,1010,900],
     c07x0:[772,381,304,445,675,866],
-    c08s1:[1147,355,377,349,865,869],c08s2:[304,449,277,191,672,887],
+    c08s1:[1147,355,377,349,865,869],c08s2:[1118,587,293,179,899,886],
     c08s3:[1059,527,384,247,663,900],
     c09s0:[794,597,367,185,603,888],c09s2:[1175,421,171,139,728,905],
     c09s3:[660,711,262,182,505,918],c09s4:[1175,438,158,143,744,913],
@@ -116,7 +116,7 @@ function secchio744(o){
     c04s3:['Esci dalla porta ad arco a sinistra. Einar ti aspetta nella sala.','Leave by the arch on the left. Einar is waiting in the hall.'],
     c07s0:['La pedina è nella mano aperta del mercante, accanto al pollice.','Take the piece from the merchant’s open hand, near his thumb.'],
     c08s1:['Tocca la croce incisa nel masso a destra del sentiero.','Touch the cross carved into the boulder to the right of the path.'],
-    c08s2:['Segui la curva del torrente alla biforcazione. Tocca l’ansa a sinistra.','Follow the stream at the fork. Tap the bend on the left.'],
+    c08s2:['All’ansa tocca la corrente a destra del masso. Guarda dove vanno le foglie.','At the bend touch the current to the right of the boulder. Watch the leaves.'],
     c09s0:['Cerca la lastra annerita sotto l’arco, vicino ai cocci.','Look for the blackened slab under the arch, beside the broken bowl.'],
     c09s2:['Aila ha posato la tavoletta sul muretto a destra.','Aila set the wax tablet on the low wall on the right.'],
     c09s3:['Scegli la tavoletta e tocca la curva argentea dei due rivoli nel prato.','Select the tablet and tap the silver bend of the twin streams in the grass.'],
@@ -173,7 +173,7 @@ function secchio744(o){
   var stand=settleFeet;
   settleFeet=function(spawn){
     stand(spawn);
-    var mark={rimessa:692,camera:417,stalla:539,bivio:663,cenere:617,presidio:537,
+    var mark={rimessa:692,camera:417,stalla:539,quercia745:663,cenere:617,presidio:537,
       archivio:page().ch===16?663:570,appunti:658,sigilli:596,banco:806,
       reliquie:914,aldred:605,magazzino:533,rosso:935}[here()];
     if(spawn&&mark){if(here()==='reliquie')S.y=923;S.x=mark;S.facing=mark>790?-1:1;}
@@ -230,7 +230,7 @@ function secchio744(o){
   castPoints=function(n){
     var a={
       rimessa:[[420,875],[965,884]],camera:[[733,895]],
-      bivio:[[403,840],[918,863],[1173,894]],croce:[[242,898],[499,874],[946,903]],
+      quercia745:[[403,840],[918,863],[1173,894]],luogo6b:[[280,842],[500,896],[1356,889]],croce:[[242,898],[499,874],[946,903]],
       varco:[[230,845],[458,874],[883,933]],luogo6a:[[328,805],[905,839],[1116,915]],
       cenere:[[254,884],[1102,922],[1363,932]],rovine:[[294,883],[933,856],[1241,902]],
       angolo:[[297,871],[1040,896],[1367,904]],presidio:[[742,847],[1171,827],[1359,903]],
@@ -251,7 +251,7 @@ function secchio744(o){
     var mesh=oldMesh();
     if(!S||!scenes[S.id])return mesh;
     var bounds={rimessa:[332,828,1001],camera:[162,861,1380],stalla:[185,797,1056],
-      croce:[202,842,1010],bivio:[312,819,1277],luogo6a:[248,790,1200],varco:[188,825,989],
+      croce:[202,842,1010],quercia745:[312,819,1277],luogo6b:[298,823,1260],luogo6a:[248,790,1200],varco:[188,825,989],
       cenere:[140,850,1370],rovine:[155,776,1355],angolo:[205,838,1398],
       presidio:[447,811,1384],corte:[125,792,1391],archivio:[326,827,989],
       allagato:[210,855,1243],appunti:[330,891,1360],sigilli:[189,860,1374],

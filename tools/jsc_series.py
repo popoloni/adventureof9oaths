@@ -52,31 +52,79 @@ TEST = """
             play();
             var commands=JSON.parse(frame(0));
             check(commands.length>0 && commands.some(c=>c[0]==='img'),'blank frame');
-            check(JSON.stringify(S)===before,'changed on restore');
+            if(JSON.stringify(S)!==before){
+                var old=JSON.parse(before);
+                var key=Object.keys(S).concat(Object.keys(old)).find(function(k){
+                    return JSON.stringify(S[k])!==JSON.stringify(old[k]);
+                });
+                check(false,'changed on restore: '+(key||'order')+' at '+(U.talk&&U.talk.index));
+            }
             check(choice===JSON.stringify(U.choices && U.choices.options),'lost choice');
             resumed++;
         }
         function read() {
+            solveLeaves(globalThis,press);
             while (U.talk) {
                 resume();
                 advance(false);
                 playFuneral746(globalThis);
+                solveLeaves(globalThis,press);
             }
+        }
+        function press(id) {
+            paint();
+            var b=targets.find(function(b){return b.id===id;});
+            check(b,'missing control '+id);
+            click(id,b.x+b.w/2,b.y+b.h/2);
+        }
+        // Follow the same directed exits as the player, with the original
+        // foot approach, path restrictions and arrival side effects.
+        function moveTo(button) {
+            press(button);
+            for(var i=0;(U.walk||U.reach)&&i<160;i++)tick(T+80);
+            check(!U.walk && !U.reach,'stalled '+button);
+            if (U.finding8) press('w8:done');
+            if (U.talk) read();
+        }
+        function travel() {
+            if (typeof world8==='undefined') return;
+            var flag=currentStep().flag;
+            if(book.volume===3 && flag==='c15s3'){
+                for(var i of [1,4,5])moveTo('w8:go:'+i);
+                moveTo('w8:see:5');
+                check(world8.extra().six && !f(flag),'missing crew');
+            }
+            if(book.volume===4 && flag==='c13s4')moveTo('w8:see:6');
+            for (var n=0;n<15;n++) {
+                var r=world8.current();
+                if (!r || !r.away) return;
+                var path=world8.route(r,r.home,false);
+                check(path && path.length>1,'no path from '+r.d.at+' to '+r.home);
+                moveTo('w8:go:'+path[1]);
+                check(r.d.at===path[1],'blocked exit '+path[1]);
+            }
+            check(false,'travel loop');
         }
         function actOn(id, target, item, answer, second) {
             check(S.id===id,'expected '+id);
             played.add(id);
+            travel();
             if (target==='+') combine(item,second);
             else {
-                var place=places().find(q=>q.id===target);
-                check(place,'missing target '+target);
-                act(place,item);
-                if (U.panel==='trial6') solveTrial6(globalThis,function(id){
-                    paint();
-                    var b=targets.find(function(b){return b.id===id;});
-                    check(b,'missing trial control '+id);
-                    click(id,b.x+b.w/2,b.y+b.h/2);
-                });
+                var repeat=1;
+                if(book.beta===8){
+                    var flag=currentStep().flag;
+                    if(book.volume===6 && flag==='c17s4'||book.volume===4 && flag==='c13s1')repeat=2;
+                    if(book.volume===4 && flag==='c13s4')repeat=3;
+                }
+                for(var n=0;n<repeat;n++){
+                    var place=places().find(q=>q.id===target);
+                    check(place,'missing target '+target);
+                    act(place,item);
+                    if(n+1<repeat)check(!f(flag),'early completion '+flag);
+                }
+                if (U.panel==='trial6') solveTrial6(globalThis,press);
+                if (book.volume===2 && U.choices && (target==='c08s2' || target==='c07s3')) answer=0;
                 if (answer!==null) {
                     check(U.choices,'expected a choice');
                     resume();
@@ -108,11 +156,36 @@ TEST = """
 """
 
 
+def solver_scripts():
+    # Test-only CommonJS modules. These scripts never enter Swift or HTML.
+    marks = (ROOT / 'tools/marks801-solve.js').read_text()
+    solver = (ROOT / 'tools/solve801.js').read_text()
+    return """
+var solveLeaves=(function(){
+    var module={};
+    function require(id){
+        if(id==='./marks801-solve')return marksHelper;
+        if(id==='node:assert/strict'){
+            var ok=function(value,why){if(!value)throw Error(why);};
+            ok.equal=function(a,b){ok(a===b,a+' != '+b);};
+            return ok;
+        }
+        throw Error(id);
+    }
+    var process={env:{}};
+    """ + marks + """
+    var marksHelper=module.exports;
+    """ + solver + """
+    return module.exports;
+})();
+"""
+
+
 def replay(js_file, route):
     context = new_context(None)
     error = ptr()
     attachment = '\nvar cache="", firstBookRoute=' + route + ';\nfunction persist(s){cache=s;return true;}\n'
-    code = make_string((js_file.read_text(encoding="utf-8") + attachment + (ROOT / "tools/puzzle-route.js").read_text() + "\n;" + TEST).encode())
+    code = make_string((js_file.read_text(encoding="utf-8") + attachment + solver_scripts() + (ROOT / "tools/puzzle-route.js").read_text() + "\n;" + TEST).encode())
     try:
         result = evaluate(context, code, None, None, 1, byref(error))
         message = as_string(context, error.value or result, None)

@@ -163,6 +163,7 @@
     actBody('einar',943,771,459,p.focus===1?1:-1,0,false,false,actorSeed('einar'),p.focus===1);
     hot('letter',L('Il messo','The messenger'),589,478,616,306,p.seen&1,597);
     hot('cloak',L('Fibbia','Buckle'),1193,512,238,233,p.seen&2,597);
+    if(p.seen&2)marks801.buckle();
     zone('t6:back',35,153,213,527);
     var msg=!p.seen?L('Aila si ferma accanto alla porta. Guardiamo il morto e i suoi oggetti senza toccarli.','Aila stops by the door. We examine the body and his belongings without touching them.'):
       p.seen===1?L('Il lenzuolo copre il morto. A destra della lampada vedo un riflesso sul panno.','The body lies under a sheet. Something glints on the cloth to the right of the lamp.'):

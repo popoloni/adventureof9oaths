@@ -7,11 +7,18 @@ const script=new vm.Script(fs.readFileSync(process.argv[2]||path.resolve(__dirna
 for(const lang of ['it','en'])for(const skip of [false,true]){
  const g=vm.createContext({persist:()=>true});
  script.runInContext(g);g.boot('');
+ const {walk}=require('./cammino8')(g);
  function resume(raw=g.save()){
    assert(g.boot(raw),g.loadIssue);g.play();g.frame(800);
  }
  const start=g.reviewStart73('c11');start.lang=lang;start.still6=skip;resume(JSON.stringify(start));
- function drain(){while(g.U.talk)g.advance(true);g.frame(g.T+330);}
+ function drain(){
+   while(g.U.talk||g.S.leaf801){
+     if(g.S.leaf801)require('../../../tools/solve801').unit(g);
+     else g.advance(true);
+   }
+   g.frame(g.T+330);
+ }
  function act(i,x,y){
    const a=g.episode().steps[i],p=g.places().find(p=>p.id===a.id);
    assert.equal(g.currentStep().flag,a.flag);assert(p,a.flag);
@@ -22,11 +29,12 @@ for(const lang of ['it','en'])for(const skip of [false,true]){
    for(let j=0;j<110&&(g.U.walk||g.U.reach);j++)g.tick(g.T+65);
    if(g.U.choices?.source?.kind==='objects')g.decision(g.U.choices.options.findIndex(o=>o[0]===p.title));
    if(g.U.choices)g.decision(a.right);
+   require('../../../tools/solve801').unit(g);
    assert(g.f(a.flag),a.flag);g.frame(g.T+310);
  }
  function picture(name){g.paint();return g.commands.filter(c=>c[0]==='img'&&c[1]===name);}
  function words(){return g.U.talk.lines.map(a=>g.tr(a[1])).join(' ');}
- drain();act(0);assert(words().includes(lang==='it'?'giurarono':'swore'));drain();
+ drain();walk(0,3,6);act(0);assert(words().includes('Wulfgar')&&words().includes(lang==='it'?'Non perché':'Not why'));drain();
  act(1);drain();act(2);resume();
  assert(words().includes(lang==='it'?'quanti patti':'how many agreements'));
  assert(g.places().find(p=>p.actor==='runa'));drain();act(3);
@@ -37,7 +45,7 @@ for(const lang of ['it','en'])for(const skip of [false,true]){
    assert.equal(picture('giuramento75').length,1);assert(!picture('malattia744').length);
    g.advance(skip);
  }
- assert.equal(g.S.id,'c12');drain();resume();
+ assert.equal(g.S.id,'c12');drain();walk(6,3);resume();
  assert(picture('malattia744').length===1);
  assert(!g.places().some(p=>p.actor==='haldor'),'standing double');
  assert(g.hits(482,289).some(p=>p.id==='haldor'));

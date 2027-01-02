@@ -124,7 +124,7 @@
  // active bag is always the current hero's. Use one token ID in new games.
  var token='itemc07s0',oldToken='itemc14s3',unthread=storyData[7].steps[1];
  var pocket=storyData[14].steps[3],show=storyData[14].steps[4];
- unthread.keep=[token];
+ unthread.keep=[]; // The open piece is on the bench until the slip is read.
  pocket.take=token;
  pocket.goal=word('Estrai la pedina dalla tasca','Take the piece from your pocket');
  pocket.hint=word('Dopo aver allineato i rapporti, tocca la tasca di cuoio a destra.','After lining up the reports, tap the leather pocket on the right.');
@@ -163,7 +163,7 @@
  bag=function(){
    bagView();
    if(hand&&hand.item&&hand.moved||heroId()!=='fionn'||!f('c07s0')||
-      has(token)||has(oldToken)||onGround(token)||onGround(oldToken))return;
+      f('c07s1')&&!f('c07s2')||has(token)||has(oldToken)||onGround(token)||onGround(oldToken))return;
    box(665,221,482,150,17,'#102634ef',gold,2);
    point(0,737,293,62);
    txt(f('c14s4')&&!f('c17s5')?L('Nella mia borsa','In my bag'):L('Nella mia tasca','In my pocket'),810,268,26,gold,'bold','left',294);

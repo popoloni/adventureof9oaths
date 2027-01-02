@@ -10,7 +10,7 @@ const pictures=new Set(fs.readdirSync(res).filter(k=>k.endsWith('744.webp')).map
 const sets={
   c00s0:'scriptorio744',c01s0:'lezioni744',c02s0:'protocollo744',
   c03s0:'reggenza744',c03s1:'westray744',c04s0:'sala',c05s0:'conti744',
-  c06s0:'stanza',c07s0:'sala',c07s3:'camerata744',c08s0:'reggenza744',
+  c06s0:'conti744',c07s0:'sala',c07s3:'camerata744',c08s0:'reggenza744',
   c09s0:'archivio',c10s0:'nicchia744',c11s0:'archivio',c12s0:'malattia744',
   c13s0:'mercato744',c13s1:'luogo6d',c13s3:'deposito744',c13s4:'dublino744',
   c14s0:'incendio744',c14s3:'chiusa744',c14s4:'libera744',c14s5:'porta74',
@@ -66,7 +66,8 @@ for(const lang of ['it','en']){
     tap(t.x+t.w/2,t.y+t.h/2);
   }
   function talk(id){
-    while(g.U.talk&&g.S.id===id){
+    while((g.U.talk||g.S.leaf801)&&g.S.id===id){
+      if(g.S.leaf801){require('./solve801.js').unit(g);continue;}
       const d=g.U.talk;paint();stats.dialogues++;
       const line=d.lines[d.index][1];
       assert(!g.tr(line).includes('~'),line);
@@ -77,7 +78,38 @@ for(const lang of ['it','en']){
     const at=[g.S.id,g.S.x,g.S.y];assert(g.boot(g.save()),at+' '+g.loadIssue);g.play();g.tick(120);stats.loads++;
     assert.deepEqual([g.S.id,g.S.x,g.S.y],at);
   }
+  function walk(id){
+    button(id);
+    for(let n=0;n<200&&(g.U.walk||g.U.reach);n++)g.tick(g.T+80);
+    assert(!g.U.walk&&!g.U.reach,id);
+    if(g.U.finding8)button('w8:done');
+    paint();
+  }
+  function visit(to){
+    paint();
+    const r=g.world8.current(),route=g.world8.route(r,to,false);
+    assert(route,g.S.id+' no route '+r.d.at+' to '+to);
+    for(const j of route.slice(1)){
+      walk('w8:go:'+j);assert.equal(g.world8.current().d.at,j);
+    }
+  }
   function atlas(rooms){
+    if(g.book.beta===8){
+      const same=()=>JSON.stringify([g.S.id,g.S.flags,g.S.bag]),before=same();
+      const home=g.world8.current().home;
+      for(const [index,name] of Object.entries(rooms)){
+        const j=Number(index);
+        visit(j);
+        // At the active site the chart stays on the archive lectern
+        // and the new openings have already replaced the intact wall.
+        const active={c09s4:'archivio',c18s1:'aperture744'}[g.currentStep().flag];
+        frame(j===home&&active?active:name);
+        assert.equal(g.world8.current().d.at,j);
+        assert(!g.S.explore6.active&&g.U.panel!=='explore6');
+        stats.visits++;
+      }
+      visit(home);assert.equal(same(),before);return;
+    }
     const same=()=>JSON.stringify([g.S.id,g.S.flags,g.S.bag,g.S.x,g.S.y]),before=same();
     assert(g.exploreOpen6());
     const a=g.walkingAtlas6.area(),d=g.S.explore6.paths[a.id];
@@ -96,8 +128,22 @@ for(const lang of ['it','en']){
     g.boot('');g.S.lang=lang;g.play();g.S.guida=false;g.enter(id);g.tick(0);g.tick(240);talk(id);
     for(const a of g.episode().steps){
       const key=a.flag;assert.equal(g.currentStep().flag,key);
-      if(sets[key]){restore();frame(sets[key]);}
-      if(visits[key])atlas(visits[key]);
+      if(g.book.beta===8){
+        paint();
+        if(key==='c15s3'){
+          // The rescue route must be walked before reaching the gate.
+          for(const j of [0,1,4,5]){
+            visit(j);
+            if(visits[key][j]){frame(visits[key][j]);stats.visits++;}
+          }
+          walk('w8:see:5');
+          assert(g.world8.extra().six&&!g.f(key));
+        }
+        const r=g.world8.current();
+        if(r?.away)visit(r.home);
+      }
+      if(sets[key]){restore();frame(g.book.beta===8&&key==='c15s3'?'nord744':sets[key]);}
+      if(visits[key]&&!(g.book.beta===8&&key==='c15s3'))atlas(visits[key]);
       if(a.pair){g.combine(...a.pair);talk(id);assert(g.f(key));stats.actions++;continue;}
       g.tick(g.T+427);paint();
       const p=g.places(),q=p.find(z=>z.id===a.id);assert(q,key);
@@ -118,6 +164,7 @@ for(const lang of ['it','en']){
       for(let n=0;n<200&&(g.U.walk||g.U.reach);n++)g.tick(g.T+80);
       paint();
       require('./puzzle-route.js')(g,button);
+      require('./solve801.js').unit(g);
       if(g.U.choices)g.decision(a.right);
       assert(g.f(key),key);stats.actions++;talk(id);
       if(g.S.id!==id)break;
@@ -126,4 +173,4 @@ for(const lang of ['it','en']){
   assert.deepEqual([...pictures].filter(k=>!drawn.has(k)),[],'unused III artwork');
 }
 assert.equal(stats.actions,228);
-console.log('PASS III 7.5 • IT + EN',pictures.size,'new assets',stats);
+console.log('PASS III • IT + EN',pictures.size,'new assets',stats);

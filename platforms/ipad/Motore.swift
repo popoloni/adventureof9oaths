@@ -150,6 +150,12 @@ private final class ArchivioPartite {
             let copia = Copia(libro: chiave, indice: indice, partita: dati,
                               impronta: Data(SHA256.hash(data: dati)))
             let codificata = try PropertyListEncoder().encode(copia)
+            let archivio7 = url.appendingPathExtension("before8")
+            if let precedente, !file.fileExists(atPath: archivio7.path),
+               let json = try? JSONSerialization.jsonObject(with: Data(precedente.testo.utf8)) as? [String: Any],
+               json["edition8"] == nil {
+                try precedente.copia.write(to: archivio7, options: opzioni)
+            }
             // Una copia corrotta non deve mai sostituire la riserva valida.
             let riserva = url.appendingPathExtension("bak")
             if let precedente {
