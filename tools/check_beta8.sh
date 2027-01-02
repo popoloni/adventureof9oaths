@@ -19,3 +19,10 @@ node tools/isole8.js
 node tools/pace_ipad74.js
 node tools/frames72.js "$TRACES" dist
 node tools/review_continuity73.js "$TRACES" dist --english
+node tools/romano75.js
+node tools/partite75.js "$TRACES"
+for test in books/03-the-ninth-oath/qa/*75.js; do node "$test"; done
+node tools/terzo744.js
+for test in percorso scelta sea6 island6 pact6 house6 chest6 continuity75 words751 wall752 tempesta752 staging752 epilogo752; do
+    node "books/01-house-of-tides/qa/$test.js" dist/Maree.swiftpm/Resources/gioco.js
+done

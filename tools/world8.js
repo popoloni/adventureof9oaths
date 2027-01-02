@@ -50,6 +50,48 @@ for(const name of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm')).sort())
     if(!saves.has(key))saves.set(key,{a:r.a.id,raw:g.save()});
   }
   assert(g.S.won);
+  // Branch at every free-roaming step, not just the first stop in a
+  // chapter. Leave through each open door and turn straight back. A
+  // walkable landing is insufficient if the hero hides the next prop.
+  let returns=0,belts=0;
+  for(const [key,save] of saves){
+    load(save.raw);
+    const r=R();
+    if(!r||r.c.unified||r.c.noShortcut?.(r.d))continue;
+    const back=W.route(r,r.home,false);
+    if(!back)continue;
+    for(const n of back.slice(1))tap('w8:go:'+n);
+    if(!R())continue;
+    const now=g.save();
+    const nodes=g.targets.filter(q=>q.id.startsWith('w8:go:')).map(q=>Number(q.id.split(':')[2]));
+    for(const i of nodes){
+      load(now);
+      tap('w8:go:'+i);
+      if(!R()||R().d.at!==i)continue;
+      if(g.U.finding8)tap('w8:done');
+      if(!W.route(R(),R().home,false)||!g.targets.some(q=>q.id==='w8:go:'+R().home))continue;
+      tap('w8:go:'+R().home);
+      if(!R()||R().away||g.U.panel||g.U.talk)continue;
+      returns++;
+      const h=g.actorHeight(g.heroId(),g.S.y);
+      for(const q of g.places()){
+        if(q.id!==g.currentStep().id)continue;
+        if(v===2&&(key==='c06s1'||key==='c17s1')){
+          // Aila and Fionn are carrying the coin. The belt must follow
+          // their current pose and remain clickable on the sprite.
+          assert(Math.abs(q.mx-g.S.x)<=75&&q.my<g.S.y&&q.my>g.S.y-h,key);
+          assert(g.hits(q.mx,q.my).some(t=>t.id===q.id)&&!g.at(q.mx,q.my),key);
+          belts++;
+        }else{
+          assert(Math.abs(q.mx-g.S.x)>75||q.my<g.S.y-h||q.my>g.S.y+15,
+            desc()+' hero covers '+q.id+' coming back from '+i);
+        }
+      }
+    }
+  }
+  assert(returns>0);
+  if(v===2)assert(belts>=2);
+  console.log('Volume',v,returns,'returns,',belts,'worn items checked');
   if(v===3){
     // Crossing the house early cannot evacuate people in a later chapter.
     load(saves.get('c15s3').raw);
