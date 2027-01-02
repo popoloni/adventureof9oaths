@@ -6,6 +6,10 @@ const assert=require('node:assert/strict');
 const [traces,dist='dist',...only]=process.argv.slice(2);
 assert(traces,'node tools/world8.js traces [dist] [volume ...]');
 const json=JSON.stringify;
+// Optional fixtures for the offline WebKit player, saved before the
+// observation through the very same save() used by the title screen.
+const snapshots=process.env.SAGA8_SITES;
+if(snapshots)fs.mkdirSync(snapshots,{recursive:true});
 let total=0,areas=0;
 for(const name of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm')).sort()){
   const dir=path.join(dist,name,'Resources'),v=JSON.parse(fs.readFileSync(path.join(dir,'book.json'))).volume;
@@ -160,6 +164,7 @@ for(const name of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm')).sort())
           }
           const id='w8:see:'+i;
           if(!g.targets.some(q=>q.id===id))continue;
+          if(snapshots)fs.writeFileSync(path.join(snapshots,[v,a.id,i,'json'].join('.')),g.save());
           tap(id);
           assert(R().d.seen.includes(i)&&g.U.finding8?.text,desc()+' finding '+i);
           assert(g.S.routes8.history.some(q=>q.id===a.id+'.'+i&&q.who===g.heroId()));
