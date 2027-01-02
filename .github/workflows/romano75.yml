@@ -53,23 +53,26 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Unpack the Volume II archive and record its touch journeys
+      - name: Unpack the offline games and record the Volume II journeys
         run: |
-          python3 tools/package_beta7.py --romano
-          cd dist/romano-beta7-5
-          grep '  02_' ../../tools/beta74_release_sha256.txt | sha256sum --strict -c -
-          unzip -oq 02_*.zip
+          # web_routes expects the seven HTML games side by side.
+          python3 tools/package_beta7.py
+          cd dist/saga-beta7-4
+          sha256sum --strict -c ../../tools/beta74_release_sha256.txt
+          for file in *.zip; do unzip -oq "$file" '*.html'; done
+          unzip -oq 02_*.zip 'UltimoRomano.swiftpm/*'
+          diff -qr UltimoRomano.swiftpm ../UltimoRomano.swiftpm
           cd ../..
           export TRACES="$RUNNER_TEMP/traces"
           mkdir -p "$TRACES"
           node tools/touch-series.js 2
-          node tools/partite75.js "$TRACES" dist/romano-beta7-5
-          node tools/racconto744.js "$TRACES" dist/romano-beta7-5
+          node tools/partite75.js "$TRACES" dist/saga-beta7-4
+          node tools/racconto744.js "$TRACES" dist/saga-beta7-4
       - name: Replay Volume II in both languages, guided and unassisted
         run: |
           docker run --rm --shm-size=1g \
             -v "$RUNNER_TEMP/traces:/traces:ro" \
-            -v "$PWD/dist/romano-beta7-5:/games:ro" \
+            -v "$PWD/dist/saga-beta7-4:/games:ro" \
             -v "$PWD/tools:/qa:ro" \
             mcr.microsoft.com/playwright/python:v1.66.1-noble \
             bash -ec '

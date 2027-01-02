@@ -58,7 +58,9 @@ node tools/partite75.js dist/traces
 - Quattro partite complete in italiano e in inglese, con e senza guida: 20 capitoli, 109 azioni e 8 scelte ciascuna, fino all’ultima scena dell’epilogo. Ripetute anche in Chromium sul file HTML estratto dallo ZIP.
 - Riaperti 2.913 salvataggi della 7.4.6, compresi 1.164 dialoghi, 47 domande e 348 stati di prova aperti. Riaperti anche 2.891 salvataggi della 7.4.4 e 355 della Beta 2. Nessuno è andato perso.
 - 919 tocchi per partita su persone e oggetti: nessun messaggio di sistema e nessuna battuta ripetuta di fila.
-- 87 controlli superati su Linux sui sette volumi, con i 28 percorsi completi della serie.
+- 87 controlli superati su Linux sui sette volumi, con i 28 percorsi completi della serie. Il [controllo su GitHub Actions](https://github.com/popoloni/adventureof9oaths/actions/runs/53221100019) li ripete e rigioca i 28 percorsi in WebKit dagli ZIP estratti.
+- Xcode 26.6 ha [compilato il progetto per iPad](https://github.com/popoloni/adventureof9oaths/actions/runs/53221015426/job/164811405621) e lo ha [avviato sul simulatore](https://github.com/popoloni/adventureof9oaths/actions/runs/53221015426/job/164811405514), con tutte le risorse e la prima schermata disegnata.
+- La [prova nativa sul simulatore](https://github.com/popoloni/adventureof9oaths/actions/runs/53221015426/job/164811405551) ha aperto i 20 capitoli e 12 scene salvate, ha misurato la camminata e ha usato la tastiera dei commenti.
 - Il file `02_L_Ultimo_Romano_Beta7_5.zip` contiene 257 file e occupa 97.182.677 byte. SHA-256 `45bdf864c1bd38ddc84e9c351dff3bac025770179313c39d0b9a0c3fc44aa714`.
 - Non è stato eseguito un collaudo su un iPad vero.
 
