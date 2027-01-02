@@ -20,9 +20,9 @@ for(const pkg of fs.readdirSync(dist).filter(f=>f.endsWith('.swiftpm')).sort()){
  const root=path.join(dist,pkg,'Resources'),meta=JSON.parse(fs.readFileSync(path.join(root,'book.json'))),v=meta.volume;
  if(!sought.includes(v))continue;
  const script=new vm.Script(fs.readFileSync(path.join(root,'gioco.js'),'utf8'));
- const list=[],captions=[];
+ const list=[],captions=[],maps=[];
  for(const lang of ['it','en']){
-  const samples=new Map(),slots=new Map(),id=v+lang+'0';let auto='';
+  const samples=new Map(),places=new Map(),slots=new Map(),id=v+lang+'0';let auto='';
   const g=vm.createContext({
    persist(s){auto=s;const d=g.U.talk;
      if(d&&(d.step74||d.storyKey6)){
@@ -35,11 +35,28 @@ for(const pkg of fs.readdirSync(dist).filter(f=>f.endsWith('.swiftpm')).sort()){
   script.runInContext(g);g.boot('');g.frame(0);
   for(const a of JSON.parse(fs.readFileSync(path.join(traces,id+'.json')))){
    if(!a){assert(auto&&g.boot(auto));g.frame(0);}
-   else if(a.length===3){g.frame(a[0]);assert.equal(g.S.id,a[1]);assert.equal(g.U.mode,a[2]);}
+   else if(a.length===3){
+     g.frame(a[0]);assert.equal(g.S.id,a[1]);assert.equal(g.U.mode,a[2]);
+     if(meta.beta===8&&!g.U.walk&&!g.U.reach&&!g.hand&&!g.U.finding8&&g.targets.some(t=>t.id==='w8:map')){
+       const r=g.world8.current();assert(r);
+       if(!places.has(r.a.id))places.set(r.a.id,g.save());
+     }
+   }
    else g.event(a[1],a[2],a[3],a[4],a[0]);
   }
   assert(g.S.won&&g.U.mode==='end'&&g.S.lang===lang,id);
   const player=vm.createContext({persist:()=>true});script.runInContext(player);
+  if(meta.beta===8){
+    assert.equal(places.size,g.expeditions6.areas.length);
+    for(const [key,save] of places){
+      assert(player.boot(save));player.play();player.frame(550);
+      assert.equal(player.world8.current().a.id,key);
+      const button=player.targets.find(t=>t.id==='w8:map');assert(button);
+      for(const type of ['down','up'])player.event(type,1,button.x+button.w/2,button.y+button.h/2,type==='down'?570:600);
+      player.frame(630);assert.equal(player.U.panel,'map8');
+      assert(player.targets.some(t=>t.id==='w8:close'));maps.push([key,save]);
+    }
+  }
   // Include the landing, Fionn’s bench and the evening behind the house
   // in the Beta 8 simulator set. Preserve older named shot lists.
   const list8=meta.beta===8 && v===2 && !Object.keys(process.env).some(k=>/^ROMANO74/.test(k))?
@@ -80,6 +97,7 @@ for(const pkg of fs.readdirSync(dist).filter(f=>f.endsWith('.swiftpm')).sort()){
    list.push(raw);
   }
  }
+ if(meta.beta===8)fs.writeFileSync(path.join(dest,meta.package+'.routes8.json'),JSON.stringify(maps));
  assert.equal(list.length,12);
  fs.writeFileSync(path.join(dest,meta.package+'.json'),JSON.stringify(list));
  fs.writeFileSync(path.join(dest,meta.package+'.captions.json'),JSON.stringify(captions));

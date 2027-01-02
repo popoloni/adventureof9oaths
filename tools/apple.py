@@ -161,6 +161,8 @@ def test_one(device, info, app, ident, capture=None):
     if samples and info.get("series"):
         report.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(Path(samples)/(name+".json"), report.parent/"checkpoints74.json")
+        if info.get("beta")==8:
+            shutil.copyfile(Path(samples)/(name+".routes8.json"), report.parent/"routes8.json")
     progress = report.with_suffix(".progress")
     frames = data/"Documents"/"frames"
     if capture:
@@ -194,6 +196,10 @@ def test_one(device, info, app, ident, capture=None):
             raise RuntimeError(f"Missing native walking frames for {name}: {result}")
         if samples and info.get("series") and result.get("restored74") != 12:
             raise RuntimeError(f"Missing bilingual scene or review checks for {name}: {result}")
+        if samples and info.get("beta")==8 and info.get("series"):
+            expected_maps = {2:12, 3:6, 4:6, 5:8, 6:8, 7:8}[info["volume"]]
+            if result.get("maps8") != expected_maps:
+                raise RuntimeError(f"Missing route samples for {name}: {result}")
         if not result["ok"] or result["storage"] != info["storage"]:
             raise RuntimeError(f"Simulator failure for {name}: {result}")
         expected = 20 if info.get("series") else 33
