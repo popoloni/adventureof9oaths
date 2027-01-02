@@ -80,7 +80,23 @@ var world8=(function(){
       var floor=view(r.a,r.d.at,r.d).floor;
       S.x=side<0?floor[0]:floor[1];S.y=floor[2];
     }else{
-      var p=floorApproach(baseMesh().areas,{x:x,y:y});
+      var areas=baseMesh().areas,p=floorApproach(areas,{x:x,y:y});
+      // Arrival at the edge of a stage can put the hero directly in
+      // front of the current prop. Keep the nearest clear stance on the
+      // same floor. Leave authored interactions and saved walks alone.
+      var step=currentStep(),target=places().find(function(q){return q.id===step.id&&!q.actor;});
+      function obscures(pos){
+        return Math.abs(target.mx-pos.x)<104&&target.my>=pos.y-actorHeight(heroId(),pos.y)-6&&target.my<=pos.y+15;
+      }
+      if(target&&obscures(p)){
+        var nearest=Infinity,origin=p;
+        for(var offset=0;offset<=1350;offset+=60){
+          var test=floorApproach(areas,{x:clamp(x-side*offset,108,1401),y:y});
+          var distance=navLength(origin,test);
+          if(distance<nearest&&!obscures(test)){nearest=distance;p=test;}
+          if(nearest<offset-180)break;
+        }
+      }
       S.x=p.x;S.y=p.y;
     }
     S.facing=side<0?1:-1;U.distance=0;

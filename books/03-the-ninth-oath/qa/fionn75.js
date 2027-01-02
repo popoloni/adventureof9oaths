@@ -8,6 +8,7 @@ const script=new vm.Script(fs.readFileSync(process.argv[2]||
 for(const lang of ['it','en']){
   const g=vm.createContext({persist:()=>true});
   script.runInContext(g);
+  const {walk}=require('./cammino8')(g);
   function done(){while(g.U.talk)g.advance(true);g.paint();}
   function start(c){
     g.boot('');g.S.lang=lang;g.play();g.S.guida=false;
@@ -31,7 +32,7 @@ for(const lang of ['it','en']){
     g.paint();
   }
   function pic(id){return g.commands.some(c=>c[0]==='img'&&c[1]===id);}
-  start(6);
+  start(6);walk(3,6); // Hall to archive
   assert(pic('lettere744'));
   assert(!g.commands.some(c=>c[0]==='oval'&&Math.abs(c[1]-1121)<20&&Math.abs(c[2]-474)<35));
   hit(0);done();
@@ -44,7 +45,7 @@ for(const lang of ['it','en']){
   start(7);hit(0);hit(1);hit(2);
   g.advance(false);g.advance(false);g.paint();
   assert(pic('camerata744')&&g.actorHeight('fionn',g.S.y)>500);
-  done();assert(g.actorHeight('fionn',g.S.y)>500);
+  done();walk(3,4,1);assert(g.actorHeight('fionn',g.S.y)>500);
   hit(3);hit(4);hit(5);
   assert(g.U.panel==='trial6'&&!pic('scena6_0')&&pic('cortile'));
   const farewell=g.save();

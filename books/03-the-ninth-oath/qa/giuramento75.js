@@ -7,6 +7,7 @@ const script=new vm.Script(fs.readFileSync(process.argv[2]||path.resolve(__dirna
 for(const lang of ['it','en'])for(const skip of [false,true]){
  const g=vm.createContext({persist:()=>true});
  script.runInContext(g);g.boot('');
+ const {walk}=require('./cammino8')(g);
  function resume(raw=g.save()){
    assert(g.boot(raw),g.loadIssue);g.play();g.frame(800);
  }
@@ -26,7 +27,7 @@ for(const lang of ['it','en'])for(const skip of [false,true]){
  }
  function picture(name){g.paint();return g.commands.filter(c=>c[0]==='img'&&c[1]===name);}
  function words(){return g.U.talk.lines.map(a=>g.tr(a[1])).join(' ');}
- drain();act(0);assert(words().includes(lang==='it'?'giurarono':'swore'));drain();
+ drain();walk(0,3,6);act(0);assert(words().includes(lang==='it'?'giurarono':'swore'));drain();
  act(1);drain();act(2);resume();
  assert(words().includes(lang==='it'?'quanti patti':'how many agreements'));
  assert(g.places().find(p=>p.actor==='runa'));drain();act(3);
@@ -37,7 +38,7 @@ for(const lang of ['it','en'])for(const skip of [false,true]){
    assert.equal(picture('giuramento75').length,1);assert(!picture('malattia744').length);
    g.advance(skip);
  }
- assert.equal(g.S.id,'c12');drain();resume();
+ assert.equal(g.S.id,'c12');drain();walk(6,3);resume();
  assert(picture('malattia744').length===1);
  assert(!g.places().some(p=>p.actor==='haldor'),'standing double');
  assert(g.hits(482,289).some(p=>p.id==='haldor'));

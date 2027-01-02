@@ -77,7 +77,38 @@ for(const lang of ['it','en']){
     const at=[g.S.id,g.S.x,g.S.y];assert(g.boot(g.save()),at+' '+g.loadIssue);g.play();g.tick(120);stats.loads++;
     assert.deepEqual([g.S.id,g.S.x,g.S.y],at);
   }
+  function walk(id){
+    button(id);
+    for(let n=0;n<200&&(g.U.walk||g.U.reach);n++)g.tick(g.T+80);
+    assert(!g.U.walk&&!g.U.reach,id);
+    if(g.U.finding8)button('w8:done');
+    paint();
+  }
+  function visit(to){
+    paint();
+    const r=g.world8.current(),route=g.world8.route(r,to,false);
+    assert(route,g.S.id+' no route '+r.d.at+' to '+to);
+    for(const j of route.slice(1)){
+      walk('w8:go:'+j);assert.equal(g.world8.current().d.at,j);
+    }
+  }
   function atlas(rooms){
+    if(g.book.beta===8){
+      const same=()=>JSON.stringify([g.S.id,g.S.flags,g.S.bag]),before=same();
+      const home=g.world8.current().home;
+      for(const [index,name] of Object.entries(rooms)){
+        const j=Number(index);
+        visit(j);
+        // At the active site the chart stays on the archive lectern
+        // and the new openings have already replaced the intact wall.
+        const active={c09s4:'archivio',c18s1:'aperture744'}[g.currentStep().flag];
+        frame(j===home&&active?active:name);
+        assert.equal(g.world8.current().d.at,j);
+        assert(!g.S.explore6.active&&g.U.panel!=='explore6');
+        stats.visits++;
+      }
+      visit(home);assert.equal(same(),before);return;
+    }
     const same=()=>JSON.stringify([g.S.id,g.S.flags,g.S.bag,g.S.x,g.S.y]),before=same();
     assert(g.exploreOpen6());
     const a=g.walkingAtlas6.area(),d=g.S.explore6.paths[a.id];
@@ -96,8 +127,22 @@ for(const lang of ['it','en']){
     g.boot('');g.S.lang=lang;g.play();g.S.guida=false;g.enter(id);g.tick(0);g.tick(240);talk(id);
     for(const a of g.episode().steps){
       const key=a.flag;assert.equal(g.currentStep().flag,key);
-      if(sets[key]){restore();frame(sets[key]);}
-      if(visits[key])atlas(visits[key]);
+      if(g.book.beta===8){
+        paint();
+        if(key==='c15s3'){
+          // The rescue route must be walked before reaching the gate.
+          for(const j of [0,1,4,5]){
+            visit(j);
+            if(visits[key][j]){frame(visits[key][j]);stats.visits++;}
+          }
+          walk('w8:see:5');
+          assert(g.world8.extra().six&&!g.f(key));
+        }
+        const r=g.world8.current();
+        if(r?.away)visit(r.home);
+      }
+      if(sets[key]){restore();frame(g.book.beta===8&&key==='c15s3'?'nord744':sets[key]);}
+      if(visits[key]&&!(g.book.beta===8&&key==='c15s3'))atlas(visits[key]);
       if(a.pair){g.combine(...a.pair);talk(id);assert(g.f(key));stats.actions++;continue;}
       g.tick(g.T+427);paint();
       const p=g.places(),q=p.find(z=>z.id===a.id);assert(q,key);
@@ -126,4 +171,4 @@ for(const lang of ['it','en']){
   assert.deepEqual([...pictures].filter(k=>!drawn.has(k)),[],'unused III artwork');
 }
 assert.equal(stats.actions,228);
-console.log('PASS III 7.5 • IT + EN',pictures.size,'new assets',stats);
+console.log('PASS III • IT + EN',pictures.size,'new assets',stats);

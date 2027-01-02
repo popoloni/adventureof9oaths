@@ -128,7 +128,7 @@
   W.define('dublino',{
     kinds:['room','room','room','room','room','detail'],anchors:{13:[1,2,2,3,0]},
     edges:'01 12 03 14 24 25 34 45 35',source:{1:'voice',4:'hypothesis'},
-    exits:{'01':[1340,542],'03':[825,440],'12':[1221,463],'14':[1362,279],
+    exits:{'01':[1340,542],'03':[825,440],'12':[938,437],'14':[1362,279],
       '24':[1245,509],'25':[1363,337],'30':[214,511],'34':[1341,427],'45':[1137,556]},
     inspect:function(i){
       if(i===1&&f('c13s2'))return '«Quattro giorni e le copie saranno a Birsay.» Mi rivendono la notizia che ho inventato per Torlak.~“Four days and the copies will be in Birsay.” They are selling me the rumour I invented for Torlak.';

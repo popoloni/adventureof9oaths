@@ -6,6 +6,7 @@ const script=new vm.Script(fs.readFileSync(process.argv[2]||
   path.resolve(__dirname,'../../../dist/NonoGiuramento.swiftpm/Resources/gioco.js'),'utf8'));
 for(const lang of ['it','en'])for(const still of [false,true]){
   const g=vm.createContext({persist:()=>true});script.runInContext(g);
+  const {walk,button}=require('./cammino8')(g);
   function start(ch){
     g.boot('');g.S.lang=lang;g.S.still6=still;g.play();g.S.guida=false;
     g.enter('c'+ch);g.tick(0);g.tick(440);
@@ -42,9 +43,11 @@ for(const lang of ['it','en'])for(const still of [false,true]){
     return actors;
   }
 
-  start(13);through(2);done();assert.equal(images('fascia75').length,0);
+  start(13);step();done();walk(1,2);step();step();done();
+  walk(2,5,3);assert.equal(images('fascia75').length,0);
   step();next();reload();assert(images('fascia75').some(q=>q[5]===750));
   done();assert(images('fascia75').some(q=>q[5]<50));
+  walk(3,0);assert(images('fascia75').length);
   if(!still){
     g.depart(903,921,null,'');
     for(let i=0;i<4;i++){g.tick(g.T+45);assert(g.U.walk);assert(images('fascia75').length);}
@@ -57,13 +60,35 @@ for(const lang of ['it','en'])for(const still of [false,true]){
   next();assert.equal(g.U.talk.lines[2][0],'runa');assert(images('act3').length>=2);
   through(2);reload();assert(images('chiusa744').length);
   assert.equal(images('act3').filter(q=>q[5]>575).length,2);
+  done();walk(1,0,3,6,7);assert(images('chiusa744').length);
   step();done();assert(images('libera744').length);
   step();done();assert(boots('porta74').find(q=>q.id==='yrsa').mx>=1050);
   step();assert(g.f('c14s5'));
 
-  start(15);through(2);done();boots('lembo74');step();assert(g.f('c15s3'));
+  start(15);through(2);done();walk(0,1,4);reload();assert(images('lembo74').length);
+  assert(g.S.y>=915&&g.S.y<=940,'Sigurd above the pantry floor');
+  const pantry=g.save();
+  walk(4,5);assert.equal(images('soccorso72').length,8);
+  assert(!g.world8.extra().six);button('w8:see:5');
+  assert(g.U.finding8.text.includes('Lifolf'));button('w8:done');reload();
+  assert(g.world8.extra().six&&!g.f('c15s3'));
+  walk(5,8);assert.equal(images('soccorso72').length,8);
+  walk(8,2);reload();assert(images('nord744').length);
+  assert.equal(images('soccorso72').length,8);
+  const gate=g.places().filter(q=>q.actor);
+  assert.deepEqual(Array.from(gate,q=>q.actor),['einar']);
+  for(const y of [g.S.y,gate[0].foot])assert(y>=820&&y<=885,'North gate floor '+y);
+  assert(!g.f('c15s3')&&!g.U.trial6);
+  step();assert(g.f('c15s3'));
+  assert(!g.S.trials6?.c15s3,'The rescue must not open the old board');
+
+  // An older save can still contain the open board. Recreate that UI in
+  // isolation, leave it and check the original blocking and solution.
+  assert(g.boot(pantry));g.play();g.tick(0);g.tick(320);g.paint();
+  assert(g.trialStart6(g.currentStep(),''));
+  reload();button('t6:back');boots('lembo74');step();assert(g.f('c15s3'));
   start(18);through(3);reload();
   assert(images('ricostruzione744').length);
   assert.equal(images('act3').filter(q=>q[5]>550).length,2);
 }
-console.log('PASS III 7.5 • 14–19 • IT/EN, motion, reduced motion and saves');
+console.log('PASS III 7.5/8 • 14–19 • IT/EN, motion, reduced motion, evacuation and saves');

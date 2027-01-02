@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Volume II · 7.5. Four complete games, touch by touch. Each rewritten or
+// Volume II · 7.5 and 8.0. Four complete games, touch by touch. Each rewritten or
 // repainted line shows what it says, every person answers when he is not the
 // next step, and the same hour lights a place wherever it is drawn.
 // Generate the traces first: TRACES=dir node tools/touch-series.js 2
@@ -44,9 +44,9 @@ for(const lang of ['it','en'])for(const guide of [0,1]){
   const fresh=host=>{const g=vm.createContext(host);script.runInContext(g);return g;};
   const g=fresh({persist(s){auto=s;return true;},readSlot:i=>slots.get(i)||'',writeSlot(i,s){slots.set(i,s);return true;}});
   const again=fresh({persist:()=>true});
-  const cast=[];
+  const cast=[],journeys=new Set(),places=new Set();
   for(const q of [g,again]){const body=q.actBody;q.actBody=function(id,...a){cast.push(id);return body(id,...a);};}
-  g.boot('');g.frame(0);assert.equal(g.book.revision,'7.5');
+  g.boot('');g.frame(0);assert(['7.5','8.0'].includes(g.book.revision),g.book.revision);
   const key=d=>(d.step74||d.storyKey6||g.S.id)+':'+d.index;
   function verify(q,k){
     const [art,people='',others='']=plan[k],images=q.commands.filter(c=>c[0]==='img').map(c=>c[1]);
@@ -75,11 +75,26 @@ for(const lang of ['it','en'])for(const guide of [0,1]){
       assert(again.boot(g.save()));again.play();cast.length=0;again.frame(900);
       assert.equal(again.U.talk.index,d.index);verify(again,k);seen.add(k);
     }else if(!g.U.choices&&!g.U.walk&&!g.U.reach){
-      const k=[g.S.id,g.S.room,...Object.keys(g.S.flags).sort()].join();
+      // A new step can start off-site. Keep its arrival at the actual
+      // target too, otherwise a visit to a crossroads hides the next NPC.
+      const r=g.world8?.current(),site=r?r.a.id+'.'+r.d.at:'';
+      if(r){
+        assert(!g.S.explore6.active,name+' obsolete route overlay');
+        assert.equal(g.U.panel,'');
+        assert(g.targets.some(q=>q.id==='w8:map'),name+' no map at '+site);
+        journeys.add(r.a.id);places.add(site);
+        if(r.away){
+          const path=g.world8.route(r,r.home,false);
+          assert(path?.length>1,name+' no return from '+site);
+          assert(g.targets.some(q=>q.id==='w8:go:'+path[1]),name+' no exit from '+site);
+        }
+      }
+      const k=[g.S.id,g.S.room,site,...Object.keys(g.S.flags).sort()].join();
       if(!states.has(k))states.set(k,g.save());
     }
   }
   assert(g.S.won&&g.U.mode==='end',name);
+  if(g.world8)assert.deepEqual([...journeys].sort(),['caithness','canale','casa','fuga','gola','vallo']);
   if(guide)assert.deepEqual(Object.keys(plan).filter(k=>!seen.has(k)),[],name);
 
   // Touch every person and every object three times, at every step of the game.
@@ -96,9 +111,9 @@ for(const lang of ['it','en'])for(const guide of [0,1]){
       const flags=steps();if(p[1])people++;
       for(let i=0;i<3;i++){
         const q=t.places().find(z=>z.id===p[0]);if(!q)break;
-        t.U.notice='';t.U.until=0;t.U.talk=null;t.act(q,'');touches++;
+        t.U.notice='';t.U.until=0;t.U.talk=null;t.U.finding8=null;t.act(q,'');touches++;
         if(t.U.choices||t.U.panel)break;
-        const said=t.U.talk?t.U.talk.lines.map(l=>l.join('>')).join('|'):t.U.notice||'';
+        const said=t.U.talk?t.U.talk.lines.map(l=>l.join('>')).join('|'):t.U.finding8?.text||t.U.notice||'';
         assert(said,at+' '+p[0]+' keeps silent');
         for(const s of system)assert(!said.includes(s),name+' '+at+' '+next+' '+p[0]+': '+said);
         if(t.U.talk)assert.notEqual(said,before,name+' '+at+' '+next+' '+p[0]+' repeats itself');
@@ -112,5 +127,5 @@ for(const lang of ['it','en'])for(const guide of [0,1]){
   }
   assert(states.size>100,name+' '+states.size);
   assert.equal(new Set(g.S.notes).size,23,name+' notes');
-  console.log('PASS II 7.5',name,seen.size,'lines and reloads,',states.size,'steps,',people,'people,',touches,'touches');
+  console.log('PASS II',g.book.revision,name,seen.size,'lines and reloads,',states.size,'states,',places.size,'places,',people,'people,',touches,'touches');
 }

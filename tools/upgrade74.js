@@ -180,7 +180,7 @@ for(const folder of fs.readdirSync(before).filter(f=>f.endsWith('.swiftpm')).sor
     }
   }
   assert.equal(seen.size,20);
-  if(from75&&v===2)trails75(base,records,g);
+  if(v===2&&g.book.beta===8&&(from75||origin==='7.4.6'))trails75(base,records,g);
   if(focused)assert.deepEqual(completed,{race:4,messenger:10},id+' missing saved cursors');
   const extra=focused?[{...completed,arrivals}]:[];
   console.log('PASS',id,records.size,'saves,',choices,'choices,',dialogues,'dialogues,',trials,'trial states',...extra);
