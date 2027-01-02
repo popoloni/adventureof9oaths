@@ -12,7 +12,10 @@ function readSlot(i){return slots[i]||'';}
     if(!row){if(!boot(cache)) throw Error('resume');frame(0);continue;}
     if(row.length===3){
       frame(row[0]);
-      if(S.id!==row[1]||U.mode!==row[2])throw Error('Divergence at '+row+' in '+S.id+' '+U.mode);
+      var road=typeof world8!=='undefined'&&world8.current();
+      if(S.id!==row[1]||U.mode!==row[2])throw Error(book.volume+' '+S.lang+' '+Number(S.guida)+
+        ' divergence at '+row+' in '+S.id+' '+U.mode+(road?' via '+road.a.id+'.'+road.d.at:''));
+      if(road&&(U.panel==='explore6'||S.explore6.active))throw Error('Legacy exploration active in '+S.id);
     }else event(row[1],row[2],row[3],row[4],row[0]);
   }
   return JSON.stringify([U.mode,S.won,S.lang,Number(S.guida)]);

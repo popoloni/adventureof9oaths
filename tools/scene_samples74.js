@@ -40,7 +40,11 @@ for(const pkg of fs.readdirSync(dist).filter(f=>f.endsWith('.swiftpm')).sort()){
   }
   assert(g.S.won&&g.U.mode==='end'&&g.S.lang===lang,id);
   const player=vm.createContext({persist:()=>true});script.runInContext(player);
-  for(const key of plans[v]){
+  // Include the landing, Fionn’s bench and the evening behind the house
+  // in the Beta 8 simulator set. Preserve older named shot lists.
+  const list8=meta.beta===8 && v===2 && !Object.keys(process.env).some(k=>/^ROMANO74/.test(k))?
+    ['c05s3','c07s1','c08s0:2','c08s4:6','c13s2:5','c18s3:6']:plans[v];
+  for(const key of list8){
    const [action,index='0']=key.split(':');
    let raw=samples.get(action);
    assert(raw,id+' missing '+key+'  '+[...samples.keys()].filter(k=>k.startsWith(key.slice(0,3))));
@@ -55,6 +59,11 @@ for(const pkg of fs.readdirSync(dist).filter(f=>f.endsWith('.swiftpm')).sort()){
    assert.equal(player.U.talk.index,+index);
    const report=player.reviewDiary73.context(null,player.commands);
    assert(report.body.includes(meta.revision+' / 0'+v+' / '+player.S.id+(action===player.S.id?'':' / '+action)+' / '+(+index+1)),report.body);
+   if(meta.beta===8){
+     assert(!player.S.explore6?.active,'Legacy overlay opened over a restored shot');
+     assert(player.world8.context().every(s=>report.body.includes(s)),id+' missing route context');
+     assert(!player.targets.some(t=>t.id.startsWith('w8:')),id+' route hides a caption');
+   }
    if(player.S.id==='c00'){
      // In a guided prologue the bottom quarter belongs to the subtitle.
      // Both a floating hint and the tutorial skip button would cover it.

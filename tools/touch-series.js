@@ -135,6 +135,19 @@ function play(source, files, volume, lang, guided) {
     }
     return null;
   }
+  function navigate(step) {
+    for(let n=0;n<15;n++){
+      const r=g.world8?.current();
+      if(!r?.away)return;
+      const path=g.world8.route(r,r.home,false);
+      assert(path?.length>1,'No route '+r.a.id+': '+r.d.at+' to '+r.home);
+      button('w8:go:'+path[1]); arrive();
+      assert.equal(r.d.at,path[1],'Blocked route '+step.flag);
+      if(g.U.finding8)button('w8:done');
+      if(g.U.talk) read();
+    }
+    assert.fail('Navigation loop '+step.flag);
+  }
   function world(step) {
     const obj = g.places().find(p => p.id === step.id);
     assert(obj, 'No hotspot ' + step.id);
@@ -257,8 +270,25 @@ function play(source, files, volume, lang, guided) {
         assert(!g.U.panel && !g.U.choices && !g.U.talk);
         assert(!g.S.flags[step.flag]);
         assert(g.S.bag.length <= 4, 'Bag capacity exceeded');
+        if (+volume===4 && step.flag==='c13s4'){
+          button('w8:see:6'); arrive(); if(g.U.finding8)button('w8:done');
+        }
+        if (+volume===3 && step.flag==='c15s3'){
+          for(const j of [1,4,5]){
+            button('w8:go:'+j); arrive();
+          }
+          button('w8:see:5'); arrive(); button('w8:done');
+          assert(g.world8.extra().six && !g.S.flags.c15s3);
+        }
+        navigate(step);
         if (step.kind === '&') combine(step);
         else world(step);
+        if (+volume===6 && step.flag==='c17s4'||+volume===4 && step.flag==='c13s1')world(step);
+        if (+volume===4 && step.flag==='c13s4'){world(step);world(step);}
+        if (+volume===2 && ['c08s2','c07s3'].includes(step.flag) && g.U.choices && step.kind!=='='){
+          saveAndReload();
+          button('pick:0');
+        }
         if (step.kind === '=') {
           assert.equal(g.U.choices?.title, step.question);
           assert.equal(g.U.choices.options.length, 2);

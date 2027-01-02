@@ -49,6 +49,10 @@
       knownBridge=P('Fionn mi aveva avvertito che il ponte era scoperto. I dardi nella quercia vengono proprio da lì.','Fionn warned me the bridge was exposed. That’s where the bolts in the oak came from.'),
       newTrail=P('Seguiamo la riva, al riparo degli alberi. Sul sentiero laterale vedo una pietra con un segno chiaro.','Let’s keep to the bank under the trees. I see a stone with a pale mark on the side path.');
   // These lines may still be playing in a save made before this revision.
+  P('Al tramonto porto la pedina nella stalla della locanda. La poso sul banco accanto alla tazza. Se svito la base qui, non finirà nella paglia.',
+    'At dusk I take the piece into the stable behind the inn. I set it on the bench by the cup. If I unscrew the base here, it won’t fall into the straw.');
+  P('All’alba ripartiamo. La strada a sudovest è sorvegliata. Seguendo il consiglio dell’oste prendiamo il sentiero lungo il torrente.',
+    'At dawn we leave. The southwest road is watched. On the innkeeper’s advice we take the path along the stream.');
   P('Ieri ne ho vista una a un sentiero laterale.','I saw one by a side trail yesterday.');
   var bearing=P('Le foglie scendono al ponte. Da che parte porto il ferito?','The leaves drift towards the bridge. Which way do I take the wounded man?'),
       upstream=P('Risalgo fra gli alberi','Upstream under the trees'),
