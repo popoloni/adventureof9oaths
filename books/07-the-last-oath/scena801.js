@@ -89,7 +89,13 @@
   world8.sites.mulino.homeExits=function(j,i){
     if(j===5&&i===2)return [247,333];
   };
-  world8.sites.vallo.homeExits=function(j,i){
-    if(j===1&&i===2)return [493,426];
+  // From the south door the opening is immediately to the left of IV.
+  // In the lower room use the lintel above Edric, clear of the hinge.
+  var wall=world8.sites.vallo;
+  wall.exits['12']=[765,441];
+  wall.exits['52']=[1225,198];
+  wall.homeExits=function(j,i){
+    if(j===1&&i===2)return [477,590];
+    if(j===5&&i===2)return wall.exits['52'];
   };
 })();
