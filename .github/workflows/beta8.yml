@@ -1,0 +1,73 @@
+name: Beta 8 · Seven standalone adventures
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/beta8-saga]
+    paths: ['tools/beta8_release_sha256.txt', '.github/workflows/beta8.yml']
+permissions:
+  contents: read
+jobs:
+  ipad:
+    runs-on: macos-26-intel
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 tools/test_apple_launch.py
+      - run: python3 tools/build.py all
+      - name: Compile and link for arm64 iPad hardware
+        run: python3 tools/apple.py --only device
+      - name: Exercise bilingual scenes and native saves on iPad Simulator
+        if: ${{ !cancelled() }}
+        run: |
+          export TRACES="$RUNNER_TEMP/traces"
+          export SAGA74_SAMPLES="$RUNNER_TEMP/samples"
+          mkdir -p "$TRACES"
+          node tools/touch-series.js
+          node tools/scene_samples74.js "$TRACES" dist "$SAGA74_SAMPLES"
+          python3 tools/apple.py --only simulator
+      - name: Restore checkpoints and review comments in JavaScriptCore
+        if: ${{ !cancelled() }}
+        run: |
+          python3 tools/review_jsc73.py
+          python3 tools/jsc_series.py
+  packages:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build separately and together and verify the seven archives
+        run: |
+          python3 tools/package_beta8.py --isolate
+          diff -u tools/beta8_release_sha256.txt dist/saga-beta8/SHA256SUMS
+      - name: Check walks, observations, saves and review starts
+        run: bash tools/check_beta8.sh
+  webkit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install WebKit for offline HTML tests
+        run: |
+          python3 -m venv "$RUNNER_TEMP/wk"
+          source "$RUNNER_TEMP/wk/bin/activate"
+          pip install playwright
+          python -m playwright install --with-deps webkit
+      - name: Replay 28 games and test review, maps and portraits
+        run: |
+          source "$RUNNER_TEMP/wk/bin/activate"
+          export TRACES="$RUNNER_TEMP/traces"
+          mkdir -p "$TRACES"
+          python tools/build.py all
+          node books/01-house-of-tides/qa/touch.js
+          node tools/touch-series.js
+          node tools/scene_samples74.js "$TRACES" dist "$RUNNER_TEMP/samples"
+          python tools/review_web73.py
+          python tools/cover_web.py dist --out "$RUNNER_TEMP/covers"
+          python tools/web_staging74.py dist "$RUNNER_TEMP/samples"
+          python tools/web_routes.py "$TRACES"

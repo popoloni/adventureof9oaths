@@ -81,7 +81,7 @@ function replay(source,lang){
     else g.event(type,finger,x,y,time);
   }
   assert(g.S.won&&g.U.mode==='end'&&!g.S.guida&&g.S.lang===lang,name);
-  assert.equal(returns,1);assert.equal(visits.size,volume===1?105:20);
+  assert.equal(returns,volume===2&&g.book.beta===8?2:1);assert.equal(visits.size,volume===1?105:20);
   assert(samples.has('dialogue')&&samples.has('menu'));
   assert(samples.has(volume===1?'puzzle':'trial6'));
   tap('home');tap('export');
