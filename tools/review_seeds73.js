@@ -122,6 +122,11 @@ function validate(g,first,order,data){
   }
 }
 
+// Book I 7.5.2 rewrote one sentence of the log. Its debug start for rientro14
+// still carries the wording of 7.5.1, and both have their English. The archive
+// of Book I stays as released, so accept that row until its next edition.
+const released=text=>text.replace('Sigurd salì per ultimo. Einar gli passò un remo. Soltanto allora si accorse di piangere.',
+  'Sigurd era salito per ultimo. Nel passargli il remo, Einar si era accorto di piangere.');
 let scenes=0,books=0;
 for(const name of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm')).sort()){
   const source=read(path.join(dist,name,'Resources','gioco.js'));
@@ -134,7 +139,7 @@ for(const name of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm')).sort())
   const out='{\n'+Object.entries(data).map(([k,v])=>json(k)+':'+json(v)).join(',\n')+'\n}\n';
   // II builds its opening transcript from the story, independent of user saves.
   if(derived&&check)assert.deepEqual(compiled,clone(data),'Stale compiled Volume II checkpoints');
-  else if(check)assert(read(file)===out,'Stale seeds in '+file);
+  else if(check)assert((g.book.volume===1?released(read(file)):read(file))===out,'Stale seeds in '+file);
   else fs.writeFileSync(file,out);
   console.log(file,order.length,'scenes,',Buffer.byteLength(out),'bytes');
   scenes+=order.length;books++;

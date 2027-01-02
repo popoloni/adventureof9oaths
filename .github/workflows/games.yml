@@ -109,10 +109,11 @@ jobs:
           export TRACES="$RUNNER_TEMP/oldtraces"
           mkdir -p "$TRACES"
           (cd before744 && node tools/touch-series.js 3 4 5 6 7)
-          # legacy.js pins both versions of Resources/gioco.js. The manifest
-          # differs only in its revision. Artwork and Swift code are the same.
-          diff -qr -x gioco.js -x book.json before744/dist/Maree.swiftpm dist/Maree.swiftpm
-          diff <(grep -v '"revision"' before744/dist/Maree.swiftpm/Resources/book.json) <(grep -v '"revision"' dist/Maree.swiftpm/Resources/book.json)
+          # legacy.js pins both versions of Resources/gioco.js. Book I 7.5.2
+          # redraws two paintings, adds five and lists the tools sheet. Every
+          # other picture, the rest of the manifest and the Swift code are the same.
+          diff -qr -x gioco.js -x book.json -x arvid.webp -x duello.webp -x '*752.webp' -x tools.webp before744/dist/Maree.swiftpm dist/Maree.swiftpm
+          diff <(grep -v '"revision"\|"ospiti"\|"tools"' before744/dist/Maree.swiftpm/Resources/book.json) <(grep -v '"revision"\|"ospiti"\|"tools"' dist/Maree.swiftpm/Resources/book.json)
           node tools/upgrade74.js before744/dist "$TRACES" "$RUNNER_TEMP/extracted" 3 4 5 6 7 --from74
       - name: Retrieve the shipped II 7.4.4 for migration checks
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683

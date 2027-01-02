@@ -185,13 +185,16 @@ for(const folder of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
     samples++;
     continue;
    }
+   // I · 7.5.2 seats Einar and Sigurd together in the chamber of the name.
+   // The pair is a single painting with its own shadow.
+   const pair=book===1&&id==='nome'?[hero,'sigurd']:[];
    for(const q of group){
-    assert.equal(q.ht,g.actorHeight(q.actor,q.foot),where);
+    assert.equal(q.ht,pair.includes(q.actor)?223:g.actorHeight(q.actor,q.foot),where);
     assert(Math.abs(q.my+q.ht*.52-q.foot)<1e-6);
     assert(g.hits(q.mx,q.my).some(p=>p.id===q.id),where);
     assert(q.foot<990&&q.foot-q.ht>110,where);
    }
-   const layout=[...group,{mx:g.S.x,foot:g.S.y,actor:hero}];
+   const layout=[...group,{mx:g.S.x,foot:g.S.y,actor:hero}].filter(a=>!pair.includes(a.actor));
    for(const q of places.filter(q=>q.entry?.take||q.pickup)){
     for(const a of layout){
      if(Math.abs(q.mx-a.mx)<75&&q.my<=a.foot&&q.my>a.foot-235)
