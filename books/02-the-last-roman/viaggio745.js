@@ -22,12 +22,12 @@
       'Touch the pale piece with the carved mark on the table, just to the right of the board.'));
   s[0].after='fionn>'+P('Tre tratti incrociati. La base gira appena. Metto la pedina nella borsa prima che qualcuno se ne accorga.',
     'Three crossing strokes. The base turns a little. I slip the piece into my bag before anyone notices.')+
-    '|fionn>'+P('Al tramonto porto la pedina nella stalla della locanda. La poso sul banco accanto alla tazza. Se svito la base qui, non finirà nella paglia.',
-      'At dusk I take the piece into the stable behind the inn. I set it on the bench by the cup. If I unscrew the base here, it won’t fall into the straw.');
+    '|fionn>'+P('Al tramonto porto la pedina nella stalla della locanda. C’è un posto libero sul banco accanto alla tazza. Se svito la base qui, non finirà nella paglia.',
+      'At dusk I take the piece into the stable behind the inn. There’s room on the bench beside the cup. If I unscrew the base here, it won’t fall into the straw.');
   taskAt(1,P('Svita la pedina sul banco','Open the piece on the bench'),
-    P('Seleziona la pedina nella borsa e tocca la sua base sul banco a destra, accanto alla tazza.',
-      'Select the piece in your bag and touch its base on the right-hand bench, beside the cup.'));
-  s[1].label=P('Base della pedina','Base of the piece');
+    P('Seleziona la pedina nella borsa e tocca il banco a destra, accanto alla tazza.',
+      'Select the piece in your bag and touch the right-hand bench, beside the cup.'));
+  s[1].label=P('Banco accanto alla tazza','Bench beside the cup');
   s[1].after='fionn>'+P('Sotto la base filettata ritrovo i tre tratti. Nella pedina c’è un rotolino legato con un filo rosso.',
     'The same three strokes are cut into the threaded base. A little roll tied with red thread is hidden inside.');
   taskAt(2,P('Leggi il rotolino sul banco','Read the slip on the bench'),
@@ -37,8 +37,8 @@
     '“More than one house takes an interest in Haldor’s son’s road.” I recognise Niall’s signature. He wants Sigurd’s route.')+
     '|fionn>'+P('Riavvito la base e rimetto la pedina nella borsa. Non voglio che qualcuno trovi il messaggio. Le braci sono ancora accese.',
       'I screw the base back on and put the piece in my bag. I don’t want anyone finding the note. The embers are still hot.');
-  s[3].after+='|fionn>'+P('All’alba ripartiamo. La strada a sudovest è sorvegliata. Seguendo il consiglio dell’oste prendiamo il sentiero lungo il torrente.',
-    'At dawn we leave. The southwest road is watched. On the innkeeper’s advice we take the path along the stream.');
+  s[3].after+='|fionn>'+P('All’alba l’oste avverte Svan e Ketil. Ha visto uomini armati sulla strada a sudovest. Cambiamo strada e seguiamo il torrente.',
+    'At dawn the innkeeper warns Svan and Ketil. He saw armed men on the southwest road. We change course and follow the stream.');
   door.label=P('Uscita sul sentiero','Door to the trail');
   door.after='fionn>'+P('Dal sentiero non si vedono né il banco né le braci. Nessuno mi ha seguito. Posso lavorare qui dentro.',
     'Neither the bench nor the embers can be seen from the trail. No one followed me. I can work here in private.');
@@ -105,7 +105,7 @@
   objectPoint=function(a){return marks[a.flag]?marks[a.flag].slice(0,2):point(a);};
   placeObject=function(a,live){
     var m=marks[a.flag];
-    if(!m||restoringChoice)return place(a,live);
+    if(!m||restoringChoice&&a!==s[3])return place(a,live);
     var save=S.resume;
     var queued=save&&[save.walk,save.reach].some(function(entry){return entry&&entry.id===a.id;});
     if(!live&&!(a===door&&f('c07s0'))&&!queued)return;
@@ -143,10 +143,6 @@
     oval(1346,517,88,10,'#3923189c');
     cut('base_v745',hollow,317,293,1326,481,.272);
   }
-  function setPiece(){
-    oval(1352,511,28,5,'#30160690');
-    icon('osso745',1354,467,90);
-  }
   var room=drawRoom;
   drawRoom=function(id,ch,flags){
     if((ch===undefined?page().ch:ch)!==7||id!==c.room)return room(id,ch,flags);
@@ -154,7 +150,6 @@
     if(!o.c07s0)return table();
     scenePic('stalla744');
     if(o.c07s1&&!o.c07s2)bench(ch===undefined&&onGround(piece));
-    else if(!o.c07s1&&(ch!==undefined||has(piece)))setPiece();
   };
   function frame(asset,offset,people,detail){
     box(0,0,1500,1000,0,'#071926');
@@ -190,13 +185,14 @@
         if(j===2)return frame('oste_v745',135,[['fionn',472,841,377,1]]);
         if(j===3||j===4)return frame('oste_v745',162,[['fionn',533,910,423,1],[j===3?'aila':'einar',830,895,419,-1]]);
         return frame('',53,[],table);
-      case 'c07s0':return j===0?frame('pedone_v745',62):frame('stalla744',158,[['fionn',921,878,487,1]],setPiece);
+      case 'c07s0':return j===0?frame('pedone_v745',62):frame('stalla744',158,[['fionn',921,878,487,1]]);
       case 'c07x0':return frame('bosco_v745',124,[['fionn',525,817,441,1]]);
       case 'c07s1':return frame('base_v745',51);
       case 'c07s2':return j===0?frame('messaggio_v745',189,[],message):frame('stalla744',179,[['fionn',980,889,456,1]]);
       case 'c07s3':
         if(!j)return frame('fuoco_v745',155);
         if(j===1)return frame('oste_v745',159,[['fionn',495,896,421,1],['yrsa',802,894,416,-1]]);
+        if(j<d.lines.length-1)return frame('oste_v745',162,[['fionn',533,910,423,1],['einar',830,895,419,-1]]);
         return frame('bivio744',179,[['fionn',806,870,410,-1],['einar',501,908,412,-1],['svan',1041,847,420,-1]]);
     }
     return story();
@@ -210,7 +206,7 @@
   Object.defineProperty(route.wants,'fionn',{configurable:true,get:function(){
     if(f('c07s2'))return expeditions6.people.fionn;
     if(f('c07s0'))return 'Devo scoprire che cosa nasconde la pedina.~I need to find out what the piece conceals.';
-    return 'L’oste ha avvertito Svan. Posso controllare il sentiero lungo il torrente.~The innkeeper warned Svan. I can scout the path by the stream.';
+    return 'Che cosa vuole da me il mercante?~What does the merchant want from me?';
   }});
   route.description7=route.returned=function(i,ch,d){
     if(ch===7&&i===0&&!f('c07s0'))return 'Dalla stalla posso dare un’occhiata alla strada consigliata dall’oste. Il mercante mi aspetta nella locanda, al tavolo da gioco.~From the stable I can scout the innkeeper’s route. The merchant is waiting at the gaming table inside the inn.';
@@ -222,7 +218,6 @@
     if(oldPaint)oldPaint(i,ch,d);
     if(i===0&&ch===7){
       if(f('c07s1')&&!f('c07s2'))bench(onGround(piece));
-      if(!f('c07s1')&&has(piece))setPiece();
     }
   };
   var follow=Object.getOwnPropertyDescriptor(route,'actions').get;

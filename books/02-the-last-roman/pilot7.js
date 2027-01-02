@@ -5,8 +5,8 @@
   var l=caseL,blue='#b9e8e4',night='#061b27ec',copper='#f3be75';
   var gorge=expeditions6.areas.find(function(a){return a.id==='gola';});
   function earlier(site){
-    var d=S.explore6&&S.explore6.paths&&S.explore6.paths.gola;
-    return !!d&&d.seen.includes(site);
+    // The player may remember the route. Einar knows only what Fionn told him.
+    return typeof world8!=='undefined'&&!!(world8.extra().toldII&(1<<site));
   }
   function tag(x,y,w,s,c){
     box(x-w/2,y-23,w,46,9,night,c||gold,1.5);

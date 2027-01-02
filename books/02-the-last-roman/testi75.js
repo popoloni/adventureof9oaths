@@ -428,6 +428,7 @@ var reworded75;
   };
   // 7.4 stored these last lines. Both sentences have been rewritten since.
   var oldNotes={
+    'All’alba ripartiamo. La strada a sudovest è sorvegliata. Seguendo il consiglio dell’oste prendiamo il sentiero lungo il torrente.':'7.3',
     'Fionn gira la pedina che nascondeva il messaggio. Tre tagli come sulla guaina. La rimette in tasca.':'8.4',
     'Fionn, da solo, gira la pedina. Tre incisioni come sul fodero. Chi ha fatto quel segno?':'8.4',
     'Era un argomento mio. Insopportabile.':'10.5'
