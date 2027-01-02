@@ -1,12 +1,13 @@
 // I · Replay the optional Beta 8 routes against the same bundle as the iPad.
 // The canonical 281 actions remain in rotta.json and touch.js.
 'use strict';
+const solveLeaf801=require('../../../tools/solve801').unit;
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const assert=require('node:assert/strict');
 const script=new vm.Script(fs.readFileSync(process.argv[2]||path.resolve(__dirname,'../../../dist/Maree.swiftpm/Resources/gioco.js'),'utf8'));
 for(const lang of ['it','en']){
  const g=vm.createContext({persist:()=>true});script.runInContext(g);g.boot('');
- assert.equal(g.book.revision,'8.0');
+ assert.equal(g.book.revision,'8.0.1');
  let time=0,loads=0,touches=0;
  const draw=()=>g.frame(time+=80);
  const spot=id=>g.places().find(p=>p.id===id);
@@ -14,7 +15,8 @@ for(const lang of ['it','en']){
  const shown=()=>g.commands.filter(c=>c[0]==='txt').map(c=>c[1]).join(' ');
  function drain(){
   const lines=[];
-  while(g.U.talk){
+  while(g.U.talk||g.S.leaf801){
+   if(g.S.leaf801){solveLeaf801(g);continue;}
    for(const [,s] of g.U.talk.lines){
     if(lang==='en'&&/\p{L}{3}/u.test(s))assert(g.translations.en[s],'missing translation '+s);
     lines.push(g.tr(s));

@@ -1,5 +1,6 @@
 // The text corrections of 7.5.1, read from the lines both players receive.
 'use strict';
+const solveLeaf801=require('../../../tools/solve801').unit;
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const assert=require('node:assert/strict');
 const source=fs.readFileSync(process.argv[2]||path.resolve(__dirname,'../../../dist/Maree.swiftpm/Resources/gioco.js'),'utf8');
@@ -25,9 +26,9 @@ const asked=[
 ];
 for(const lang of ['it','en']){
  const g=vm.createContext({persist:()=>true});script.runInContext(g);g.boot('');
- assert.equal(g.book.revision,'8.0');
+ assert.equal(g.book.revision,'8.0.1');
  const english=g.translations.en;
- const drain=()=>{while(g.U.talk)g.advance(true);};
+ const drain=()=>{while(g.S.leaf801||g.U.talk){if(g.S.leaf801)solveLeaf801(g);else g.advance(true);}};
  const lines=()=>(g.U.talk?g.U.talk.lines:[]).map(l=>l[0]+'>'+l[1]);
  const spot=key=>g.places().find(p=>p.id===key||p.actor===key);
  function load(raw){assert(g.boot(typeof raw==='string'?raw:JSON.stringify(raw)),g.loadIssue);g.play();g.frame(900);}

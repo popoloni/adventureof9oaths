@@ -83,6 +83,7 @@ module.exports = [
 ];
 
 if (require.main === module) {
+ const solveLeaf801=require('../../../tools/solve801').unit;
  const assert=require('node:assert/strict'), vm=require('node:vm'), fs=require('node:fs'), path=require('node:path');
  const script=new vm.Script(fs.readFileSync(process.argv[2]||path.resolve(__dirname,'../../../dist/Maree.swiftpm/Resources/gioco.js'),'utf8'));
  const route=require('./rotta.json'), tail=route.findIndex(r=>r[0]==='rientro14');
@@ -90,7 +91,7 @@ if (require.main === module) {
  for(const lang of ['it','en']){
   const g=vm.createContext({persist:()=>true});script.runInContext(g);
   let checks=0,stops=0;
-  function drain(){while(g.U.talk)g.advance(true);}
+  function drain(){while(g.S.leaf801||g.U.talk){if(g.S.leaf801)solveLeaf801(g);else g.advance(true);}}
   function resume(raw){
    assert(g.boot(raw));g.play();assert.equal(g.S.lang,lang);g.frame(310);checks++;
   }

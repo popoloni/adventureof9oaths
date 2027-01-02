@@ -17,12 +17,18 @@
     return height(who,y,key);
   };
 
-  // Reuse a clean, weathered patch of the very same quay. The incised
+  // Blend the uncut granite of the mill with the wet quay. The incised
   // double line is seen in perspective, with a spall at the lower right.
   function stone(x,y,w,h,angle,wet){
     draw('save');draw('move',x,y);draw('turn',angle);draw('scale',w/1000,h/600);
     draw('cut',[23,48,184,19,550,9,928,24,981,79,998,518,897,587,90,598,4,527]);
     draw('img','peso744',0,0,1000,600,28,472,405,126);
+    draw('save');draw('alpha',.78);
+    for(var i=0;i<5;i++){
+      draw('save');draw('move',0,120*(i+i%2));draw('scale',1,i%2?-1:1);
+      draw('img','macina744',0,0,1000,120,216,321,389,45);draw('restore');
+    }
+    draw('restore');
     box(0,0,1000,600,0,wet?'#14212a48':'#24170624');
     draw('move',485,304);draw('scale',1,.70);
     if(typeof marks801!=='undefined'){
@@ -30,7 +36,7 @@
       marks801.glyph(5,0,0,530,wet?'#201e1c':'#3e342b',27);
     }
     draw('cut',[54,116,68,49,108,61,137,19,188,42,235,27,287,125,201,216,116,181]);
-    draw('img','peso744',51,12,249,229,386,349,112,83);
+    draw('img','macina744',51,12,249,229,323,454,129,46);
     line([54,116,68,49,108,61,137,19,188,42,235,27,287,125],'#2d221b9c',12);
     draw('restore');
   }

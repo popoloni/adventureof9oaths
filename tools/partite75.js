@@ -46,7 +46,7 @@ for(const lang of ['it','en'])for(const guide of [0,1]){
   const again=fresh({persist:()=>true});
   const cast=[],journeys=new Set(),places=new Set();
   for(const q of [g,again]){const body=q.actBody;q.actBody=function(id,...a){cast.push(id);return body(id,...a);};}
-  g.boot('');g.frame(0);assert(['7.5','8.0'].includes(g.book.revision),g.book.revision);
+  g.boot('');g.frame(0);assert(['7.5','8.0','8.0.1'].includes(g.book.revision),g.book.revision);
   const key=d=>(d.step74||d.storyKey6||g.S.id)+':'+d.index;
   function verify(q,k){
     const [art,people='',others='']=plan[k],images=q.commands.filter(c=>c[0]==='img').map(c=>c[1]);
@@ -126,6 +126,11 @@ for(const lang of ['it','en'])for(const guide of [0,1]){
     }
   }
   assert(states.size>100,name+' '+states.size);
-  assert.equal(new Set(g.S.notes).size,23,name+' notes');
+  if(g.book.revision==='8.0.1'){
+    const memos=g.storyData.flatMap(c=>c.steps.filter(a=>a.memo).map(a=>a.memo));
+    assert.equal(new Set(memos).size,40,name+' distinct discoveries');
+    for(const memo of memos)assert(g.S.notes.includes(memo),name+' missing '+memo);
+    assert.equal(g.S.notes.length,new Set(g.S.notes).size,name+' repeated notes');
+  }else assert.equal(new Set(g.S.notes).size,23,name+' notes');
   console.log('PASS II',g.book.revision,name,seen.size,'lines and reloads,',states.size,'states,',places.size,'places,',people,'people,',touches,'touches');
 }

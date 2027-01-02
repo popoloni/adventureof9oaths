@@ -66,7 +66,8 @@ for(const lang of ['it','en']){
     tap(t.x+t.w/2,t.y+t.h/2);
   }
   function talk(id){
-    while(g.U.talk&&g.S.id===id){
+    while((g.U.talk||g.S.leaf801)&&g.S.id===id){
+      if(g.S.leaf801){require('./solve801.js').unit(g);continue;}
       const d=g.U.talk;paint();stats.dialogues++;
       const line=d.lines[d.index][1];
       assert(!g.tr(line).includes('~'),line);
@@ -163,6 +164,7 @@ for(const lang of ['it','en']){
       for(let n=0;n<200&&(g.U.walk||g.U.reach);n++)g.tick(g.T+80);
       paint();
       require('./puzzle-route.js')(g,button);
+      require('./solve801.js').unit(g);
       if(g.U.choices)g.decision(a.right);
       assert(g.f(key),key);stats.actions++;talk(id);
       if(g.S.id!==id)break;

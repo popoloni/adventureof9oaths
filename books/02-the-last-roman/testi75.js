@@ -388,9 +388,8 @@ var reworded75;
   guide(17,5,['Rispondi ad Aila','Answer Aila'],['Aila è accanto al tavolo con la corda. Vuole sapere dove mettere il nome di Astrid.','Aila is by the table with the cord. She wants to know where to put Astrid’s name.']);
   guide(18,4,null,['Lucius è in cima al Vallo. Chiedigli che cosa sa davvero del primo Lucius.','Lucius is on top of the Wall. Ask him what he really knows about the first Lucius.']);
 
-  // The notebook kept the last line of a scene, with no name and no context:
-  // “Promised.” “It isn’t.” The saved line stays as it is. Reading it gives
-  // what was found out. A third column names the reader who sees that version:
+  // Each step stores its public discovery. The third column names the reader
+  // who sees the corresponding private version:
   // a secret stays with those who know it, and nobody reads about himself by
   // name.
   var opened={
@@ -436,6 +435,9 @@ var reworded75;
   Object.keys(opened).forEach(function(k){
     var p=k.split('.'),last=storyData[Number(p[0])].steps[Number(p[1])].after.split('|').pop().split('>').pop();
     oldNotes[last]=k;
+    var memo=opened[k][0][0];
+    storyData[Number(p[0])].steps[Number(p[1])].memo=memo;
+    oldNotes[memo]=k;
     opened[k].forEach(function(r){casePhrase(r[0],r[1]);});
   });
   function reading(line){

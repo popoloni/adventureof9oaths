@@ -2,6 +2,7 @@
 // Ricarica ogni scelta del percorso e confronta gli effetti di tutte le risposte.
 // node qa/scelta.js [Maree.swiftpm/Resources/gioco.js]
 'use strict';
+const solveLeaf801=require('../../../tools/solve801').unit;
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
@@ -26,7 +27,7 @@ function game() {
   assert(g.boot(''));
   return g;
 }
-function drain(g) { while(g.U.talk)g.advance(true); }
+function drain(g) { while(g.S.leaf801||g.U.talk){if(g.S.leaf801)solveLeaf801(g);else g.advance(true);} }
 function menu(g) {
   const c=g.U.choices;
   return c && copy([c.title,c.options,c.anchor]);

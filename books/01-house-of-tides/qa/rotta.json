@@ -157,7 +157,7 @@
   ["i_muro","aila","filo",1],
   ["i_muro","buche","",1],
   ["i_muro","via_i_cappella","",null],
-  ["i_cappella","croce","",1],
+  ["i_cappella","croce","",null],
   ["i_cappella","pianta","",null],
   ["i_mappa","ruota7","",null],
   ["i_mappa","segna_i_muro","",null],

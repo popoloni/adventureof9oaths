@@ -15,7 +15,7 @@ for(const lang of ['it','en'])for(const guide of [0,1]){
   if(t.started)records.set([t.id,t.talk?.lines[0][1],t.talk?.index,r.choice?.title,r.walk?.id,r.reach?.id,r.selected,json(t.bag),Object.keys(t.flags).length,t.won].join('|'),s);
   return true;
  }});
- old.runInContext(a);a.boot('');const from=a.book.revision;assert(['7.4','7.5','7.5.1','7.5.2'].includes(from),from);
+ old.runInContext(a);a.boot('');const from=a.book.revision;assert(['7.4','7.5','7.5.1','7.5.2','8.0'].includes(from),from);
  for(const e of JSON.parse(fs.readFileSync(path.join(traces,route+'.json')))){
   if(!e){assert(a.boot(raw));a.frame(0);}
   else if(e.length===3)a.frame(e[0]);
@@ -23,7 +23,7 @@ for(const lang of ['it','en'])for(const guide of [0,1]){
  }
  assert(a.S.won&&records.size>900,route+' '+records.size);
  const b=vm.createContext({persist:()=>true});
- fresh.runInContext(b);assert.equal(b.book.revision,'8.0');
+ fresh.runInContext(b);assert.equal(b.book.revision,'8.0.1');
  let questions=0,parcels=0,menus=0,reworded=0,lines=0;
  const now=text=>b.reworded75[text]||text;
  for(const [key,save] of records){

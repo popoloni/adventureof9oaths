@@ -24,7 +24,7 @@ for(const lang of ['it','en']){
     if(lang==='en'&&/\p{L}{3}/u.test(s))assert(g.translations.en[s],'missing translation '+s);
     text.push(g.tr(s));
    }
-   g.advance(true);
+   g.advance(true);require('./solve801').unit(g);
   }
   draw();return text.join(' ');
  }

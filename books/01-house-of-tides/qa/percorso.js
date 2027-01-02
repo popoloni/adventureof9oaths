@@ -11,6 +11,7 @@
  * Queste prove usano il motore narrativo. Non richiedono un display.
  */
 'use strict';
+const solveLeaf801=require('../../../tools/solve801').unit;
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
@@ -81,7 +82,8 @@ function inspectScene(g, stats) {
 }
 function finishSpeech(g, skip = true, stats = null, checkpoint = null) {
   let n = 0;
-  while (g.U.talk) {
+  while (g.U.talk || g.S.leaf801) {
+    if(g.S.leaf801){solveLeaf801(g);continue;}
     const d = g.U.talk;
     assert.ok(++n < 250, 'Dialogo ciclico');
     assert.ok(d.index >= 0 && d.index < d.lines.length);

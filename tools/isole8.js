@@ -18,7 +18,7 @@ function run(book){
       assert(fs.existsSync(path.join(dir,p[1]+'.webp'))||fs.existsSync(path.join(dir,p[1]+'.png')),'Missing '+p[1]);
   }
   function read(){
-    for(let i=0;g.U.talk;i++){assert(i<32,'Speech loop');g.advance(true);}
+    for(let i=0;g.U.talk;i++){assert(i<32,'Speech loop');g.advance(true);require('./solve801').unit(g);}
     draw();
   }
   function start(c){
