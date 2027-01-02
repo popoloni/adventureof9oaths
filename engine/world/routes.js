@@ -219,7 +219,8 @@ var world8=(function(){
     if(!q)return;
     q.mx=x;q.my=y;U.finding8=null;
     if(reading(r)||book.closeups.includes(S.room)&&!r.away){q.action();save();return;}
-    depart(x+(x>750?-80:80),Math.max(floorY(x)+36,Math.min(y+100,852)),q,'');
+    var stance=type==='see'&&r.c.approach&&r.c.approach(i,r.d,r.a);
+    depart(stance||x+(x>750?-80:80),Math.max(floorY(x)+36,Math.min(y+100,852)),q,'');
   }
   // Existing drag/drop, gear, reach animation, navigation and save slots
   // are shared. Route objects are re-resolved by their stable identifier.
@@ -267,7 +268,7 @@ var world8=(function(){
   };
   objective=function(){
     var r=away();
-    return r?L('Raggiungi ','Reach ')+title(r.a,r.home):baseGoal();
+    return r?L('Destinazione · ','Destination · ')+title(r.a,r.home):baseGoal();
   };
   scenery=function(){
     var r=away(),a=r&&r.a;
@@ -310,6 +311,17 @@ var world8=(function(){
   function makeControls(r){
     var a=r.a,d=r.d,c=r.c,occupied=targets.slice(),result=[],j=d.at;
     var native=places();
+    // Exit labels must not sit across a face. Hero and escort members are
+    // drawn by the scene even if they have no ordinary dialogue hotspot.
+    var faces=[];
+    if(!reading(r)&&!c.unified){
+      var height=actorHeight(heroId(),S.y,r.away?view(a,j,d).key:undefined);
+      faces.push({x:S.x-89,y:S.y-height-45,w:178,h:height*.63+65});
+    }
+    native.forEach(function(q){
+      if(q.actor)faces.push({x:q.x,y:q.y-18,w:q.w,h:q.h*.45+24});
+    });
+    if(c.protect)faces=faces.concat(c.protect(j,d,a)||[]);
     function pin(type,i,x,y,w,h){
       var opts=[[0,0],[0,-83],[0,83],[-98,0],[98,0],[-154,-82],[154,-82],[0,-164],[0,164]];
       if(type==='go')for(var Y=230;Y<827;Y+=95)opts.push([x<750?121-x:1379-x,Y-y]);
@@ -322,6 +334,7 @@ var world8=(function(){
           if(inside(q,p.mx,p.my))score+=100000;
           else if(intersects(q,p))score+=type==='go'?240:48;
         });
+        if(faces.some(function(face){return intersects(q,face);}))score+=8000;
         score+=Math.hypot(cx-x,cy-y)+n;
         if(score<best){best=score;chosen={x:cx,y:cy,rect:q,type:type,i:i};}
       });
@@ -374,7 +387,7 @@ var world8=(function(){
         oval(x,y,23,23,'#0c2231df',bright?gold:'#98c8ba',2);
         if(bright)star(x,y,14,cream);
         else line([x-9,y,x-2,y+7,x+11,y-8],'#c2eade',3);
-        if(U.reveal>T||r.away&&!known)badge(x,y-63,nameOf(r,i),365);
+        if(U.reveal>T)badge(x,y-63,nameOf(r,i),365);
       }
       zone('w8:'+q.type+':'+i,p.x,p.y,p.w,p.h);
     });

@@ -136,6 +136,8 @@
  };
  W.define('thing',{
    anchors:{19:[3,3,5,3,1,1]},kinds:['room','room','room','room','room','detail'],
+   // The label belongs below the faces of the men blocking the aisle.
+   spots:{4:[438,417]},
    exits:{'01':[1225,395],'03':[228,517],'12':[1208,410],'14':[247,366],'25':[1011,452],
      '34':[505,404],'43':[1265,545],'45':[655,421],'52':[334,482],'54':[1191,494]},
    inspect:function(i){
@@ -322,6 +324,14 @@
  };
  // The market uses the close-up with the two real knots. At the back of
  // the store the hammer, strap and wood remain on the same side of the door.
+ var originalPic=scenePic;
+ scenePic=function(name){
+   // Once Yue lifts the case, frame the empty folds and the onion basket.
+   // This also applies when she walks back here from the alley.
+   if(name==='lotta_1_744'&&S.id==='c13'&&f('c13s1'))
+     return draw('img',name,0,0,1500,1000,0,144,684,456);
+   return originalPic(name);
+ };
  var drawScene=scenery;
  scenery=function(){
    if(!U.talk&&!U.choices&&canvasView()){

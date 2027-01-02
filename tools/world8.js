@@ -50,6 +50,35 @@ for(const name of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm')).sort())
     if(!saves.has(key))saves.set(key,{a:r.a.id,raw:g.save()});
   }
   assert(g.S.won);
+  if(v===3){
+    // Crossing the house early cannot evacuate people in a later chapter.
+    load(saves.get('c15s3').raw);
+    for(const i of [1,4,5,8,2])tap('w8:go:'+i);
+    assert(!W.extra().six&&!g.f('c15s3'));
+    const e=g.places().find(p=>p.id==='einar');
+    assert(e);
+    for(const k of ['down','up'])g.event(k,1,e.mx,e.my,time+=40);
+    for(let n=0;n<160&&(n===0||g.U.reach||g.U.walk);n++)frame();
+    assert(!g.U.walk&&!g.U.reach);
+    assert(!g.U.choices&&!g.f('c15s3'),'The guards cannot bring the children out alone');
+    for(const i of [8,5])tap('w8:go:'+i);
+    tap('w8:see:5');tap('w8:done');load(g.save());
+    assert(W.extra().six&&!g.f('c15s3'));
+    tap('w8:go:2');assert(g.U.finding8?.text);tap('w8:done');
+    assert.equal(R().d.at,5,'Collapsed shortcut');
+    for(const i of [8,2]){
+      tap('w8:go:'+i,true);load(g.save());assert.equal(R().d.at,i);
+      const group=g.commands.filter(op=>op[0]==='img'&&op[1]==='soccorso72');
+      assert.equal(group.length,8,'Six children and two guards at '+i);
+    }
+    assert(!g.f('c15s3')&&!g.U.trial6,'Await the order at the actual gate');
+    load(saves.get('c09s4').raw);
+    assert(!W.route(R(),5,false),'No physical access to the niche in chapter 9');
+    load(saves.get('c13s4').raw);
+    const held=g.currentStep().need;
+    assert.equal(g.S.bag.filter(k=>k===held).length,1);
+    assert(g.commands.some(o=>o[0]==='img'&&o[1]==='fascia75'),'Arm dressing during the return');
+  }
   for(const a of g.expeditions6.areas){
     const reached=new Set(),looked=new Set(),checked=new Set();
     let testedMap=false,reload=true,checkedComparison=false;
@@ -110,7 +139,8 @@ for(const name of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm')).sort())
     }
     const missing=a.sites.map((_,i)=>i).filter(i=>!reached.has(i));
     const unseen=a.sites.map((_,i)=>i).filter(i=>!looked.has(i));
-    assert.deepEqual(missing,[],a.id+" inaccessible");assert.deepEqual(unseen,[],a.id+" unobservable");
+    assert.equal(missing.length,0,a.id+" inaccessible "+missing);
+    assert.equal(unseen.length,0,a.id+" unobservable "+unseen);
     console.log(v,a.id,reached.size,'places',looked.size,'findings',missing.length?'unreachable '+missing:'',unseen.length?'unseen '+unseen:'');
     total+=reached.size;areas++;
   }
