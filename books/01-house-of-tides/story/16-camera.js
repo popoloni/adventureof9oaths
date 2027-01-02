@@ -112,7 +112,7 @@ scene('camera',18,'camera',630,'n>Einar entrò per ultimo. Posò il lume sul bor
    h('tagli','Marchi',812,517,600,108,function(){
     ask('Cosa vedi sotto le lettere?',[
      ['Le firme di nove uomini.',answer('aila>Il nono è stato rifatto almeno due volte. Come fai a sapere che sono firme?')],
-     ['Nove segni di profondità diversa.',earn('nove','aila>Non sono della stessa mano.|Ma sono nello stesso posto.|yrsa>Quindi qualcuno tornava.|aila>O persone diverse continuavano.|einar>Forse il giuramento viene dopo.|yrsa>Cosa?|einar>Prima non puoi andartene. Poi decidi che restare è una scelta.|sigurd>E se non sono persone?|einar>Cosa potrebbero essere?|sigurd>Luoghi. Compiti. Famiglie. Navi.|yrsa>Giuramenti.|einar>Perché giuramenti?|yrsa>Perché nove uomini è noioso.|aila>Questa non è una prova.|yrsa>Non ho detto che lo è.',null,'ROMA NON REDIBIT. NOS MANEBIMUS. Nove segni, mani ignote.')]]);});
+     ['Nove segni di profondità diversa.',earn('nove','aila>Non sono della stessa mano.|Ma sono nello stesso posto.|yrsa>Quindi qualcuno tornava.|aila>O persone diverse continuavano.|fionn>E se invece fossero rimasti perché non avevano dove andare?|einar>Forse il giuramento viene dopo.|yrsa>Cosa?|einar>Prima non puoi andartene. Poi decidi che restare è una scelta.|sigurd>E se non sono persone?|einar>Cosa potrebbero essere?|sigurd>Luoghi. Compiti. Famiglie. Navi.|yrsa>Giuramenti.|einar>Perché giuramenti?|yrsa>Perché nove uomini è noioso.|aila>Questa non è una prova.|yrsa>Non ho detto che lo è.',null,'ROMA NON REDIBIT. NOS MANEBIMUS. Nove segni, mani ignote.')]]);});
  }
 });
 function light(x,y){

@@ -1,6 +1,9 @@
 // The Last Oath. The living count from pilot7 stays in the journal until
 // the last four people are aboard. Separate voices from later conclusions.
 editText801({
+replies:`
+c07s5|Che credeva di dire il vero.|That he believed he was telling the truth.|aila|Fino a quel foglio, forse.|Until that sheet, perhaps.
+`,
 memos:`
 c00s1|Il plico è passato da Petrus ed Edmund. Il primo corriere del Vallo è senza nome.|The packet passed through Petrus and Edmund. The first Wall courier is unnamed.
 c00s4|Anche includendo gli anni incerti, il segno è anteriore al primo Lucius.|Even allowing for the uncertain years, the mark predates the first Lucius.
@@ -131,13 +134,15 @@ c17s2|Archivio di Astrid|Astrid’s archive|Ogni filo congiunge una copia al suo
 dialogue:`
 c02s4|yue|Sette forme qui. Cinque là. Altrove undici.|Seven forms here. Five there. Eleven elsewhere.|=0
 c03s4|n|Lasciarono la pietra dov’era. Per confrontare i segni tornarono nella sala dei registri.|They left the stone where it lay. To compare the marks they went back to the record room.|=2
-c10s5|n|Lucius tese la mano. Edric gli consegnò le chiavi.|Lucius held out his hand. Edric gave him the keys.|=1
-c10s5|edric|Per quanto?|How long for?|2
+c10s5|n|Lucius tese la mano. Edric non lasciò l’anello delle chiavi.|Lucius held out his hand. Edric held on to the key ring.|=1
+c10s5|edric|Per quanto?|For how long?|2
 c10s5|lucius|Finché decido.|Until I decide.|3
-c10s5|aila|No. Chi perde le chiavi deve sapere quando potrà riaverle.|No. Whoever loses the keys must know when they can get them back.|4
-c10s5|lucius|Tre giorni. Poi un riesame.|Three days. Then a review.|5
-c10s5|edric|Da chi?|By whom?|6
-c10s5|n|Edric avrebbe lavorato sotto Tomas. Al porto, i manifestanti srotolarono un telo fra le mani.|Edric would work under Tomas. At the harbour the protesters unfurled a banner.|7
+c10s5|aila|No.|No.|4
+c10s5|aila|È anche un uomo di ventiquattro anni a cui state imponendo una sanzione senza durata.|He is also a man of twenty-four on whom you are imposing a sanction without a duration.|5
+c10s5|lucius|Tre giorni. Poi revisione.|Three days. Then review.|6
+c10s5|edric|Da chi?|By whom?|7
+c10s5|n|Edric posò le chiavi sul tavolo. Avrebbe lavorato sotto Tomas.|Edric put the keys on the table. He would work under Tomas.|8
+c10s5|n|Al porto, i manifestanti srotolarono un telo fra le mani.|At the harbour the protesters unfurled a banner.|9
 c11s4|n|Intanto Fionn aveva da pensare alla Scozia di Domnall e alle navi norvegesi di Hallvard.|Meanwhile Fionn had to reckon with Domnall in Scotland and Hallvard’s Norwegian ships.|0
 c11s4|n|Raggiunse Hallvard su una barca senza insegne. Il norvegese gli disse: «Posso tenere le navi fuori per poco.»|He rowed out to Hallvard in a boat without a banner. The Norwegian told him, “I can keep the ships out for only a short time.”|1
 c11s4|fionn|Quanto?|How long?|2

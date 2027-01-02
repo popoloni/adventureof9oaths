@@ -1,5 +1,8 @@
 // The Ninth Oath. Record what can be checked at the time of discovery.
 editText801({
+replies:`
+c16s5|Che a cambiarla sia sempre uno solo.|Only one person may change it.|lucius|È quello che abbiamo fatto.|That is what we did.
+`,
 memos:`
 c00s2|Il testo bagnato si chiude subito dopo l’ottava clausola.|The wet text ends immediately after the eighth clause.
 c00s4|In una copia la nona è più stretta. Cambiano anche la mano e il colore dell’inchiostro.|In one copy the ninth is cramped. The hand and ink colour change too.
@@ -13,7 +16,7 @@ c04s0|Una testimonianza riapre il caso del fratello di Torvald dopo ventitré an
 c04s4|La copia sigillata va aperta il dodicesimo giorno, davanti a testimoni.|The sealed copy must be opened on the twelfth day before witnesses.
 c05s2|Una mezza moneta può servire sia da pagamento sia per farsi riconoscere.|Half a coin can pay someone or identify its bearer.
 c05s4|Se Fionn tace anche domani, Aila può mostrare il suo impegno scritto.|If Fionn stays silent again tomorrow, Aila may show his written pledge.
-c06s1|Tre linee sulla sacca somigliano al segno sulla pedina del Vallo.|Three lines on the bag resemble the mark on the piece from the Wall.
+c06s1|Tre linee incrociate sulla sacca somigliano al segno sulla pedina del Vallo.|Three crossed lines on the bag resemble the mark on the piece from the Wall.
 c06s3|La pianta dell’ala occidentale omette gli accessi inferiori.|The plan of the west wing omits the lower entrances.
 c07s0|Nei rapporti a Niall c’erano anche le soste scelte da Ketil.|The reports to Niall included the stops Ketil chose.
 c07s2|Aila non sa se Niall abbia ordinato l’imboscata.|Aila cannot say whether Niall ordered the ambush.
@@ -35,7 +38,7 @@ c15s1|Sigurd manda i tre esperti al porto e tiene gli altri alla Casa.|Sigurd se
 c15s5|Il portone ha tenuto sette minuti. Quando decise, Sigurd non poteva saperlo.|The gate held for seven minutes. Sigurd could not know that when he chose.
 c16s0|Un nodo indica una fonte indiretta. Un vuoto indica che il passaggio manca.|A knot marks an indirect source. A gap means a link is missing.
 c16s3|Di copia in copia si perdono il limite di tempo e la custodia comune.|Copy by copy the time limit and common custody disappear.
-c17s2|I nomi esclusi riguardano famiglie e detenzioni senza rapporto con la clausola.|The excluded names concern families and detentions unrelated to the clause.
+c17s2|Aila tiene da parte un elenco di famiglie, informatori e vecchie detenzioni.|Aila keeps back a list of families, informants and old detentions.
 c17s5|Un’origine romana presunta non basterà più a imporre il Nono.|A claim of Roman origin will no longer suffice to enforce the Ninth.
 c18s1|Il dormitorio avrà due finestre. Sono aumentati i ragazzi.|The dormitory will have two windows. There are more children now.
 c18s2|Runa ha dato a Einar la chiave di una cassa che non si apre più.|Runa gave Einar the key to a chest it can no longer open.
@@ -103,9 +106,9 @@ c10s1|yrsa|Sembra una copia di una copia.|They look like a copy of a copy.
 c17s5|n|Haldor arriva al Thing col bastone e si ferma davanti alle copie.|Haldor arrives at the Thing with his stick and stops in front of the copies.|=1
 c17s5|haldor|Questo corregge qualcosa che ho trattato come antico?|Does this correct something I treated as ancient?
 c17s5|aila|Sì.|Yes.
-c17s5|haldor|Dimostra che io sapessi che non lo era quando presi le decisioni più vecchie?|Does it prove that I knew it was not ancient when I made my earlier decisions?
+c17s5|haldor|Dimostra che io sapessi che non lo era quando presi le decisioni più vecchie?|Does it prove I knew it was not ancient when I made the older decisions?
 c17s5|aila|No.|No.
-c17s5|haldor|Cancella le conseguenze di quelle decisioni?|Does it undo the consequences of those decisions?
+c17s5|haldor|Cancella le conseguenze di quelle decisioni?|Does it erase their consequences?
 c17s5|aila|No.|No.
 c17s5|haldor|Allora scrivete tutte e tre le cose.|Then write all three.
 c17s5|n|Facciamo quattro copie davanti a testimoni. Una resta alla Casa, una va a una casa religiosa sul continente.|We make four copies before witnesses. One stays at the House, one goes to a religious house on the mainland.

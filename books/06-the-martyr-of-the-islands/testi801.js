@@ -1,6 +1,9 @@
 // The Martyr of the Isles. Keep first-hand testimony distinct from
 // second-hand reports, even when the words themselves are identical.
 editText801({
+replies:`
+c02s4|Finché non chiederà lui di tornare.|Until he asks to return.|leif|Devo chiedere il permesso di avere nostalgia?|Must I ask permission to be homesick?
+`,
 memos:`
 c00s0|L’accordo per Egilsay autorizza cinque navi per parte.|The Egilsay agreement allows five ships on each side.
 c00s2|Tre vele in più segnalano un pericolo per lo jarl. Resta da capire chi le manda.|Three extra sails signal danger to the jarl. Who sent them?
@@ -138,7 +141,9 @@ c11s4|n|Una bambina indicò la tomba. «È lì il martire?»|A little girl point
 c11s4|sigurd|Perché martire?|Why martyr?|3
 c11s4|n|«Perché non ha fatto combattere gli uomini.» Sigurd annuì.|“Because he did not make the men fight.” Sigurd nodded.|4
 c11s4|sigurd|Sì.|Yes.|5
-c13s2|n|Sigurd si fermò accanto alla tavoletta. «Posso firmare anch’io.»|Sigurd stopped beside the tablet. “I could sign too.”
+c13s2|sigurd|Vuoi che la firmi?|Do you want me to sign it?
+c13s2|aila|No.|No.
+c13s2|sigurd|Perché no?|Why not?
 c13s2|aila|Non è una promessa tua. È la mia.|It isn’t your promise. It’s mine.
 c14s2|n|A Wick Fionn aveva ottenuto la parola di Domnall. Per avere quella di Hallvard doveva tornare a Kirkwall.|In Wick Fionn had Domnall’s word. To get Hallvard’s he had to sail back to Kirkwall.|=1
 `

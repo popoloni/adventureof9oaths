@@ -1,6 +1,9 @@
 // The reader-specific entries from testi75 remain private. Add discoveries
 // made in public, even when the chapter already ends with a private exchange.
 editText801({
+replies:`
+c15s5|L’uomo che morì con quel coltello.|The man who died with that knife.|lucius|Hai visto morire qualcuno?|Did you see anyone die?
+`,
 memos:`
 c02s1|Il ferro del messo è consumato. Non sappiamo quante mani abbia cambiato la fibbia.|The messenger’s iron is worn. The buckle may have changed hands many times.
 c03s2|Sul tavolo entrano Caithness e il porto di Muirenn. Il Vallo è ancora più a sud.|Caithness and Muirenn’s harbour fit on the table. The Wall lies farther south.

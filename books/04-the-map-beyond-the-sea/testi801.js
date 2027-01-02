@@ -1,6 +1,9 @@
 // The Map Beyond the Sea. Names on a map and the route of the paper
 // are separate discoveries. Record only what the current reader has seen.
 editText801({
+replies:`
+c15s3|Cerchio pieno. Un porto così doveva averlo.|A solid circle. A port like that must have had one.|yue|Dieci persone non lo dicono.|Ten people do not say so.
+`,
 memos:`
 c00s2|Sul frammento di Lin Wei restano quattro segni e tre strade interrotte.|Lin Wei’s fragment preserves four marks and three interrupted roads.
 c00s4|Yue vide il padre bruciare la carta. Non sa perché lo fece.|Yue saw her father burn the chart. She does not know why.
@@ -13,7 +16,7 @@ c03s4|Possiamo localizzare il muro di oggi. La provenienza della pietra è ignot
 c04s2|Lin Yue capisce il norreno abbastanza da sapere come l’ha chiamata Einar.|Lin Yue knows enough Norse to understand what Einar called her.
 c04s4|I tre percorsi sulla carta passano tutti per la mano dello stesso copista.|All three paths on the paper pass through the same copyist’s hand.
 c05s1|Febbre e ferite tolgono tre uomini alla colonna di sassi di Shen.|Fever and injuries cost Shen’s column of stones three men.
-c05s3|Il ponte è caduto. Aggirarlo allunga il viaggio e consuma altre provviste.|The bridge is down. Going round costs more time and supplies.
+c05s3|Un ordine temporaneo, ricordato come inevitabile, diventa un problema.|A temporary order, remembered as inevitable, becomes trouble.
 c06s1|Nel confronto con Lin Wei restano tre somiglianze. Un tratto in più conta.|Three resemblances remain after comparison with Lin Wei. An extra stroke matters.
 c06s3|Fionn ricorda che una catena di passaggi può funzionare senza una guida unica.|Fionn recalls that a chain of exchanges can work without a single leader.
 c07s4|La malta nascondeva un invito a cercare la prima strada prima del Giuramento.|The mortar hid a request to look for the first road before the Oath.
@@ -34,6 +37,7 @@ c14s1|Tributi, scorte e strade sono verificabili. Le conclusioni di Shen vanno t
 c14s5|Yue lascia lavorare Shen accanto a sé sulla copia. L’originale resta con lei.|Yue lets Shen work beside her on a copy. She keeps the original.
 c15s1|Le linee continue indicano collegamenti documentati. I tratti ricostruiti sono discontinui.|Solid lines mark documented links. Dashes mark reconstructed ones.
 c15s3|Dieci descrizioni del porto tacciono sui Marchi. Yue sceglie un cerchio vuoto.|Ten accounts of the harbour omit the Marks. Yue chooses a hollow circle.
+c15s4|Alcuni segni hanno forse viaggiato prima dei Custodi.|Some signs may have travelled before the Custodians.
 c16s0|La lettera sulla morte di Haldor ha cinquantadue giorni. Sigurd ne ebbe ventitré con lui.|News of Haldor’s death took fifty-two days. Sigurd had twenty-three with him.
 c16s1|Leif sostiene Sigurd. Finché il Thing non decide, il potere è provvisorio.|Leif backs Sigurd. Until the Thing decides, his authority is provisional.
 c17s2|Il registro dei prestiti parla di una donna del nord che restituiva i fogli in ritardo.|The loans register mentions a northern woman who returned papers late.
@@ -125,9 +129,8 @@ c18s2|Rotta trascritta|Transcribed route|La nuova carta conserva gli scali e le 
 dialogue:`
 c05s3|shen|Il problema comincia quando un ordine temporaneo viene ricordato come se fosse stato inevitabile.|The trouble begins when a temporary order is remembered as though it had been inevitable.
 c15s2|yue|Bianco se non sappiamo nulla. Cerchio vuoto se c’è una fonte ma tace sui segni. Pieno se ne descrive uno simile.|Blank for no information. A hollow circle if a source says nothing about marks. A solid one if it describes a similar mark.|=0
-c15s4|n|Einar ricordò la risposta di Shen quando gli aveva chiesto che cosa custodisse Lucius.|Einar recalled Shen’s answer when he had asked what Lucius guarded.|1
+c15s4|einar|Se è così, Lucius non custodisce l’origine.|If that is so, Lucius does not guard the origin.|1
 c15s4|shen|Custodisce una versione.|He guards a version.|2
-c16s3|n|Prima di rispondere, Einar ripensò a quello che gli aveva detto Yrsa.|Before answering, Einar thought back to what Yrsa had told him.
 c16s3|yrsa|Se resti, non sei Astrid.|If you stay, you are not Astrid.
 c16s3|einar|Che significa?|What does that mean?
 c16s3|yrsa|Significa che non devi scegliere il contrario di tua madre soltanto per dimostrare che sei diverso da lei.|It means you need not choose the opposite of your mother merely to prove that you are different from her.
@@ -138,7 +141,7 @@ c18s5|n|Dove cominciava il vecchio dormitorio, Einar cercò una porta che non c�
 c18s5|n|Un ragazzino che trasportava legna lo vide. «Che apre?»|A boy carrying firewood saw him. “What does it open?”
 c18s5|einar|Niente.|Nothing.
 c18s5|n|«Allora perché la tieni?» Einar pensò al righello sbagliato di Lin Wei che Yue aveva conservato.|“Then why do you keep it?” Einar thought of Lin Wei’s faulty ruler that Yue had kept.
-c18s5|einar|Per ricordare cosa apriva.|To remember what it used to open.
+c18s5|einar|Per ricordare cosa apriva.|To remember what it opened.
 c19s3|n|Fra le condizioni, Runa ne aveva voluta una che valesse per tutte le altre.|Among the conditions Runa had insisted on one that applied to all the others.|0
 c19s3|runa|Ogni atto temporaneo porti la formula che lo rende temporaneo.|Every temporary act must carry the formula that makes it temporary.|1
 `

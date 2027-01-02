@@ -1,4 +1,5 @@
 Object.assign(translations.en,{
+  "E se invece fossero rimasti perché non avevano dove andare?": "And what if they remained because they had nowhere to go?",
   "Zavorra": "Ballast",
   "In cortile trovi la sala. Per dormire, cerca la porta a ovest.": "You’ll find the hall in the yard. To sleep, look for the west door.",
   "E per mangiare?": "And to eat?",
@@ -190,7 +191,7 @@ Object.assign(translations.en,{
   "Quale segno somiglia al calco?": "Which mark resembles the rubbing?",
   "Ruota la fibbia due volte per vedere il taglio a tre tratti. Accostala al calco.": "Turn the buckle twice to reveal three notches. Compare it with the rubbing.",
   "La cerniera è spezzata. Gira ancora.": "The hinge is broken. Turn again.",
-  "Tre tagli e una spina. Come sul calco.": "Three cuts and a thorn. Like the rubbing.",
+  "Tre tagli, un cerchio spezzato, una spina.": "Three cuts, a broken circle, a thorn.",
   "Il bordo è consumato.": "The edge is worn.",
   "Il dritto della fibbia.": "The front of the buckle.",
   "Forata dopo il conio.": "Pierced after minting.",
@@ -202,7 +203,7 @@ Object.assign(translations.en,{
   "Lo smalto è scuro.": "The glaze is dark.",
   "Odora ancora di fumo.": "It still smells of smoke.",
   "Accosta al calco": "Compare with rubbing",
-  "Tre tagli e una spina. Quale faccia mi stai mostrando?": "Three cuts and a thorn. Which side are you showing me?",
+  "Tre tagli, un cerchio spezzato, una spina. Quale faccia mi stai mostrando?": "Three cuts, a broken circle, a thorn. Which side are you showing me?",
   "La fibbia ha un segno simile.": "The buckle has a similar mark.",
   "Adesso prova a dirmi a chi apparteneva.": "Now try to tell me who owned it.",
   "Posa la cassa": "Set down chest",

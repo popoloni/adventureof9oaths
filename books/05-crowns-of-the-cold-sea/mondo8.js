@@ -60,7 +60,7 @@
       11:[5],12:[8,8,8,5,5,4],13:[7],14:[7],15:[4],16:[5]},
     kinds:['room','room','detail','room','room','room','detail','room','room'],
     exits:{'01':[1081,463],'03':[265,481],'12':[218,438],'34':[322,410],'36':[1230,399],
-      '45':[720,361],'47':[1316,399],'54':[244,417],'67':[1014,469],'78':[228,365],'87':[1285,427]},
+      '45':[720,361],'47':[1316,399],'54':[244,417],'67':[1014,469],get '78'(){return S&&S.id==='c03'?null:[228,365];},'87':[1285,427]},
     enabled:function(c){return !(c===9&&f('c09s1')||c===14||c===16&&f('c16s3'));},
     canInspect:function(i){return !(i===1&&f('c15s4'));},
     inspect:function(i){
@@ -190,16 +190,15 @@
 
   // A return to a previous observation shortens the dialogue without
   // awarding progress or moving the cursor of a directed scene.
-  var bow=storyData[19].steps[1],stern=storyData[19].steps[2];
+  var bow=storyData[19].steps[1];
   bow.after='n>'+casePhrase('Cinque scafi sotto i colori della Casa. Da prua le ultime vele si confondevano col promontorio.','Five hulls under the colours of the House. From the bow the last sails blended into the headland.');
-  stern.after='n>'+casePhrase('A poppa la sesta vela si staccò dalla costa. Poi la settima. L’ottava cambiò angolo.','At the stern a sixth sail drew clear of the coast. Then the seventh. The eighth changed tack.')+'|'+stern.after;
   var heard={
     boundary:'sigurd>'+casePhrase('Otto per Arni, dodici per Thorstein. Il solco dice che la pietra si è mossa, non da dove.','Eight for Arni, twelve for Thorstein. The groove shows the stone moved, but not from where.'),
     water:'aila>'+casePhrase('Le due piste arrivano alla stessa acqua. Accesso comune, tre testimoni al confine e compensazione per le ferite. Mancano prove sulla pecora.','Both tracks lead to the same water. Shared access, three boundary witnesses and compensation for injuries. No proof about the sheep.'),
     song:'n>'+casePhrase('Alle due voci se ne aggiunse una terza. Yrsa prese il carbone.','A third voice joined the other two. Yrsa took the charcoal.'),
     father:'n>'+casePhrase('Sigurd riconobbe il padre alla porta sul retro. Sulla tavoletta segnò soltanto «guaritore».','Sigurd recognised the father at the back door. On the tablet he wrote only “healer”.'),
     roll:'aila>'+casePhrase('Hai visto giusto alla passerella. Due in più sulla seconda nave, per le vele.','You were right at the gangway. Two extra on the second ship, for the sails.'),
-    arni:'arni>'+casePhrase('La costa ci ha nascosto tre scafi a prua. Anche Sigurd ne segnala solo cinque.','The coast hid three hulls from our bow. Sigurd too signals only five.')
+    arni:'arni>'+casePhrase('Anche Sigurd ne segnala solo cinque. Da poppa si vede oltre la costa.','Sigurd too signals only five. From the stern we can see past the headland.')
   };
   var line=caseLine;
   caseLine=function(s){

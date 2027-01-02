@@ -1,6 +1,9 @@
 // Crowns of the Cold Sea. Preserve the difference between a request,
 // a witness statement, and a commitment the speaker actually made.
 editText801({
+replies:`
+c07s3|Accetta. Annota che mancano i testimoni.|Accept. Note that there are no witnesses.|arnald|E la prossima versione quante travi costerà?|And how many beams will the next version cost?
+`,
 memos:`
 c00s0|Il cofano di quercia conteneva un cerchio d’argento con animali intrecciati.|An oak chest held a silver circlet with interwoven animals.
 c00s5|Dopo i giuramenti tre uomini hanno chiesto a Leif se fidarsi di Sigurd.|After swearing their oaths three men asked Leif if they could trust Sigurd.
@@ -23,7 +26,7 @@ c08s3|Diciassette bambini dipendono dalla decisione. Una quota uscirà subito.|S
 c09s1|Einar ha riconosciuto Astrid dal tocco del pollice.|Einar recognised Astrid by the touch of her thumb.
 c09s4|Astrid è tornata anche per vedere Sigurd.|Astrid has also returned to see Sigurd.
 c10s1|Astrid scrisse tre lettere senza spedirle. L’ultima diceva solo che era viva.|Astrid wrote three unsent letters. The last merely said she was alive.
-c10s2|Runa ha incontrato Astrid ed Einar nella vecchia stanza degli interrogatori.|Runa met Astrid and Einar in the old questioning room.
+c10s2|Runa rivelò a Haldor la rotta di Astrid. Poi la aiutò a fuggire.|Runa gave Haldor Astrid’s route. Later she helped her escape.
 c11s1|In un’altra copia la formula attribuita a Marcellus compare due generazioni dopo.|In another copy the wording attributed to Marcellus appears two generations later.
 c11s4|Per Astrid i testi dei Giuramenti furono armonizzati dopo la diffusione dei Marchi.|Astrid believes the Oaths were brought into line after the Marks had spread.
 c12s3|Il consiglio può fissare un limite al silenzio anche se la verifica richiederà più tempo.|The council can put a limit on silence even if the inquiry takes longer.
@@ -38,9 +41,9 @@ c16s1|La bozza toglie a Einar il ruolo di consigliere ma gli lascia libertà di 
 c16s4|Nella copia manca la seconda riga, quella in difesa di Einar.|The copy omits the second line, the one defending Einar.
 c17s1|Hallvard scrive con sigillo. Domnall non parla ufficialmente per la Scozia.|Hallvard writes under seal. Domnall does not speak officially for Scotland.
 c17s3|Leif sostiene Sigurd e rifiuta di dare garanzie che lo indeboliscano.|Leif backs Sigurd and refuses guarantees that could weaken him.
-c18s0|Seconda nave, ventotto persone a bordo e ventisei registrate.|The second ship has twenty-eight aboard and twenty-six on the roll.
+c18s0|Seconda nave, ventisei persone a bordo e ventisei registrate.|The second ship has twenty-six aboard and twenty-six on the roll.
 c18s3|L’accordo non prevede la riserva. Tre navi aspettano oltre il promontorio.|The agreement allows no reserve. Three ships wait beyond the headland.
-c19s2|Alla partenza gli scafi erano cinque. A poppa si è staccata una sesta vela.|Five hulls at departure. A sixth sail has appeared astern.
+c19s2|A prua si vedevano cinque vele. Da poppa se ne contano otto.|Five sails were visible from the bow. From the stern we count eight.
 c19s4|Una nave ha segnalato una riserva in caso di pericolo. Sigurd ha negato l’ordine.|A ship signalled a reserve in case of danger. Sigurd denied giving that order.
 `,
 guides:`
@@ -58,7 +61,7 @@ c03s4|Chiedi a Runa chi ricevette denaro per dare rifugio a una famiglia.|Ask Ru
 c03s5|Distingui per Sigurd il pagamento documentato dal motivo che sospetti.|Separate the recorded payment from the motive you suspect when you speak to Sigurd.|Spiega a Sigurd cosa provano i conti|Tell Sigurd what the accounts prove
 c04s2|Chiedi a Leif quali diritti condividevano le due famiglie prima della lite.|Ask Leif what rights the two families shared before the dispute.
 c04s3|Affida ad Aila gli accordi sulla sorgente e i nomi dei testimoni.|Give Aila the terms about the spring and the witnesses’ names.
-c05s4|Intingi di nero la tavoletta col carbone dove il cortile ha accorciato il verso.|Use charcoal on the tablet to mark where the singers in the yard shortened the verse.|Annota le parole perse nel ritornello|Note the words lost from the refrain
+c05s4|Segna sulla tavoletta, col carbone, dove il cortile ha accorciato il verso.|Use charcoal on the tablet to mark where the singers in the yard shortened the verse.|Annota le parole perse nel ritornello|Note the words lost from the refrain
 c06s2|Sulla tavola centrale separa i dieci chiodi in due gruppi secondo i prigionieri da scambiare.|Split the ten nails on the middle board into groups for the prisoner exchange.|Rappresenta lo scambio dei prigionieri|Lay out the prisoner exchange
 c06s5|Confronta con Einar gli interessi di Hallvard e di Domnall dopo i viaggi di Kolbein.|After tracing Kolbein’s journeys, compare Hallvard’s and Domnall’s interests with Einar.
 c07s2|Mostra ad Aila il conto nella borsa. Fai controllare chi ha pagato anche il tributo.|Show Aila the bill from your bag. Have her check who paid the tribute too.|Confronta il conto del tetto con i tributi|Compare the roof bill with the tribute

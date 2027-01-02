@@ -508,7 +508,13 @@ var reworded75;
     'Prende a parte una tavoletta di cera. Riconosco il nome di Runa.':
       'Lucius tira fuori una tavoletta di cera tenuta a parte. Riconosco il nome di Runa.',
     'Yrsa ha sulle ginocchia il coltello di Ketil. Svan ricostruisce il passo con dei legnetti. Faccio tre passi verso di loro.':
-      'Yrsa ha il coltello di Ketil alla cintura. Svan ricostruisce il passo con dei legnetti. Faccio tre passi verso di loro.',
+      'Yrsa ha il coltello di Ketil alla cintura. Svan ricostruisce il passo con dei legnetti.',
+    'Yrsa ha il coltello di Ketil alla cintura. Svan ricostruisce il passo con dei legnetti. Faccio tre passi verso di loro.':
+      'Yrsa ha il coltello di Ketil alla cintura. Svan ricostruisce il passo con dei legnetti.',
+    'Il mattino dopo, dalla mia parte del tavolo, vedo Lucius posare una fibbia davanti a Einar.':
+      'Il mattino dopo, dalla mia parte del tavolo, vedo Lucius posare una fibbia avvolta in un panno davanti a Einar.',
+    'Lucius riavvolge la fibbia. Einar l’ha lasciata sul tavolo.':
+      'Lucius scioglie l’involto. Einar lascia la fibbia sul tavolo.',
     'Al tramonto salgo con Lucius sul Vallo. Si siede e sposta con due mani la gamba sinistra. Della torre resta un quadrato basso.':
       'Al tramonto salgo con Lucius sul Vallo. Si siede e sposta con due mani la gamba sinistra. Di una torre, più lontano, resta solo un quadrato basso.',
     'In archivio Aila stende una corda sul pavimento. Ogni nodo è un anno. Ogni legnetto, una notizia.':

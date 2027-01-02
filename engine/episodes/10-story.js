@@ -54,13 +54,24 @@ function combine(a,b){
  else say('Non stanno bene insieme.');
  save();
 }
+// A saved, open question must retain its exact choices and their order.
+// The next attempt uses today's full list, including any new alternatives.
+var pendingPair801=false;
+(function(restore){
+ restoreChoice=function(c){
+   var previous=pendingPair801;
+   pendingPair801=!!(c&&c.source&&c.source.kind==='action'&&Array.isArray(c.options)&&c.options.length===2);
+   try{return restore(c);}finally{pendingPair801=previous;}
+ };
+})(restoreChoice);
 function performStep(step,item,fromTrial){
  if(!fromTrial&&(!step.need||item)&&typeof trialStart6==='function'&&trialStart6(step,item))return;
  if(step.kind==='?'||step.kind==='*'){var line=caseLine(step);mark(step.flag,step.memo);say(line,'',step.flag);return;}
  if(step.need&&!item){say('n>'+actionPrompt(step));return;}
  if(step.kind==='='){
-   var replies=step.options.map(function(t,i){
-     return [t,function(){if(i===step.right)finishAction(step);else{learned('retry');say(step.wrong);}}];
+   var options=restoringChoice&&pendingPair801&&step.wrongByOption?step.options.slice(0,2):step.options;
+   var replies=options.map(function(t,i){
+     return [t,function(){if(i===step.right)finishAction(step);else{learned('retry');say(step.wrongByOption&&step.wrongByOption[i]||step.wrong);}}];
    });
    ask(step.question,replies);
  }else finishAction(step);
@@ -127,6 +138,13 @@ function editText801(data){
      accept(s.a,p,s.row);
    });
  }
+ rows('replies',function(a,p){
+    if(a.kind!=='='||p.length!==5||a.options.length!==2)throw Error('Reply '+a.flag);
+    var slot=a.options.length;
+    a.options.push(casePhrase(p[0],p[1]));
+    a.wrongByOption={};
+    a.wrongByOption[slot]=p[2]+'>'+casePhrase(p[3],p[4]);
+ });
  rows('memos',function(a,p){a.memo=casePhrase(p[0],p[1]);});
  rows('altMemos',function(a,p){a.altMemo=casePhrase(p[0],p[1]);});
  rows('guides',function(a,p,row){

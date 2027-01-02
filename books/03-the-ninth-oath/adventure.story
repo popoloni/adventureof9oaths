@@ -19,7 +19,7 @@
 
 @02 archivio einar aila otryg
 >aila:Questo è sbagliato.~This is wrong.^Lascio la ciotola a metà. Sui panni ci sono osso, pietra, metallo, pergamena e un disegno.~I leave my bowl half full. Bone, stone, metal, parchment and a drawing lie on separate cloths.
-.[c02s0] Confronta i noni segni~Compare the ninth signs|einar:Profondità e patina diverse. Un utensile più stretto. Forse un’aggiunta.~Different depth and patina. A narrower tool. Possibly an addition.
+.[c02s0] Confronta i segni~Compare the signs|aila:Prima guardiamo la lastra. Poi, se vuoi, l’Eco.~First we look at the slab. Then, if you wish, the Echo.^einar:Profondità e patina diverse. Un utensile più stretto. Forse un’aggiunta.~Different depth and patina. A narrower tool. Possibly an addition.
 :[c02s1] aila|aila:Protocollo del Vallo. Ora che sappiamo cosa ti aspetti, registra solo quello che senti.~Wall protocol. Now we know what you expect, record only what you sense.
 .[c02s2] Due dita sulla lastra~Two fingers on the slab|Pressione. Colpi profondi. Pausa, un respiro. Colpi più sottili e rapidi. Dolore al polso. Una parola incomprensibile.~Pressure. Deep strokes. A pause, a breath. Finer, quicker strokes. Wrist pain. An indistinct word.
 +[c02s3] acqua Acqua per i solchi~Water for the grooves|einar:Otryg, serve un riscontro fuori dall’Eco.~Otryg, we need evidence outside the Echo.
@@ -52,7 +52,7 @@
 :[c05s0] runa|runa:Nella stanza dei conti non eri invitato, Fionn.~You weren’t invited to the counting room, Fionn.^fionn:Chi compra informazioni sulla Casa? Cormac?~Who buys information about the House? Cormac?
 :[c05s1] niall|niall:A volte. Accessi, turni, carte. In tre porti ho sentito la stessa frase.~Sometimes. Entrances, watches, documents. I heard the same words in three ports.^niall:«Carte capaci di rendere vecchi accordi meno vecchi».~“Papers that could make old agreements less old.”
 .[c05s2] Moneta tagliata a metà~Half a coin|Un riconoscimento, un pagamento. Qualcuno sta comprando le abitudini delle persone che amo.~A token, a payment. Someone’s buying the habits of people I love.
-+[c05s3] penna Stilo~Stylus|fionn:Ho promesso ad Aila di parlare. Domani. Sono bravissimo a rimandare domani.~I promised Aila I’d talk. Tomorrow. I’m very good at putting off tomorrow.
++[c05s3] penna Stilo~Stylus|fionn:Mi serve tempo.~I need time.^aila:Quanto?~How long?^fionn:Ho promesso ad Aila di parlare. Domani. Sono bravissimo a rimandare domani.~I promised Aila I’d talk. Tomorrow. I’m very good at putting off tomorrow.
 ![c05s4] penna Pagina per Aila~Page for Aila|«Domani dico tutto ciò che so e separo ciò che temo. Se non lo faccio Aila può mostrare questa pagina».~“Tomorrow I’ll tell what I know, separately from what I fear. If I don’t, Aila may show this page.”
 
 @06 stanza fionn einar yrsa aila

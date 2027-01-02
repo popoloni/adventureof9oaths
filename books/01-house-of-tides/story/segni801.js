@@ -24,6 +24,20 @@
  var pic=scenePic;
  scenePic=function(name){
    pic(name);
+   if(name==='leva'||name==='crollo'){
+     // In both shots borrow the matching unmarked voussoir across the
+     // arch. Keep the outer joints, the fallen stones and the faces.
+     var fall=name==='crollo';
+     draw('save');
+     draw('cut',fall?[1004,164,1068,119,1117,168,1142,267,1041,283,1022,220]:
+       [1010,179,1072,129,1137,195,1165,289,1052,305,1024,239]);
+     draw('move',fall?1691:1663,fall?-171:-186);draw('scale',-1.37,1.36);
+     draw('img',name,0,0,1500,1000);
+     draw('restore');
+     draw('save');draw('move',fall?1073:1083,fall?207:220);draw('turn',-.42);
+     cut(2,0,-43,46);cut(1,0,0,45);cut(3,0,43,46);
+     draw('restore');
+   }
    if(name==='stanza'){
      // The first two carvings are painted into the arch. Recut these
      // stones from the neighbouring course before adding the third.

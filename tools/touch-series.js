@@ -180,6 +180,21 @@ function play(source, files, volume, lang, guided) {
     arrive();
     require('./puzzle-route.js')(g,button);
   }
+  // Check a two-answer save in its own session. An open question retains
+  // the old wording and indices until the player tries again.
+  function legacyPair() {
+    const old=JSON.parse(auto), c=old.resume.choice;
+    assert.equal(c.source.kind,'action');
+    assert.equal(c.options.length,3);
+    c.options.pop();
+    const h=vm.createContext({persist:()=>true});
+    source.runInContext(h);
+    assert(h.boot(JSON.stringify(old)));
+    h.frame(0);
+    h.play();
+    assert.equal(h.U.choices?.title,c.title);
+    assert.deepEqual(JSON.parse(JSON.stringify(h.U.choices.options)),c.options);
+  }
   function saveAndReload() {
     const before = JSON.parse(auto);
     const choice = g.U.choices?.title;
@@ -293,16 +308,28 @@ function play(source, files, volume, lang, guided) {
         }
         if (step.kind === '=') {
           assert.equal(g.U.choices?.title, step.question);
-          assert.equal(g.U.choices.options.length, 2);
-          if (!restored) saveAndReload();
+          const extended = ['','','c15s5','c16s5','c15s3','c07s3','c02s4','c07s5'][+volume] === step.flag;
+          assert.equal(step.options.length, extended ? 3 : 2);
+          if (extended) legacyPair();
+          if (!restored || extended) saveAndReload();
+          assert.deepEqual(Array.from(g.U.choices.options, o => o[0]), Array.from(step.options));
           if (!guided) {
-            button('pick:' + (1 - step.right));
-            assert(!g.S.flags[step.flag], 'Wrong answer advanced the story');
-            assert(g.U.talk, 'No response for wrong answer');
-            read();
-            assert.equal(g.S.id, chapter.id);
-            if (!g.U.choices) world(step);
-            assert.equal(g.U.choices?.title, step.question, 'Failed to retry');
+            const replies = new Set();
+            for (let i=0; i<step.options.length; i++) {
+              if (i===step.right) continue;
+              button('pick:' + i);
+              assert(!g.S.flags[step.flag], 'Wrong answer advanced the story');
+              assert(g.U.talk, 'No response for wrong answer');
+              const line=g.U.talk.lines[0];
+              assert.equal(line.join('>'), step.wrongByOption?.[i] || step.wrong);
+              assert(!replies.has(line[1]), 'Two wrong answers got the same reply');
+              replies.add(line[1]);
+              read();
+              assert.equal(g.S.id, chapter.id);
+              if (!g.U.choices) world(step);
+              assert.equal(g.U.choices?.title, step.question, 'Failed to retry');
+              assert.equal(g.U.choices.options.length,step.options.length);
+            }
           }
           button('pick:' + step.right);
           questions++;

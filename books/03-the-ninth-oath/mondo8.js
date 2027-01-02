@@ -48,7 +48,7 @@
     // The outdoor assembly is not a room in the House.
     enabled:function(ch){return ch!==17;},
     source:{5:'voice'},noShortcut:rescue,
-    exits:{'01':[1333,471],'14':[1250,560],'12':[1363,316],'34':[1342,490],
+    exits:{'01':[1333,471],get '14'(){return S&&S.id==='c18'?null:[1250,560];},get '12'(){return S&&S.id==='c18'?null:[1363,316];},'34':[1342,490],
       '36':[1361,302],'45':[1249,390],'47':[1350,660],'54':[134,446],
       '58':[1234,336],'82':[1072,193],'85':[195,243],'78':[1284,409]},
     approach:function(i){if(rescue()&&i===5)return 159;},

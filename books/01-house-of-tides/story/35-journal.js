@@ -23,8 +23,8 @@
  ['The gap','Fact · Door','Light no longer shows under the door.','Leather over the lamp, a blanket at the sill.','Where did the flash on the jamb come from?'],['aila','yrsa']);
  evidence('cuoio',['Il chiodo','Fatto · Arco','Un chiodo nero, cuoio e una M sulla pietra.','Aila dice che potrebbe essere un’iniziale.','Quanto è antica?'],
  ['The nail','Fact · Arch','A black nail, leather and an M on stone.','Aila says it could be an initial.','How old is it?'],['aila','fionn']);
- evidence('esame',['La fibbia','Reperto · Archivio','Tre tagli e una spina come sul calco.','Runa chiede di chi fosse la fibbia.','Riconoscerei qualcosa di mia madre?'],
- ['The buckle','Find · Archive','Three cuts and a thorn, as on the rubbing.','Runa asks whose buckle this was.','Would I know something of my mother’s?'],['runa']);
+ evidence('esame',['La fibbia','Reperto · Archivio','Tre tagli, un cerchio spezzato, una spina.','Runa chiede di chi fosse la fibbia.','Riconoscerei qualcosa di mia madre?'],
+ ['The buckle','Find · Archive','Three cuts, a broken circle, a thorn.','Runa asks whose buckle this was.','Would I know something of my mother’s?'],['runa']);
  evidence('p6costa',['La costa','Fatto · Mare','Due scogli, spiaggia di rame, cima spezzata.','Il profilo cambia secondo la rotta.','Quale punto resta riconoscibile?'],
  ['The coast','Fact · Sea','Twin rocks, a copper beach and a split peak.','The outline changes with our course.','Which landmark can we still recognise?'],['aila','sigurd']);
  evidence('v6Sight8',['La fenditura','Fatto · Rientro','Dal mare la cima sembra intera.','Aila segue la prua. Io tengo d’occhio il tetto.','Da che lato passa la schiuma?'],
