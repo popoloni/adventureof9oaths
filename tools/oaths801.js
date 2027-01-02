@@ -5,7 +5,7 @@ const fs=require('node:fs'),vm=require('node:vm'),path=require('node:path');
 const assert=require('node:assert/strict');
 const [traces,dist='dist',shots]=process.argv.slice(2);
 if(shots)fs.mkdirSync(shots,{recursive:true});
-let books=0,loads=0,notes=0;
+let books=0,loads=0,notes=0,drags=0,uses=0,errors=0,signatures=0;
 for(const f of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm'))){
  const src=new vm.Script(fs.readFileSync(path.join(dist,f,'Resources','gioco.js'),'utf8'));
  const run=fn=>{const slots=new Map(),g=vm.createContext({persist:fn,readSlot:n=>slots.get(n)||'',writeSlot(n,s){slots.set(n,s);return true;}});
@@ -18,7 +18,7 @@ for(const f of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm'))){
    q.event('down',1,x,y,q.T+38);q.event('up',1,x,y,q.T+44);q.frame(q.T+60);
  }
  for(const lang of ['it','en']){
-  let raw='',atEnd='',seen=new Map(),captured=new Set(),messages=new Set();
+  let raw='',atEnd='',seen=new Map(),messages=new Set(),hints=new Set();
   const g=run(s=>{raw=s;if(g.S.won)atEnd=s;return true;});
   const name=v+lang+'1';
   g.boot('');g.frame(0);
@@ -29,6 +29,7 @@ for(const f of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm'))){
    const w=g.S.leaf801;
    if(!w||w.art)continue;
    const key=w.step+'-'+w.index+'-'+(w.state.count||0);
+   for(const c of g.commands)if(c[0]==='img')assert(fs.existsSync(path.join(dist,f,'Resources',c[1]+'.webp')),c[1]);
    if(seen.has(key))continue;
    seen.set(key,raw);
    for(const c of g.commands)if(c[0]==='txt')messages.add(c[1]);
@@ -52,13 +53,52 @@ for(const f of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm'))){
     assert.equal(q.at(b.x+b.w/2,b.y+b.h/2),b.id);
    }
    const p=q.scribe801.works[w.step][w.index];
-   if(p.board&&!w.state.count){
+   if(p.use!==undefined&&!w.state.count){
+     uses++;
+     const from=q.targets.find(b=>b.id==='o801:take'),to=q.targets.find(b=>b.id==='o801:to');
+     if(from&&to&&!(v===6&&p.use===0)){
+       // A gesture has to cross the real target, including after reload.
+       const [x,y]=[to.x+to.w/2,to.y+to.h/2];
+       q.event('down',1,from.x+from.w/2,from.y+from.h/2,490);
+       q.event('move',1,x,y,520);q.frame(532);
+       q.event('up',1,x,y,573);q.frame(604);
+       assert.equal(q.S.leaf801.state.done,true,name+' drag '+key);
+       assert(q.boot(q.save()));q.play();q.frame(610);
+       assert.equal(q.S.leaf801.state.done,true);
+       drags++;
+     }
+   }
+   if(p.signed){
+     for(const i of [0,1]){
+       const selection=JSON.parse(save);
+       delete selection.flags.word801_edric0;delete selection.flags.word801_edric1;
+       selection.flags['word801_edric'+i]=true;
+       assert(q.boot(JSON.stringify(selection)));q.play();q.frame(600);
+       const words=q.commands.filter(c=>c[0]==='txt').map(c=>c[1]);
+       for(const clause of q.leaves801.final)assert(words.join(' ').includes(q.scribe801.t(clause)));
+       assert.deepEqual(Array.from(words).filter(s=>['Runa','Edric'].includes(s)),i?['Runa','Edric']:['Edric','Runa']);
+       signatures++;
+     }
+   }
+   if(['table','register','custody'].includes(p.board)&&w.state.count!==p.order.length){
+     const n=w.state.count||0,correct=p.order[n];
+     const wrong=q.targets.find(b=>b.id!=='o801:cell'+correct);
+     if(wrong)press(wrong.id);
+     else{q.click('o801:cell'+p.order[0]);q.paint();}
+     assert(q.S.leaf801.state.error);
+     const hint=q.commands.filter(c=>c[0]==='txt'&&c[3]>=850).map(c=>c[1]).join(' ');
+     assert(hint&&!hints.has(hint)&&!/Read the clues again|Rileggi gli indizi/.test(hint),key+' '+hint);
+     hints.add(hint);errors++;
+     press('o801:cell'+correct);
+     assert.equal(q.S.leaf801.state.count,n+1);
+   }else if(p.board&&!w.state.count){
      const wrong=q.targets.find(b=>b.id!=='o801:cell'+(p.order||[0])[0]);
      press(wrong.id);assert(q.S.leaf801.state.error&&!q.S.leaf801.state.count);
    }
    if(p.labels&&!p.choice){
-     press('o801:pick'+((p.right+1)%p.labels.length));
-     assert(q.S.leaf801.state.error);
+     for(let i=0;i<p.labels.length;i++)if(i!==p.right){
+       press('o801:pick'+i);assert(q.S.leaf801.state.error);
+     }
    }
    if(p.choice)for(let i=0;i<p.labels.length;i++){
     q.boot(save);q.play();q.frame(400);press('o801:pick'+i);assert.equal(q.scribe801.chosen(p.choice),i);
@@ -98,4 +138,6 @@ for(const f of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm'))){
   console.log('PASS',name,seen.size,'states');
  }
 }
+assert.equal(uses,36);assert.equal(signatures,4);assert.equal(errors,32);assert.equal(drags,24);
+console.log('PASS',uses,'keepsake scenes,',drags,'drags,',errors,'distinct board hints,',signatures,'signed sheets');
 assert.equal(books,7);console.log('PASS',loads,'reopened pages,',notes,'clause readings');
