@@ -80,8 +80,7 @@ scene('sotto',12,'sotto',620,
       ask('Più dentro. Potremmo dover partire in fretta.',[
         ['Voglio riguardare la costa.',answer('fionn>Ci vediamo alla soglia.','i_soglia')],
         ['Spingiamoci più dentro.',function(){
-          mark('i_eco');
-          say('sigurd>Sono nove?|aila>Se consideriamo questi due la stessa forma, sì.|yrsa>Qualcuno fa un Marchio. Un altro ci mette sopra una croce. Poi rifanno il Marchio accanto.|aila>Una sequenza di interventi.|yrsa>Che è una storia con meno talento.|n>La risata di Yrsa tornò dalla parete. Per un istante appartenne a qualcun altro.','i_eco');
+          start801('tomb');
         }]
       ]);
     });

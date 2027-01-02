@@ -176,10 +176,13 @@ islandSite6('i_cappella','cappella',744,'yrsa>Qui! Tre linee e un cerchio spezza
    });
    h('croce','Croce della cappella',1080,472,208,198,function(){
      if(f('i_croce'))return say('Segno parziale sotto la croce. Possibile somiglianza.');
-     ask('La linea in basso è più corta.',[
+     // A pre-8.0.1 save may have paused while choosing the old response.
+     // Honour the exact words and carry the copy into the same tracing.
+     if(restoringChoice)return ask('La linea in basso è più corta.',[
        ['Scrivi «Lo stesso Marchio».',answer('aila>Allora finiscilo sulla roccia.|Non posso inventare il pezzo che manca.|aila>E sulla tavoletta puoi?')],
-       ['Copia soltanto ciò che si vede.',earn('i_croce','Segno parziale sotto la croce. Possibile somiglianza.|yrsa>Possibile? Chi sei e cosa hai fatto a Einar?|aila>Sto facendo del mio meglio.',null,'Alla cappella, una croce copre parte di un segno più antico.')]
+       ['Copia soltanto ciò che si vede.',function(){start801('cross');}]
      ]);
+     start801('cross');
    });
    h('profilo','Vista dalla cappella',287,278,474,216,function(){
      if(!f('i_nicchia'))return say('Il muro basso segue la costa. La bocca del tumulo guarda i gradoni.');

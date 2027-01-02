@@ -83,6 +83,7 @@ function play(source, files, volume, lang, guided) {
     frame();
   }
   function read() {
+    require('./solve801')(g,button,Number(!guided));
     for (let i = 0; g.U.talk; i++) {
       assert(i < 48, 'Dialogue loop');
       const d = g.U.talk;
@@ -93,6 +94,7 @@ function play(source, files, volume, lang, guided) {
       else twoFingers(true);
       assert(g.U.talk !== d || d.index > j, 'Dialogue did not advance');
       require('./puzzle-route.js').funeral(g,button);
+      require('./solve801')(g,button,Number(!guided));
     }
   }
   function arrive() {

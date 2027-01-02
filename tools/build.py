@@ -145,37 +145,46 @@ def build(volume,originals=None):
         sources=sorted(engine.glob("*.js"))+sorted((engine/"episodes").glob("*.js"))
         # Pilot sequences extend the existing trial and exploration registrations.
         tail=sorted(src.glob("parte*_742.js")) + sorted(src.glob("*743.js")) + sorted(src.glob("*744.js")) + sorted(src.glob("*745*.js")) + sorted(src.glob("*75.js"))
-        sources.extend(sorted((p for p in src.glob("*.js") if p.name not in ("stage74.js","mondo8.js") and p not in tail),
+        sources.extend(sorted((p for p in src.glob("*.js") if p.name not in ("stage74.js","mondo8.js") and not p.name.endswith("801.js") and p not in tail),
                               key=lambda p:(p.name=="saga7.js",p.name=="pilot7.js",p.name)))
         if meta["volume"] in (3,6,7):
             sources.append(engine/"compatibility"/"retired-choices72.js")
         if (src/"stage74.js").exists():
             sources.append(src/"stage74.js")
-        if meta["volume"] in (6,7) and meta["revision"] in ("7.4.4","8.0"):
+        if meta["volume"] in (6,7) and meta["revision"] in ("7.4.4","8.0","8.0.1"):
             sources.append(engine/"compatibility"/"staging744.js")
         sources.extend(tail)
     else:
         story=src/"story"
         sources=[story/"00-characters.js", *sorted(engine.glob("*.js"))]
-        sources.extend(p for p in sorted(story.glob("*.js")) if p.name!="00-characters.js")
+        sources.extend(p for p in sorted(story.glob("*.js")) if p.name!="00-characters.js" and not p.name.endswith("801.js"))
     if meta.get("walkAtlas74"):
         if not meta.get("stride") or "einar" not in meta["assets"] or "einar" not in meta["sheets"]:
             raise ValueError(f"{volume}: missing walk assets or polygon renderer")
         payload["walkAtlas74"]=walk_profiles(engine,meta,payload["cast"])
         sources.append(engine/"stride"/"ensemble.js")
-    if meta.get("revision") in ("7.3","7.4","7.4.1","7.4.2","7.4.3","7.4.4","7.4.5","7.4.6","7.5","7.5.1","7.5.2","8.0"):
+    if meta.get("revision") in ("7.3","7.4","7.4.1","7.4.2","7.4.3","7.4.4","7.4.5","7.4.6","7.5","7.5.1","7.5.2","8.0","8.0.1"):
         payload["reviewSeeds73"]=data(src/"review73.json")
         # 7.4.5 records the prologue after all book-specific dialogue edits.
         if meta["volume"] == 2 and meta["revision"] in ("7.4.1","7.4.2","7.4.3","7.4.4"):
             prologue_review(payload)
         sources.extend([engine/"compatibility"/"review-seeds73.js",
                         engine/"review"/"diary73.js",engine/"review"/"review73.js"])
-        if meta.get("series") and meta["revision"] in ("7.4","7.4.1","7.4.2","7.4.3","7.4.4","7.4.5","7.4.6","7.5","8.0"):
+        if meta.get("series") and meta["revision"] in ("7.4","7.4.1","7.4.2","7.4.3","7.4.4","7.4.5","7.4.6","7.5","8.0","8.0.1"):
             sources.append(engine/"review"/"episode74.js")
     if meta.get("beta")==8 and meta.get("series"):
         sources.append(engine/"world"/"routes.js")
         if (src/"mondo8.js").exists():
             sources.append(src/"mondo8.js")
+    if meta.get("revision") == "8.0.1":
+        module = src if meta.get("series") else src/"story"
+        for name in ("testi801.js", "scena801.js"):
+            if (module/name).is_file():
+                sources.append(module/name)
+        sources.extend(sorted((engine/"marks801").glob("*.js")))
+        if (module/"segni801.js").is_file():
+            sources.append(module/"segni801.js")
+        sources.extend(sorted((engine/"oaths801").glob("*.js")))
     game="".join("var "+k+"="+json.dumps(v,ensure_ascii=False)+";\n" for k,v in payload.items())
     for p in sources:
         text=runtime_source(p)
