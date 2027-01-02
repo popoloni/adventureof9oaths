@@ -19,7 +19,10 @@
  }
  function threshold(r){
    var i=r&&r.d.at,p=doors[i];
-   return r&&r.a===arc&&r.away&&p&&page().ch>p[0]&&p;
+   if(!r||r.a!==arc||!p||page().ch<=p[0])return null;
+   // The messenger's sealed letter takes over the whole view.
+   if(!r.away&&S.id==='c10'&&f('c10s0')&&!f('c10s1'))return null;
+   return p;
  }
  Object.keys(doors).forEach(function(key){
    var i=Number(key),original=arc.sites[i][0];
@@ -268,11 +271,14 @@
    building=list;
    if(p){
      var inside=interior(i);
+     if(inside&&!r.away)building=list.filter(function(q){return q.loose;});
      var door=extraSpot('ivDoor'+i,inside?L('Esci','Leave'):L.apply(null,p[1].split('~')),
        inside?[221,396,256,80]:[Math.max(164,p[3]),p[4],264,80],function(){
          if(inside)delete extra().ivInside;else extra().ivInside=S.id+'/'+i;
          var lane=expeditions6.views[arc.room(i,page().ch)];
-         S.x=lane[0];S.y=lane[2];r.d.x=S.x;S.facing=1;U.finding8=null;
+         S.x=lane[0];S.y=lane[2];S.facing=1;U.finding8=null;
+         if(inside&&!r.away)settleFeet(true);
+         r.d.x=S.x;
        });
      door.ivDoor=true;
    }
@@ -333,8 +339,12 @@
      actBody(heroId(),S.x,S.y,actorHeight(heroId(),S.y),S.facing,U.distance/49,!!U.walk,false,actorSeed(heroId()),!!U.reach);
      return;
    }
-   drawScene();
-   if(!U.talk&&!U.choices&&threshold(W.current())){
+   var now=!U.talk&&!U.choices&&W.current(),door=threshold(now);
+   if(door&&!now.away&&interior(now.d.at)){
+     scenePic(door[2]);
+     actBody(heroId(),S.x,S.y,actorHeight(heroId(),S.y,door[2]),S.facing,U.distance/49,!!U.walk,false,actorSeed(heroId()),!!U.reach);
+   }else drawScene();
+   if(door){
      var q=places().find(function(t){return t.ivDoor;});
      if(q)badge(q.mx,q.my,q.title,q.w);
    }
