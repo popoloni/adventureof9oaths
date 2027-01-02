@@ -192,6 +192,10 @@ def test_one(device, info, app, ident, capture=None):
         print(name, result, flush=True)
         if info.get("volume") == 2 and info.get("revision") in ("7.4.6","7.5","8.0","8.0.1") and not result.get("editor746"):
             raise RuntimeError(f"Native comment editor check failed: {result}")
+        if not result.get("ok"):
+            raise RuntimeError(f"Native probe failed in {name}: {result.get('error', result)}")
+        if info.get("volume") == 6 and info.get("revision") == "8.0.1" and not result.get("wick801"):
+            raise RuntimeError("Missing Wick letter and wide shot check")
         if info.get("walkAtlas74") and result.get("walkFrames74") != (120 if capture else 60):
             raise RuntimeError(f"Missing native walking frames for {name}: {result}")
         if samples and info.get("series") and result.get("restored74") != 12:

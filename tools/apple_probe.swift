@@ -154,6 +154,36 @@ enum AppleProbe {
                         try resumed.drawFrame(157, with: graphics, capture: capture ?
                             frames.appendingPathComponent(key + "-play.png") : nil)
                         if probeStride {
+                            // Wick opens on the letter. Keep both close-ups
+                            // free of actors, then test Fionn on the same floor
+                            // when Domnall and Fionn come back into view.
+                            if try resumed.evaluate("book.volume===6 && book.revision==='8.0.1' && S.id==='c14'").toBool() {
+                                for n in 0..<2 {
+                                    let insert = try resumed.evaluate("""
+                                        fixedShot744() && stageName744()==='wick744' &&
+                                        currentStep().flag==='c14s\(n)' &&
+                                        !commands.some(c=>c[0]==='img' && (c[1]==='act6'||c[1]==='ospiti744'))
+                                        """)
+                                    try verify(insert.toBool(), "Unexpected cast over the Wick letter")
+                                    let read = try resumed.evaluate("""
+                                        (function(){
+                                            const step=currentStep();
+                                            if(step.need && !S.bag.includes(step.need))return false;
+                                            performStep(step,step.need||'');
+                                            for(let i=0;i<20 && U.talk;i++)advance(true);
+                                            return !U.talk && f(step.flag);
+                                        })()
+                                        """)
+                                    try verify(read.toBool(), "Unable to inspect the letter at Wick")
+                                    try resumed.drawFrame(158.0 + Double(n), with: graphics)
+                                }
+                                let wide = try resumed.evaluate("""
+                                    !fixedShot744() && currentStep().flag==='c14s2' &&
+                                    ['act6','ospiti744'].every(k=>commands.some(c=>c[0]==='img' && c[1]===k))
+                                    """)
+                                try verify(wide.toBool(), "Missing Fionn or Domnall after the letter")
+                                report["wick801"] = true
+                            }
                             _ = try resumed.evaluate("depart(S.x>750?300:1150,S.y)")
                             for t in [247.0, 337.0, 427.0] {
                                 try resumed.drawFrame(t, with: graphics)

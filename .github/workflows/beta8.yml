@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [feature/beta8-0-1]
-    paths: ['tools/beta8_release_sha256.txt', '.github/workflows/beta8.yml']
+    paths: ['tools/beta8_release_sha256.txt', 'tools/apple_probe.swift', 'tools/apple.py', '.github/workflows/beta8.yml']
 permissions:
   contents: read
 jobs:
@@ -12,7 +12,7 @@ jobs:
       fail-fast: false
       matrix:
         books: ['1 2', '3 4 5', '6 7']
-    runs-on: macos-26-intel
+    runs-on: macos-26
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -28,8 +28,12 @@ jobs:
           export TRACES="$RUNNER_TEMP/traces"
           export SAGA74_SAMPLES="$RUNNER_TEMP/samples"
           mkdir -p "$TRACES"
-          node tools/touch-series.js
-          node tools/scene_samples74.js "$TRACES" dist "$SAGA74_SAMPLES"
+          # The original game has its own probe. Only the sequels
+          # in this job need saved scenes and local map checkpoints.
+          read -ra books <<< "${{ matrix.books }}"
+          if [[ "${books[0]}" == "1" ]]; then books=("${books[@]:1}"); fi
+          node tools/touch-series.js "${books[@]}"
+          node tools/scene_samples74.js "$TRACES" dist "$SAGA74_SAMPLES" "${books[@]}"
           python3 tools/apple.py --only simulator --books ${{ matrix.books }}
       - name: Restore checkpoints and review comments in JavaScriptCore
         if: ${{ !cancelled() && matrix.books == '1 2' }}
