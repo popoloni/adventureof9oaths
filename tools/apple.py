@@ -95,7 +95,7 @@ def new_ipad(*, prefer_standard=False):
 def build(src, binary, sdk, arch, workspace):
     sources = []
     probe_editor = sdk == "iphonesimulator" and src.stem == "UltimoRomano" and (
-        json.loads((src/"Resources"/"book.json").read_text()).get("revision") in ("7.4.6","7.5","8.0","8.0.1"))
+        json.loads((src/"Resources"/"book.json").read_text()).get("revision") in ("7.4.6","7.5","8.0","8.0.1","8.0.2"))
     for path in sorted(src.glob("*.swift")):
         if path.name == "Package.swift":
             # AppleProductTypes is resolved by Playgrounds. Syntax-check
@@ -139,7 +139,7 @@ def build_probe(pkg, folder):
     package = app/(name+"_AppModule.bundle")
     shutil.copytree(pkg/"Resources", package)
     meta = dict(CFBundleName=name, CFBundleExecutable=name, CFBundleIdentifier=ident,
-                CFBundlePackageType="APPL", CFBundleVersion="1", CFBundleShortVersionString="1.0",
+                CFBundlePackageType="APPL", CFBundleVersion="802", CFBundleShortVersionString="1.0.0",
                 MinimumOSVersion=f"{MINIMUM}.0", UIDeviceFamily=[2], LSRequiresIPhoneOS=True,
                 CFBundleSupportedPlatforms=["iPhoneSimulator"], UILaunchScreen={},
                 UISupportedInterfaceOrientations=["UIInterfaceOrientation" + k for k in
@@ -190,11 +190,11 @@ def test_one(device, info, app, ident, capture=None):
             raise RuntimeError(f"No iPad Simulator report from {name} after {stage}")
         result = json.loads(report.read_bytes())
         print(name, result, flush=True)
-        if info.get("volume") == 2 and info.get("revision") in ("7.4.6","7.5","8.0","8.0.1") and not result.get("editor746"):
+        if info.get("volume") == 2 and info.get("revision") in ("7.4.6","7.5","8.0","8.0.1","8.0.2") and not result.get("editor746"):
             raise RuntimeError(f"Native comment editor check failed: {result}")
         if not result.get("ok"):
             raise RuntimeError(f"Native probe failed in {name}: {result.get('error', result)}")
-        if info.get("volume") == 6 and info.get("revision") == "8.0.1" and not result.get("wick801"):
+        if info.get("volume") == 6 and info.get("revision") in ("8.0.1","8.0.2") and not result.get("wick801"):
             raise RuntimeError("Missing Wick letter and wide shot check")
         if info.get("walkAtlas74") and result.get("walkFrames74") != (120 if capture else 60):
             raise RuntimeError(f"Missing native walking frames for {name}: {result}")

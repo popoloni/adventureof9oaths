@@ -23,7 +23,7 @@ for(const lang of ['it','en'])for(const guide of [0,1]){
  }
  assert(a.S.won&&records.size>900,route+' '+records.size);
  const b=vm.createContext({persist:()=>true});
- fresh.runInContext(b);assert.equal(b.book.revision,'8.0.1');
+ fresh.runInContext(b);assert.equal(b.book.revision,'8.0.2');
  let questions=0,parcels=0,menus=0,reworded=0,lines=0;
  const now=text=>b.reworded75[text]||text;
  for(const [key,save] of records){

@@ -88,7 +88,7 @@ for(const folder of fs.readdirSync(before).filter(f=>f.endsWith('.swiftpm')).sor
  assert.equal(probe.book.revision,from75?legacy(v):origin);
  const candidate=load(after),g=vm.createContext({persist:()=>true});
  candidate.runInContext(g);
- if(from75||g.book.beta===8)assert.equal(g.book.revision,'8.0.1');
+ if(from75||g.book.beta===8)assert.equal(g.book.revision,'8.0.2');
  else assert.equal(g.book.revision,legacy(v));
  assert.equal(g.book.id,probe.book.id);assert.equal(g.book.storage,probe.book.storage);
  if((from75||origin==='8.0')&&v===1){

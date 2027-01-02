@@ -7,7 +7,7 @@ const assert=require('node:assert/strict');
 const script=new vm.Script(fs.readFileSync(process.argv[2]||path.resolve(__dirname,'../../../dist/Maree.swiftpm/Resources/gioco.js'),'utf8'));
 for(const lang of ['it','en']){
  const g=vm.createContext({persist:()=>true});script.runInContext(g);g.boot('');
- assert.equal(g.book.revision,'8.0.1');
+ assert.equal(g.book.revision,'8.0.2');
  let time=0,loads=0,touches=0;
  const draw=()=>g.frame(time+=80);
  const spot=id=>g.places().find(p=>p.id===id);

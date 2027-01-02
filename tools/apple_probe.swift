@@ -157,7 +157,7 @@ enum AppleProbe {
                             // Wick opens on the letter. Keep both close-ups
                             // free of actors, then test Fionn on the same floor
                             // when Domnall and Fionn come back into view.
-                            if try resumed.evaluate("book.volume===6 && book.revision==='8.0.1' && S.id==='c14'").toBool() {
+                            if try resumed.evaluate("book.volume===6 && ['8.0.1','8.0.2'].includes(book.revision) && S.id==='c14'").toBool() {
                                 for n in 0..<2 {
                                     let insert = try resumed.evaluate("""
                                         fixedShot744() && stageName744()==='wick744' &&

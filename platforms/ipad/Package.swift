@@ -9,8 +9,8 @@ let package = Package(
         .iOSApplication(
             name: "__TITLE__",
             targets: ["AppModule"],
-            displayVersion: "1.0",
-            bundleVersion: "2",
+            displayVersion: "1.0.0",
+            bundleVersion: "802",
             appIcon: .placeholder(icon: .camera),
             accentColor: .presetColor(.orange),
             supportedDeviceFamilies: [.pad],

@@ -10,12 +10,14 @@ from package_beta7 import NAMES as OLD_NAMES, LEADS, check_game
 
 
 DEST = OUT / 'saga-beta8'
-NAMES = [name.split('_Beta')[0] + '_Beta8_0_1.zip' for name in OLD_NAMES]
+REVISION = '8.0.2'
+NAMES = [name.split('_Beta')[0] + '_Beta' + REVISION.replace('.', '_') + '.zip' for name in OLD_NAMES]
 
 
 def guide(src, book, app, page):
     n = book['volume']
     it, en = LEADS[n]
+    pocket_it = pocket_en = ""
     if n == 1:
         journal_it = """Al porto parla con Runa e metti la cassa di Einar nella borsa.
 Se la posi, ritrovala sulla mappa. Nel diario confronta due schede.
@@ -24,6 +26,18 @@ Anche un percorso facoltativo può cambiare ciò che saprai del patto."""
 If you put it down again, find it on the map. Compare two entries in
 the journal. A detour can change what you know about the oath."""
     else:
+        pocket_it = """
+
+Nella borsa tocca la tasca sotto gli oggetti per rivedere il ricordo
+del volume e le osservazioni raccolte, anche se hai cambiato personaggio.
+Quando la storia ti chiede di usarlo, trascinalo sul bersaglio oppure
+tocca prima l’oggetto e poi il bersaglio. Esamina i dettagli indicati."""
+        pocket_en = """
+
+Tap the pocket below the other items in your bag to inspect the keepsake
+and your observations, even after a change of character. When asked to
+use it, drag it to the target or tap the item and then the target.
+Examine individual details when prompted."""
         journal_it = """Le frecce sulla scena portano ai luoghi vicini. Tocca una stella
 per osservare un dettaglio. Il segno di spunta indica che lo hai già
 esaminato. Puoi tornare sul posto, parlare e usare la stessa borsa.
@@ -40,10 +54,10 @@ place if the route is clear. Tap a blocked exit to learn why it is
 closed. During a rescue, lead the group on foot. Look in the journal
 for the current character’s leads. Compare two clues there or on
 site. Tap Hint during a puzzle."""
-    keyboard_it = "  Su iPad, se i tasti non compaiono, tocca Tastiera nella nota.\n"
-    keyboard_en = "  On iPad, tap Keyboard in the editor if no keys appear.\n"
+    keyboard_it = "  Su iPad, se i tasti non compaiono, tocca Tastiera nella nota.\n" if n == 2 else ""
+    keyboard_en = "  On iPad, tap Keyboard in the editor if no keys appear.\n" if n == 2 else ""
     return f"""{book['name']}   /   {book['edition']}
-Enrico Papalini · I nove giuramenti · Volume {n} · Beta {book['revision']}
+Enrico Papalini · I nove giuramenti · Volume {n} · 1.0.0 Beta {book['revision']}
 
 ITALIANO
 
@@ -80,10 +94,8 @@ il bersaglio, oppure trascinalo. Tocca per avanzare nei dialoghi.
 
 {journal_it}
 
-Apri il taccuino e tocca Marchi o Giuramenti in alto. Le due pagine
-raccolgono le scoperte della storia. Nella borsa, dal secondo libro,
-tocca lo scomparto sotto gli oggetti per rileggere le osservazioni.
-Le scelte aperte restano nella partita. Per rivederle usa Capitoli.
+Apri il taccuino e tocca Marchi o Giuramenti. Le pagine si aggiornano
+con le tue scoperte. Per rigiocare un capitolo usa la revisione.{pocket_it}
 
 Continua riprende la partita salvata automaticamente. Da Pausa puoi
 regolare l’audio, ridurre il movimento e aprire Salvataggi per usare
@@ -127,10 +139,8 @@ Tap to advance dialogue.
 
 {journal_en}
 
-Open the journal and tap Marks or Oaths at the top. Both pages follow
-the story. From book II onwards, tap the pocket below the items in
-your bag to revisit observations. Open choices stay with your save.
-Use Chapters to play a chapter again.
+Open the journal and tap Marks or Oaths. The pages update as you make
+discoveries. Use scene review to replay a chapter.{pocket_en}
 
 Continue restores your autosave. Pause to adjust the sound, reduce
 motion or open Saved games for three manual slots. Reopen the same
@@ -158,10 +168,12 @@ def main():
     hashes = []
     for n, (meta, name) in enumerate(zip(metadata, NAMES), 1):
         book, src = json.loads(meta.read_bytes()), meta.parent
-        assert book['revision'] == '8.0.1' and book['id'] == src.name
+        assert book['revision'] == REVISION and book['id'] == src.name
         check_game(n, src, book)
         native = OUT / (book['package'] + '.swiftpm')
         web = OUT / (book['html'] + '.html')
+        manifest = (native/'Package.swift').read_text(encoding='utf-8')
+        assert 'displayVersion: "1.0.0"' in manifest and 'bundleVersion: "802"' in manifest, name
         extra = src / ('story/47-percorsi8.js' if n == 1 else 'mondo8.js')
         assert extra.read_bytes() in (native/'Resources/gioco.js').read_bytes()
 

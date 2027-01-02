@@ -11,7 +11,7 @@ for(const f of fs.readdirSync(dist).filter(x=>x.endsWith('.swiftpm'))){
  const run=fn=>{const slots=new Map(),g=vm.createContext({persist:fn,readSlot:n=>slots.get(n)||'',writeSlot(n,s){slots.set(n,s);return true;}});
   src.runInContext(g);return g;};
  const q=run(()=>true),v=q.book.volume;
- books++;assert.equal(q.book.revision,'8.0.1');
+ books++;assert.equal(q.book.revision,'8.0.2');
  function press(id){
    const b=q.targets.find(b=>b.id===id);assert(b,id+' missing '+v);
    const x=b.x+b.w/2,y=b.y+b.h/2;assert.equal(q.at(x,y),id);

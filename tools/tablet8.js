@@ -170,7 +170,7 @@ function audit({game,volume},lang,[w,h]){
     }
     assert(!g.U.choices,scene+' '+id);read();stages++;
   }
-  g.boot('');assert.equal(g.book.revision,'8.0.1');tick();tap(lang);tap('play');tap('menu');tap('audio');tap('silence');
+  g.boot('');assert.equal(g.book.revision,'8.0.2');tick();tap(lang);tap('play');tap('menu');tap('audio');tap('silence');
   assert(g.S.mix.every(x=>x===0));muted=true;tap('back');frame();
   tap('motion6');assert(g.S.still6);
   tap('back');read();
