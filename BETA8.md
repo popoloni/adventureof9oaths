@@ -48,6 +48,17 @@ Per una segnalazione utile indica chi stavi guidando, cosa ti aspettavi dal tocc
 - [Codice dei giochi verificati](https://github.com/popoloni/adventureof9oaths/tree/43432ebe55d7a134633548bf90cd0e34a3208080) · [GitHub Actions](https://github.com/popoloni/adventureof9oaths/actions/runs/53264285601) · [Impronte dei sette ZIP](tools/beta8_release_sha256.txt)
 - [Stato iniziale](https://github.com/popoloni/adventureof9oaths/tree/a5ad566a75b077675cf8746943714727aa0ff274) · [Corrispondenza delle posizioni e degli archivi](docs/POSIZIONI_BETA_8.md) · [Registro delle fasi](docs/PIANO_BETA_8.md#consegna)
 
+### Esito del 2 gennaio 2027
+
+[GitHub Actions 53264285601](https://github.com/popoloni/adventureof9oaths/actions/runs/53264285601) si è conclusa con tre controlli superati su tre. Le aggiunte successive a `43432eb` riguardano strumenti di verifica e documentazione. I sorgenti distribuiti e le impronte dei sette pacchetti sono invariati.
+
+| Esecuzione | Riscontro |
+|---|---|
+| [Pacchetti e regressioni](https://github.com/popoloni/adventureof9oaths/actions/runs/53264285601/job/164950099228) | Sette ZIP riproducibili, 28 percorsi completi, 227 accessi di revisione, 24 aree dei seguiti e 167 posizioni. |
+| [WebKit](https://github.com/popoloni/adventureof9oaths/actions/runs/53264285601/job/164950099246) | 28 percorsi conclusi, 72 punti di ripresa resi in 144 viste ruotate, 14 note e sette esportazioni di prova. |
+| [iPad e JavaScriptCore](https://github.com/popoloni/adventureof9oaths/actions/runs/53264285601/job/164950098958) | Compilazione arm64 e sette avvii riusciti sul simulatore iPad A16, runtime 26.5. Nei seguiti 72 riprese bilingui e 48 verifiche delle piante. Nel II anche l’editor nativo delle note. JavaScriptCore ha controllato 454 ingressi di revisione, comprese le due lingue. |
+| [Prova locale aggiuntiva in WebKit](tools/web_sites8.py) | 334 osservazioni aperte e richiuse con il tocco partendo dagli HTML estratti. Ogni posizione è stata provata a 1024 × 768 e 1366 × 1024. |
+
 Con Python 3.10+ e Node.js, dalla radice del repository, usa una cartella di lavoro pulita per ogni revisione.
 
 ```sh
