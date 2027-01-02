@@ -5,7 +5,7 @@
   Object.assign(p.scales,{corrieri:1.79,pietruzze:1.67,sigillaio:1.75,fumo:1.59,forte:1.31,
     gelate:1.25,varco:1.54,mugnaio:1.69,salve:1.57,mercato:1.14});
   Object.assign(p.cast,{corrieri:[1200],pietruzze:[734,1032,1321,[367,939]],sigillaio:[948,182,460,1305],
-    fumo:[589,875,1305,280],forte:[505,814,1279,176],mugnaio:[739,439,993,172],mantello:[697],
+    fumo:[465,858,1172,1395],forte:[505,814,1279,176],mugnaio:[739,439,993,172],mantello:[697],
     mercato:[351,[1100,939],[847,913]]});
   function beat(o){return o===S.flags&&U.talk&&U.talk.step74;}
   function couriers(o){return beat(o)==='c00s0'||beat(o)==='c00s1';}
@@ -95,7 +95,7 @@
   wall.exits['12']=[765,441];
   wall.exits['52']=[1225,198];
   wall.homeExits=function(j,i){
-    if(j===1&&i===2)return [477,590];
+    if(j===1&&i===2)return [663,582];
     if(j===5&&i===2)return wall.exits['52'];
   };
 })();
