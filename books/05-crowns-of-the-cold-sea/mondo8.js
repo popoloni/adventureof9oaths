@@ -148,6 +148,24 @@
     }
   });
 
+  // The old c19 lookout was at the mast. A saved overlap with Arni
+  // can now hit only the sails. Rebind the saved menu to live deck
+  // objects, so the chosen walk still ends beside the man at the bow.
+  var deckHits=hits;
+  hits=function(x,y){
+    var found=deckHits(x,y);
+    if(!restoringChoice||S.id!=='c19'||!f('c19s0')||f('c19s1'))return found;
+    var c=S.resume&&S.resume.choice;
+    if(!c||c.source.kind!=='objects'||!Array.isArray(c.options)||c.options.length<3)return found;
+    var deck=places().filter(function(q){return ['arni','c19s1','c19x0'].includes(q.id);});
+    var list=c.options.slice(0,-1).map(function(pair){
+      return deck.find(function(q){return q.title===pair[0];});
+    });
+    if(!list.every(Boolean)||new Set(list).size!==list.length||
+       !list.some(function(q){return q.id==='arni';}))return found;
+    return list;
+  };
+
   world8.define('mare',{
     anchors:{19:[3,0,2,5,2,2]},kinds:['room','room','room','room','room','room'],
     exits:{'03':[395,649],'01':[181,531],'10':[288,537],'12':[1101,550],'14':[727,631],

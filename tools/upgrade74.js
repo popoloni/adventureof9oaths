@@ -145,6 +145,23 @@ for(const folder of fs.readdirSync(before).filter(f=>f.endsWith('.swiftpm')).sor
     }
     if(g.U.panel==='trial6')trials++;
     const out=g.save();assert(g.boot(out));assert.equal(g.S.id,t.id);
+    // In 7.4.4 Arni overlapped the sails at the mast. A second save
+    // must keep the menu, but both walks should use the current deck.
+    if(from75&&v===5&&t.id==='c19'&&t.resume?.choice?.source.kind==='objects'&&
+       json(t.resume.choice.options.map(x=>x[0]))===json(['Arni','Conta le vele a nord','Lascia stare'])){
+      for(const [i,target] of ['arni','c19s1',''].entries()){
+        assert(g.boot(out));g.play();g.frame(0);
+        assert.equal(json(g.U.choices?.options),json(t.resume.choice.options));
+        const live=g.places().find(o=>o.id===target);
+        g.decision(i);
+        const obj=g.U.walk?.obj||g.U.reach?.obj;
+        assert.equal(obj?.id||'',target);assert.equal(obj?.mx,live?.mx);
+        for(let n=0;g.U.walk||g.U.reach;n++){assert(n<100);g.tick(g.T+100);}
+        assert.equal(g.f('c19s1'),i===1);assert.equal(!!g.U.talk,i===1);
+        if(i===0)assert.match(g.U.notice,/Arni/);
+      }
+      console.log('PASS',id,'c19 old overlap, both live destinations and cancel');
+    }
     if(focused&&(t.puzzles?.race?.open||t.trials6?.c02s0?.open)){
       g.play();g.frame(0);
       completed[complete742(g,t)]++;
