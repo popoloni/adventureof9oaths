@@ -2,7 +2,7 @@
 
 Il ramo `feature/beta7-saga` prosegue la Beta 6 su tutti i sette volumi. Ogni gioco è indipendente, in italiano e inglese, e funziona offline. **Inizia** apre il prologo anche nei volumi II e III. Le prove della gola e della Casa si raggiungono durante l’avventura. **Capitoli** permette di rivedere le sezioni già raggiunte nella partita.
 
-[Verifiche della serie](BETA7_TESTS.md) · [Impronte dei sette ZIP](tools/beta7_sha256.txt) · [Beta 6](BETA6.md)
+[Verifiche della serie](BETA7_TESTS.md) · [Impronte dei sette ZIP](../tools/beta7_sha256.txt) · [Beta 6](BETA6.md)
 
 ## Guida rapida
 

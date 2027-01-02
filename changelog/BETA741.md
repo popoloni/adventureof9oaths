@@ -1,6 +1,6 @@
 # L’ultimo romano · Beta 7.4.1
 
-Il prologo **Il Vallo, 410** segue Lucius e Decimus attraverso il comando, il deposito e la stanza asciutta. La revisione riguarda solo il volume II. Il [manifesto SHA-256](tools/beta741_series_sha256.txt) conserva le impronte della 7.4 per i volumi I e III–VII.
+Il prologo **Il Vallo, 410** segue Lucius e Decimus attraverso il comando, il deposito e la stanza asciutta. La revisione riguarda solo il volume II. Il [manifesto SHA-256](../tools/beta741_series_sha256.txt) conserva le impronte della 7.4 per i volumi I e III–VII.
 
 ## Prova su iPad
 
@@ -47,4 +47,4 @@ python3 tools/apple_package.py --romano --only simulator
 python3 tools/apple_package.py --romano --only device
 ```
 
-The [dedicated GitHub Actions workflow](.github/workflows/romano741.yml) also runs the four complete WebKit journeys. The [build check](https://github.com/popoloni/adventureof9oaths/actions/runs/52945622516) identifies the tested source tree.
+The [dedicated GitHub Actions workflow](../.github/workflows/romano741.yml) also runs the four complete WebKit journeys. The [build check](https://github.com/popoloni/adventureof9oaths/actions/runs/52945622516) identifies the tested source tree.

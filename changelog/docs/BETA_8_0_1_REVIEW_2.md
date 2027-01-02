@@ -21,7 +21,7 @@ Record the existing run before updating the engine. Regenerate review checkpoint
 
 ## Playing the changes
 
-The revised builds still report 8.0.1. Use the [archive hashes](../tools/beta8_release_sha256.txt) to distinguish them from the six preliminary fixes. Keep an old copy of the app and export review comments before replacing it. The game never sends comments or recordings. On the title screen, hold the medallion for two seconds and release to enable chapter review.
+The revised builds still report 8.0.1. Use the [archive hashes](https://github.com/popoloni/adventureof9oaths/blob/ecb88e651921de57317941100fdeb5c323318ff6/tools/beta8_release_sha256.txt) to distinguish them from the six preliminary fixes. Keep an old copy of the app and export review comments before replacing it. The game never sends comments or recordings. On the title screen, hold the medallion for two seconds and release to enable chapter review.
 
 | Volume | Suggested route | Check |
 |---|---|---|

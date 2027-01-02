@@ -22,7 +22,7 @@ Per raggiungere una scena tieni premuto per due secondi il medaglione sopra il t
 
 ## Verifiche ripetibili
 
-Il [workflow del volume I](.github/workflows/maree752.yml) ricrea il pacchetto, ne controlla l'impronta e confronta il progetto estratto con quello compilato. Per ripetere localmente i controlli sulla storia e sulle scene servono Python 3 e Node.js.
+Il [workflow del volume I](../.github/workflows/maree752.yml) ricrea il pacchetto, ne controlla l'impronta e confronta il progetto estratto con quello compilato. Per ripetere localmente i controlli sulla storia e sulle scene servono Python 3 e Node.js.
 
 ```sh
 python3 tools/package_beta7.py --maree

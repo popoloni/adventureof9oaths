@@ -50,4 +50,4 @@ python3 tools/review_web73.py --chromium
 
 The JavaScriptCore test substitutes memory adapters for the native editor and share sheet. Verify keyboard layout, rotation, saving a TXT to Files and reopening it in Swift Playgrounds separately on iPad. After changing a story, run the seeds command without `--check` to regenerate the affected checkpoints, then rebuild and retest.
 
-[SHA-256](tools/beta73_sha256.txt) · [Integration tests](https://github.com/popoloni/adventureof9oaths/actions/runs/52789909993) · [iPad workflow](https://github.com/popoloni/adventureof9oaths/actions/runs/52789910022)
+[SHA-256](../tools/beta73_sha256.txt) · [Integration tests](https://github.com/popoloni/adventureof9oaths/actions/runs/52789909993) · [iPad workflow](https://github.com/popoloni/adventureof9oaths/actions/runs/52789910022)

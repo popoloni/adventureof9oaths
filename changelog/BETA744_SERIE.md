@@ -2,7 +2,7 @@
 
 Questa beta estende ai cinque volumi la revisione iniziata con [L’ultimo romano](BETA744.md). Il punto di partenza è il [commit del volume II](https://github.com/popoloni/adventureof9oaths/commit/ef28ead227c93ab5964b207205a3b8760fefeb76). Il primo gioco resta alla 7.4 e il secondo alla 7.4.4. I loro archivi mantengono le stesse impronte della consegna precedente.
 
-[Dieci schermate di gioco](docs/Anteprima_III_VII_Beta7_4_4.jpg) · [Impronte SHA-256](tools/beta744_all_sha256.txt) · [Verifiche su GitHub Actions](https://github.com/popoloni/adventureof9oaths/actions/runs/53006828474)
+[Dieci schermate di gioco](docs/Anteprima_III_VII_Beta7_4_4.jpg) · [Impronte SHA-256](../tools/beta744_all_sha256.txt) · [Verifiche su GitHub Actions](https://github.com/popoloni/adventureof9oaths/actions/runs/53006828474)
 
 ## Prova su iPad
 
@@ -72,7 +72,7 @@ ROMANO744=1 node tools/scene_samples74.js "$TRACES" "$games" "$TRACES/checkpoint
 python3 tools/isolation.py
 ```
 
-Per ripetere le migrazioni usa una seconda copia del repository al commit di partenza. Genera gli ZIP e le tracce di quel commit in directory separate. Esegui sul ramo aggiornato `node tools/upgrade74.js "$PREVIOUS_GAMES" "$PREVIOUS_TRACES" "$games" 3 4 5 6 7 --from74`. Il [workflow](.github/workflows/serie744.yml) contiene i comandi per WebKit, Xcode e il simulatore. Le build per dispositivo sono prive di firma.
+Per ripetere le migrazioni usa una seconda copia del repository al commit di partenza. Genera gli ZIP e le tracce di quel commit in directory separate. Esegui sul ramo aggiornato `node tools/upgrade74.js "$PREVIOUS_GAMES" "$PREVIOUS_TRACES" "$games" 3 4 5 6 7 --from74`. Il [workflow](../.github/workflows/serie744.yml) contiene i comandi per WebKit, Xcode e il simulatore. Le build per dispositivo sono prive di firma.
 
 ## Risultati della build distribuita
 

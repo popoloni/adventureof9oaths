@@ -2,7 +2,7 @@
 
 For the current games, see the [second review, implementation and screenshots](BETA_8_0_1_REVIEW_2.md). This page records earlier builds.
 
-[Fix plan](PIANO_BETA_8_0_1.md) · [Chapter guide](BETA_8_0_1.md) · [Archive checksums](../tools/beta8_release_sha256.txt)
+[Fix plan](PIANO_BETA_8_0_1.md) · [Chapter guide](BETA_8_0_1.md) · [Archive checksums](https://github.com/popoloni/adventureof9oaths/blob/7bddfba16e89f4d4e3dc40c55fca42e50dbb4961/tools/beta8_release_sha256.txt)
 
 These frames come from the games' canvas renderer at 966 × 644. They show the location or page to look for. The Italian and English games share the artwork. The first two examples reveal part of the ending.
 
@@ -66,17 +66,17 @@ A physical iPad remains the place to judge the touch feel, keyboard and sound. N
 
 Four staging faults were corrected after the record above. No story text, image file, chapter ID or save key changed. The [checksums at 7bddfba](https://github.com/popoloni/adventureof9oaths/blob/7bddfba16e89f4d4e3dc40c55fca42e50dbb4961/tools/beta8_release_sha256.txt) identify that build. Those of the recorded run are in [c4405cb](https://github.com/popoloni/adventureof9oaths/blob/c4405cbf75452939d016278bc1f4d391af0ef6d4/tools/beta8_release_sha256.txt).
 
-**Some pages opened after their scene had ended.** They now open before the line that follows them in the story, as VII c17s5 already did. The other eight are II c00s3 and c16s0, V c00s4 and c12s4, VI c13s5 and c19s4, VII c03s5 and c18s4. The list is `CUE` in [09-binding.js](../engine/oaths801/09-binding.js). A player who skips the dialogue still meets the pages after it.
+**Some pages opened after their scene had ended.** They now open before the line that follows them in the story, as VII c17s5 already did. The other eight are II c00s3 and c16s0, V c00s4 and c12s4, VI c13s5 and c19s4, VII c03s5 and c18s4. The list is `CUE` in [09-binding.js](../../engine/oaths801/09-binding.js). A player who skips the dialogue still meets the pages after it.
 
-**In VI and VII people stood inside each other.** Where the figures are drawn large, two speakers now keep four tenths of their height between them instead of a fixed 160 units. The rule is `speakGap` in [00-runtime.js](../engine/00-runtime.js). Some places are set by hand: VI chapters 2, 3, 6, 11, 13 and 15 in its `scena801.js`, VII chapter 13 in `giuramento744.js` and chapter 14 in `scena801.js`. In VI chapter 13 Aila and Einar now have the size they have in the other rooms. In chapter 15 Vestar stays in the hall until he has answered.
+**In VI and VII people stood inside each other.** Where the figures are drawn large, two speakers now keep four tenths of their height between them instead of a fixed 160 units. The rule is `speakGap` in [00-runtime.js](../../engine/00-runtime.js). Some places are set by hand: VI chapters 2, 3, 6, 11, 13 and 15 in its `scena801.js`, VII chapter 13 in `giuramento744.js` and chapter 14 in `scena801.js`. In VI chapter 13 Aila and Einar now have the size they have in the other rooms. In chapter 15 Vestar stays in the hall until he has answered.
 
 **In VII some pictures had slipped to another line.** They were tied to a position in the dialogue, and the dialogue had grown. In chapter 10 the crowd with the banner appeared at “How long for?” and the keys disappeared. The keys now stay until “By whom?”, and the banner comes with its words. In chapter 11 the harbour chain is back on the fight. In chapter 15 the sixth man stays in view on the line added after him. In chapter 18 the boy asks his question in the kitchen, not in an empty house.
 
-**Some people were heard and not seen.** Haldor at the Thing (III), Svan (IV), Leif, Arni and Fionn (VI), Arnald, Lucius, Fionn, Einar, Sigurd and Astrid (VII) now stand in the room while they speak. The list is `GUESTS` in [08-guests.js](../engine/oaths801/08-guests.js). Vestar in VI chapter 1 is in its `scena801.js`. Nine speakers still have no drawing: Torstein and Bjarni in VI, Tomas, Orm, Donnchad, the porter, Elin, Sigrid and Mara in VII. Letters and remembered answers stay without a figure.
+**Some people were heard and not seen.** Haldor at the Thing (III), Svan (IV), Leif, Arni and Fionn (VI), Arnald, Lucius, Fionn, Einar, Sigurd and Astrid (VII) now stand in the room while they speak. The list is `GUESTS` in [08-guests.js](../../engine/oaths801/08-guests.js). Vestar in VI chapter 1 is in its `scena801.js`. Nine speakers still have no drawing: Torstein and Bjarni in VI, Tomas, Orm, Donnchad, the porter, Elin, Sigrid and Mara in VII. Letters and remembered answers stay without a figure.
 
 | Check | Result on the corrected games |
 |---|---|
 | `bash tools/check_beta8.sh` | Passed. Each recorded game meets as many overlapping touch targets as before. |
-| [staging801.js](../tools/staging801.js) | Every page opens before its line. In 7,476 lines drawn from the recorded games of II to VII, whoever speaks in a wide scene and has a drawing is on stage. In 2,521 still frames of VI and VII the closest pair stands 0.34 of its height apart. The limit is 0.30. |
+| [staging801.js](../../tools/staging801.js) | Every page opens before its line. In 7,476 lines drawn from the recorded games of II to VII, whoever speaks in a wide scene and has a drawing is on stage. In 2,521 still frames of VI and VII the closest pair stands 0.34 of its height apart. The limit is 0.30. |
 | Earlier saves | 27,032 saves written by the recorded 8.0.1 games open in the same state. Saves taken inside the nine scenes reach the end and meet each page once. |
 | Volumes I to V | At every line of the recorded games the player’s character stands where it stood before. |

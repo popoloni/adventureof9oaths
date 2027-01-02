@@ -192,4 +192,4 @@ node tools/trials6.js
 node tools/saga23.js
 ```
 
-[Checksums](tools/beta742_series_sha256.txt) · [Apple and WebKit checks](https://github.com/popoloni/adventureof9oaths/actions/runs/52953983580) · [Review guide](BETA73.md)
+[Checksums](../tools/beta742_series_sha256.txt) · [Apple and WebKit checks](https://github.com/popoloni/adventureof9oaths/actions/runs/52953983580) · [Review guide](BETA73.md)

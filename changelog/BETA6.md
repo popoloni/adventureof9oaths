@@ -2,7 +2,7 @@
 
 Sette avventure autonome, ciascuna in italiano e inglese. Estrai lo ZIP del libro in una cartella nuova. Su iPadOS 17 o successivo apri il progetto completo `.swiftpm` in Swift Playgrounds e premi ▶. Su computer apri l’HTML in un browser. Le due versioni funzionano offline e mantengono i salvataggi separati. Conserva la versione precedente prima di iniziare.
 
-[Comandi](README.md) · [Impronte SHA-256 degli ZIP](tools/beta6_sha256.txt) · [Verifiche su GitHub Actions](https://github.com/popoloni/adventureof9oaths/actions/runs/52632724222)
+[Comandi](README_8_0_1.md) · [Impronte SHA-256 degli ZIP](../tools/beta6_sha256.txt) · [Verifiche su GitHub Actions](https://github.com/popoloni/adventureof9oaths/actions/runs/52632724222)
 
 ## I · La cassa di Einar
 
@@ -66,7 +66,7 @@ Il simulatore ha eseguito verifiche mirate sui progetti Swift. Le partite automa
 
 Usa `python3 tools/package_beta6.py` per ricostruire i sette ZIP, aprirli, verificarne i CRC e confrontare ogni file con la build. Dalla cartella `dist/saga-beta6` verifica le impronte distribuite con `shasum -a 256 -c ../../tools/beta6_sha256.txt`. Il volume I ha il suffisso Rev2 per distinguerlo dalla prima consegna della Beta 6.
 
-Le [istruzioni di verifica](README.md#regression-tests) coprono le due lingue e i percorsi con e senza guida. I test su scene specifiche comprendono i rami che una singola partita non può attraversare insieme. Le verifiche automatiche misurano il comportamento del gioco e dei salvataggi. Difficoltà percepita e comodità del tocco richiedono anche una prova con giocatori su dispositivo fisico.
+Le [istruzioni di verifica](README_8_0_1.md#regression-tests) coprono le due lingue e i percorsi con e senza guida. I test su scene specifiche comprendono i rami che una singola partita non può attraversare insieme. Le verifiche automatiche misurano il comportamento del gioco e dei salvataggi. Difficoltà percepita e comodità del tocco richiedono anche una prova con giocatori su dispositivo fisico.
 
 ## English
 

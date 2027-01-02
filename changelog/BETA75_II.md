@@ -51,7 +51,7 @@ TRACES=dist/traces node tools/touch-series.js 2
 node tools/partite75.js dist/traces
 ```
 
-`romano75.js` controlla voce, note, segreti, suggerimenti, luce e dialoghi aperti della 7.4.6. `partite75.js` ripercorre quattro partite complete: confronta 58 battute con la loro immagine, prima e dopo un salvataggio, e tocca tre volte ogni persona e ogni oggetto. Per riaprire le partite della 7.4.6 genera le tracce nella copia precedente e usa `tools/upgrade74.js` con `--from746`. Il [workflow del volume II](.github/workflows/romano75.yml) ripete i controlli su iPad simulato e WebKit.
+`romano75.js` controlla voce, note, segreti, suggerimenti, luce e dialoghi aperti della 7.4.6. `partite75.js` ripercorre quattro partite complete: confronta 58 battute con la loro immagine, prima e dopo un salvataggio, e tocca tre volte ogni persona e ogni oggetto. Per riaprire le partite della 7.4.6 genera le tracce nella copia precedente e usa `tools/upgrade74.js` con `--from746`. Il [workflow del volume II](../.github/workflows/romano75.yml) ripete i controlli su iPad simulato e WebKit.
 
 ## Risultati sul pacchetto
 

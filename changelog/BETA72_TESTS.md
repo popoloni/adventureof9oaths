@@ -1,6 +1,6 @@
 # Beta 7.2 · Risultati delle prove
 
-Le [impronte SHA-256](tools/beta72_sha256.txt) identificano i sette ZIP della release. Rispetto alla [prima distribuzione della Beta 7.2](https://github.com/popoloni/adventureof9oaths/tree/2e66bf297e3d5e989a3c46907036dc5efc943890) sono cambiati i volumi III, VI e VII per la ripresa da tre domande della Beta 2. Gli archivi I, II, IV e V sono identici. La [guida](BETA72.md) indica le scene da osservare e contiene anticipazioni.
+Le [impronte SHA-256](../tools/beta72_sha256.txt) identificano i sette ZIP della release. Rispetto alla [prima distribuzione della Beta 7.2](https://github.com/popoloni/adventureof9oaths/tree/2e66bf297e3d5e989a3c46907036dc5efc943890) sono cambiati i volumi III, VI e VII per la ripresa da tre domande della Beta 2. Gli archivi I, II, IV e V sono identici. La [guida](BETA72.md) indica le scene da osservare e contiene anticipazioni.
 
 ## Verifiche ripetute sui giochi
 
@@ -39,4 +39,4 @@ Le verifiche automatiche coprono i percorsi indicati. Un confronto sulla leggibi
 
 ## Riproduzione
 
-Segui i [comandi per generare le tracce](README.md#regression-tests). Per esaminare le immagini delle copie estratte, riunisci le sette cartelle `.swiftpm` in una directory e passa quel percorso come secondo argomento a `node tools/frames72.js dist/traces DIRECTORY`. Il controllo legge le dimensioni direttamente dalle intestazioni dei WebP del progetto. Ogni registrazione deve arrivare al finale nella lingua e nella modalità previste.
+Segui i [comandi per generare le tracce](README_8_0_1.md#regression-tests). Per esaminare le immagini delle copie estratte, riunisci le sette cartelle `.swiftpm` in una directory e passa quel percorso come secondo argomento a `node tools/frames72.js dist/traces DIRECTORY`. Il controllo legge le dimensioni direttamente dalle intestazioni dei WebP del progetto. Ogni registrazione deve arrivare al finale nella lingua e nella modalità previste.

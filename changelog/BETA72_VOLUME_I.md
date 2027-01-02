@@ -1,8 +1,8 @@
 # La Casa delle Maree · Beta 7.2
 
-**Volume I** · [01_La_Casa_delle_Maree_Beta7_2.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.2/01_La_Casa_delle_Maree_Beta7_2.zip) · [Avvio, comandi e salvataggi / Start here](../../README.md)
+**Volume I** · [01_La_Casa_delle_Maree_Beta7_2.zip](https://github.com/popoloni/adventureof9oaths/releases/download/v1.0.0-beta.7.2/01_La_Casa_delle_Maree_Beta7_2.zip) · [Avvio, comandi e salvataggi / Start here](README_8_0_1.md)
 
-Il pacchetto contiene il gioco HTML offline, il progetto completo per Swift Playgrounds su iPadOS 17 o successivo e la guida bilingue. [Novità della serie](../../BETA72.md) · [Risultati delle prove](../../BETA72_TESTS.md).
+Il pacchetto contiene il gioco HTML offline, il progetto completo per Swift Playgrounds su iPadOS 17 o successivo e la guida bilingue. [Novità della serie](BETA72.md) · [Risultati delle prove](BETA72_TESTS.md).
 
 ## Per chi ha già giocato
 
@@ -22,7 +22,7 @@ In pausa, **Movimento** attiva **Moto ridotto**. Si arriva subito a destinazione
 
 Dalla radice del progetto esegui `python3 tools/package_beta7.py`. Il primo volume si trova in `dist/saga-beta7-2/01_La_Casa_delle_Maree_Beta7_2.zip`.
 
-Consulta i [comandi di verifica](../../README.md#regression-tests) per riprodurre le prove sui sette giochi. Per il primo volume verifica anche il ripristino degli Echi, la prova delle maree e la disposizione dei personaggi allo scrittoio con `node tools/echoes1.js`, `node tools/tides7.js` e `node tools/scale72.js`.
+Consulta i [comandi di verifica](README_8_0_1.md#regression-tests) per riprodurre le prove sui sette giochi. Per il primo volume verifica anche il ripristino degli Echi, la prova delle maree e la disposizione dei personaggi allo scrittoio con `node tools/echoes1.js`, `node tools/tides7.js` e `node tools/scale72.js`.
 
 ## Versioni precedenti
 

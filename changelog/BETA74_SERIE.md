@@ -2,7 +2,7 @@
 
 Questa candidata estende ai sei seguiti il lavoro di regia iniziato con [La Casa delle Maree](BETA74.md). Si può cominciare da qualsiasi volume. Il [piano di partenza](docs/PIANO_74_II_VII.md) rimane come riferimento storico. Le sei schede per libro hanno tutte un intervento nel gioco e una prova ripetibile. Rimane aperta la valutazione di chi gioca, in particolare la comprensibilità dei gesti senza aver letto i romanzi.
 
-[Codice della prima 7.4](https://github.com/popoloni/adventureof9oaths/tree/564e78790b751005f2ef58973b68cfb5e7d05108) · [SHA-256 degli archivi di questo ramo](tools/beta74_series_sha256.txt) · [GitHub Actions](https://github.com/popoloni/adventureof9oaths/actions/runs/52845964779)
+[Codice della prima 7.4](https://github.com/popoloni/adventureof9oaths/tree/564e78790b751005f2ef58973b68cfb5e7d05108) · [SHA-256 degli archivi di questo ramo](../tools/beta74_series_sha256.txt) · [GitHub Actions](https://github.com/popoloni/adventureof9oaths/actions/runs/52845964779)
 
 ## Il passo dei personaggi
 
@@ -178,7 +178,7 @@ Su iPad fisico restano da valutare leggibilità, precisione dei gesti, fluidità
 
 ### Ripetere le verifiche
 
-Dalla radice del repository, con Python 3.10+, Node e Playwright. I test su Chromium richiedono il relativo browser. I comandi per Apple sono nel [workflow della candidata](.github/workflows/saga-beta74.yml).
+Dalla radice del repository, con Python 3.10+, Node e Playwright. I test su Chromium richiedono il relativo browser. I comandi per Apple sono nel [workflow della candidata](../.github/workflows/saga-beta74.yml).
 
 ```sh
 set -eu
@@ -212,7 +212,7 @@ node tools/upgrade74.js ../base72-serie/dist ../base72-serie/dist/traces dist/ex
 
 ## Passo iPad · seconda verifica sui sette volumi
 
-Il ramo `fix/passo-ipad-serie-74` deriva dalla [correzione del volume II](https://github.com/popoloni/adventureof9oaths/commit/4f2d66383260abd25a264bb1f843b2629170c85c). I nomi delle edizioni e il formato dei salvataggi restano gli stessi. L’archivio del II coincide con quello della correzione precedente. Le [impronte dei sette ZIP di questa revisione](tools/beta74_release_sha256.txt) si riferiscono a questo ramo.
+Il ramo `fix/passo-ipad-serie-74` deriva dalla [correzione del volume II](https://github.com/popoloni/adventureof9oaths/commit/4f2d66383260abd25a264bb1f843b2629170c85c). I nomi delle edizioni e il formato dei salvataggi restano gli stessi. L’archivio del II coincide con quello della correzione precedente. Le [impronte dei sette ZIP di questa revisione](../tools/beta74_release_sha256.txt) si riferiscono a questo ramo.
 
 Il motore limitava a 90 ms anche il tempo trascorso camminando. Con un fotogramma ogni 330 ms si perdevano 240 ms a ogni aggiornamento. Il cammino ora recupera fino a 360 ms per fotogramma. Quando un blocco dura più di 600 ms, il personaggio compie solo un breve passo. L’apertura del menu e la ripresa da un salvataggio non accumulano distanza.
 

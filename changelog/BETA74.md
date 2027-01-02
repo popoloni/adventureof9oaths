@@ -62,7 +62,7 @@ Le pose illustrate seguono i dialoghi. Alcuni passaggi usano due immagini succes
 - Il collaudo degli enigmi ha esplorato 901 stati locali e 5.979 transizioni, oltre a 84 scelte sospese e 261 usi errati. Per la cassa sono stati provati tre itinerari di consegna in entrambe le lingue.
 - JavaScriptCore ha eseguito 1.344 riprese per lingua. Nella verifica aggiuntiva della migrazione sono stati aperti, risalvati e riletti 3.918 salvataggi campionati nei quattro percorsi della 7.3 (2.017 in italiano e 1.901 in inglese), confrontando scena, lingua, inventario, avanzamento ed esito. La domanda di Fionn è conservata. Per Torsten la vecchia domanda torna disponibile dopo aver allentato la cima. Questa prova riguarda il formato dei dati, non il trasferimento fra contenitori di Playgrounds.
 - Le quattro partite HTML sono riuscite in Chromium e in [WebKit 27.2](https://github.com/popoloni/adventureof9oaths/actions/runs/52821396709/job/163507781604) dai file estratti. In modalità di revisione sono stati controllati commenti, esportazione UTF-8 e isolamento. Le 28 tracce della serie hanno permesso di controllare 61.444 fotogrammi per riferimenti alle immagini e limiti dei ritagli.
-- [GitHub Actions per la candidata](https://github.com/popoloni/adventureof9oaths/actions/runs/52821396709) · [SHA-256 del primo ZIP](tools/beta74_sha256.txt) · [Impronte 7.3 per II–VII](tools/beta73_sha256.txt)
+- [GitHub Actions per la candidata](https://github.com/popoloni/adventureof9oaths/actions/runs/52821396709) · [SHA-256 del primo ZIP](../tools/beta74_sha256.txt) · [Impronte 7.3 per II–VII](../tools/beta73_sha256.txt)
 
 ### Progetto iPad
 
@@ -84,7 +84,7 @@ for t in touch percorso scelta house6 chest6 sea6 island6 pact6 staging74; do
 done
 ```
 
-Per ripetere i controlli dell’intera serie esegui anche `python3 tools/build.py all`, `node tools/ground7.js` e `python3 tools/package_beta7.py --built`. Per i comandi su macOS vedi il [workflow](.github/workflows/maree-beta74.yml). La compilazione senza firma e il simulatore non misurano il comportamento su un iPad fisico.
+Per ripetere i controlli dell’intera serie esegui anche `python3 tools/build.py all`, `node tools/ground7.js` e `python3 tools/package_beta7.py --built`. Per i comandi su macOS vedi il [workflow](../.github/workflows/maree-beta74.yml). La compilazione senza firma e il simulatore non misurano il comportamento su un iPad fisico.
 
 ## Riprodurre il controllo dei vecchi salvataggi
 

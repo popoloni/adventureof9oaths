@@ -2,7 +2,7 @@
 
 [Scarica i sette giochi / Download the seven games](https://github.com/popoloni/adventureof9oaths/releases/tag/v1.0.0-beta.5) · [Sorgenti / Source](https://github.com/popoloni/adventureof9oaths/tree/v1.0.0-beta.5)
 
-I sette archivi sono indipendenti. Ogni ZIP contiene un progetto Swift Playground per iPad, un file HTML autonomo e una guida in italiano e inglese. I nomi e le impronte delle copie consegnate sono in [beta5_sha256.txt](tools/beta5_sha256.txt). Le istruzioni per giocare e ripetere i test si trovano nel [README](README.md).
+I sette archivi sono indipendenti. Ogni ZIP contiene un progetto Swift Playground per iPad, un file HTML autonomo e una guida in italiano e inglese. I nomi e le impronte delle copie consegnate sono in [beta5_sha256.txt](../tools/beta5_sha256.txt). Le istruzioni per giocare e ripetere i test si trovano nel [README](README_8_0_1.md).
 
 ## Movimento
 
@@ -48,10 +48,10 @@ Il confronto grafico misura la ripetibilità nello stesso ambiente. L’aspetto,
 
 ## Rebuild and verification
 
-Follow the [build and test instructions](README.md) at tag `v1.0.0-beta.5`. Run the following in a directory with the seven delivered ZIPs to check the original files. Change the path to point to your checkout.
+Follow the [build and test instructions](README_8_0_1.md) at tag `v1.0.0-beta.5`. Run the following in a directory with the seven delivered ZIPs to check the original files. Change the path to point to your checkout.
 
 ```sh
 shasum -a 256 -c /path/to/adventureof9oaths/tools/beta5_sha256.txt
 ```
 
-The digests identify the delivered ZIPs. A different compression library can produce a different archive from identical game files. The [packaging script](tools/package_beta5.py) checks every application file against the build. The [CI suite](.github/workflows/games.yml) also extracts and replays the games.
+The digests identify the delivered ZIPs. A different compression library can produce a different archive from identical game files. The [packaging script](../tools/package_beta5.py) checks every application file against the build. The [CI suite](../.github/workflows/games.yml) also extracts and replays the games.

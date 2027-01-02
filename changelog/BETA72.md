@@ -4,7 +4,7 @@ Sette aggiornamenti indipendenti per iPad e browser. La revisione riguarda conti
 
 Seven standalone builds for iPad and desktop browsers. This revision focuses on story continuity, character scale and artwork. Every new game starts at the prologue, including Books II and III.
 
-[Avvio e comandi / Getting started](README.md) · [Risultati delle prove](BETA72_TESTS.md) · [Impronte dei sette ZIP / Checksums](tools/beta72_sha256.txt) · [GitHub Actions](https://github.com/popoloni/adventureof9oaths/pull/1/checks)
+[Avvio e comandi / Getting started](README_8_0_1.md) · [Risultati delle prove](BETA72_TESTS.md) · [Impronte dei sette ZIP / Checksums](../tools/beta72_sha256.txt) · [GitHub Actions](https://github.com/popoloni/adventureof9oaths/pull/1/checks)
 
 ## Prima di aggiornare / Before updating
 
@@ -44,7 +44,7 @@ La tabella contiene anticipazioni. Le illustrazioni della navata e del soccorso 
 
 ## Riprodurre le verifiche / Reproduce the checks
 
-Esegui i comandi dalla radice del progetto. `tools/package_beta7.py` ricostruisce tutti i volumi, confronta il codice dei due formati e ricontrolla i file di ogni ZIP. Le istruzioni per i percorsi completi, i salvataggi precedenti e i simulatori sono nel [README](README.md#regression-tests).
+Esegui i comandi dalla radice del progetto. `tools/package_beta7.py` ricostruisce tutti i volumi, confronta il codice dei due formati e ricontrolla i file di ogni ZIP. Le istruzioni per i percorsi completi, i salvataggi precedenti e i simulatori sono nel [README](README_8_0_1.md#regression-tests).
 
 ```sh
 python3 tools/package_beta7.py
@@ -55,4 +55,4 @@ node tools/finale72.js
 node tools/artwork72.js
 ```
 
-The four dedicated suites cover desk sightlines, story order, witness selection, saves, image bounds and cargo positions. The [full regression suite](README.md#regression-tests) also checks individual builds, both languages, guided and unguided play, JavaScriptCore, browsers and Apple platforms. Simulator checks cannot establish how the game feels on a physical iPad.
+The four dedicated suites cover desk sightlines, story order, witness selection, saves, image bounds and cargo positions. The [full regression suite](README_8_0_1.md#regression-tests) also checks individual builds, both languages, guided and unguided play, JavaScriptCore, browsers and Apple platforms. Simulator checks cannot establish how the game feels on a physical iPad.

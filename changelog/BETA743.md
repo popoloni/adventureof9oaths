@@ -44,4 +44,4 @@ node tools/romano742_panels.js "$d"
 - Regata su due punti del mare, tre livelli di assistenza e due lingue. Le 12 prove includono 372 tocchi e 36 riprese.
 - Messo con i due ordini di osservazione, tre livelli di assistenza e due lingue. Le 12 prove includono 663 tocchi e 120 riprese.
 - Compatibilità verificata su 2.430 stati della 7.4, 2.460 della 7.4.1 e 2.929 della 7.4.2. Fra questi ultimi ci sono 16 regate in corso e 40 prove del messo.
-- [GitHub Actions · WebKit, compilazione iPadOS e simulatore iPad](https://github.com/popoloni/adventureof9oaths/actions/runs/52960293626) · [Impronte SHA-256](tools/beta743_series_sha256.txt). La compilazione per dispositivo non comprende una prova su iPad fisico.
+- [GitHub Actions · WebKit, compilazione iPadOS e simulatore iPad](https://github.com/popoloni/adventureof9oaths/actions/runs/52960293626) · [Impronte SHA-256](../tools/beta743_series_sha256.txt). La compilazione per dispositivo non comprende una prova su iPad fisico.

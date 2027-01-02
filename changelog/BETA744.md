@@ -95,4 +95,4 @@ ROMANO744=1 node tools/scene_samples74.js "$TRACES" "$d" "$TRACES/samples" 2
 
 Per le prove di migrazione occorrono i file estratti della 7.4.3 e le tracce generate con quella versione. Usa `node tools/upgrade74.js DIST_743 TRACCE_743 dist/romano-beta7-4-4 2 --from743`. Per i controlli condivisi esegui prima `python3 tools/build.py all`, poi `node tools/series.js`, `node tools/objects.js`, `node tools/floors6.js`, `node tools/scale72.js` e `node tools/weather.js`.
 
-[Impronte SHA-256 della serie](tools/beta744_series_sha256.txt) · [Registro delle correzioni precedenti](BETA743.md)
+[Impronte SHA-256 della serie](../tools/beta744_series_sha256.txt) · [Registro delle correzioni precedenti](BETA743.md)
