@@ -18,7 +18,7 @@
       case 12:return 'malattia744';
       case 13:return o.c13s3?'dublino744':o.c13s2?'deposito744':o.c13s0?'luogo6d':'mercato744';
       case 14:return o.c14s4?'porta74':o.c14s3?'libera744':o.c14s2?'chiusa744':'incendio744';
-      case 15:return o.c15s4?'verbale744':o.c15s3?'alba744':o.c15s2?'lembo74':'vedetta744';
+      case 15:return o.c15s4?'verbale744':o.c15s3?'alba744':o.c15s2?((S.trials6&&S.trials6.c15s3)?'lembo74':'nord744'):'vedetta744';
       case 16:return 'rogo744';
       case 17:return 'thing744';
       case 18:return o.c18s3?'irlandese744':o.c18s0?'aperture744':'ricostruzione744';
@@ -49,6 +49,7 @@
     libera744:[541,{yrsa:871},332,1358,855],
     porta74:[708,{yrsa:1110,halli:369},167,1392,915],
     vedetta744:[790,{einar:549,aila:1036},195,1380,821],
+    nord744:[814,{einar:478},147,1350,834],
     lembo74:[846,{einar:559,aila:1142},503,1371,915],
     alba744:[587,{},188,794,852],
     verbale744:[590,{einar:875},165,1343,847],

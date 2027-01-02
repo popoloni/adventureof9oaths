@@ -78,8 +78,9 @@ function resumeSpot(id){
   return null;
 }
 function restoreSession(){
+  U.talk=S.talk||null;
   if(typeof settleFeet==='function')settleFeet(false);
-  U.talk=S.talk||null;U.light=S.light||0;U.stage=Number.isFinite(S.stage)?S.stage:0;
+  U.light=S.light||0;U.stage=Number.isFinite(S.stage)?S.stage:0;
   U.perform=Number.isFinite(S.perform)?S.perform:0;
   var r=S.resume;
   if(!r||r.scene!==S.id||S.won||U.talk)return;

@@ -138,7 +138,7 @@ var world8=(function(){
   }
   function record(a,d,i,who,ch){
     var c=specs[a.id],source=c.source&&c.source[i]||'sight';
-    state().history.push({id:address(a,i),who:who,ch:ch,source:source,
+    state().history.push({id:address(a,i),name:a.sites[i][0],who:who,ch:ch,source:source,
       text:ch<0?"Annotazione di un viaggio precedente.~Note from an earlier journey.":describe(a,d,i)});
   }
   function observe(i){
@@ -172,7 +172,7 @@ var world8=(function(){
     (S.routes8&&S.routes8.history||[]).forEach(function(q){
       var p=q.id.split('.'),a=expeditions6.areas.find(function(a){return a.id===p[0];});
       if(!a||!a.sites[+p[1]]||q.who&&q.who!==heroId())return;
-      list.push({title:[title(a,+p[1]),q.who?names[q.who]:L('Archivio','Archive'),q.ch<0?'':L('Cap. ','Ch. ')+q.ch,kind[q.source]||kind.sight].filter(Boolean).join(' · '),
+      list.push({title:[local(q.name)||title(a,+p[1]),q.who?names[q.who]:L('Archivio','Archive'),q.ch<0?'':L('Cap. ','Ch. ')+q.ch,kind[q.source]||kind.sight].filter(Boolean).join(' · '),
         body:local(q.text),place8:q.id});
     });
     return list;
@@ -234,8 +234,15 @@ var world8=(function(){
     if(r&&r.away){panel('');note(L('Serve il piano di lavoro a ','I need the work surface at ')+title(r.a,r.home),3000);return;}
     baseCombine(a,b);
   };
+  // A new stage can become the pending destination while the previous
+  // dialogue is still on screen. Its physical entrance is used after the cut.
+  var marking=false,baseMark=mark;
+  mark=function(flag,memo){
+    var before=marking;marking=true;
+    try{return baseMark(flag,memo);}finally{marking=before;}
+  };
   function away(){
-    if(!U||U.talk||U.choices||U.panel==='trial6')return null;
+    if(marking||!U||U.talk||U.choices||U.panel==='trial6')return null;
     var r=current();return r&&r.away?r:null;
   }
   places=function(){

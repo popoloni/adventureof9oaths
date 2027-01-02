@@ -177,6 +177,7 @@
     draw('img','soccorso72',-w*.51,-h,w,h,a[0],a[1],a[2],a[3]);
     draw('restore');
   }
+  house.escort8=runner72;
   function cutaway(p){
     var i=here(p),d=routeData(),room=house.room(i,15,d)||house.sites[i][1];
     var lane=expeditions6.views[room]||walkingAtlas6.floors[room],feet=lane[2];
