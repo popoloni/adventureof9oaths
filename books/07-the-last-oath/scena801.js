@@ -5,7 +5,7 @@
   Object.assign(p.scales,{corrieri:1.79,pietruzze:1.67,sigillaio:1.75,fumo:1.59,forte:1.31,
     gelate:1.25,varco:1.54,mugnaio:1.69,salve:1.57});
   Object.assign(p.cast,{corrieri:[1200],pietruzze:[734,1032,1321,[367,939]],sigillaio:[948,182,460,1305],
-    fumo:[589,875,1305,280],forte:[505,814,1279,176],mugnaio:[739,439,993,172]});
+    fumo:[589,875,1305,280],forte:[505,814,1279,176],mugnaio:[739,439,993,172],mantello:[697]});
   p.focus=function(v,o){
     return v==='corrieri'&&o.c00s0||v==='pietruzze'&&(o.c02s0&&!o.c02s1||o.c02s2&&!o.c02s3)||
       v==='sigillaio'&&o.c07s0&&!o.c07s3||v==='fumo'&&o.c13s0||v==='salve';

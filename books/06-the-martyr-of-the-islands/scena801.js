@@ -4,13 +4,26 @@
   var p=stagePlan801,paintProps=p.paint,still=p.still;
   Object.assign(p.scales,{
     quote:1.66,stanza:1.76,alba:1.77,cucina:1.68,offerte:1.72,
-    wick:1.65,hallvard:1.62,rimessa:1.68,imposta:1.47,deposizioni:1.36
+    wick:1.65,hallvard:1.62,rimessa:1.68,imposta:1.47,deposizioni:1.36,
+    razioni:1.62
   });
   Object.assign(p.cast,{
-    quote:[551,1325,901,187],stanza:[678,392,969],alba:[768,465,1055],
+    quote:[551,1325,862,187],stanza:[678,392,969],alba:[768,465,1055],
     cucina:[789,1084],offerte:[716,151,998],wick:[477],hallvard:[538],
-    rimessa:[753,421],imposta:[747,472,1016],deposizioni:[530,195,1238]
+    rimessa:[753,421],imposta:[747,472,1016],deposizioni:[530,195,1238],
+    razioni:[561,215],consiglio:[820,1020,1316,188]
   });
+  // The donor in the chapel and Vestar in the hall belong to the painting.
+  // The distance kept between actors cannot see them, so leave them room.
+  p.talkAt={c11_sigurd:700};
+  // In the store the chair is in the way: read the ledger from its left.
+  Object.assign(p.approach,{c13s0:540,c13x0:540});
+  p.points.c15s4=[600,667,182,412];
+  // After the blow Aila stands beyond the cook, not behind him.
+  p.adjust=function(group){
+    if(S.id!=='c06')return;
+    group.forEach(function(q){if(q.actor==='aila'){q.mx=1290;blockActor(q);}});
+  };
   p.details.push('ferito');
   p.focus=function(v,o){
     return v==='quote'&&o.c02s0&&!o.c02s2||
@@ -49,6 +62,12 @@
       icon('carta',1050,689,142);return;
     }
     if(v==='wick'){if(!p.focus(v,o))visitor(0,926,885,632);return;}
+    if(v==='consiglio'){
+      // Vestar leaves the hall after his answer, not before it.
+      var d=o===S.flags&&U.talk;
+      if(c===15&&o.c15s2&&(!o.c15s4||d&&d.step74==='c15s4'))visitor(3,600,894,395);
+      return;
+    }
     if(v==='cucina'){
       if(o.c07s2)visitor(3,192,857,638);
       icon('panno',476,613,91);return;
