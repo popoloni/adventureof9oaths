@@ -4,6 +4,8 @@
 
 **Versioni dei sorgenti / Source versions** · Beta 8.0.1 · I–VII · `feature/beta8-0-1`
 
+**[Beta 8.0.1 · Seconda revisione e prove per volume / Second review and illustrated playtest](docs/BETA_8_0_1_REVIEW_2.md)**
+
 **[Beta 8.0.1 · Giuramenti, Marchi e prove di lettura / Oaths, Marks and playtest guide](docs/BETA_8_0_1.md)**
 
 **[Guida alla Beta 8 e prove consigliate](BETA8.md)** · [Percorsi e posizioni](docs/POSIZIONI_BETA_8.md) · [Test / Checks](.github/workflows/beta8.yml) · [SHA-256](tools/beta8_release_sha256.txt)

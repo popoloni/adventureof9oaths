@@ -2,6 +2,10 @@
 
 Il branch `feature/beta8-0-1` parte dalla build 8.0 `42ccd0d`. Il [piano](PIANO_BETA_8_0_1.md) distingue le scelte di questa edizione dai passi dei romanzi. Ogni ZIP contiene un progetto Swift Playgrounds per iPad, un HTML offline per il browser e la guida bilingue. Estrai in una cartella nuova. Conserva una copia dei salvataggi e dei commenti prima di sostituire i file.
 
+## [Seconda revisione · Prove e immagini / Second review · Screens and tests](BETA_8_0_1_REVIEW_2.md)
+
+Nei prologhi del II, III e IV volume i fogli ereditati dai ragazzi non sono ancora disponibili. Per ogni oggetto conservato nella borsa ci sono tre azioni. Tocca prima l’oggetto e poi il punto in cui usarlo oppure trascinalo. Per confrontare rammendi, segni e tacche tocca i dettagli nel disegno.
+
 ## Percorso di lettura
 
 Nel **Taccuino e indizi** apri **Marchi** oppure **Giuramenti** in alto. I fogli registrano soltanto ciò che è già noto nel volume. Dal II, la borsa conserva uno scomparto per le prove anche quando cambia il personaggio. Le scelte di interpretazione hanno conseguenze nel testo, senza cambiare l’esito storico. Le copie precedenti restano leggibili. Ogni gioco conosce gli avvenimenti dei romanzi precedenti e conserva localmente le decisioni della sua partita.
@@ -20,7 +24,7 @@ Per provare una scena, tieni premuto il medaglione del titolo per due secondi, r
 
 ## English
 
-[Four illustrated checkpoints and test results](VERIFICA_BETA_8_0_1.md)
+[Historical checks on the previous build](VERIFICA_BETA_8_0_1.md)
 
 Hold the title medallion for two seconds, release and enable debug to visit a chapter. Export comments at the title. In the journal, open **Marks** to compare forms and **Oaths** to read the promises and their different copies. The pocket below the bag recalls physical evidence. To check a decision and its later echo, play on in the same session. For the shortest review route, start with III’s prologue and VII chapters 16–18. Each project is independent.
 

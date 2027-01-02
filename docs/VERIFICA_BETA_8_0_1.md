@@ -1,4 +1,6 @@
-# Beta 8.0.1 · A playtest in four scenes
+# Beta 8.0.1 · First review and preliminary fixes
+
+For the current games, see the [second review, implementation and screenshots](BETA_8_0_1_REVIEW_2.md). This page records earlier builds.
 
 [Fix plan](PIANO_BETA_8_0_1.md) · [Chapter guide](BETA_8_0_1.md) · [Archive checksums](../tools/beta8_release_sha256.txt)
 
@@ -60,9 +62,9 @@ The [initial run](https://github.com/popoloni/adventureof9oaths/actions/runs/533
 
 A physical iPad remains the place to judge the touch feel, keyboard and sound. No physical device was used in this round.
 
-### After the second review
+### Preliminary fixes through 7bddfba
 
-Four staging faults were corrected after the record above. No story text, image file, chapter ID or save key changed. [The checksums](../tools/beta8_release_sha256.txt) now belong to the corrected games. Those of the recorded run are in [c4405cb](https://github.com/popoloni/adventureof9oaths/blob/c4405cbf75452939d016278bc1f4d391af0ef6d4/tools/beta8_release_sha256.txt).
+Four staging faults were corrected after the record above. No story text, image file, chapter ID or save key changed. The [checksums at 7bddfba](https://github.com/popoloni/adventureof9oaths/blob/7bddfba16e89f4d4e3dc40c55fca42e50dbb4961/tools/beta8_release_sha256.txt) identify that build. Those of the recorded run are in [c4405cb](https://github.com/popoloni/adventureof9oaths/blob/c4405cbf75452939d016278bc1f4d391af0ef6d4/tools/beta8_release_sha256.txt).
 
 **Some pages opened after their scene had ended.** They now open before the line that follows them in the story, as VII c17s5 already did. The other eight are II c00s3 and c16s0, V c00s4 and c12s4, VI c13s5 and c19s4, VII c03s5 and c18s4. The list is `CUE` in [09-binding.js](../engine/oaths801/09-binding.js). A player who skips the dialogue still meets the pages after it.
 
