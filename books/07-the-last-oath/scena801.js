@@ -3,12 +3,38 @@
 ;(function(){
   var p=stagePlan801;
   Object.assign(p.scales,{corrieri:1.79,pietruzze:1.67,sigillaio:1.75,fumo:1.59,forte:1.31,
-    gelate:1.25,varco:1.54,mugnaio:1.69,salve:1.57});
+    gelate:1.25,varco:1.54,mugnaio:1.69,salve:1.57,mercato:1.14});
   Object.assign(p.cast,{corrieri:[1200],pietruzze:[734,1032,1321,[367,939]],sigillaio:[948,182,460,1305],
-    fumo:[589,875,1305,280],forte:[505,814,1279,176],mugnaio:[739,439,993,172],mantello:[697]});
+    fumo:[589,875,1305,280],forte:[505,814,1279,176],mugnaio:[739,439,993,172],mantello:[697],
+    mercato:[351,[1100,939],[847,913]]});
+  function beat(o){return o===S.flags&&U.talk&&U.talk.step74;}
+  function couriers(o){return beat(o)==='c00s0'||beat(o)==='c00s1';}
   p.focus=function(v,o){
-    return v==='corrieri'&&o.c00s0||v==='pietruzze'&&(o.c02s0&&!o.c02s1||o.c02s2&&!o.c02s3)||
+    return v==='corrieri'&&o.c00s0&&!couriers(o)||v==='pietruzze'&&(o.c02s0&&!o.c02s1||o.c02s2&&!o.c02s3)||
       v==='sigillaio'&&o.c07s0&&!o.c07s3||v==='fumo'&&o.c13s0||v==='salve';
+  };
+  // Keep the witness with the person asking, including on a resumed line.
+  // Each position is measured on its own painting, in floor coordinates.
+  var propsFor=p.paint,caption=p.caption,still=p.still;
+  p.paint=function(v,o,c){
+    var k=beat(o);
+    if(v!=='corrieri'||!couriers(o))propsFor(v,o,c);
+    if(v==='corrieri'&&(!o.c00s0||couriers(o)))guest801('tomas',272,955,675);
+    if(v==='coro'&&k==='c01s2')guest801('seconda_vedova',1113,842,339,-1);
+    if(v==='coro'&&k==='c01s3')guest801('donnchad',524,861,361);
+    if(v==='peso'&&k==='c03s3')guest801('porter',1215,844,386,-1);
+    if(v==='consiglio'&&k==='c08s3')guest801('elin',862,848,377,-1);
+    if(v==='mercato'&&k==='c09s3')guest801('sigrid',256,919,458);
+    if(v==='gelate'&&k==='c13s5')guest801('mara',1053,835,455,-1);
+  };
+  // Keep the whole party in the reverse shot for Lucius's reply.
+  p.still=function(k,i,d){
+    if(k==='c13s5')return;
+    return still(k,i,d);
+  };
+  p.caption=function(v){
+    caption(v);
+    if(v==='casse'&&beat(S.flags)==='c13s0')guest801('mara',824,833,539);
   };
   var height=actorHeight;
   actorHeight=function(who,y,key){
@@ -54,5 +80,8 @@
   };
   world8.sites.mulino.homeExits=function(j,i){
     if(j===5&&i===2)return [247,333];
+  };
+  world8.sites.vallo.homeExits=function(j,i){
+    if(j===1&&i===2)return [493,426];
   };
 })();

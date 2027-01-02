@@ -10,10 +10,13 @@ const assert=require('node:assert/strict');
 const [traces,dist='dist']=process.argv.slice(2);
 assert(traces,'Supply the touch traces directory');
 // Heard without a figure on the floor: a letter read aloud (IV c16s0, c16s1),
-// a remembered answer (IV c15s4, c16s3), the player telling the story
-// (II c07s0), and people who belong to the painting itself.
+// the player telling the story (II c07s0), and people in the painting itself.
 const HEARD={2:'c03s0 c04s3 c07s0 c16s1',3:'c01s1 c01s3 c01s4 c09s0 c12s1 c12s2 c12s3 c12s5',
-  4:'c03s4 c15s4 c16s0 c16s1 c16s3',7:'c15s3'};
+  4:'c03s4 c16s0 c16s1',7:'c15s3'};
+// Visitors painted from a local sheet are not in the walking cast. Check
+// the actual source rectangle at their line, not just the presence of a body.
+const VISITORS={6:{torstein:2,bjarni:3},
+  7:{tomas:2,seconda_vedova:3,donnchad:4,facchino:5,elin:6,sigrid:7,mara:8}};
 const SHOWN={7:{'Per quanto?':'ritiro744','Da chi?':'ritiro744','«Nessun segreto sopra il Thing.»':'telo744',
   'Alla catena del porto':'catena744','Leif era davvero santo?':'giuramento74'}};
 // Read every standing figure back from the drawing commands.
@@ -41,7 +44,7 @@ for(const name of fs.readdirSync(dist).filter(f=>f.endsWith('.swiftpm')).sort())
     source.runInContext(g);
     const v=g.book.volume,cues=g.scribe801.cues,waiting=new Set(),pictures=new Set(),talks=new Set();
     if(v===1)break;
-    const draw=g.actBody,heard=(HEARD[v]||'').split(' ');
+    const draw=g.actBody,heard=(HEARD[v]||'').split(' '),visitors=VISITORS[v]||{},guests=new Set();
     g.actBody=function(id){drawn.add(id);return draw.apply(this,arguments);};
     for(const [flag,line] of Object.entries(cues)){
       const step=g.storyData[Number(flag.slice(1,3))].steps.find(s=>s.flag===flag);
@@ -72,6 +75,13 @@ for(const name of fs.readdirSync(dist).filter(f=>f.endsWith('.swiftpm')).sort())
         d.index=i;drawn=new Set();g.frame(time);voices++;
         assert(who==='n'||!drawn.size||drawn.has(who)||!g.cast[who]||heard.includes(flag),
           v+lang+guide+' '+flag+' '+who+' speaks and is not in the picture: '+words);
+        const cell=visitors[who];
+        if(cell!==undefined){
+          assert(g.commands.some(c=>c[0]==='img'&&c[1]==='ospiti801'&&
+            c[6]===cell%5*248&&c[7]===Math.floor(cell/5)*500&&c[8]===248&&c[9]===500),
+            v+lang+guide+' '+flag+' missing visitor: '+who);
+          guests.add(who);
+        }
         for(const [start,picture] of Object.entries(SHOWN[v]||{}))if(words.startsWith(start)){
           assert(g.commands.some(c=>c[0]==='img'&&c[1]===picture),v+lang+guide+' '+flag+' wrong picture: '+words);
           pictures.add(start);
@@ -97,6 +107,7 @@ for(const name of fs.readdirSync(dist).filter(f=>f.endsWith('.swiftpm')).sort())
     }
     // The guided routes read every line.
     if(guide)assert.deepEqual([...waiting].sort(),Object.keys(cues).sort(),v+lang+guide);
+    if(guide)assert.deepEqual([...guests].sort(),Object.keys(visitors).sort(),v+lang+guide+' missing guest');
     assert.deepEqual([...pictures].sort(),Object.keys(SHOWN[v]||{}).sort(),v+lang+guide+' a picture was never reached');
     pauses+=waiting.size;
   }

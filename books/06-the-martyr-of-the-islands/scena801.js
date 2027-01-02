@@ -5,13 +5,14 @@
   Object.assign(p.scales,{
     quote:1.66,stanza:1.76,alba:1.77,cucina:1.68,offerte:1.72,
     wick:1.65,hallvard:1.62,rimessa:1.68,imposta:1.47,deposizioni:1.36,
-    razioni:1.62
+    razioni:1.62,firma:1.15,sagrato:1.11
   });
   Object.assign(p.cast,{
     quote:[551,1325,862,187],stanza:[678,392,969],alba:[768,465,1055],
     cucina:[789,1084],offerte:[716,151,998],wick:[477],hallvard:[538],
     rimessa:[753,421],imposta:[747,472,1016],deposizioni:[530,195,1238],
-    razioni:[561,215],consiglio:[820,1020,1316,188]
+    razioni:[561,215],firma:[563,234],consiglio:[820,1020,1316,188],
+    sagrato:[583,[170,907],[816,930],[1324,929]]
   });
   // The donor in the chapel and Vestar in the hall belong to the painting.
   // The distance kept between actors cannot see them, so leave them room.
@@ -25,6 +26,13 @@
     group.forEach(function(q){if(q.actor==='aila'){q.mx=1290;blockActor(q);}});
   };
   p.details.push('ferito');
+  // Return from the wax tablet to the three people in the records room
+  // for the offer to sign. The next action is still on the same table.
+  var view=p.view;
+  p.view=function(c,o){
+    if(c===13&&o===S.flags&&U.talk&&U.talk.step74==='c13s2')return 'firma';
+    return view(c,o);
+  };
   p.focus=function(v,o){
     return v==='quote'&&o.c02s0&&!o.c02s2||
       v==='cucina'&&o.c07s0&&!o.c07s1||
@@ -74,6 +82,10 @@
     }
     // Vestar carries the banner. He is there to say how it looks.
     if(v==='approdo'&&o===S.flags&&U.talk&&U.talk.lines[0][0]==='vestar')visitor(3,600,868,372);
+    if(o===S.flags&&U.talk){
+      if(v==='sagrato'&&U.talk.step74==='c01s3')guest801('torstein',1068,925,442,-1);
+      if(v==='tomba'&&U.talk.step74==='c10s4')guest801('bjarni',144,909,324);
+    }
     paintProps(v,o,c);
   };
   p.points.c11s1=[405,542,193,613];

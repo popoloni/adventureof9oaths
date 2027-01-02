@@ -11,18 +11,26 @@
  function sample(i){return i<9?i+1:extra[i-9];}
  // The child has never seen the catalogue. The third is mirrored, the
  // seventh upside down. The little ridge in eighth place is unfamiliar.
+ function childDrawing(x,y,size,step,wide){
+   for(var i=0;i<9;i++){
+     var n=i===7?'wave':i+1,v=i===2?'mirror':i===6?'turned':'';
+     var xx=x+step*(i%5),yy=y+size*(i<5?-.56:.55);
+     draw('save');draw('move',xx,yy);draw('turn',.035*(i%5-2));
+     M.glyph(n,1,-1,size,wide?'#b5987366':'#492d1d99',size*.101,v);
+     M.glyph(n,0,0,size,wide?'#ffe9c9de':'#261e1b',size*.066,v);
+     draw('restore');
+   }
+ }
  marks74=function(x,y,w,h){
    var sh=Math.round(764*h/w);
    draw('img','carbone74',x,y,w,h,0,Math.floor((508-sh)/2),764,sh);
-   var size=Math.min(w*.114,h*.42);
-   for(var i=0;i<9;i++){
-     var n=i===7?'wave':i+1,v=i===2?'mirror':i===6?'turned':'';
-     var xx=x+w*(.096+.133*(i%5)),yy=y+h*.5+size*(i<5?-.56:.55);
-     draw('save');draw('move',xx,yy);draw('turn',.035*(i%5-2));
-     M.glyph(n,1,-1,size,'#492d1d99',size*.101,v);
-     M.glyph(n,0,0,size,'#261e1b',size*.066,v);
-     draw('restore');
-   }
+   childDrawing(x+w*.096,y+h*.5,Math.min(w*.114,h*.42),w*.133,false);
+ };
+ // The same layout on the dark stone, in the final shot and its replay.
+ var plate=showPlate6;
+ showPlate6=function(i){
+   plate(i);
+   if(i===4)childDrawing(883,655,44,47,true);
  };
  M.define('c02s4','catalogue','Il catalogo|The catalogue',function(s){
    D.title('Scegli nove forme dall’ultimo foglio per il catalogo.|Choose nine forms from the last sheet for the catalogue.');

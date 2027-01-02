@@ -171,8 +171,9 @@
  function aboard(){return total(loading());}
  function ashore(p){return Math.min(2,p.focus+1);}
  function onPier(p,i){return p.focus>0||p.focus===0&&i===(p.seen===2?1:0);}
- var passengers=[['roles2',512,512],['roles4',1024,0],['roles2',1024,0],['roles4',1024,512]];
+ var passengers=[['roles2',512,512],['roles4',1024,0],null,['roles4',1024,512]];
  function passenger(j,on,x,feet,size){
+   if(j===2)return guest801('passenger',x,feet,size,on?1:-1,on);
    var fig=passengers[j];
    if(!on)oval(x,feet-1,size*.18,4,'#200f0aa3');
    draw('save');draw('move',x,feet);draw('scale',on?1:-1,1);

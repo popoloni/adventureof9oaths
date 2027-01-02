@@ -84,7 +84,10 @@ for(const name of fs.readdirSync(root).filter(n=>n.endsWith('.swiftpm'))){
     for(const [ch,key,x,y] of [[2,'solchi',965,307],[6,'lettere',1017,363],
       [8,'custodia',1110,404],[9,'direzioni',583,329],[16,'fili',836,397]]){
       start(ch);home();
-      if(ch===6)assert(hasImage('conti744')&&!hasImage('stanza'),'Accounts room');
+      if(ch===6){
+        assert(hasImage('conti744')&&!hasImage('stanza'),'Accounts room');
+        assert.equal(g.expeditions6.areas[0].room(6,6),'conti744','Map thumbnail');
+      }
       if(ch===16){action();action();}
       const state=JSON.stringify([g.S.flags,g.S.bag,g.S.id]);
       for(let j=25;j<185&&g.U.panel!=='desk801';j+=15){

@@ -12,8 +12,10 @@ var table801;
   Object.defineProperty(records,0,{get:function(){
     return S&&S.id==='c06'?'Stanza dei conti~Accounts room':archive;
   }});
+  expeditions6.views.conti744=[184,1360,852,1218,474];
   expeditions6.views.aperture744=[173,1275,855,862,545];
   house.room=function(i,c,d){
+    if(c===6&&i===6)return 'conti744';
     if(c===18&&i===1&&f('c18s0'))return 'aperture744';
     return room(i,c,d);
   };

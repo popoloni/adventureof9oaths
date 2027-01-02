@@ -36,7 +36,7 @@
       ['braci745',108,0,650,600],['ciotola745',120,0,650,600],['racconti745',121,0,650,600]
     ]],
     c15s1:[1,'reliquie745',[
-      ['lama745',80,0,650,600],['eco745',124,0,650,600],['attese745',110,0,650,600]
+      ['lama745',95,0,770,600],['eco745',42,0,770,600],['attese745',65,0,770,600]
     ]]
   };
   trialDraw6=function(){
@@ -60,7 +60,8 @@
       var cut=closeups[i],seen=!!(p.seen&(1<<i)),hot=p.focus===i;
       var x=48+478*i;
       draw('save');draw('clip',x,246,448,414,16);
-      draw('img',cut[0],x,246,448,414,cut[1],cut[2],cut[3],cut[4]);
+      // Keep the red flank and the smaller fire above the caption.
+      draw('img',cut[0],x,246,448,U.trial6==='c15s1'?349:414,cut[1],cut[2],cut[3],cut[4]);
       if(!seen)box(x,246,448,414,0,'#09253b49');
       box(x,595,448,65,0,hot?gold:night);
       txt(trialText6(q[3]),x+224,627,30,hot?ink:cream,'bold','center',390);
